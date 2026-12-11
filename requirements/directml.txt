@@ -1,0 +1,9 @@
+# Legacy flavor for AMD GPUs older than RX 7000 and for Intel Arc / integrated GPUs on Windows.
+# torch-directml has not moved since September 2024 and pairs with torch 2.4.1, which means
+# Python 3.12 at most. ONNX models can still use the modern onnxruntime-directml path.
+#   pip install -r requirements/base.txt -r requirements/directml.txt
+torch==2.4.1
+torchaudio==2.4.1
+torch-directml==0.2.5.dev240914
+onnxruntime-directml>=1.17
+numpy<2

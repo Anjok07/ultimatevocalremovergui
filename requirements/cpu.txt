@@ -1,0 +1,6 @@
+# CPU only (any platform).
+#   pip install -r requirements/base.txt -r requirements/cpu.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.9
+torchaudio>=2.9
+onnxruntime>=1.17

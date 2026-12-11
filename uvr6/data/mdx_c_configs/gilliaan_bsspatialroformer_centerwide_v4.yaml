@@ -1,0 +1,109 @@
+audio:
+  chunk_size: 132300
+  dim_f: 1024
+  dim_t: 801 # don't work (use in model)
+  hop_length: 441 # don't work (use in model)
+  n_fft: 2048
+  num_channels: 2
+  sample_rate: 44100
+  min_mean_abs: 0.000
+
+model:
+  dim: 512
+  depth: 12
+  stereo: true
+  num_stems: 2
+  time_transformer_depth: 1
+  freq_transformer_depth: 1
+  linear_transformer_depth: 0
+  freqs_per_bands: !!python/tuple [
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+    12, 12, 12, 12, 12, 12, 12, 12,
+    24, 24, 24, 24, 24, 24, 24, 24,
+    48, 48, 48, 48, 48, 48, 48, 48,
+    128, 129]
+  dim_head: 64
+  heads: 8
+  attn_dropout: 0.0
+  ff_dropout: 0.0
+  flash_attn: true
+  dim_freqs_in: 1025
+  stft_n_fft: 2048
+  stft_hop_length: 512
+  stft_win_length: 2048
+  stft_normalized: false
+  mask_estimator_depth: 2
+  multi_stft_resolution_loss_weight: 1.0
+  multi_stft_resolutions_window_sizes: !!python/tuple
+    - 4096
+    - 2048
+    - 1024
+    - 512
+    - 256
+  multi_stft_hop_size: 147
+  multi_stft_normalized: false
+  mlp_expansion_factor: 4
+  use_torch_checkpoint: true
+  skip_connection: false
+  spatial_head: true
+  spatial_head_gain: 10
+  stem_exchange: false
+  exchange_passes: 2
+
+training:
+  batch_size: 2
+  gradient_accumulation_steps: 2
+  grad_clip: 1
+  instruments: ['center', 'wide']
+  patience: 40
+  reduce_factor: 0.85
+  target_instrument:
+  num_epochs: 1000
+  num_steps: 50
+  q: 0.80
+  coarse_loss_clip: true
+  ema_momentum: 0.999
+  other_fix: false
+  use_amp: true
+  lr: 1.0
+  optimizer: prodigy_adv
+
+augmentations:
+  enable: true
+  loudness: true
+  loudness_min: 0.05
+  loudness_max: 1.5
+
+  all:
+    random_inverse: 0.1
+    random_polarity: 0.0
+    seven_band_parametric_eq: 0.5
+    seven_band_parametric_eq_min_gain_db: -24
+    seven_band_parametric_eq_max_gain_db: 6
+    mp3_compression: 0.1
+    mp3_compression_min_bitrate: 96
+    mp3_compression_max_bitrate: 320
+    mp3_compression_backend: "lameenc"
+  wide:
+    channel_shuffle: 0.5
+
+loss_multistft:
+  fft_sizes: [768, 1024, 2048, 4096]
+  hop_sizes: [384, 512, 1024, 2048]
+  win_lengths: [768, 1024, 2048, 4096]
+  window: "hann_window"
+  scale: "mel"
+  n_bins: 128
+  sample_rate: 44100
+  perceptual_weighting: false
+  w_sc: 0.5
+  w_log_mag: 1.0
+  w_lin_mag: 0.1
+  w_phs: 0.2
+  mag_distance: "L1"
+
+inference:
+  batch_size: 2
+  dim_t: 1101
+  num_overlap: 4

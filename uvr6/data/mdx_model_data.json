@@ -1,0 +1,741 @@
+{
+    "0ddfc0eb5792638ad5dc27850236c246": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals"
+    },
+    "26d308f91f3423a67dc69a6d12a8793d": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 9,
+        "mdx_n_fft_scale_set": 8192,
+        "primary_stem": "Other"
+    },
+    "2cdd429caac38f0194b133884160f2c6": {
+        "compensate": 1.045,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "2f5501189a2f6db6349916fabe8c90de": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals",
+        "is_karaoke": true
+    },
+    "398580b6d5d973af3120df54cee6759d": {
+        "compensate": 1.75,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "488b3e6f8bd3717d9d7c428476be2d75": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "4910e7827f335048bdac11fa967772f9": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 7,
+        "mdx_n_fft_scale_set": 4096,
+        "primary_stem": "Drums"
+    },
+    "53c4baf4d12c3e6c3831bb8f5b532b93": {
+        "compensate": 1.043,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "5d343409ef0df48c7d78cce9f0106781": {
+        "compensate": 1.075,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "5f6483271e1efb9bfb59e4a3e6d4d098": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 9,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals"
+    },
+    "65ab5919372a128e4167f5e01a8fda85": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 8192,
+        "primary_stem": "Other"
+    },
+    "6703e39f36f18aa7855ee1047765621d": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 9,
+        "mdx_n_fft_scale_set": 16384,
+        "primary_stem": "Bass"
+    },
+    "6b31de20e84392859a3d09d43f089515": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals"
+    },
+    "867595e9de46f6ab699008295df62798": {
+        "compensate": 1.03,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "a3cd63058945e777505c01d2507daf37": {
+        "compensate": 1.03,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals"
+    },
+    "b33d9b3950b6cbf5fe90a32608924700": {
+        "compensate": 1.03,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "c3b29bdce8c4fa17ec609e16220330ab": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 16384,
+        "primary_stem": "Bass"
+    },
+    "ceed671467c1f64ebdfac8a2490d0d52": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "d2a1376f310e4f7fa37fb9b5774eb701": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "d7bff498db9324db933d913388cba6be": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals"
+    },
+    "d94058f8c7f1fae4164868ae8ae66b20": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Vocals"
+    },
+    "dc41ede5961d50f277eb846db17f5319": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 9,
+        "mdx_n_fft_scale_set": 4096,
+        "primary_stem": "Drums"
+    },
+    "e5572e58abf111f80d8241d2e44e7fa4": {
+        "compensate": 1.028,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "e7324c873b1f615c35c1967f912db92a": {
+        "compensate": 1.03,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "1c56ec0224f1d559c42fd6fd2a67b154": {
+        "compensate": 1.025,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 5120,
+        "primary_stem": "Instrumental"
+    },
+    "f2df6d6863d8f435436d8b561594ff49": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "b06327a00d5e5fbc7d96e1781bbdb596": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "94ff780b977d3ca07c7a343dab2e25dd": {
+        "compensate": 1.039,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "73492b58195c3b52d34590d5474452f6": {
+        "compensate": 1.043,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "970b3f9492014d18fefeedfe4773cb42": {
+        "compensate": 1.009,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "1d64a6d2c30f709b8c9b4ce1366d96ee": {
+        "compensate": 1.065,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 5120,
+        "primary_stem": "Instrumental",
+        "is_karaoke": true
+    },
+    "203f2a3955221b64df85a41af87cf8f0": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "291c2049608edb52648b96e27eb80e95": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "ead8d05dab12ec571d67549b3aab03fc": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "cc63408db3d80b4d85b0287d1d7c9632": {
+        "compensate": 1.033,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "cd5b2989ad863f116c855db1dfe24e39": {
+        "compensate": 1.035,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 9,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Reverb"
+    },
+    "55657dd70583b0fedfba5f67df11d711": {
+        "compensate": 1.022,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 6144,
+        "primary_stem": "Instrumental"
+    },
+    "b6bccda408a436db8500083ef3491e8b": {
+        "compensate": 1.02,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "8a88db95c7fb5dbe6a095ff2ffb428b1": {
+        "compensate": 1.026,
+        "mdx_dim_f_set": 2048,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 5120,
+        "primary_stem": "Instrumental"
+    },
+    "b78da4afc6512f98e4756f5977f5c6b9": {
+        "compensate": 1.021,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Instrumental"
+    },
+    "77d07b2667ddf05b9e3175941b4454a0": {
+        "compensate": 1.021,
+        "mdx_dim_f_set": 3072,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 7680,
+        "primary_stem": "Vocals"
+    },
+    "0f2a6bc5b49d87d64728ee40e23bceb1": {
+        "compensate": 1.019,
+        "mdx_dim_f_set": 2560,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 5120,
+        "primary_stem": "Instrumental"
+    },
+    "cb790d0c913647ced70fc6b38f5bea1a": {
+        "compensate": 1.01,
+        "mdx_dim_f_set": 2560,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 5120,
+        "primary_stem": "Instrumental"
+    },
+    "b02be2d198d4968a121030cf8950b492": {
+        "compensate": 1.02,
+        "mdx_dim_f_set": 2560,
+        "mdx_dim_t_set": 8,
+        "mdx_n_fft_scale_set": 5120,
+        "primary_stem": "No Crowd"
+    },
+    "2154254ee89b2945b97a7efed6e88820": {
+        "config_yaml": "model_2_stem_061321.yaml"
+    },
+    "063aadd735d58150722926dcbf5852a9": {
+        "config_yaml": "model_2_stem_061321.yaml"
+    },
+    "c09f714d978b41d718facfe3427e6001": {
+        "config_yaml": "model_2_stem_061321.yaml"
+    },
+    "fe96801369f6a148df2720f5ced88c19": {
+        "config_yaml": "model3.yaml"
+    },
+    "02e8b226f85fb566e5db894b9931c640": {
+        "config_yaml": "model2.yaml"
+    },
+    "e3de6d861635ab9c1d766149edd680d6": {
+        "config_yaml": "model1.yaml"
+    },
+    "3f2936c554ab73ce2e396d54636bd373": {
+        "config_yaml": "modelB.yaml"
+    },
+    "890d0f6f82d7574bca741a9e8bcb8168": {
+        "config_yaml": "modelB.yaml"
+    },
+    "63a3cb8c37c474681049be4ad1ba8815": {
+        "config_yaml": "modelB.yaml"
+    },
+    "a7fc5d719743c7fd6b61bd2b4d48b9f0": {
+        "config_yaml": "modelA.yaml"
+    },
+    "3567f3dee6e77bf366fcb1c7b8bc3745": {
+        "config_yaml": "modelA.yaml"
+    },
+    "a28f4d717bd0d34cd2ff7a3b0a3d065e": {
+        "config_yaml": "modelA.yaml"
+    },
+    "c9971a18da20911822593dc81caa8be9": {
+        "config_yaml": "sndfx.yaml"
+    },
+    "57d94d5ed705460d21c75a5ac829a605": {
+        "config_yaml": "sndfx.yaml"
+    },
+    "e7a25f8764f25a52c1b96c4946e66ba2": {
+        "config_yaml": "sndfx.yaml"
+    },
+    "104081d24e37217086ce5fde09147ee1": {
+        "config_yaml": "model_2_stem_061321.yaml"
+    },
+    "1e6165b601539f38d0a9330f3facffeb": {
+        "config_yaml": "model_2_stem_061321.yaml"
+    },
+    "fe0108464ce0d8271be5ab810891bd7c": {
+        "config_yaml": "model_2_stem_full_band.yaml"
+    },
+    "e9b82ec90ee56c507a3a982f1555714c": {
+        "config_yaml": "model_2_stem_full_band_2.yaml"
+    },
+    "99b6ceaae542265a3b6d657bf9fde79f": {
+        "config_yaml": "model_2_stem_full_band_8k.yaml"
+    },
+    "116f6f9dabb907b53d847ed9f7a9475f": {
+        "config_yaml": "model_2_stem_full_band_8k.yaml"
+    },
+    "53f707017bfcbb56f5e1bfac420d6732": {
+        "config_yaml": "model_bs_roformer_ep_317_sdr_12.9755.yaml",
+        "is_roformer": true
+    },
+    "63e41acc264bf681a73aa9f7e5f606cc": {
+        "config_yaml": "model_mel_band_roformer_ep_3005_sdr_11.4360.yaml",
+        "is_roformer": true
+    },
+    "e733736763234047587931fc35322fd9": {
+        "config_yaml": "model_bs_roformer_ep_937_sdr_10.5309.yaml",
+        "is_roformer": true
+    },
+    "d7a256bee3e7c620f554bceaab2f68f6": {
+        "config_yaml": "config_melbandroformer_inst.yaml",
+        "is_roformer": true
+    },
+    "365ccfa0e04b31ac2e24bbb935142a81": {
+        "config_yaml": "config_melbandroformer_inst.yaml",
+        "is_roformer": true
+    },
+    "3c15abf122d8eccc4a0eb97bf84a3e58": {
+        "config_yaml": "config_melbandroformer_instvoc_duality.yaml",
+        "is_roformer": true
+    },
+    "9fb197af219c5172ea38703a33aceb79": {
+        "config_yaml": "config_melbandroformer_instvoc_duality.yaml",
+        "is_roformer": true
+    },
+    "d789065adfd747d6f585b27b495bcdae": {
+        "config_yaml": "model_bs_roformer_ep_368_sdr_12.9628.yaml",
+        "is_roformer": true
+    },
+    "e4ca75912fcff3224a19058e55facfbf": {
+        "config_yaml": "config_vocals_mel_band_roformer_kim.yaml",
+        "is_roformer": true
+    },
+    "951f8ef420a941a395a9919f5d55cce9": {
+        "config_yaml": "config_melbandroformer_inst_v2.yaml",
+        "is_roformer": true
+    },
+    "8d306349be961bd1de6b02ee598920b3": {
+        "config_yaml": "config_mel_band_roformer_karaoke.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": true
+    },
+    "b1e6014529f71b38dae30aec978c8eb4": {
+        "config_yaml": "aufr33-jarredou_DrumSep_model_mdx23c_ep_141_sdr_10.8059.yaml",
+        "is_roformer": false,
+        "model_type": "MDX23C",
+        "is_karaoke": false
+    },
+    "490993ba65cd8b61a97a7c61650ddb7d": {
+        "config_yaml": "BS_Inst_EXP_VRL.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer v2",
+        "is_karaoke": false
+    },
+    "cfa9cee352938476c31e92656f1b9074": {
+        "config_yaml": "config_dnr_bandit_v2_mus64.yaml",
+        "is_roformer": true,
+        "model_type": "Bandit v2",
+        "is_karaoke": false,
+        "sample_rate": 48000
+    },
+    "8318a54fe1278ddcf78aad32145c0a6f": {
+        "config_yaml": "deverb_bs_roformer_8_256dim_8depth.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "3bff56e6709357854e71cb2e7802733a": {
+        "config_yaml": "config_dnr_bandit_bsrnn_multi_mus64.yaml",
+        "is_roformer": true,
+        "model_type": "Bandit",
+        "is_karaoke": false
+    },
+    "c7500d7fdb1c0fc24b14b698515462d2": {
+        "config_yaml": "config_mdx23c_similarity.yaml",
+        "is_roformer": false,
+        "model_type": "MDX23C",
+        "is_karaoke": false
+    },
+    "77dd1942c0feb5c04ad0b4effa34fbc6": {
+        "config_yaml": "config_musdb18_scnet_large.yaml",
+        "is_roformer": true,
+        "model_type": "SCNet",
+        "is_karaoke": false
+    },
+    "6e749f5803b8baa7988a10393bb96df1": {
+        "config_yaml": "config_musdb18_scnet.yaml",
+        "is_roformer": true,
+        "model_type": "SCNet",
+        "is_karaoke": false
+    },
+    "bb845b04a3cb0d7a32cdb1f2ce1e007c": {
+        "config_yaml": "config_musdb18_scnet_large_starrytong.yaml",
+        "is_roformer": true,
+        "model_type": "SCNet",
+        "is_karaoke": false
+    },
+    "85b1955d57c0719e94e832eaaeceb0a8": {
+        "config_yaml": "config_musdb18_scnet_xl.yaml",
+        "is_roformer": true,
+        "model_type": "SCNet",
+        "is_karaoke": false
+    },
+    "2ddf7b78082c785a0311dce558cb1cca": {
+        "config_yaml": "dereverb_bs_roformer_anvuew_sdr_22.5050.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "d53a2508f1c428c20840093730e6b40c": {
+        "config_yaml": "dereverb_room_anvuew.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "e63c13d2e3366940955dd02bb6116f6e": {
+        "config_yaml": "karaoke_bs_roformer_anvuew.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": true
+    },
+    "7936dd6e62fa542828e15409b7049283": {
+        "config_yaml": "bs_roformer_drums_other_duality_gilliaan.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "28d1d93dcc66798c1d9b8984cd918ee7": {
+        "config_yaml": "bs_roformer_bowed_strings_duality_gilliaan.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "4ad94d5edabb916788c494e6c3b95cac": {
+        "config_yaml": "gilliaan_melroformer_stereoizer_alpha1.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": false
+    },
+    "e458f147aec9fcc9abaeccafe576f149": {
+        "config_yaml": "melband_roformer_voc_fv7_gabox.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": false
+    },
+    "20fa19149db0a318c272311996a92963": {
+        "config_yaml": "melband_roformer_inst_flowers_v10_gabox.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": false
+    },
+    "ff95ec939ad2b2ab63fb0e9be9d38efd": {
+        "config_yaml": "melband_roformer_small_karaoke_gabox_aufr33.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": true
+    },
+    "46c876c0b20fda799dda71d5d4194a3b": {
+        "config_yaml": "bs_roformer_resurrection_vocals_unwa.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "3623abe56c475972edd0398148f17d98": {
+        "config_yaml": "bs_roformer_karaoke_3stem_giantailab.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "524323d024a9becffcaf522ee69dc274": {
+        "config_yaml": "scnet_huge_4stem1.2_aname.yaml",
+        "is_roformer": false,
+        "model_type": "SCNet",
+        "is_karaoke": false
+    },
+    "e0e2d79a6e94f137c75435da05d90979": {
+        "config_yaml": "htdemucs_similarity_wesleyr36.yaml",
+        "is_roformer": false,
+        "model_type": "HTDemucs (MSST)",
+        "is_karaoke": false
+    },
+    "9b4a62a6cb2738edaa5e46c982751eba": {
+        "config_yaml": "bandit_v2_multi_mvsepless.yaml",
+        "is_roformer": true,
+        "model_type": "Bandit v2",
+        "is_karaoke": false,
+        "sample_rate": 48000
+    },
+    "af1031ee37cce1ef293a3c6f12b90fdd": {
+        "config_yaml": "bs_roformer_hyperace_inst_unwa.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (HyperACE)",
+        "is_karaoke": false
+    },
+    "82e018e90ebc10eb814afe1ac003de33": {
+        "config_yaml": "bs_roformer_hyperace_v2_inst_unwa.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (HyperACE v2)",
+        "is_karaoke": false
+    },
+    "981dec833a8918cbeaefc7eed0b5a1ca": {
+        "config_yaml": "bs_roformer_hyperace_v2_voc_unwa.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (HyperACE v2)",
+        "is_karaoke": false
+    },
+    "a840eb0a19341d0feaa78517cb1d42d0": {
+        "config_yaml": "bs_roformer_large_inst_unwa.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (Large)",
+        "is_karaoke": false
+    },
+    "50f8562254004572286dddd74504e8f6": {
+        "config_yaml": "model_bs_polarformer_float16.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (PoPE)",
+        "is_karaoke": false
+    },
+    "11a0aa4be944970cb11081ddfaa502a9": {
+        "config_yaml": "bs_polarformer_solo_voice_v2_lambda001.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (PoPE)",
+        "is_karaoke": false
+    },
+    "2ef99522cfea19e5e6af4f8cae4f7662": {
+        "config_yaml": "scnet_masked_small_4stem_zfturbo.yaml",
+        "is_roformer": false,
+        "model_type": "SCNet (masked)",
+        "is_karaoke": false
+    },
+    "fabf068c5553da8e485c93f9f4f6e372": {
+        "config_yaml": "scnet_masked_choirsep_exp.yaml",
+        "is_roformer": false,
+        "model_type": "SCNet (masked)",
+        "is_karaoke": false
+    },
+    "f6fa9f3603064b9e46fd9a28c9a5fc20": {
+        "config_yaml": "bs_polarformer_solo_voice_sdrl_lambda001.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (PoPE)",
+        "is_karaoke": false
+    },
+    "d061538d890f8a533832d39a5480a547": {
+        "config_yaml": "scnet_masked_choirsep_exp.yaml",
+        "is_roformer": false,
+        "model_type": "SCNet (masked)",
+        "is_karaoke": false
+    },
+    "c2f734677c68bfd42228b2f2a704ef40": {
+        "config_yaml": "xlance_vox_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "5c1e863d8c580ff5eb59f2faa94841e6": {
+        "config_yaml": "xlance_gtr_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "ccd50129899c853bd125438b315d9078": {
+        "config_yaml": "xlance_key_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "a16cc3ca2b383f8d550196a3c41d2fca": {
+        "config_yaml": "xlance_syn_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "0ff5cda1848de638e1f1b8205b7a0b65": {
+        "config_yaml": "xlance_syn_mss1.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "f5df9d74529d3ed42be8ac72c64e8fac": {
+        "config_yaml": "xlance_bass_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "f67a80c39a1f86e8bf09ec39d1f8ec19": {
+        "config_yaml": "xlance_drums_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "b21f301318ebda758d7ea3ec0ea711f9": {
+        "config_yaml": "xlance_drums_mss1.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "094a423641bf1daf171266d93af6fc0f": {
+        "config_yaml": "xlance_perc_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "786b343e04b41570f210f462c9a12abd": {
+        "config_yaml": "xlance_perc_mss1.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "800263e0702ccf4a00c91d3ae5cb42ab": {
+        "config_yaml": "xlance_orch_mss.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "68538d5c29ea8f713e7889229eb2a510": {
+        "config_yaml": "xlance_orch_mss1.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer",
+        "is_karaoke": false
+    },
+    "466ed563e60f5f272c758b7cc8e6f97c": {
+        "config_yaml": "xlance_denoise.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": false
+    },
+    "40fad5cb3ae6a68ce215797b710f5442": {
+        "config_yaml": "xlance_dereverb.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": false
+    },
+    "eb005a374bad4ec0c09662988b0adf9e": {
+        "config_yaml": "bs_roformer_fno_unwa.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer (FNO)",
+        "is_karaoke": false
+    },
+    "2fb658f5eccb6d1af72455775ac4b940": {
+        "config_yaml": "sub_roformer_base_4stem.yaml",
+        "is_roformer": true,
+        "model_type": "SubRoformer",
+        "is_karaoke": false
+    },
+    "27aaff92559c6ff971bdf306737191dd": {
+        "config_yaml": "sub_roformer_base_4stem_silu.yaml",
+        "is_roformer": true,
+        "model_type": "SubRoformer",
+        "is_karaoke": false
+    },
+    "f0ed76c341d2c06e0160091af2c8c38b": {
+        "config_yaml": "dbs_bsrnn_dnr.yaml",
+        "is_roformer": false,
+        "model_type": "DBS-BSRNN",
+        "is_karaoke": false
+    },
+    "cf4919b0bed259e970fd5a352e766df5": {
+        "config_yaml": "gilliaan_bsspatialroformer_centerwide_v4.yaml",
+        "is_roformer": true,
+        "model_type": "BS-Roformer PhantomSplit",
+        "is_karaoke": false
+    }
+}

@@ -1,0 +1,24 @@
+# Everything UVR6 needs except torch and torchaudio.
+# Install this together with exactly one flavor file:
+#   pip install -r requirements/base.txt -r requirements/cuda.txt
+numpy>=1.26
+scipy>=1.11
+librosa>=0.10.2       # 0.10.2 dropped pkg_resources, which setuptools 81+ no longer provides
+soundfile>=0.12.1
+soxr>=0.3
+samplerate>=0.2       # sinc_fastest resampling in VR multi band models (libsamplerate)
+resampy>=0.4.3        # kaiser_best resampling on ARM (Apple Silicon). 0.4.3 dropped pkg_resources too
+PyYAML>=6.0
+einops>=0.7
+beartype>=0.17
+rotary-embedding-torch>=0.6
+julius>=0.2.7
+spafe>=0.3.2
+ml_collections>=0.1.1
+onnx>=1.15
+onnx2pytorch>=0.4
+natsort>=8.4
+packaging>=23
+tqdm>=4.66
+PySide6>=6.6
+matchering==2.0.6     # Audio Tools: Matchering (reference mastering). Pinned: the Matchering options wrap its stage helpers

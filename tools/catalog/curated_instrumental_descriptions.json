@@ -1,0 +1,126 @@
+{
+  "_about": "Curated descriptions of instrumental models, supplied by an experienced community member. They are listening impressions and workflow recommendations, not measured rankings. tools/catalog/apply_curated.py writes each one into uvr6/data/model_catalog.json when the catalog holds the model it names (matched by the exact name of its download entry). A description whose model is not in the catalog yet stays here, unattached, until the model is added.",
+  "note": "Editorial listening impressions and workflow recommendations from a community contributor. Not a measured performance ranking. The workflows are suggestions: no model needs them to load or run.",
+  "descriptions": [
+    {
+      "label": "Mel v1e (unwa)",
+      "entry_name": "Roformer Model: MelBand Roformer Kim | Inst V1 (E) by Unwa",
+      "author": "unwa",
+      "model_type": "Instrumental",
+      "tier": "Very High Instrumental Fullness",
+      "description": {
+        "best_for": "Exceptionally full instrumental separation.",
+        "short": "Produces rich, full-bodied instrumentals with excellent preservation of musical detail, although some vocal bleed may remain.",
+        "details": "Produces rich, full-bodied instrumentals with excellent preservation of musical detail.",
+        "strengths": ["Very full instrumentals.", "Excellent preservation of musical detail."],
+        "limitations": ["Some vocal bleed may remain."],
+        "workflow": "For improved instrument recovery, combine it with BS SW in an ensemble using Max Spectrum, then apply Phase Swap using becruily vocals as the phase reference."
+      }
+    },
+    {
+      "label": "Mel Inst_gaboxFv9 (gabox)",
+      "entry_name": "",
+      "author": "gabox",
+      "model_type": "Instrumental",
+      "tier": "Very High Instrumental Fullness",
+      "description": {
+        "best_for": "Maximum instrumental fullness with relatively low noise.",
+        "short": "Produces exceptionally full instrumentals, with slightly less noise than Mel v1e but potentially more vocal bleed.",
+        "details": "Produces exceptionally full instrumentals, with slightly less noise than Mel v1e.",
+        "strengths": ["Exceptionally full instrumentals.", "Slightly less noise than Mel v1e."],
+        "limitations": ["Potentially more vocal bleed than Mel v1e."],
+        "workflow": "A BS SW Max Spectrum ensemble is recommended to recover missing instrumental elements, followed by Phase Swap using becruily vocals as the phase reference."
+      }
+    },
+    {
+      "label": "Mel deux (becruily)",
+      "entry_name": "",
+      "author": "becruily",
+      "model_type": "Instrumental",
+      "tier": "High Instrumental Fullness",
+      "description": {
+        "best_for": "Natural, detailed instrument preservation without additional processing.",
+        "short": "A dual-output model that delivers full, well-preserved instrumentals and generally performs best on its own, without ensembling.",
+        "details": "A dual-output model that delivers full, well-preserved instrumentals. It generally performs best on its own, without ensembling.",
+        "strengths": ["Full, well-preserved instrumentals.", "Works well without an ensemble."],
+        "limitations": ["Occasionally, prominent lead vocals may remain."],
+        "workflow": "Phase Swap may provide further improvements: use the inverted instrumental derived from the vocal output, with the original mix as the phase reference."
+      }
+    },
+    {
+      "label": "BS Leap Xe Inst (unwa)",
+      "entry_name": "",
+      "author": "unwa",
+      "model_type": "Instrumental",
+      "tier": "High Instrumental Fullness",
+      "description": {
+        "best_for": "Full instrumental separation with experimental characteristics.",
+        "short": "Preserves instrumental content well and can benefit from BS SW Max Spectrum ensembling to recover missing elements.",
+        "details": "Preserves instrumental content well. An experimental model.",
+        "strengths": ["Preserves instrumental content well."],
+        "limitations": ["May retain some backing vocals.", "May occasionally introduce minor noise."],
+        "workflow": "BS SW Max Spectrum ensembling can recover missing elements. Phase Swap is not always necessary."
+      }
+    },
+    {
+      "label": "Mel flowers v10 (gabox)",
+      "entry_name": "Roformer Model: Mel-Band Roformer Inst Flowers V10 | (by Gabox)",
+      "author": "gabox",
+      "model_type": "Instrumental",
+      "tier": "High Instrumental Fullness",
+      "description": {
+        "best_for": "Instrumental preservation with reduced vocal bleed.",
+        "short": "Delivers full instrumentals while showing strong resistance to unwanted vocal bleed.",
+        "details": "Delivers full instrumentals while showing strong resistance to unwanted vocal bleed.",
+        "strengths": ["Full instrumentals.", "Strong resistance to vocal bleed."],
+        "limitations": [],
+        "workflow": "For improved instrument recovery, use BS SW Max Spectrum ensembling, followed by Phase Swap with becruily vocals as the phase reference."
+      }
+    },
+    {
+      "label": "BS HyperACE v2 Inst (unwa)",
+      "entry_name": "Roformer Model: BS-Roformer HyperACE v2 Inst | (by unwa)",
+      "author": "unwa",
+      "model_type": "Instrumental",
+      "tier": "High Instrumental Fullness",
+      "description": {
+        "best_for": "Detailed instrumental extraction with strong overall fullness.",
+        "short": "Produces full, detailed instrumentals while retaining much of the original musical content.",
+        "details": "Produces full, detailed instrumentals while retaining much of the original musical content.",
+        "strengths": ["Full, detailed instrumentals.", "Retains much of the original musical content."],
+        "limitations": ["Some vocal bleed may occasionally remain."],
+        "workflow": "BS SW Max Spectrum ensembling and Phase Swap using becruily vocals as the phase reference are recommended for further refinement."
+      }
+    },
+    {
+      "label": "BS Resurrection Inst (unwa)",
+      "entry_name": "",
+      "author": "unwa",
+      "model_type": "Instrumental",
+      "tier": "High Instrumental Fullness",
+      "description": {
+        "best_for": "Full instrumental separation with strong vocal suppression.",
+        "short": "Preserves instrumental content effectively while minimizing unwanted vocal bleed.",
+        "details": "Preserves instrumental content effectively while minimizing unwanted vocal bleed.",
+        "strengths": ["Preserves instrumental content effectively.", "Minimizes vocal bleed."],
+        "limitations": [],
+        "workflow": "Combine BS SW Max Spectrum ensembling, to recover missing instruments, with Phase Swap using becruily vocals as the phase reference."
+      }
+    },
+    {
+      "label": "Mel v1e+ (unwa)",
+      "entry_name": "",
+      "author": "unwa",
+      "model_type": "Instrumental",
+      "tier": "High Instrumental Fullness",
+      "description": {
+        "best_for": "Full-bodied instrumental extraction with additional refinement options.",
+        "short": "Designed for high-fullness instrumental separation.",
+        "details": "Designed for high-fullness instrumental separation.",
+        "strengths": ["High instrumental fullness."],
+        "limitations": [],
+        "workflow": "For improved instrument recovery, use a BS SW Max Spectrum ensemble, followed by Phase Swap using becruily vocals as the phase reference."
+      }
+    }
+  ]
+}

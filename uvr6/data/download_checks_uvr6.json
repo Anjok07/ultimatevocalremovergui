@@ -1,0 +1,480 @@
+{
+    "_comment": "UVR6's own additions to the Download Center (Milestone 15): the community models verified in the compatibility pass. Same shape as download_checks.json; merged over whatever catalog source is in use. Each model's hash entry ships in the model tables and its config in uvr6/data/mdx_c_configs, so a download is known at once. model_info (Milestone 16) carries the publisher's name, the page the model comes from and the licence the publisher declared; an empty license means none was declared.",
+    "vr_download_list": {
+        "VR Arch Single Model v6: VR6 Baseline | (by tsurumeso)": {
+            "vr6_baseline_tsurumeso.pth": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/vr/vr6_last_baseline_tsurumeso.ckpt"
+        },
+        "VR Arch Single Model v6: VR6 Bass | (by drypaint)": {
+            "vr6_bass_drypaint.pth": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/vr/vr6_bass_drypaint.ckpt"
+        },
+        "VR Arch Single Model v6: VR6 Soprano | (by drypaint)": {
+            "vr6_soprano_drypaint.pth": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/vr/vr6_soprano_drypaint.ckpt"
+        },
+        "VR Arch Single Model v6: VR6 Phantom Center 41_l1 | (by tsurumeso)": {
+            "vr6_phantom_center_41_l1.pth": "https://drive.google.com/uc?export=download&id=12xKwmRpig-dGdHJoPLM2oV9LniWWC0MR"
+        },
+        "VR Arch Single Model v6: VR6 Phantom Center 4096 iter113 | (by tsurumeso)": {
+            "vr6_phantom_center_4096_iter113.pth": "https://drive.google.com/uc?export=download&id=15A7qe5cXJX7wft101Njp6Y-3XvinmZVP"
+        },
+        "VR Arch Single Model v6: VR6 Phantom Center 4096 iter96 | (by tsurumeso)": {
+            "vr6_phantom_center_4096_iter96.pth": "https://drive.google.com/uc?export=download&id=1Q1f54g8lWYd3RYYiI3mZlvt8PfmCBpDk"
+        }
+    },
+    "other_network_list_new": {
+        "Roformer Model: BS-Roformer Karaoke | (by anvuew)": {
+            "karaoke_bs_roformer_anvuew.ckpt": "https://huggingface.co/anvuew/karaoke_bs_roformer/resolve/main/karaoke_bs_roformer_anvuew.ckpt"
+        },
+        "Roformer Model: BS-Roformer Room Dereverb Mono | (by anvuew)": {
+            "dereverb_room_anvuew_sdr_13.7432.ckpt": "https://huggingface.co/anvuew/dereverb_room/resolve/main/dereverb_room_anvuew_sdr_13.7432.ckpt"
+        },
+        "Roformer Model: BS-Roformer Drums-Other Duality | (by gilliaan)": {
+            "gilliaan_bsroformer_drums_v1.ckpt": "https://huggingface.co/gilliaan/Stem-Separation-Models/resolve/main/Drums/BandSplitRoformer/gilliaan_bsroformer_drums_v1.ckpt"
+        },
+        "Roformer Model: BS-Roformer Bowed Strings Duality | (by gilliaan)": {
+            "gilliaan_bsroformer_bowedstrings_v1.ckpt": "https://huggingface.co/gilliaan/Stem-Separation-Models/resolve/main/BowedStrings/BandSplitRoformer/gilliaan_bsroformer_bowedstrings_v1.ckpt"
+        },
+        "Roformer Model: Mel-Band Roformer Stereoize alpha1 (mono to stereo) | (by gilliaan)": {
+            "gilliaan_melroformer_stereoizer_alpha1.ckpt": "https://huggingface.co/gilliaan/Stereoize-Models/resolve/main/MelbandRoformer/gilliaan_melroformer_stereoizer_alpha1.ckpt"
+        },
+        "Roformer Model: Mel-Band Roformer Vocals FV7 | (by Gabox)": {
+            "voc_fv7.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/main/melbandroformers/vocals/voc_fv7.ckpt"
+        },
+        "Roformer Model: Mel-Band Roformer Inst Flowers V10 | (by Gabox)": {
+            "inst_gaboxFlowersV10.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/main/melbandroformers/instrumental/inst_gaboxFlowersV10.ckpt"
+        },
+        "Roformer Model: Mel-Band Roformer Small Karaoke | (by Gabox & aufr33)": {
+            "small_karaoke_gaboxaufr.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/main/melbandroformers/karaoke/small_karaoke_gaboxaufr.ckpt"
+        },
+        "Roformer Model: BS-Roformer Resurrection Vocals | (by unwa)": {
+            "BS-Roformer-Resurrection.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/main/BS-Roformer-Resurrection.ckpt"
+        },
+        "Roformer Model: BS-Roformer Karaoke 3 Stem | (by GiantAILab)": {
+            "bs_karaoke_3stem_giantailab.ckpt": "https://huggingface.co/GiantAILab/YingMusic-SVC/resolve/main/bs_roformer.ckpt"
+        },
+        "Roformer Model: BS-Roformer HyperACE Inst | (by unwa)": {
+            "bs_hyperace.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE/resolve/main/bs_hyperace.ckpt"
+        },
+        "Roformer Model: BS-Roformer HyperACE v2 Inst | (by unwa)": {
+            "bs_roformer_inst_hyperacev2.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE/resolve/main/v2_inst/bs_roformer_inst_hyperacev2.ckpt"
+        },
+        "Roformer Model: BS-Roformer HyperACE v2 Vocals | (by unwa)": {
+            "bs_roformer_voc_hyperacev2.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE/resolve/main/v2_voc/bs_roformer_voc_hyperacev2.ckpt"
+        },
+        "Roformer Model: BS-Roformer Large Inst | (by unwa)": {
+            "bs_large_v2_inst.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/bs_large_v2_inst.ckpt"
+        },
+        "Roformer Model: BS-Polarformer Vocals pre-train | (by ZFTurbo)": {
+            "model_bs_polarformer_float16.ckpt": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.20/model_bs_polarformer_float16.ckpt"
+        },
+        "Roformer Model: BS-Polarformer Solo Voice V2 | (by Lambda001)": {
+            "BS-PF-SV_V2.ckpt": "https://huggingface.co/Lambda001/BandSplitPolarFormers/resolve/main/BS-PF-SV_V2.ckpt"
+        },
+        "Roformer Model: BS-Polarformer Solo Voice sdrL9.74 | (by Lambda001)": {
+            "BS-PF-SV_sdrL9.74_sdrB15.13.ckpt": "https://huggingface.co/Lambda001/BandSplitPolarFormers/resolve/main/BS-PF-SV_sdrL9.74_sdrB15.13.ckpt"
+        },
+        "SCNet Model: SCNet Huge 4 Stem 1.2 | (by aname)": {
+            "scnet_huge_4stem1.2_aname.ckpt": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_huge_4stem1.2_aname.ckpt"
+        },
+        "SCNet Model: SCNet Masked Small 4 Stem | (by ZFTurbo)": {
+            "scnet_masked_small_4stem_zfturbo.ckpt": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_small_4stem_zftrubo.ckpt"
+        },
+        "SCNet Model: SCNet Masked Choir SATB (ep 11) | (by ZFTurbo)": {
+            "scnet_masked_choirsep_exp.ckpt": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_choirsep_exp.ckpt"
+        },
+        "SCNet Model: SCNet Masked Choir SATB (ep 14) | (by ZFTurbo)": {
+            "model_scnet_masked_ep_14_sdr_6.3693.ckpt": "https://drive.google.com/uc?export=download&id=1G3H-M9PW0RL1SPe9uON1XAftIoyhUiO-"
+        },
+        "Demucs v4 Model: HTDemucs Similarity Extractor (phantom center) | (by wesleyr36)": {
+            "demucs_similarity_wesleyr36.ckpt": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/htdemucs/demucs_mid_side_wesleyr36.ckpt"
+        },
+        "Roformer Model: xlance MSR Vocals | (by XLANCE Lab)": {
+            "xlance_vox_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/vox_mss.pth"
+        },
+        "Roformer Model: xlance MSR Guitar | (by XLANCE Lab)": {
+            "xlance_gtr_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/gtr_mss.pth"
+        },
+        "Roformer Model: xlance MSR Keys | (by XLANCE Lab)": {
+            "xlance_key_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/key_mss.pth"
+        },
+        "Roformer Model: xlance MSR Synthesizer | (by XLANCE Lab)": {
+            "xlance_syn_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/syn_mss.pth"
+        },
+        "Roformer Model: xlance MSR Synthesizer 48 kHz (mss1) | (by XLANCE Lab)": {
+            "xlance_syn_mss1.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/syn_mss1.pth"
+        },
+        "Roformer Model: xlance MSR Bass | (by XLANCE Lab)": {
+            "xlance_bass_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/bass_mss.pth"
+        },
+        "Roformer Model: xlance MSR Drums | (by XLANCE Lab)": {
+            "xlance_drums_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/drums_mss.pth"
+        },
+        "Roformer Model: xlance MSR Drums 48 kHz (mss1) | (by XLANCE Lab)": {
+            "xlance_drums_mss1.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/drums_mss1.pth"
+        },
+        "Roformer Model: xlance MSR Percussion | (by XLANCE Lab)": {
+            "xlance_perc_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/perc_mss.pth"
+        },
+        "Roformer Model: xlance MSR Percussion 48 kHz (mss1) | (by XLANCE Lab)": {
+            "xlance_perc_mss1.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/perc_mss1.pth"
+        },
+        "Roformer Model: xlance MSR Orchestra | (by XLANCE Lab)": {
+            "xlance_orch_mss.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/orch_mss.pth"
+        },
+        "Roformer Model: xlance MSR Orchestra 48 kHz (mss1) | (by XLANCE Lab)": {
+            "xlance_orch_mss1.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/orch_mss1.pth"
+        },
+        "Roformer Model: xlance MSR Vocal Denoise (aufr33 Mel-Band) | (by XLANCE Lab)": {
+            "xlance_denoise.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/denoise.pth"
+        },
+        "Roformer Model: xlance MSR Vocal Dereverb (Mel-Band) | (by XLANCE Lab)": {
+            "xlance_dereverb.ckpt": "https://huggingface.co/chenxie95/xlance-msr-ckpt/resolve/main/dereverb.pth"
+        },
+        "Roformer Model: BS-Roformer Inst FNO | (by unwa)": {
+            "bs_roformer_fno.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Inst-FNO/resolve/main/bs_roformer_fno.ckpt"
+        },
+        "Roformer Model: BS-Roformer PhantomSplit CenterWide v4 | (by gilliaan)": {
+            "gilliaan_bsspatialroformer_centerwide_v4.ckpt": "https://huggingface.co/gilliaan/CenterWide-Models/resolve/f6a0b7a3ff71c307f9f7eff382a725fe1312c9dd/BandSplitSpatialFormer/gilliaan_bsspatialroformer_centerwide_v4.ckpt"
+        }
+    },
+    "medleyvox_download_list": {
+        "MedleyVox Model: MedleyVox Vocals 238 | (by Cyru5)": {
+            "vocals_238.pth": "https://huggingface.co/Cyru5/MedleyVox/resolve/main/vocals%20238/vocals.pth",
+            "vocals_238.json": "https://huggingface.co/Cyru5/MedleyVox/resolve/main/vocals%20238/vocals.json"
+        }
+    },
+    "historical_denoiser_download_list": {
+        "Historical Denoiser Model: Two Stage U-Net Denoiser 22 kHz | (by eloimoliner)": {
+            "checkpoint_denoiser.pt": "https://github.com/eloimoliner/bwe_historical_recordings/releases/download/v0.0-alpha/checkpoint_denoiser"
+        }
+    },
+    "audiosr_download_list": {
+        "AudioSR Model: AudioSR Basic | (by haoheliu)": {
+            "audiosr_basic.bin": "https://huggingface.co/haoheliu/audiosr_basic/resolve/74a47f49061a1e788e968cc43ad45c0b6243f37d/pytorch_model.bin"
+        },
+        "AudioSR Model: AudioSR Speech | (by haoheliu)": {
+            "audiosr_speech.bin": "https://huggingface.co/haoheliu/audiosr_speech/resolve/413f1d734411663e95310c17d381279a0c049960/pytorch_model.bin"
+        }
+    },
+    "universr_download_list": {
+        "UniverSR Model: UniverSR Audio (music, speech, effects) | (by woongzip1)": {
+            "universr-audio.bin": "https://huggingface.co/woongzip1/universr-audio/resolve/1c3294844285af851b6ffa56cbde4e43cd41fc2b/pytorch_model.bin",
+            "universr-audio.yaml": "https://huggingface.co/woongzip1/universr-audio/resolve/1c3294844285af851b6ffa56cbde4e43cd41fc2b/config.yaml"
+        },
+        "UniverSR Model: UniverSR Speech | (by woongzip1)": {
+            "universr-speech.bin": "https://huggingface.co/woongzip1/universr-speech/resolve/225fa7cfea2c802d047c598826226befc21376dc/pytorch_model.bin",
+            "universr-speech.yaml": "https://huggingface.co/woongzip1/universr-speech/resolve/225fa7cfea2c802d047c598826226befc21376dc/config.yaml"
+        },
+        "UniverSR Model: pitbull UniverSR EDM 206 | (by pitbulldale305)": {
+            "pitbull_UniverSR_EDM_206.pth": "https://huggingface.co/pitbulldale305/pitbull_UniverSR_EDM_epoch206/resolve/aaf33b9822adac6e8e2fa8bfad92258b52a509b7/pitbull%27s_UniverSR_EDM_206.pth",
+            "pitbull_UniverSR_EDM_206.yaml": "https://huggingface.co/pitbulldale305/pitbull_UniverSR_EDM_epoch206/resolve/aaf33b9822adac6e8e2fa8bfad92258b52a509b7/config.yaml"
+        }
+    },
+    "model_info": {
+        "VR Arch Single Model v6: VR6 Baseline | (by tsurumeso)": {
+            "author": "tsurumeso",
+            "source": "https://github.com/tsurumeso/vocal-remover/releases/tag/v6.0.0b4",
+            "license": "MIT",
+            "license_url": "https://github.com/tsurumeso/vocal-remover/blob/master/LICENSE"
+        },
+        "VR Arch Single Model v6: VR6 Bass | (by drypaint)": {
+            "author": "drypaint",
+            "source": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/vr",
+            "license": "",
+            "license_url": ""
+        },
+        "VR Arch Single Model v6: VR6 Soprano | (by drypaint)": {
+            "author": "drypaint",
+            "source": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/vr",
+            "license": "",
+            "license_url": ""
+        },
+        "VR Arch Single Model v6: VR6 Phantom Center 41_l1 | (by tsurumeso)": {
+            "author": "tsurumeso (vocal-remover v6)",
+            "source": "https://drive.google.com/file/d/12xKwmRpig-dGdHJoPLM2oV9LniWWC0MR/view",
+            "license": "",
+            "license_url": ""
+        },
+        "VR Arch Single Model v6: VR6 Phantom Center 4096 iter113 | (by tsurumeso)": {
+            "author": "tsurumeso (vocal-remover v6)",
+            "source": "https://drive.google.com/drive/folders/1RMkUa6iMvJ0gW0LIMq_OofGiZDA5snKK",
+            "license": "",
+            "license_url": ""
+        },
+        "VR Arch Single Model v6: VR6 Phantom Center 4096 iter96 | (by tsurumeso)": {
+            "author": "tsurumeso (vocal-remover v6)",
+            "source": "https://drive.google.com/drive/folders/1RMkUa6iMvJ0gW0LIMq_OofGiZDA5snKK",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer Karaoke | (by anvuew)": {
+            "author": "anvuew",
+            "source": "https://huggingface.co/anvuew/karaoke_bs_roformer",
+            "license": "GPL-3.0",
+            "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+        },
+        "Roformer Model: BS-Roformer Room Dereverb Mono | (by anvuew)": {
+            "author": "anvuew",
+            "source": "https://huggingface.co/anvuew/dereverb_room",
+            "license": "GPL-3.0",
+            "license_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+        },
+        "Roformer Model: BS-Roformer Drums-Other Duality | (by gilliaan)": {
+            "author": "gilliaan",
+            "source": "https://huggingface.co/gilliaan/Stem-Separation-Models",
+            "license": "CC BY-NC-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        "Roformer Model: BS-Roformer Bowed Strings Duality | (by gilliaan)": {
+            "author": "gilliaan",
+            "source": "https://huggingface.co/gilliaan/Stem-Separation-Models",
+            "license": "CC BY-NC-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        "Roformer Model: Mel-Band Roformer Stereoize alpha1 (mono to stereo) | (by gilliaan)": {
+            "author": "gilliaan",
+            "source": "https://huggingface.co/gilliaan/Stereoize-Models",
+            "license": "CC BY-NC-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        "Roformer Model: Mel-Band Roformer Vocals FV7 | (by Gabox)": {
+            "author": "GaboxR67",
+            "source": "https://huggingface.co/GaboxR67/MelBandRoformers",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: Mel-Band Roformer Inst Flowers V10 | (by Gabox)": {
+            "author": "GaboxR67",
+            "source": "https://huggingface.co/GaboxR67/MelBandRoformers",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: Mel-Band Roformer Small Karaoke | (by Gabox & aufr33)": {
+            "author": "GaboxR67 and aufr33",
+            "source": "https://huggingface.co/GaboxR67/MelBandRoformers",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer Resurrection Vocals | (by unwa)": {
+            "author": "unwa",
+            "source": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/bs_roformer",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer Karaoke 3 Stem | (by GiantAILab)": {
+            "author": "GiantAILab",
+            "source": "https://huggingface.co/GiantAILab/YingMusic-SVC",
+            "license": "CC BY-NC 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+        },
+        "Roformer Model: BS-Roformer HyperACE Inst | (by unwa)": {
+            "author": "unwa (pcunwa)",
+            "source": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer HyperACE v2 Inst | (by unwa)": {
+            "author": "unwa (pcunwa)",
+            "source": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer HyperACE v2 Vocals | (by unwa)": {
+            "author": "unwa (pcunwa)",
+            "source": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer Large Inst | (by unwa)": {
+            "author": "unwa (pcunwa)",
+            "source": "https://huggingface.co/pcunwa/BS-Roformer-Large-Inst",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Polarformer Vocals pre-train | (by ZFTurbo)": {
+            "author": "ZFTurbo",
+            "source": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/tag/v1.0.20",
+            "license": "MIT",
+            "license_url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/LICENSE"
+        },
+        "Roformer Model: BS-Polarformer Solo Voice V2 | (by Lambda001)": {
+            "author": "Lambda001",
+            "source": "https://huggingface.co/Lambda001/BandSplitPolarFormers",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Polarformer Solo Voice sdrL9.74 | (by Lambda001)": {
+            "author": "Lambda001",
+            "source": "https://huggingface.co/Lambda001/BandSplitPolarFormers",
+            "license": "",
+            "license_url": ""
+        },
+        "SCNet Model: SCNet Huge 4 Stem 1.2 | (by aname)": {
+            "author": "aname",
+            "source": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/scnet",
+            "license": "",
+            "license_url": ""
+        },
+        "SCNet Model: SCNet Masked Small 4 Stem | (by ZFTurbo)": {
+            "author": "ZFTurbo",
+            "source": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/scnet_masked",
+            "license": "",
+            "license_url": ""
+        },
+        "SCNet Model: SCNet Masked Choir SATB (ep 11) | (by ZFTurbo)": {
+            "author": "ZFTurbo",
+            "source": "https://drive.google.com/drive/folders/1BpPgtlDk0yqrlArmrq9vnYErixb8I8zJ",
+            "license": "",
+            "license_url": ""
+        },
+        "SCNet Model: SCNet Masked Choir SATB (ep 14) | (by ZFTurbo)": {
+            "author": "ZFTurbo",
+            "source": "https://drive.google.com/drive/folders/1BpPgtlDk0yqrlArmrq9vnYErixb8I8zJ",
+            "license": "",
+            "license_url": ""
+        },
+        "Demucs v4 Model: HTDemucs Similarity Extractor (phantom center) | (by wesleyr36)": {
+            "author": "wesleyr36",
+            "source": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/htdemucs",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: xlance MSR Vocals | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Guitar | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Keys | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Synthesizer | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Synthesizer 48 kHz (mss1) | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Bass | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Drums | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Drums 48 kHz (mss1) | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Percussion | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Percussion 48 kHz (mss1) | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Orchestra | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Orchestra 48 kHz (mss1) | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Vocal Denoise (aufr33 Mel-Band) | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: xlance MSR Vocal Dereverb (Mel-Band) | (by XLANCE Lab)": {
+            "author": "XLANCE Lab (chenxie95)",
+            "source": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+            "license": "MIT",
+            "license_url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+        },
+        "Roformer Model: BS-Roformer Inst FNO | (by unwa)": {
+            "author": "unwa (pcunwa)",
+            "source": "https://huggingface.co/pcunwa/BS-Roformer-Inst-FNO",
+            "license": "",
+            "license_url": ""
+        },
+        "Roformer Model: BS-Roformer PhantomSplit CenterWide v4 | (by gilliaan)": {
+            "author": "gilliaan (model and network, from PhantomSplit: https://github.com/gilliaangilliaan/PhantomSplit)",
+            "source": "https://huggingface.co/gilliaan/CenterWide-Models",
+            "license": "CC BY-NC-SA 4.0",
+            "license_url": "https://huggingface.co/gilliaan/CenterWide-Models/blob/main/LICENSE"
+        },
+        "MedleyVox Model: MedleyVox Vocals 238 | (by Cyru5)": {
+            "author": "Cyru5 (weights), jeonchangbin49 (MedleyVox network)",
+            "source": "https://huggingface.co/Cyru5/MedleyVox",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "Historical Denoiser Model: Two Stage U-Net Denoiser 22 kHz | (by eloimoliner)": {
+            "author": "Eloi Moliner (eloimoliner)",
+            "source": "https://github.com/eloimoliner/bwe_historical_recordings",
+            "license": "",
+            "license_url": ""
+        },
+        "AudioSR Model: AudioSR Basic | (by haoheliu)": {
+            "author": "Haohe Liu (haoheliu)",
+            "source": "https://huggingface.co/haoheliu/audiosr_basic",
+            "license": "Apache-2.0",
+            "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "AudioSR Model: AudioSR Speech | (by haoheliu)": {
+            "author": "Haohe Liu (haoheliu)",
+            "source": "https://huggingface.co/haoheliu/audiosr_speech",
+            "license": "",
+            "license_url": ""
+        },
+        "UniverSR Model: UniverSR Audio (music, speech, effects) | (by woongzip1)": {
+            "author": "Woongjib Choi (woongzip1)",
+            "source": "https://huggingface.co/woongzip1/universr-audio",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "UniverSR Model: UniverSR Speech | (by woongzip1)": {
+            "author": "Woongjib Choi (woongzip1)",
+            "source": "https://huggingface.co/woongzip1/universr-speech",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "UniverSR Model: pitbull UniverSR EDM 206 | (by pitbulldale305)": {
+            "author": "pitbulldale305 (a UniverSR checkpoint, the authors' network)",
+            "source": "https://huggingface.co/pitbulldale305/pitbull_UniverSR_EDM_epoch206",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+    }
+}

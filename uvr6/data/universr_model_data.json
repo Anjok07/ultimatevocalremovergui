@@ -1,0 +1,11 @@
+{
+    "ad3828842fcaa90acdd60bb2316d6837": {
+        "config_yaml": "universr-audio.yaml"
+    },
+    "446fddb80cb86e49b0dd8fbcbc4525d9": {
+        "config_yaml": "universr-speech.yaml"
+    },
+    "cdc1a655abc8862e1fbaabcab569c72c": {
+        "config_yaml": "pitbull_UniverSR_EDM_206.yaml"
+    }
+}

@@ -1,0 +1,64 @@
+# DBS-BSRNN for Divide and Remaster (JusperLee/DBS-BSRNN-DnR): 44.1 kHz, mono, three stems.
+# The author publishes model.safetensors with a config.json and no MSST yaml. The model section
+# below is that config.json key for key (28 keys, each one a constructor argument of MSST's
+# DBSBSRNN at commit 10b47380, each value the class default), except squeeze_mono_output, which
+# is false here: it only keeps the channel axis of the mono output, which MSST's demix and UVR's
+# chunker both need. The audio and inference sections are not the author's: the chunk is the one
+# of MSST's own DBS-BSRNN example (config_musdb18_dbs_bsrnn.yaml, 257 hops of 512 samples).
+audio:
+  chunk_size: 131584
+  dim_f: 1024
+  dim_t: 258
+  hop_length: 512
+  n_fft: 2048
+  num_channels: 1
+  sample_rate: 44100
+  min_mean_abs: 0.001
+
+model:
+  dim: 128
+  depth: 6
+  num_stems: 3
+  stereo: false
+  sample_rate: 44100
+  region_configs:
+    - {start: 0, end: 64, target_ratio: 2, max_chunks: 64}
+    - {start: 64, end: 128, target_ratio: 2, max_chunks: 64}
+    - {start: 128, end: 576, target_ratio: 8, max_chunks: 32}
+    - {start: 576, end: 1025, target_ratio: 8, max_chunks: 32}
+  stft_n_fft: 2048
+  stft_hop_length: 512
+  stft_win_length: 2048
+  stft_normalized: false
+  rnn_hidden_size: 128
+  rnn_type: lstm
+  bidirectional: true
+  dropout: 0.0
+  energy_feature_mode: mean_peak_std
+  use_explicit_energy: true
+  energy_delta_bias_weight: 0.15
+  enforce_chunk_budget: true
+  dechunker_refine_layers: 1
+  dechunker_refine_kernel_size: 3
+  use_mixture_context: false
+  use_confidence_path: true
+  ratio_loss_weight: 0.0
+  multi_stft_resolution_loss_weight: 0.0
+  multi_stft_resolutions_window_sizes: [4096, 2048, 1024, 512, 256]
+  multi_stft_hop_size: 147
+  squeeze_mono_output: false
+  activation_checkpointing: false
+
+training:
+  batch_size: 1
+  instruments:
+    - Music
+    - Effects
+    - Speech
+  target_instrument: null
+  use_amp: false
+
+inference:
+  batch_size: 1
+  dim_t: 258
+  num_overlap: 4

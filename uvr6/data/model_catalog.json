@@ -1,0 +1,2254 @@
+{
+  "schema": "uvr6-model-catalog",
+  "version": 1,
+  "updated": "2026-11-19",
+  "models": [
+    {
+      "id": "vr.1-hp-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 1_HP-UVR"
+      },
+      "network": "VR",
+      "model_type": "Instrumental / Vocals",
+      "categories": [
+        "instrumental",
+        "vocal"
+      ]
+    },
+    {
+      "id": "vr.2-hp-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 2_HP-UVR"
+      },
+      "network": "VR",
+      "model_type": "Instrumental / Vocals",
+      "categories": [
+        "instrumental",
+        "vocal"
+      ]
+    },
+    {
+      "id": "vr.3-hp-vocal-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 3_HP-Vocal-UVR"
+      },
+      "network": "VR",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "vr.4-hp-vocal-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 4_HP-Vocal-UVR"
+      },
+      "network": "VR",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "vr.5-hp-karaoke-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 5_HP-Karaoke-UVR"
+      },
+      "network": "VR",
+      "model_type": "Karaoke",
+      "categories": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "vr.6-hp-karaoke-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 6_HP-Karaoke-UVR"
+      },
+      "network": "VR",
+      "model_type": "Karaoke",
+      "categories": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "vr.7-hp2-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 7_HP2-UVR"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.8-hp2-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 8_HP2-UVR"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.9-hp2-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 9_HP2-UVR"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.10-sp-uvr-2b-32000-1",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 10_SP-UVR-2B-32000-1"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.11-sp-uvr-2b-32000-2",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 11_SP-UVR-2B-32000-2"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.12-sp-uvr-3b-44100",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 12_SP-UVR-3B-44100"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.13-sp-uvr-4b-44100-1",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 13_SP-UVR-4B-44100-1"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.14-sp-uvr-4b-44100-2",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 14_SP-UVR-4B-44100-2"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.15-sp-uvr-mid-44100-1",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 15_SP-UVR-MID-44100-1"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.16-sp-uvr-mid-44100-2",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 16_SP-UVR-MID-44100-2"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.17-hp-wind-inst-uvr",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: 17_HP-Wind_Inst-UVR"
+      },
+      "network": "VR",
+      "model_type": "Wind"
+    },
+    {
+      "id": "vr.uvr-de-echo-aggressive",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: UVR-De-Echo-Aggressive by FoxJoy"
+      },
+      "network": "VR",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "vr.uvr-de-echo-normal",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: UVR-De-Echo-Normal by FoxJoy"
+      },
+      "network": "VR",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "vr.uvr-deecho-dereverb",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: UVR-DeEcho-DeReverb by FoxJoy"
+      },
+      "network": "VR",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "vr.uvr-denoise-lite",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: UVR-DeNoise-Lite by FoxJoy"
+      },
+      "network": "VR",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "vr.uvr-denoise",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: UVR-DeNoise by FoxJoy"
+      },
+      "network": "VR",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "vr.uvr-bve-4b-sn-44100-1",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v5: UVR-BVE-4B_SN-44100-1"
+      },
+      "network": "VR",
+      "model_type": "Backing Vocals"
+    },
+    {
+      "id": "vr.mgm-highend-v4",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v4: MGM_HIGHEND_v4"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.mgm-lowend-a-v4",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v4: MGM_LOWEND_A_v4"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.mgm-lowend-b-v4",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v4: MGM_LOWEND_B_v4"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.mgm-main-v4",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v4: MGM_MAIN_v4"
+      },
+      "network": "VR",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "vr.vr6-baseline-tsurumeso",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v6: VR6 Baseline | (by tsurumeso)"
+      },
+      "network": "VR",
+      "author": "tsurumeso",
+      "source_url": "https://github.com/tsurumeso/vocal-remover/releases/tag/v6.0.0b4",
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/tsurumeso/vocal-remover/blob/master/LICENSE"
+      },
+      "model_type": "Instrumental / Vocals"
+    },
+    {
+      "id": "vr.vr6-bass-drypaint",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v6: VR6 Bass | (by drypaint)"
+      },
+      "network": "VR",
+      "author": "drypaint",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/vr",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Bass"
+    },
+    {
+      "id": "vr.vr6-soprano-drypaint",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v6: VR6 Soprano | (by drypaint)"
+      },
+      "network": "VR",
+      "author": "drypaint",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/vr",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "vr.vr6-phantom-center-41-l1",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v6: VR6 Phantom Center 41_l1 | (by tsurumeso)"
+      },
+      "network": "VR",
+      "author": "tsurumeso (vocal-remover v6)",
+      "source_url": "https://drive.google.com/file/d/12xKwmRpig-dGdHJoPLM2oV9LniWWC0MR/view",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "vr.vr6-phantom-center-4096-iter113",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v6: VR6 Phantom Center 4096 iter113 | (by tsurumeso)"
+      },
+      "network": "VR",
+      "author": "tsurumeso (vocal-remover v6)",
+      "source_url": "https://drive.google.com/drive/folders/1RMkUa6iMvJ0gW0LIMq_OofGiZDA5snKK",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "vr.vr6-phantom-center-4096-iter96",
+      "match": {
+        "arch": "VR Arc",
+        "name": "VR Arch Single Model v6: VR6 Phantom Center 4096 iter96 | (by tsurumeso)"
+      },
+      "network": "VR",
+      "author": "tsurumeso (vocal-remover v6)",
+      "source_url": "https://drive.google.com/drive/folders/1RMkUa6iMvJ0gW0LIMq_OofGiZDA5snKK",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-hq-1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst HQ 1"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-hq-2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst HQ 2"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-hq-3",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst HQ 3"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-hq-4",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst HQ 4"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-hq-5",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst HQ 5"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-main",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Main"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-main",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst Main"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-1-9703",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET 1"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-2-9682",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET 2"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-3-9662",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET 3"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst 1"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst 2"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-inst-3",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Inst 3"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-kara",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Karaoke"
+      },
+      "network": "MDX-Net",
+      "model_type": "Karaoke",
+      "categories": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-kara-2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Karaoke 2"
+      },
+      "network": "MDX-Net",
+      "model_type": "Karaoke",
+      "categories": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdxnet-9482",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR_MDXNET_9482"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-voc-ft",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Voc FT"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.kim-vocal-1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: Kim Vocal 1"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.kim-vocal-2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: Kim Vocal 2"
+      },
+      "network": "MDX-Net",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.kim-inst",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: Kim Inst"
+      },
+      "network": "MDX-Net",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.reverb-hq-by-foxjoy",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: Reverb HQ By FoxJoy"
+      },
+      "network": "MDX-Net",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "mdx.uvr-mdx-net-crowd-hq-1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: UVR-MDX-NET Crowd HQ 1 By Aufr33"
+      },
+      "network": "MDX-Net",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "mdx.kuielab-a-vocals",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_a_vocals"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-a-other",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_a_other"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-a-bass",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_a_bass"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-a-drums",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_a_drums"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-b-vocals",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_b_vocals"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-b-other",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_b_other"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-b-bass",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_b_bass"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.kuielab-b-drums",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX-Net Model: kuielab_b_drums"
+      },
+      "network": "MDX-Net",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "maintainer": {
+        "repository": "kuielab/mdx-net-submission",
+        "url": "https://github.com/kuielab/mdx-net-submission"
+      }
+    },
+    {
+      "id": "mdx.mdx23c-8kfft-instvoc-hq",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX23C Model: MDX23C-InstVoc HQ"
+      },
+      "network": "MDX23C",
+      "model_type": "Vocals / Instrumental",
+      "categories": [
+        "vocal",
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.model-bs-roformer-ep-317-sdr-12-9755",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer-Viperx-1297"
+      },
+      "network": "BS-Roformer",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.model-bs-roformer-ep-368-sdr-12-9628",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer-Viperx-1296"
+      },
+      "network": "BS-Roformer",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.model-bs-roformer-ep-937-sdr-10-5309",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer-Viperx-1053"
+      },
+      "network": "BS-Roformer",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.model-mel-band-roformer-ep-3005-sdr-11-4360",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: Mel-Roformer-Viperx-1143"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ]
+    },
+    {
+      "id": "mdx.melband-roformer-inst-v1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: MelBand Roformer Kim | Inst V1 by Unwa"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.melband-roformer-inst-v2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: MelBand Roformer Kim | Inst V2 by Unwa"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.melband-roformer-instvoc-duality-v1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: MelBand Roformer Kim | InstVoc Duality V1 by Unwa"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Vocals / Instrumental",
+      "categories": [
+        "vocal",
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.melband-roformer-instvox-duality-v2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: MelBand Roformer Kim | InstVoc Duality V2 by Unwa"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Vocals / Instrumental",
+      "categories": [
+        "vocal",
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.inst-v1e",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: MelBand Roformer Kim | Inst V1 (E) by Unwa"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ],
+      "description": {
+        "best_for": "Exceptionally full instrumental separation.",
+        "short": "Produces rich, full-bodied instrumentals with excellent preservation of musical detail, although some vocal bleed may remain.",
+        "details": "Produces rich, full-bodied instrumentals with excellent preservation of musical detail.",
+        "strengths": [
+          "Very full instrumentals.",
+          "Excellent preservation of musical detail."
+        ],
+        "limitations": [
+          "Some vocal bleed may remain."
+        ],
+        "workflow": "For improved instrument recovery, combine it with BS SW in an ensemble using Max Spectrum, then apply Phase Swap using becruily vocals as the phase reference."
+      },
+      "tier": "Very High Instrumental Fullness"
+    },
+    {
+      "id": "mdx.melbandroformer",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: MelBand Roformer Kim"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Vocals",
+      "categories": [
+        "vocal"
+      ],
+      "author": "Kimberley Jensen (KimberleyJSN)",
+      "source_url": "https://huggingface.co/KimberleyJSN/melbandroformer"
+    },
+    {
+      "id": "mdx.bs-inst-exp-vrl",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer-Inst-EXP-Value-Residual | (by Unwa)"
+      },
+      "network": "BS-Roformer",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ],
+      "author": "Unwa"
+    },
+    {
+      "id": "mdx.mel-band-roformer-karaoke-aufr33-viperx-sdr-10-1956",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: Karaoke MelBand Roformer | (by aufr33 & viperx)"
+      },
+      "network": "Mel-Band Roformer",
+      "model_type": "Karaoke",
+      "categories": [
+        "karaoke"
+      ],
+      "author": "aufr33 & viperx"
+    },
+    {
+      "id": "mdx.deverb-bs-roformer-8-256dim-8depth",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS Roformer Dereverb | (anvuew edition)"
+      },
+      "network": "BS-Roformer",
+      "model_type": "Specialty",
+      "categories": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "mdx.model-bandit-plus-dnr-sdr-11-47",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Bandit Plus: Cinematic Bandit Plus | (by kwatcharasupat)"
+      },
+      "network": "Bandit",
+      "author": "kwatcharasupat",
+      "maintainer": {
+        "repository": "kwatcharasupat/bandit",
+        "url": "https://github.com/kwatcharasupat/bandit"
+      },
+      "model_type": "Cinematic"
+    },
+    {
+      "id": "mdx.checkpoint-multi-fixed",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Bandit v2: Cinematic Bandit v2 Multilang | (by kwatcharasupat)"
+      },
+      "network": "Bandit v2",
+      "author": "kwatcharasupat",
+      "maintainer": {
+        "repository": "kwatcharasupat/bandit-v2",
+        "url": "https://github.com/kwatcharasupat/bandit-v2"
+      },
+      "model_type": "Cinematic"
+    },
+    {
+      "id": "mdx.scnet-checkpoint-musdb18",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCnet: 4-stems SCNet_MUSDB18 | (by starrytong)"
+      },
+      "network": "SCNet",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "starrytong"
+    },
+    {
+      "id": "mdx.scnet-large-starrytong-fixed",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCnet: 4-stems SCNet Large | (by starrytong)"
+      },
+      "network": "SCNet",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "starrytong"
+    },
+    {
+      "id": "mdx.model-scnet-sdr-9-3244",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCnet: 4-stems SCNet Large"
+      },
+      "network": "SCNet",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "mdx.model-scnet-ep-54-sdr-9-8051",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCnet: 4-stems SCNet-XL"
+      },
+      "network": "SCNet",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "mdx.aufr33-jarredou-drumsep-model-mdx23c-ep-141-sdr-10-8059",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX23C Model: DrumSep 6stem | (by aufr33 & jarredou)"
+      },
+      "network": "MDX23C",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "aufr33 & jarredou",
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "aufr33-jarredou_DrumSep_model_mdx23c_ep_141_sdr_10.8059.ckpt",
+            "url": "https://huggingface.co/Sucial/MSST-WebUI/resolve/main/All_Models/multi_stem_models/aufr33-jarredou_DrumSep_model_mdx23c_ep_141_sdr_10.8059.ckpt",
+            "kind": "model",
+            "sha256": "d2a4aa53eb584d21eead358a4e66d1882ad182911be018f052b5da73be9096d0",
+            "size": 437652699
+          },
+          {
+            "name": "aufr33-jarredou_DrumSep_model_mdx23c_ep_141_sdr_10.8059.yaml",
+            "url": "https://raw.githubusercontent.com/TRvlvr/application_data/main/mdx_model_data/mdx_c_configs/aufr33-jarredou_DrumSep_model_mdx23c_ep_141_sdr_10.8059.yaml",
+            "kind": "config"
+          }
+        ]
+      },
+      "name": "MDX23C Model: DrumSep 6stem | (by aufr33 & jarredou)"
+    },
+    {
+      "id": "mdx.model-mdx23c-ep-271-l1-freq-72-2383",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "MDX23C Model: Phantom Centre extraction | (by wesleyr36)"
+      },
+      "network": "MDX23C",
+      "author": "wesleyr36",
+      "model_type": "Specialty"
+    },
+    {
+      "id": "mdx.karaoke-bs-roformer-anvuew",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Karaoke | (by anvuew)"
+      },
+      "network": "BS-Roformer",
+      "author": "anvuew",
+      "source_url": "https://huggingface.co/anvuew/karaoke_bs_roformer",
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+      },
+      "model_type": "Karaoke"
+    },
+    {
+      "id": "mdx.dereverb-room-anvuew-sdr-13-7432",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Room Dereverb Mono | (by anvuew)"
+      },
+      "network": "BS-Roformer",
+      "author": "anvuew",
+      "source_url": "https://huggingface.co/anvuew/dereverb_room",
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+      },
+      "model_type": "Dereverb"
+    },
+    {
+      "id": "mdx.gilliaan-bsroformer-drums-v1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Drums-Other Duality | (by gilliaan)"
+      },
+      "network": "BS-Roformer",
+      "author": "gilliaan",
+      "source_url": "https://huggingface.co/gilliaan/Stem-Separation-Models",
+      "license": {
+        "name": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "model_type": "Drums"
+    },
+    {
+      "id": "mdx.gilliaan-bsroformer-bowedstrings-v1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Bowed Strings Duality | (by gilliaan)"
+      },
+      "network": "BS-Roformer",
+      "author": "gilliaan",
+      "source_url": "https://huggingface.co/gilliaan/Stem-Separation-Models",
+      "license": {
+        "name": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "model_type": "Strings"
+    },
+    {
+      "id": "mdx.gilliaan-melroformer-stereoizer-alpha1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: Mel-Band Roformer Stereoize alpha1 (mono to stereo) | (by gilliaan)"
+      },
+      "network": "Mel-Band Roformer",
+      "author": "gilliaan",
+      "source_url": "https://huggingface.co/gilliaan/Stereoize-Models",
+      "license": {
+        "name": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "mdx.voc-fv7",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: Mel-Band Roformer Vocals FV7 | (by Gabox)"
+      },
+      "network": "Mel-Band Roformer",
+      "author": "GaboxR67",
+      "source_url": "https://huggingface.co/GaboxR67/MelBandRoformers",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Vocals"
+    },
+    {
+      "id": "mdx.inst-gaboxflowersv10",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: Mel-Band Roformer Inst Flowers V10 | (by Gabox)"
+      },
+      "network": "Mel-Band Roformer",
+      "author": "GaboxR67",
+      "source_url": "https://huggingface.co/GaboxR67/MelBandRoformers",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "description": {
+        "best_for": "Instrumental preservation with reduced vocal bleed.",
+        "short": "Delivers full instrumentals while showing strong resistance to unwanted vocal bleed.",
+        "details": "Delivers full instrumentals while showing strong resistance to unwanted vocal bleed.",
+        "strengths": [
+          "Full instrumentals.",
+          "Strong resistance to vocal bleed."
+        ],
+        "workflow": "For improved instrument recovery, use BS SW Max Spectrum ensembling, followed by Phase Swap with becruily vocals as the phase reference."
+      },
+      "tier": "High Instrumental Fullness",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.small-karaoke-gaboxaufr",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: Mel-Band Roformer Small Karaoke | (by Gabox & aufr33)"
+      },
+      "network": "Mel-Band Roformer",
+      "author": "GaboxR67 and aufr33",
+      "source_url": "https://huggingface.co/GaboxR67/MelBandRoformers",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Karaoke"
+    },
+    {
+      "id": "mdx.bs-roformer-resurrection",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Resurrection Vocals | (by unwa)"
+      },
+      "network": "BS-Roformer",
+      "author": "unwa",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/bs_roformer",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Vocals"
+    },
+    {
+      "id": "mdx.bs-karaoke-3stem-giantailab",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Karaoke 3 Stem | (by GiantAILab)"
+      },
+      "network": "BS-Roformer",
+      "author": "GiantAILab",
+      "source_url": "https://huggingface.co/GiantAILab/YingMusic-SVC",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "model_type": "Karaoke"
+    },
+    {
+      "id": "mdx.bs-hyperace",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer HyperACE Inst | (by unwa)"
+      },
+      "network": "BS-Roformer",
+      "author": "unwa (pcunwa)",
+      "source_url": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Instrumental"
+    },
+    {
+      "id": "mdx.bs-roformer-inst-hyperacev2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer HyperACE v2 Inst | (by unwa)"
+      },
+      "network": "BS-Roformer",
+      "author": "unwa (pcunwa)",
+      "source_url": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "description": {
+        "best_for": "Detailed instrumental extraction with strong overall fullness.",
+        "short": "Produces full, detailed instrumentals while retaining much of the original musical content.",
+        "details": "Produces full, detailed instrumentals while retaining much of the original musical content.",
+        "strengths": [
+          "Full, detailed instrumentals.",
+          "Retains much of the original musical content."
+        ],
+        "limitations": [
+          "Some vocal bleed may occasionally remain."
+        ],
+        "workflow": "BS SW Max Spectrum ensembling and Phase Swap using becruily vocals as the phase reference are recommended for further refinement."
+      },
+      "tier": "High Instrumental Fullness",
+      "model_type": "Instrumental",
+      "categories": [
+        "instrumental"
+      ]
+    },
+    {
+      "id": "mdx.bs-roformer-voc-hyperacev2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer HyperACE v2 Vocals | (by unwa)"
+      },
+      "network": "BS-Roformer",
+      "author": "unwa (pcunwa)",
+      "source_url": "https://huggingface.co/pcunwa/BS-Roformer-HyperACE",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Vocals"
+    },
+    {
+      "id": "mdx.bs-large-v2-inst",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Large Inst | (by unwa)"
+      },
+      "network": "BS-Roformer",
+      "author": "unwa (pcunwa)",
+      "source_url": "https://huggingface.co/pcunwa/BS-Roformer-Large-Inst",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Instrumental"
+    },
+    {
+      "id": "mdx.model-bs-polarformer-float16",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Polarformer Vocals pre-train | (by ZFTurbo)"
+      },
+      "network": "BS-Roformer",
+      "author": "ZFTurbo",
+      "source_url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/tag/v1.0.20",
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/LICENSE"
+      },
+      "model_type": "Vocals"
+    },
+    {
+      "id": "mdx.bs-pf-sv-v2",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Polarformer Solo Voice V2 | (by Lambda001)"
+      },
+      "network": "BS-Roformer",
+      "author": "Lambda001",
+      "source_url": "https://huggingface.co/Lambda001/BandSplitPolarFormers",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Karaoke"
+    },
+    {
+      "id": "mdx.bs-pf-sv-sdrl9-74-sdrb15-13",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Polarformer Solo Voice sdrL9.74 | (by Lambda001)"
+      },
+      "network": "BS-Roformer",
+      "author": "Lambda001",
+      "source_url": "https://huggingface.co/Lambda001/BandSplitPolarFormers",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Karaoke"
+    },
+    {
+      "id": "mdx.scnet-huge-4stem1-2-aname",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCNet Model: SCNet Huge 4 Stem 1.2 | (by aname)"
+      },
+      "network": "SCNet",
+      "author": "aname",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/scnet",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Multi-Stem"
+    },
+    {
+      "id": "mdx.scnet-masked-small-4stem-zfturbo",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCNet Model: SCNet Masked Small 4 Stem | (by ZFTurbo)"
+      },
+      "network": "SCNet",
+      "author": "ZFTurbo",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/scnet_masked",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Multi-Stem"
+    },
+    {
+      "id": "mdx.scnet-masked-choirsep-exp",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCNet Model: SCNet Masked Choir SATB (ep 11) | (by ZFTurbo)"
+      },
+      "network": "SCNet",
+      "author": "ZFTurbo",
+      "source_url": "https://drive.google.com/drive/folders/1BpPgtlDk0yqrlArmrq9vnYErixb8I8zJ",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Multi-Stem"
+    },
+    {
+      "id": "mdx.model-scnet-masked-ep-14-sdr-6-3693",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "SCNet Model: SCNet Masked Choir SATB (ep 14) | (by ZFTurbo)"
+      },
+      "network": "SCNet",
+      "author": "ZFTurbo",
+      "source_url": "https://drive.google.com/drive/folders/1BpPgtlDk0yqrlArmrq9vnYErixb8I8zJ",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Multi-Stem"
+    },
+    {
+      "id": "mdx.demucs-similarity-wesleyr36",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Demucs v4 Model: HTDemucs Similarity Extractor (phantom center) | (by wesleyr36)"
+      },
+      "network": "Demucs v4",
+      "author": "wesleyr36",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources/tree/main/htdemucs",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "mdx.xlance-vox-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Vocals | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Vocals"
+    },
+    {
+      "id": "mdx.xlance-gtr-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Guitar | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Guitar"
+    },
+    {
+      "id": "mdx.xlance-key-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Keys | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Keys"
+    },
+    {
+      "id": "mdx.xlance-syn-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Synthesizer | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Synthesizer"
+    },
+    {
+      "id": "mdx.xlance-syn-mss1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Synthesizer 48 kHz (mss1) | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Synthesizer"
+    },
+    {
+      "id": "mdx.xlance-bass-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Bass | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Bass"
+    },
+    {
+      "id": "mdx.xlance-drums-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Drums | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Drums"
+    },
+    {
+      "id": "mdx.xlance-drums-mss1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Drums 48 kHz (mss1) | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Drums"
+    },
+    {
+      "id": "mdx.xlance-perc-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Percussion | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Percussion"
+    },
+    {
+      "id": "mdx.xlance-perc-mss1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Percussion 48 kHz (mss1) | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Percussion"
+    },
+    {
+      "id": "mdx.xlance-orch-mss",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Orchestra | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Orchestra"
+    },
+    {
+      "id": "mdx.xlance-orch-mss1",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Orchestra 48 kHz (mss1) | (by XLANCE Lab)"
+      },
+      "network": "Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Orchestra"
+    },
+    {
+      "id": "mdx.xlance-denoise",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Vocal Denoise (aufr33 Mel-Band) | (by XLANCE Lab)"
+      },
+      "network": "Mel-Band Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Denoise"
+    },
+    {
+      "id": "mdx.xlance-dereverb",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: xlance MSR Vocal Dereverb (Mel-Band) | (by XLANCE Lab)"
+      },
+      "network": "Mel-Band Roformer",
+      "author": "XLANCE Lab (chenxie95)",
+      "source_url": "https://huggingface.co/chenxie95/xlance-msr-ckpt",
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/spaces/chenxie95/xlance-msr/blob/main/LICENSE"
+      },
+      "model_type": "Dereverb"
+    },
+    {
+      "id": "mdx.bs-roformer-fno",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer Inst FNO | (by unwa)"
+      },
+      "network": "BS-Roformer",
+      "author": "unwa (pcunwa)",
+      "source_url": "https://huggingface.co/pcunwa/BS-Roformer-Inst-FNO",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Instrumental"
+    },
+    {
+      "id": "mdx.bs-roformer-phantomsplit-centerwide-v4",
+      "match": {
+        "arch": "MDX-Net",
+        "name": "Roformer Model: BS-Roformer PhantomSplit CenterWide v4 | (by gilliaan)"
+      },
+      "network": "BS-Roformer",
+      "author": "gilliaan (model and network, from PhantomSplit: https://github.com/gilliaangilliaan/PhantomSplit)",
+      "source_url": "https://huggingface.co/gilliaan/CenterWide-Models",
+      "license": {
+        "name": "CC BY-NC-SA 4.0",
+        "url": "https://huggingface.co/gilliaan/CenterWide-Models/blob/main/LICENSE"
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "demucs.f7e0c4bc-ba3fe64a",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v4: htdemucs_ft"
+      },
+      "network": "Demucs v4",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.955717e8-8726e21a",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v4: htdemucs"
+      },
+      "network": "Demucs v4",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.75fc33f5-1941ce65",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v4: hdemucs_mmi"
+      },
+      "network": "Demucs v4",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.5c90dfd2-34c22ccb",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v4: htdemucs_6s"
+      },
+      "network": "Demucs v4",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.0d19c1c6-0f06f20e",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: mdx"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.6b9c2ca1-3fd82607",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: mdx_q"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.e51eebcc-c1b80bdd",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: mdx_extra"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.83fc094f-4a16d450",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: mdx_extra_q"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.ebf34a2db",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: UVR Model"
+      },
+      "network": "Demucs v3",
+      "model_type": "Vocals / Instrumental",
+      "categories": [
+        "vocal",
+        "instrumental"
+      ]
+    },
+    {
+      "id": "demucs.9a6b4851-03af0aa6",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: repro_mdx_a"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.9a6b4851-03af0aa6.demucs-v3",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: repro_mdx_a_time_only"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.fa0cb7f9-100d8bf4",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v3: repro_mdx_a_hybrid_only"
+      },
+      "network": "Demucs v3",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.demucs-e07c671f",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v2: demucs"
+      },
+      "network": "Demucs v2",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.demucs-extra-3646af93",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v2: demucs_extra"
+      },
+      "network": "Demucs v2",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.demucs48-hq-28a1282c",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v2: demucs48_hq"
+      },
+      "network": "Demucs v2",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.tasnet-beb46fac",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v2: tasnet"
+      },
+      "network": "Demucs v2",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.tasnet-extra-df3777b2",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v2: tasnet_extra"
+      },
+      "network": "Demucs v2",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.demucs-unittest-09ebc15f",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v2: demucs_unittest"
+      },
+      "network": "Demucs v2",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.demucs",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v1: demucs"
+      },
+      "network": "Demucs v1",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.demucs-extra",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v1: demucs_extra"
+      },
+      "network": "Demucs v1",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.light",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v1: light"
+      },
+      "network": "Demucs v1",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.light-extra",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v1: light_extra"
+      },
+      "network": "Demucs v1",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.tasnet",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v1: tasnet"
+      },
+      "network": "Demucs v1",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "demucs.tasnet-extra",
+      "match": {
+        "arch": "Demucs",
+        "name": "Demucs v1: tasnet_extra"
+      },
+      "network": "Demucs v1",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ]
+    },
+    {
+      "id": "medleyvox.vocals-238",
+      "match": {
+        "arch": "MedleyVox",
+        "name": "MedleyVox Model: MedleyVox Vocals 238 | (by Cyru5)"
+      },
+      "network": "MedleyVox",
+      "author": "Cyru5 (weights), jeonchangbin49 (MedleyVox network)",
+      "source_url": "https://huggingface.co/Cyru5/MedleyVox",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "model_type": "Specialty"
+    },
+    {
+      "id": "audiosr.audiosr-basic",
+      "match": {
+        "arch": "AudioSR",
+        "name": "AudioSR Model: AudioSR Basic | (by haoheliu)"
+      },
+      "network": "AudioSR",
+      "author": "Haohe Liu (haoheliu)",
+      "source_url": "https://huggingface.co/haoheliu/audiosr_basic",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "model_type": "Upscale"
+    },
+    {
+      "id": "audiosr.audiosr-speech",
+      "match": {
+        "arch": "AudioSR",
+        "name": "AudioSR Model: AudioSR Speech | (by haoheliu)"
+      },
+      "network": "AudioSR",
+      "author": "Haohe Liu (haoheliu)",
+      "source_url": "https://huggingface.co/haoheliu/audiosr_speech",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Upscale"
+    },
+    {
+      "id": "denoiser.checkpoint-denoiser",
+      "match": {
+        "arch": "Historical Denoiser",
+        "name": "Historical Denoiser Model: Two Stage U-Net Denoiser 22 kHz | (by eloimoliner)"
+      },
+      "network": "Historical Denoiser",
+      "author": "Eloi Moliner (eloimoliner)",
+      "source_url": "https://github.com/eloimoliner/bwe_historical_recordings",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "model_type": "Denoise"
+    },
+    {
+      "id": "universr.universr-audio",
+      "match": {
+        "arch": "UniverSR",
+        "name": "UniverSR Model: UniverSR Audio (music, speech, effects) | (by woongzip1)"
+      },
+      "network": "UniverSR",
+      "author": "Woongjib Choi (woongzip1)",
+      "source_url": "https://huggingface.co/woongzip1/universr-audio",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "model_type": "Upscale"
+    },
+    {
+      "id": "universr.universr-speech",
+      "match": {
+        "arch": "UniverSR",
+        "name": "UniverSR Model: UniverSR Speech | (by woongzip1)"
+      },
+      "network": "UniverSR",
+      "author": "Woongjib Choi (woongzip1)",
+      "source_url": "https://huggingface.co/woongzip1/universr-speech",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "model_type": "Upscale"
+    },
+    {
+      "id": "universr.pitbull-universr-edm-206",
+      "match": {
+        "arch": "UniverSR",
+        "name": "UniverSR Model: pitbull UniverSR EDM 206 | (by pitbulldale305)"
+      },
+      "network": "UniverSR",
+      "author": "pitbulldale305 (a UniverSR checkpoint, the authors' network)",
+      "source_url": "https://huggingface.co/pitbulldale305/pitbull_UniverSR_EDM_epoch206",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "model_type": "Upscale"
+    },
+    {
+      "id": "mdx.subroformer-base-4stem",
+      "name": "Roformer Model: SubRoformer Base 4 Stem | (by ArchiMickey)",
+      "network": "SubRoformer",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "ArchiMickey",
+      "maintainer": {
+        "repository": "archimickey/SubRoformer",
+        "url": "https://huggingface.co/archimickey/SubRoformer"
+      },
+      "source_url": "https://huggingface.co/archimickey/SubRoformer",
+      "model_url": "https://huggingface.co/archimickey/SubRoformer",
+      "description": {
+        "short": "A four stem SubRoformer: vocals, bass, drums and other.",
+        "technical": "48 kHz, stereo, four stems (vocals, bass, drums, other). UVR resamples in and out. Checked against the reference implementation: bit identical on the CPU."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "subroformer_base_4stem.ckpt",
+            "url": "https://huggingface.co/archimickey/SubRoformer/resolve/main/checkpoints/subroformer_base_4stem_1400000_ema.safetensors",
+            "kind": "model",
+            "sha256": "c75764944269195db7ff435bfddc3472f569a454ad7e0d0b1f0537983944d228",
+            "size": 414655864
+          }
+        ]
+      },
+      "install": {
+        "hash": "2fb658f5eccb6d1af72455775ac4b940",
+        "config": "sub_roformer_base_4stem.yaml"
+      }
+    },
+    {
+      "id": "mdx.subroformer-base-4stem-finetuned",
+      "name": "Roformer Model: SubRoformer Base 4 Stem Finetuned | (by ArchiMickey)",
+      "network": "SubRoformer",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "ArchiMickey",
+      "maintainer": {
+        "repository": "archimickey/SubRoformer",
+        "url": "https://huggingface.co/archimickey/SubRoformer"
+      },
+      "source_url": "https://huggingface.co/archimickey/SubRoformer",
+      "model_url": "https://huggingface.co/archimickey/SubRoformer",
+      "description": {
+        "short": "A four stem SubRoformer, the author's perceptually finetuned version: vocals, bass, drums and other.",
+        "technical": "48 kHz, stereo, four stems (vocals, bass, drums, other). UVR resamples in and out. Checked against the reference implementation: bit identical on the CPU."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "subroformer_base_4stem_finetuned.ckpt",
+            "url": "https://huggingface.co/archimickey/SubRoformer/resolve/main/checkpoints/subroformer_base_4stem_1400000_ema_perceptual_finetuned_200000.safetensors",
+            "kind": "model",
+            "sha256": "7b3a681353a343dd5248bc7cc9dff4bd99b0b1cff37ff2fe534ce01c0c63c9d8",
+            "size": 414656000
+          }
+        ]
+      },
+      "install": {
+        "hash": "27aaff92559c6ff971bdf306737191dd",
+        "config": "sub_roformer_base_4stem_silu.yaml"
+      }
+    },
+    {
+      "id": "mdx.dbs-bsrnn-dnr",
+      "name": "DBS-BSRNN Model: DBS-BSRNN DnR | (by JusperLee)",
+      "network": "DBS-BSRNN",
+      "model_type": "Cinematic",
+      "author": "JusperLee",
+      "maintainer": {
+        "repository": "JusperLee/DBS-BSRNN-DnR",
+        "url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR"
+      },
+      "source_url": "https://github.com/JusperLee/Dynamic-Band-Splitting",
+      "model_url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://github.com/JusperLee/Dynamic-Band-Splitting/blob/main/LICENSE"
+      },
+      "description": {
+        "short": "Separates a soundtrack into music, sound effects and speech.",
+        "technical": "44.1 kHz. The model is mono: UVR runs each channel on its own. Checked against the reference implementation: bit identical on the CPU."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "dbs_bsrnn_dnr.ckpt",
+            "url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR/resolve/main/model.safetensors",
+            "kind": "model",
+            "sha256": "26290f93e7b501113325e922e7b0c18edca944634e6b9be39856a55204628405",
+            "size": 18886156
+          }
+        ]
+      },
+      "install": {
+        "hash": "f0ed76c341d2c06e0160091af2c8c38b",
+        "config": "dbs_bsrnn_dnr.yaml"
+      }
+    },
+    {
+      "id": "mdx.dereverb-bs-roformer-anvuew-sdr-22-5050",
+      "name": "Roformer Model: BS-Roformer Dereverb 22.5 | (by anvuew)",
+      "network": "BS-Roformer",
+      "model_type": "Dereverb",
+      "author": "anvuew",
+      "source_url": "https://huggingface.co/anvuew/dereverb_bs_roformer",
+      "model_url": "https://huggingface.co/anvuew/dereverb_bs_roformer",
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+      },
+      "description": {
+        "short": "Removes reverb from vocals. It's anvuew's newest dereverb model, and it scores higher than the earlier ones.",
+        "technical": "44.1 kHz, stereo. Two stems: No Reverb and Reverb. SDR 22.5 on the author's validation set. Like anvuew's other dereverb models, it can also take out harmonies and vocal effects that sit off the center."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt",
+            "url": "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/main/dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt",
+            "kind": "model",
+            "sha256": "b4dfa4c4aa251c0afc303e5d512d904a1c2255e51d8d0dbfbddb18d740563d42",
+            "size": 204496717
+          }
+        ]
+      },
+      "install": {
+        "hash": "2ddf7b78082c785a0311dce558cb1cca",
+        "config": "dereverb_bs_roformer_anvuew_sdr_22.5050.yaml"
+      }
+    }
+  ]
+}

@@ -1,0 +1,705 @@
+{
+ "about": "What UVR 6 is built on. The MIT licence of UVR covers the UVR code only: every entry here belongs to its authors and has its own licence. Written by tools/licenses/build_third_party.py.",
+ "libraries": [
+  {
+   "name": "absl-py",
+   "version": "2.5.0",
+   "license": "Apache-2.0",
+   "author": "The Abseil Authors",
+   "url": "https://github.com/abseil/abseil-py"
+  },
+  {
+   "name": "beartype",
+   "version": "0.22.9",
+   "license": "MIT License",
+   "author": "Cecil Curry",
+   "url": "https://pypi.org/project/beartype/"
+  },
+  {
+   "name": "certifi",
+   "version": "2026.7.22",
+   "license": "MPL-2.0",
+   "author": "Kenneth Reitz",
+   "url": "https://github.com/certifi/python-certifi"
+  },
+  {
+   "name": "cffi",
+   "version": "2.1.1",
+   "license": "MIT-0",
+   "author": "Armin Rigo, Maciej Fijalkowski",
+   "url": "https://github.com/python-cffi/cffi"
+  },
+  {
+   "name": "charset-normalizer",
+   "version": "3.5.2",
+   "license": "MIT",
+   "author": "Ahmed R. TAHRI",
+   "url": "https://charset-normalizer.readthedocs.io/"
+  },
+  {
+   "name": "cloudpickle",
+   "version": "3.1.2",
+   "license": "BSD-3-Clause",
+   "author": "The cloudpickle developer team",
+   "url": "https://github.com/cloudpipe/cloudpickle"
+  },
+  {
+   "name": "colorama",
+   "version": "0.4.6",
+   "license": "BSD License",
+   "author": "Jonathan Hartley",
+   "url": "https://github.com/tartley/colorama"
+  },
+  {
+   "name": "decorator",
+   "version": "5.3.1",
+   "license": "BSD-2-Clause",
+   "author": "Michele Simionato",
+   "url": "https://pypi.org/project/decorator/"
+  },
+  {
+   "name": "einops",
+   "version": "0.8.2",
+   "license": "MIT",
+   "author": "Alex Rogozhnikov",
+   "url": "https://github.com/arogozhnikov/einops"
+  },
+  {
+   "name": "filelock",
+   "version": "4.0.12",
+   "license": "MIT",
+   "author": "Bernát Gábor",
+   "url": "https://github.com/tox-dev/py-filelock"
+  },
+  {
+   "name": "formulaic",
+   "version": "1.2.2",
+   "license": "MIT",
+   "author": "Matthew Wardrop",
+   "url": "https://github.com/matthewwardrop/formulaic"
+  },
+  {
+   "name": "fsspec",
+   "version": "2026.9.0",
+   "license": "BSD-3-Clause",
+   "author": "Martin Durant",
+   "url": "https://github.com/fsspec/filesystem_spec"
+  },
+  {
+   "name": "idna",
+   "version": "3.20",
+   "license": "BSD-3-Clause",
+   "author": "Kim Davies",
+   "url": "https://github.com/kjd/idna"
+  },
+  {
+   "name": "interface_meta",
+   "version": "2.0.1",
+   "license": "MIT",
+   "author": "Matthew Wardrop",
+   "url": "https://github.com/matthewwardrop/interface_meta"
+  },
+  {
+   "name": "Jinja2",
+   "version": "3.1.6",
+   "license": "BSD License",
+   "author": "Pallets",
+   "url": "https://github.com/pallets/jinja/"
+  },
+  {
+   "name": "joblib",
+   "version": "1.6.0",
+   "license": "BSD-3-Clause",
+   "author": "Gael Varoquaux",
+   "url": "https://joblib.readthedocs.io"
+  },
+  {
+   "name": "julius",
+   "version": "0.2.8",
+   "license": "MIT License",
+   "author": "Alexandre Défossez",
+   "url": "https://github.com/adefossez/julius"
+  },
+  {
+   "name": "lazy-loader",
+   "version": "0.6",
+   "license": "BSD-3-Clause",
+   "author": "Scientific Python Developers",
+   "url": "https://scientific-python.org/specs/spec-0001/"
+  },
+  {
+   "name": "librosa",
+   "version": "1.0.0",
+   "license": "ISC",
+   "author": "Brian McFee, librosa development team",
+   "url": "https://librosa.org"
+  },
+  {
+   "name": "llvmlite",
+   "version": "0.50.0",
+   "license": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
+   "author": "",
+   "url": "https://pypi.org/project/llvmlite/"
+  },
+  {
+   "name": "MarkupSafe",
+   "version": "3.0.4",
+   "license": "BSD-3-Clause",
+   "author": "Pallets",
+   "url": "https://github.com/pallets/markupsafe/"
+  },
+  {
+   "name": "matchering",
+   "version": "2.0.6",
+   "license": "GPL-3.0",
+   "author": "Sergree",
+   "url": "https://github.com/sergree/matchering"
+  },
+  {
+   "name": "ml_collections",
+   "version": "1.1.0",
+   "license": "Apache Software License",
+   "author": "ML Collections Authors",
+   "url": "https://github.com/google/ml_collections"
+  },
+  {
+   "name": "ml_dtypes",
+   "version": "0.6.0",
+   "license": "Apache-2.0",
+   "author": "ml_dtypes authors",
+   "url": "https://github.com/jax-ml/ml_dtypes"
+  },
+  {
+   "name": "mpmath",
+   "version": "1.3.0",
+   "license": "BSD",
+   "author": "Fredrik Johansson",
+   "url": "https://pypi.org/project/mpmath/"
+  },
+  {
+   "name": "msgpack",
+   "version": "1.2.3",
+   "license": "Apache-2.0",
+   "author": "Inada Naoki",
+   "url": "https://msgpack.org/"
+  },
+  {
+   "name": "narwhals",
+   "version": "2.26.0",
+   "license": "MIT",
+   "author": "Marco Gorelli",
+   "url": "https://github.com/narwhals-dev/narwhals"
+  },
+  {
+   "name": "natsort",
+   "version": "8.4.0",
+   "license": "MIT",
+   "author": "Seth M. Morton",
+   "url": "https://github.com/SethMMorton/natsort"
+  },
+  {
+   "name": "networkx",
+   "version": "3.7",
+   "license": "BSD-3-Clause",
+   "author": "Aric Hagberg",
+   "url": "https://networkx.org/"
+  },
+  {
+   "name": "numba",
+   "version": "0.68.0",
+   "license": "BSD",
+   "author": "",
+   "url": "https://numba.pydata.org"
+  },
+  {
+   "name": "numpy",
+   "version": "2.5.3",
+   "license": "BSD-3-Clause and others (see its LICENSE)",
+   "author": "Travis E. Oliphant et al.",
+   "url": "https://numpy.org"
+  },
+  {
+   "name": "onnx",
+   "version": "1.23.2",
+   "license": "Apache-2.0",
+   "author": "ONNX Contributors",
+   "url": "https://onnx.ai/"
+  },
+  {
+   "name": "onnx2pytorch",
+   "version": "0.6.0",
+   "license": "apache-2.0",
+   "author": "Talmaj Marinc",
+   "url": "https://github.com/ToriML/onnx2pytorch"
+  },
+  {
+   "name": "onnxruntime-gpu",
+   "version": "1.26.0",
+   "license": "MIT License",
+   "author": "Microsoft Corporation",
+   "url": "https://onnxruntime.ai"
+  },
+  {
+   "name": "packaging",
+   "version": "26.3",
+   "license": "Apache-2.0 OR BSD-2-Clause",
+   "author": "Donald Stufft",
+   "url": "https://github.com/pypa/packaging"
+  },
+  {
+   "name": "pandas",
+   "version": "3.0.6",
+   "license": "BSD 3-Clause License",
+   "author": "The Pandas Development Team",
+   "url": "https://pandas.pydata.org"
+  },
+  {
+   "name": "patsy",
+   "version": "1.0.3",
+   "license": "2-clause BSD",
+   "author": "Nathaniel J. Smith",
+   "url": "https://github.com/pydata/patsy"
+  },
+  {
+   "name": "pillow",
+   "version": "12.3.0",
+   "license": "MIT-CMU",
+   "author": "Jeffrey 'Alex' Clark",
+   "url": "https://python-pillow.github.io"
+  },
+  {
+   "name": "platformdirs",
+   "version": "4.12.4",
+   "license": "MIT",
+   "author": "Bernát Gábor, Julian Berman, Ofek Lev, Ronny Pfannschmidt",
+   "url": "https://github.com/tox-dev/platformdirs"
+  },
+  {
+   "name": "pooch",
+   "version": "1.9.0",
+   "license": "BSD-3-Clause",
+   "author": "The Pooch Developers",
+   "url": "https://github.com/fatiando/pooch"
+  },
+  {
+   "name": "protobuf",
+   "version": "7.36.2",
+   "license": "3-Clause BSD License",
+   "author": "",
+   "url": "https://developers.google.com/protocol-buffers/"
+  },
+  {
+   "name": "pycparser",
+   "version": "3.0",
+   "license": "BSD-3-Clause",
+   "author": "Eli Bendersky",
+   "url": "https://github.com/eliben/pycparser"
+  },
+  {
+   "name": "PySide6",
+   "version": "6.11.2",
+   "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+   "author": "Qt for Python Team",
+   "url": "https://pyside.org"
+  },
+  {
+   "name": "PySide6_Addons",
+   "version": "6.11.2",
+   "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+   "author": "Qt for Python Team",
+   "url": "https://pyside.org"
+  },
+  {
+   "name": "PySide6_Essentials",
+   "version": "6.11.2",
+   "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+   "author": "Qt for Python Team",
+   "url": "https://pyside.org"
+  },
+  {
+   "name": "python-dateutil",
+   "version": "2.9.0.post0",
+   "license": "Apache-2.0 OR BSD-3-Clause",
+   "author": "Gustavo Niemeyer",
+   "url": "https://github.com/dateutil/dateutil"
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.3",
+   "license": "MIT",
+   "author": "Kirill Simonov",
+   "url": "https://pyyaml.org/"
+  },
+  {
+   "name": "requests",
+   "version": "2.34.2",
+   "license": "Apache-2.0",
+   "author": "Kenneth Reitz",
+   "url": "https://github.com/psf/requests"
+  },
+  {
+   "name": "resampy",
+   "version": "0.4.3",
+   "license": "ISC",
+   "author": "Brian McFee",
+   "url": "https://github.com/bmcfee/resampy"
+  },
+  {
+   "name": "rotary-embedding-torch",
+   "version": "0.9.1",
+   "license": "MIT",
+   "author": "Phil Wang",
+   "url": "https://pypi.org/project/rotary-embedding-torch/"
+  },
+  {
+   "name": "samplerate",
+   "version": "0.2.4",
+   "license": "MIT",
+   "author": "Robin Scheibler, Tino Wagner",
+   "url": "https://pypi.org/project/samplerate/"
+  },
+  {
+   "name": "scikit-learn",
+   "version": "1.9.1",
+   "license": "BSD-3-Clause",
+   "author": "scikit-learn developers",
+   "url": "https://scikit-learn.org"
+  },
+  {
+   "name": "scipy",
+   "version": "1.18.1",
+   "license": "BSD-3-Clause",
+   "author": "SciPy Developers",
+   "url": "https://scipy.org/"
+  },
+  {
+   "name": "setuptools",
+   "version": "81.0.0",
+   "license": "MIT",
+   "author": "Python Packaging Authority",
+   "url": "https://github.com/pypa/setuptools"
+  },
+  {
+   "name": "shiboken6",
+   "version": "6.11.2",
+   "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+   "author": "Qt for Python Team",
+   "url": "https://pyside.org"
+  },
+  {
+   "name": "six",
+   "version": "1.17.0",
+   "license": "MIT",
+   "author": "Benjamin Peterson",
+   "url": "https://github.com/benjaminp/six"
+  },
+  {
+   "name": "soundfile",
+   "version": "0.14.0",
+   "license": "BSD 3-Clause License",
+   "author": "Bastian Bechtold",
+   "url": "https://github.com/bastibe/python-soundfile"
+  },
+  {
+   "name": "soxr",
+   "version": "1.1.0",
+   "license": "LGPL-2.1-or-later",
+   "author": "KEUM Myungchul",
+   "url": "https://github.com/dofuuz/python-soxr"
+  },
+  {
+   "name": "spafe",
+   "version": "0.3.3",
+   "license": "BSD",
+   "author": "Ayoub Malek",
+   "url": "https://github.com/SuperKogito/spafe"
+  },
+  {
+   "name": "statsmodels",
+   "version": "0.15.0",
+   "license": "BSD-3-Clause",
+   "author": "statsmodels Developers",
+   "url": "https://www.statsmodels.org"
+  },
+  {
+   "name": "sympy",
+   "version": "1.14.0",
+   "license": "BSD",
+   "author": "SymPy development team",
+   "url": "https://sympy.org"
+  },
+  {
+   "name": "threadpoolctl",
+   "version": "3.7.0",
+   "license": "BSD-3-Clause",
+   "author": "Thomas Moreau",
+   "url": "https://github.com/joblib/threadpoolctl"
+  },
+  {
+   "name": "torch",
+   "version": "2.11.0",
+   "license": "BSD-3-Clause",
+   "author": "PyTorch Team",
+   "url": "https://pytorch.org"
+  },
+  {
+   "name": "torchaudio",
+   "version": "2.11.0",
+   "license": "BSD License",
+   "author": "Soumith Chintala, David Pollack, Sean Naren, Peter Goldsborough, Moto Hira, Caroline Chen, Jeff Hwang, Zhaoheng Ni, Xiaohui Zhang",
+   "url": "https://github.com/pytorch/audio"
+  },
+  {
+   "name": "torchvision",
+   "version": "0.26.0",
+   "license": "BSD",
+   "author": "PyTorch Core Team",
+   "url": "https://github.com/pytorch/vision"
+  },
+  {
+   "name": "tqdm",
+   "version": "4.70.1",
+   "license": "MPL-2.0 AND MIT",
+   "author": "tqdm developers",
+   "url": "https://tqdm.github.io"
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "license": "PSF-2.0",
+   "author": "Guido van Rossum, Jukka Lehtosalo, Łukasz Langa, Michael Lee",
+   "url": "https://github.com/python/typing_extensions"
+  },
+  {
+   "name": "tzdata",
+   "version": "2026.5",
+   "license": "Apache-2.0",
+   "author": "Python Software Foundation",
+   "url": "https://github.com/python/tzdata"
+  },
+  {
+   "name": "urllib3",
+   "version": "2.8.0",
+   "license": "MIT",
+   "author": "Andrey Petrov",
+   "url": "https://urllib3.readthedocs.io"
+  },
+  {
+   "name": "wrapt",
+   "version": "2.5.0",
+   "license": "BSD-2-Clause",
+   "author": "Graham Dumpleton",
+   "url": "https://github.com/GrahamDumpleton/wrapt"
+  }
+ ],
+ "programs": [
+  {
+   "name": "Python",
+   "author": "Python Software Foundation",
+   "license": "PSF-2.0",
+   "url": "https://www.python.org/",
+   "note": "The language UVR is written in. Its runtime is inside the bundle."
+  },
+  {
+   "name": "Qt for Python (PySide6) and Qt",
+   "author": "The Qt Company",
+   "license": "LGPL-3.0-only",
+   "url": "https://www.qt.io/qt-for-python",
+   "note": "The window and everything in it."
+  },
+  {
+   "name": "PyTorch",
+   "author": "The PyTorch Foundation and contributors",
+   "license": "BSD-3-Clause",
+   "url": "https://pytorch.org/",
+   "note": "Runs every model."
+  },
+  {
+   "name": "NVIDIA CUDA runtime libraries and cuDNN",
+   "author": "NVIDIA Corporation",
+   "license": "NVIDIA Software License Agreement (not open source)",
+   "url": "https://developer.nvidia.com/cuda-toolkit",
+   "note": "In the NVIDIA installers. They come with PyTorch and let it use an NVIDIA card."
+  },
+  {
+   "name": "AMD ROCm libraries",
+   "author": "Advanced Micro Devices, Inc.",
+   "license": "several, per library (see the project page)",
+   "url": "https://www.amd.com/en/products/software/rocm.html",
+   "note": "In the AMD installer. They let PyTorch use a Radeon card."
+  },
+  {
+   "name": "FFmpeg",
+   "author": "The FFmpeg developers",
+   "license": "LGPL-3.0-or-later (FFmpeg 9.0, built with --enable-version3 and without --enable-gpl)",
+   "url": "https://ffmpeg.org/",
+   "note": "ffmpeg.exe and ffprobe.exe, run as separate programs to read and write audio formats."
+  },
+  {
+   "name": "Rubber Band Library",
+   "author": "Particular Programs Ltd (Breakfast Quay)",
+   "license": "GPL-2.0-or-later",
+   "url": "https://breakfastquay.com/rubberband/",
+   "note": "rubberband.exe, run as a separate program for Time Stretch and Change Pitch."
+  },
+  {
+   "name": "Signalsmith Stretch and Signalsmith Linear",
+   "author": "Geraint Luff, Signalsmith Audio Ltd",
+   "license": "MIT",
+   "url": "https://github.com/Signalsmith-Audio/signalsmith-stretch",
+   "note": "signalsmith_stretch.exe, UVR's own build of Signalsmith Stretch 1.4.0 and Linear 0.6.4, run as a separate program when Signalsmith is the Engine of Time Stretch, Change Pitch or AutoMashup. The licence texts are in signalsmith_stretch_LICENSE.txt."
+  },
+  {
+   "name": "libsndfile",
+   "author": "Erik de Castro Lopo and the libsndfile team",
+   "license": "LGPL-2.1-or-later",
+   "url": "https://libsndfile.github.io/libsndfile/",
+   "note": "Reads and writes WAV and FLAC files."
+  },
+  {
+   "name": "ONNX Runtime",
+   "author": "Microsoft Corporation",
+   "license": "MIT",
+   "url": "https://onnxruntime.ai/",
+   "note": "An optional way to run .onnx models."
+  },
+  {
+   "name": "Inter (typeface)",
+   "author": "Rasmus Andersson and the Inter Project Authors",
+   "license": "SIL Open Font License 1.1",
+   "url": "https://rsms.me/inter/",
+   "note": "Bundled, no longer the default interface font."
+  },
+  {
+   "name": "Plus Jakarta Sans (typeface)",
+   "author": "The Plus Jakarta Sans Project Authors (Tokotype)",
+   "license": "SIL Open Font License 1.1",
+   "url": "https://github.com/tokotype/PlusJakartaSans",
+   "note": "The interface font."
+  },
+  {
+   "name": "Montserrat (typeface)",
+   "author": "The Montserrat Project Authors",
+   "license": "SIL Open Font License 1.1",
+   "url": "https://github.com/JulietaUla/Montserrat",
+   "note": "Headings in the UVR Classic theme."
+  },
+  {
+   "name": "Questrial (typeface)",
+   "author": "Joe Prince, Laura Meseguer and the Questrial Project Authors",
+   "license": "SIL Open Font License 1.1",
+   "url": "https://github.com/googlefonts/questrial",
+   "note": "Labels in the UVR Classic theme."
+  }
+ ],
+ "networks": [
+  {
+   "name": "vocal-remover (VR Architecture)",
+   "author": "tsurumeso",
+   "license": "MIT",
+   "url": "https://github.com/tsurumeso/vocal-remover"
+  },
+  {
+   "name": "KUIELab MDX-Net",
+   "author": "KUIELab and Woosung Choi",
+   "license": "MIT",
+   "url": "https://github.com/kuielab/mdx-net"
+  },
+  {
+   "name": "Demucs",
+   "author": "Alexandre Defossez and Meta Platforms, Inc.",
+   "license": "MIT",
+   "url": "https://github.com/facebookresearch/demucs"
+  },
+  {
+   "name": "Music Source Separation Training (MDX23C, Roformer, SCNet and Bandit training and reference code)",
+   "author": "Roman Solovyev (ZFTurbo)",
+   "license": "MIT",
+   "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training"
+  },
+  {
+   "name": "BS-RoFormer and Mel-Band RoFormer",
+   "author": "Phil Wang (lucidrains), after the papers by ByteDance",
+   "license": "MIT",
+   "url": "https://github.com/lucidrains/BS-RoFormer"
+  },
+  {
+   "name": "SCNet",
+   "author": "Weinan Tong (starrytong) and co-authors",
+   "license": "see the project page",
+   "url": "https://github.com/starrytong/SCNet"
+  },
+  {
+   "name": "Bandit (cinematic audio source separation)",
+   "author": "Karn N. Watcharasupat",
+   "license": "Apache-2.0",
+   "url": "https://github.com/kwatcharasupat/bandit"
+  },
+  {
+   "name": "Bandit v2",
+   "author": "Karn N. Watcharasupat, Chih-Wei Wu and Iroro Orife",
+   "license": "Apache-2.0",
+   "url": "https://github.com/kwatcharasupat/bandit-v2"
+  },
+  {
+   "name": "Dynamic Band Splitting (DBS-BSRNN)",
+   "author": "Kai Li (JusperLee)",
+   "license": "Apache-2.0",
+   "url": "https://github.com/JusperLee/Dynamic-Band-Splitting"
+  },
+  {
+   "name": "SubRoformer",
+   "author": "ArchiMickey",
+   "license": "MIT",
+   "url": "https://github.com/ArchiMickey/SubRoformer"
+  },
+  {
+   "name": "Music source separation (ViT Mel RoFormer reference)",
+   "author": "Qiuqiang Kong",
+   "license": "see the project page",
+   "url": "https://github.com/qiuqiangkong/music_source_separation"
+  },
+  {
+   "name": "Apollo (audio restoration)",
+   "author": "Kai Li (JusperLee)",
+   "license": "see the project page",
+   "url": "https://github.com/JusperLee/Apollo"
+  },
+  {
+   "name": "MedleyVox",
+   "author": "Chang-Bin Jeon and co-authors",
+   "license": "see the project page",
+   "url": "https://github.com/jeonchangbin49/MedleyVox"
+  },
+  {
+   "name": "AudioSR (versatile audio super resolution)",
+   "author": "Haohe Liu and co-authors",
+   "license": "see the project page",
+   "url": "https://github.com/haoheliu/versatile_audio_super_resolution"
+  },
+  {
+   "name": "UniverSR",
+   "author": "Woongjib Choi and co-authors",
+   "license": "MIT",
+   "url": "https://github.com/woongzip1/UniverSR"
+  },
+  {
+   "name": "Historical recordings denoiser (bwe_historical_recordings)",
+   "author": "Eloi Moliner and Vesa Valimaki",
+   "license": "see the project page",
+   "url": "https://github.com/eloimoliner/bwe_historical_recordings"
+  },
+  {
+   "name": "MuScriptor",
+   "author": "Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Defossez (Kyutai, Mirelo AI, IRCAM)",
+   "license": "MIT (code). The model weights are CC BY-NC 4.0 with conditions of use and are not distributed with UVR",
+   "url": "https://github.com/muscriptor/muscriptor"
+  },
+  {
+   "name": "Matchering",
+   "author": "Sergree",
+   "license": "GPL-3.0",
+   "url": "https://github.com/sergree/matchering"
+  }
+ ]
+}

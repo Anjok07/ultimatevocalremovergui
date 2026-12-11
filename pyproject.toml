@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uvr6"
+version = "6.0.0.dev0"
+description = "Ultimate Vocal Remover 6: PySide6 desktop app for music source separation (VR, MDX-Net, MDX23C, Roformer, SCNet, Bandit, Demucs, Apollo)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Anjok07" }]
+
+# torch and torchaudio are deliberately not listed here: pick one of the
+# flavor files in requirements/ (cuda, rocm-windows, directml, cpu, macos).
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "librosa>=0.10.2",
+    "soundfile>=0.12.1",
+    "soxr>=0.3",
+    "samplerate>=0.2",
+    "resampy>=0.4.3",
+    "PyYAML>=6.0",
+    "einops>=0.7",
+    "beartype>=0.17",
+    "rotary-embedding-torch>=0.6",
+    "julius>=0.2.7",
+    "spafe>=0.3.2",
+    "ml_collections>=0.1.1",
+    "onnx>=1.15",
+    "onnx2pytorch>=0.4",
+    "natsort>=8.4",
+    "packaging>=23",
+    "tqdm>=4.66",
+    "PySide6>=6.6",
+    "matchering==2.0.6",
+]
+
+[project.optional-dependencies]
+onnxruntime = ["onnxruntime>=1.17"]
+directml-onnx = ["onnxruntime-directml>=1.17"]
+quantized-demucs = ["diffq>=0.2.4"]
+dev = ["pytest>=8", "pytest-timeout>=2.3"]
+
+[project.scripts]
+uvr6 = "uvr6.app:main"
+uvr6-cli = "uvr6.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["uvr6*"]
+
+[tool.setuptools.package-data]
+uvr6 = [
+    "ui/resources/fonts/*",
+    "ui/resources/img/*",
+    "ui/resources/sounds/*",
+    "ui/translations/*.qm",
+    "ui/translations/*.ts",
+    "archs/vr_network/modelparams/*.json",
+    "data/*.json",
+    "data/mdx_c_configs/*.yaml",
+]
+
+# The screenshot baselines are test data, not package data: they stay in tests/.

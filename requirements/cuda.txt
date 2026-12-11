@@ -1,0 +1,13 @@
+# NVIDIA GPUs on Windows and Linux (CUDA 12.8 wheels, NVIDIA driver 570 or newer).
+#   pip install -r requirements/base.txt -r requirements/cuda.txt
+#
+# torch is pinned to a build with the +cu128 label on purpose. With a plain
+# "torch>=2.9", pip compares the PyPI release (a CPU only build on Windows)
+# with the PyTorch index and installs whichever version number is higher, and
+# the PyPI one usually is, so GPU Conversion would silently be unavailable.
+# A +cu128 pin can only be satisfied from the PyTorch index.
+# For CUDA 13 drivers (580 or newer) use requirements/cuda13.txt instead.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchaudio==2.11.0+cu128
+onnxruntime-gpu>=1.17

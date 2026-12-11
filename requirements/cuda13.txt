@@ -1,0 +1,7 @@
+# NVIDIA GPUs on Windows and Linux with a CUDA 13 capable driver (580 or newer).
+#   pip install -r requirements/base.txt -r requirements/cuda13.txt
+# Same pinning rule as requirements/cuda.txt: the +cu130 label keeps pip on the PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchaudio==2.14.1+cu130
+onnxruntime-gpu>=1.17

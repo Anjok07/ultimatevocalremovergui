@@ -1,0 +1,19 @@
+{
+	"bins": 2048,
+	"unstable_bins": 0,
+	"reduction_bins": 0,
+	"band": {
+		"1": {
+			"sr": 44100,
+			"hl": 2048,
+			"n_fft": 4096,
+			"crop_start": 0,
+			"crop_stop": 2048,
+			"hpf_start": -1,
+			"res_type": "sinc_best"
+		}
+	},
+	"sr": 44100,
+	"pre_filter_start": 2047,
+	"pre_filter_stop": 2048
+}

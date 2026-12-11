@@ -1,0 +1,5 @@
+# Test tooling. diffq (quantized Demucs v1/v2 checkpoints) is not here on purpose: it has no
+# Windows wheels and would have to be compiled. Install it only if you use those models:
+#   pip install diffq
+pytest>=8
+pytest-timeout>=2.3

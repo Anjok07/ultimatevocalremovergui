@@ -1,0 +1,12 @@
+# AMD Radeon RX 7000 / RX 9000 and Radeon AI PRO on Windows, through AMD's official
+# PyTorch for ROCm wheels. Requires Python 3.12 and AMD driver 26.2.2 or newer.
+# These are direct wheel URLs, so install this file with --no-cache-dir:
+#   pip install --no-cache-dir -r requirements/base.txt -r requirements/rocm-windows.txt
+# Reference: https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/windows/install-pytorch.html
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_devel-7.2.1-py3-none-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm-7.2.1.tar.gz
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torch-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torchaudio-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl
+onnxruntime>=1.17

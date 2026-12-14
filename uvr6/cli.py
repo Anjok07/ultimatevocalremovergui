@@ -124,7 +124,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog=_prog(), description="Ultimate Vocal Remover 6 (headless)", epilog=EPILOG,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--version", action="version", version=f"Ultimate Vocal Remover 6 {VERSION} ({PATCH})")
-    p.add_argument("--models-dir", help="models folder (default: <app>/models or UVR_MODELS_DIR)")
+    p.add_argument("--models-dir", help="models folder (overrides UVR_MODELS_DIR)")
     p.add_argument("--user-data-dir", help="settings and cache folder (default: platform app data)")
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="command", required=True)

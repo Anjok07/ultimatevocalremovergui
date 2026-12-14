@@ -45,7 +45,7 @@ Please Note:
 ### Mac and Linux
 
 - **Windows:** available now.
-- **Mac:** follows shortly after.
+- **Mac:** [Run from source or build a local Apple Silicon app](docs/BUILDING_FROM_SOURCE.md#macos-on-apple-silicon).
 - **Linux:** coming after the Mac version.
 
 ### Looking for UVR5?

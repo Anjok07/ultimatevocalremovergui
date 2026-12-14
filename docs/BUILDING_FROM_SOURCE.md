@@ -98,11 +98,11 @@ build/song-source-smoke "$PWD/song.wav"
 
 #### Stream mixer
 
-Choose **Stream…** on the setup screen and install **Demucs 6** if prompted. Paste a direct HTTPS MP3 stream or an individual YouTube or YouTube Music link, then choose **Start stream**. Only use sources you have permission to access and process. Direct MP3 input also supports loopback HTTP. Playlist pages, direct HLS links, Apple Music and Spotify subscription links are unsupported.
+Choose **Stream…** on the setup screen and install **Demucs 6** if prompted. Choose **Search YouTube**, enter a song title or artist and press Return. The app sends your query through yt-dlp only when you submit it. Choose from up to 12 videos by title, channel and duration, then click **Start stream**. You can also paste a direct HTTPS MP3 stream or an individual YouTube or YouTube Music link. Only use sources you have permission to access and process. Direct MP3 input also supports loopback HTTP. Playlist pages, direct HLS links, Apple Music and Spotify subscription links are unsupported.
 
 YouTube support is optional. Install current external tools with `brew install yt-dlp ffmpeg deno`. Stem Studio searches the standard Homebrew paths and `~/.local/bin`. **Choose tools folder…** adds a trusted directory ahead of those paths. **Use defaults** clears that choice. If Deno is unavailable, the app can use a supported Node.js installation in these paths. Update the tools independently if extraction stops working.
 
-The app sends only the video ID in a canonical watch link to yt-dlp. It ignores playlist and tracking parameters, local yt-dlp configuration and plugins. No browser cookies or sign-in are requested. FFmpeg decodes the pipe to stereo PCM for Demucs. Private, protected or restricted videos may be unavailable.
+For playback, the app sends only the video ID in a canonical watch link to yt-dlp. It ignores playlist and tracking parameters, local yt-dlp configuration and plugins. No browser cookies or sign-in are requested. FFmpeg decodes the pipe to stereo PCM for Demucs. Private, protected or restricted videos may be unavailable.
 
 The stream mixer uses six-second windows with a half-second crossfade. Allow time for model loading, decoding and two buffered blocks (about 12 seconds of source audio). **Mute**, **Solo**, level and pan take effect during playback. Mute Vocals to hear the backing track. Playback may rebuffer if the connection or inference falls behind. **Stop** or closing the sheet ends the stream. The app keeps audio in memory and does not save a recording. Use the file mixer for seeking and export.
 
@@ -113,6 +113,13 @@ swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/S
 python macOS/Tests/StreamFixture.py build/stream-smoke "dist/Stem Studio.app" song.mp3
 # Exercise real yt-dlp and FFmpeg against a local WebM fixture (append `--hls` to test HLS). Both tools must be on PATH.
 python macOS/Tests/YouTubeFixture.py build/stream-smoke "dist/Stem Studio.app" song.mp3
+```
+
+To test live search and muted playback, install Demucs 6 and supply the folder containing yt-dlp. This test requires internet access and the Blender sample to appear in YouTube results.
+
+```sh
+swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/Sources/Studio.swift macOS/Sources/LiveStream.swift macOS/Sources/YouTube.swift macOS/Tests/YouTubeSearchSmoke.swift -o build/search-smoke
+build/search-smoke /opt/homebrew/bin "$PWD/dist/Stem Studio.app"
 ```
 
 #### Instrument mixer

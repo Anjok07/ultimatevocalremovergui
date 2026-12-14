@@ -203,6 +203,10 @@ struct StreamSheet: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var stream = LiveStream()
     @State private var address = ""
+    @State private var showSearch = false
+    @State private var selected: YouTubeHit?
+    @State private var query = ""
+    @StateObject private var search = YouTubeSearch()
     @AppStorage("streamToolsFolder") private var toolsFolder = ""
 
     private func chooseTools() {
@@ -221,11 +225,24 @@ struct StreamSheet: View {
                 Spacer()
                 Button("Done") { dismiss() }.keyboardShortcut(.cancelAction)
             }
-            Text("Paste a YouTube song, YouTube Music link or direct MP3 stream you have permission to process. Playback starts after about 12 seconds of audio are buffered.")
+            Text("Search YouTube or paste a link to audio you have permission to process. Playback starts after about 12 seconds of audio are buffered.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
-                TextField("YouTube or MP3 link", text: $address).textFieldStyle(.roundedBorder)
+                Button("Search YouTube", systemImage: "magnifyingglass") { showSearch = true }
                     .disabled(stream.running)
+                if let selected {
+                    VStack(alignment: .leading) {
+                        Text(selected.title).fontWeight(.medium)
+                        Text(selected.channel).font(.caption).foregroundStyle(.secondary)
+                    }.lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).help(selected.title)
+                    Button("Clear song", systemImage: "xmark.circle.fill") {
+                        self.selected = nil
+                        address = ""
+                    }.labelStyle(.iconOnly).buttonStyle(.plain).disabled(stream.running)
+                } else {
+                    TextField("YouTube or MP3 link", text: $address).textFieldStyle(.roundedBorder)
+                        .disabled(stream.running)
+                }
                 if studio.catalog?.models.contains(where: { $0.file == Studio.band }) != true {
                     Button("Get Demucs 6 · 55 MB") { studio.install(instruments: true) }
                         .disabled(studio.busy || studio.catalog == nil)
@@ -283,7 +300,78 @@ struct StreamSheet: View {
             }
         }
         .padding(24).frame(width: 610)
-        .onDisappear { stream.stop() }
+        .sheet(isPresented: $showSearch) {
+            YouTubeSearchSheet(search: search, query: $query, folder: toolsFolder) { hit in
+                selected = hit
+                address = hit.url.absoluteString
+                showSearch = false
+            }
+        }
+        .onChange(of: toolsFolder) { _, _ in search.clear() }
+        .onDisappear { stream.stop(); search.clear() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in stream.stop() }
+    }
+}
+
+private struct YouTubeSearchSheet: View {
+    @ObservedObject var search: YouTubeSearch
+    @Binding var query: String
+    let folder: String
+    let choose: (YouTubeHit) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @FocusState private var focused: Bool
+
+    private func submit() { search.submit(query, folder: folder) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Search YouTube").font(.title.bold())
+                Spacer()
+                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+            }
+            HStack {
+                TextField("Song title or artist", text: $query)
+                    .textFieldStyle(.roundedBorder).focused($focused)
+                    .onSubmit(submit)
+                    .onChange(of: query) { _, _ in search.clear() }
+                Button("Search", action: submit).buttonStyle(.borderedProminent)
+                    .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            if search.hits.isEmpty {
+                VStack(spacing: 12) {
+                    if search.searching {
+                        ProgressView()
+                        Text("Searching YouTube…")
+                    } else {
+                        Image(systemName: "music.note.magnifyingglass").font(.largeTitle)
+                        Text(search.message.isEmpty ? "Search by song or artist to choose a video for the mixer." : search.message)
+                            .multilineTextAlignment(.center)
+                    }
+                }.frame(maxWidth: .infinity, maxHeight: .infinity).foregroundStyle(.secondary)
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(search.hits) { hit in
+                            Button { choose(hit) } label: {
+                                HStack(spacing: 12) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(hit.title).fontWeight(.medium).lineLimit(2)
+                                        Text(hit.channel).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    }
+                                    Spacer()
+                                    Text(hit.length).monospacedDigit().foregroundStyle(.secondary)
+                                    Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                                }.padding(10).contentShape(Rectangle())
+                            }.buttonStyle(.plain).help("Choose " + hit.title)
+                            Divider()
+                        }
+                    }
+                }.background(.background, in: RoundedRectangle(cornerRadius: 10))
+            }
+        }
+        .padding(22).frame(width: 560, height: 460)
+        .onAppear { focused = true }
+        .onDisappear { if search.searching { search.clear() } }
     }
 }

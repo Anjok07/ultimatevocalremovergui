@@ -98,15 +98,21 @@ build/song-source-smoke "$PWD/song.wav"
 
 #### Stream mixer
 
-Use **Stream…** on the setup screen for a direct HTTPS MP3 stream you have permission to process. Install **Demucs 6** if prompted. Paste the audio endpoint, then choose **Start stream**. Web players, playlists, HLS, Apple Music and Spotify subscription links cannot supply audio here. Loopback HTTP is supported for local sources.
+Choose **Stream…** on the setup screen and install **Demucs 6** if prompted. Paste a direct HTTPS MP3 stream or an individual YouTube or YouTube Music link, then choose **Start stream**. Only use sources you have permission to access and process. Direct MP3 input also supports loopback HTTP. Playlist pages, direct HLS links, Apple Music and Spotify subscription links are unsupported.
+
+YouTube support is optional. Install current external tools with `brew install yt-dlp ffmpeg deno`. Stem Studio searches the standard Homebrew paths and `~/.local/bin`. **Choose tools folder…** adds a trusted directory ahead of those paths. **Use defaults** clears that choice. If Deno is unavailable, the app can use a supported Node.js installation in these paths. Update the tools independently if extraction stops working.
+
+The app sends only the video ID in a canonical watch link to yt-dlp. It ignores playlist and tracking parameters, local yt-dlp configuration and plugins. No browser cookies or sign-in are requested. FFmpeg decodes the pipe to stereo PCM for Demucs. Private, protected or restricted videos may be unavailable.
 
 The stream mixer uses six-second windows with a half-second crossfade. Allow time for model loading, decoding and two buffered blocks (about 12 seconds of source audio). **Mute**, **Solo**, level and pan take effect during playback. Mute Vocals to hear the backing track. Playback may rebuffer if the connection or inference falls behind. **Stop** or closing the sheet ends the stream. The app keeps audio in memory and does not save a recording. Use the file mixer for seeking and export.
 
 After updating the macOS requirements, rebuild the Python helper with `macOS/build.sh`. To test playback silently, install Demucs 6 and supply a 30-second constant 128 kbps MP3. The fixture serves only that track on loopback at listening speed.
 
 ```sh
-swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/Sources/Studio.swift macOS/Sources/LiveStream.swift macOS/Tests/StreamSmoke.swift -o build/stream-smoke
+swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/Sources/Studio.swift macOS/Sources/LiveStream.swift macOS/Sources/YouTube.swift macOS/Tests/StreamSmoke.swift -o build/stream-smoke
 python macOS/Tests/StreamFixture.py build/stream-smoke "dist/Stem Studio.app" song.mp3
+# Exercise real yt-dlp and FFmpeg against a local WebM fixture (append `--hls` to test HLS). Both tools must be on PATH.
+python macOS/Tests/YouTubeFixture.py build/stream-smoke "dist/Stem Studio.app" song.mp3
 ```
 
 #### Instrument mixer

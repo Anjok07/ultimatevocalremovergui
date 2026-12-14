@@ -21,7 +21,7 @@ struct LiveChannel: Identifiable {
     private let engine = AVAudioEngine()
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!
     private let players = names.map { _ in AVAudioPlayerNode() }
-    private var worker: Process?
+    private var workers: [Process] = []
     private var task: Task<Void, Never>?
     private var generation = 0
 
@@ -50,8 +50,8 @@ struct LiveChannel: Identifiable {
         generation += 1
         task?.cancel()
         task = nil
-        if let worker, worker.isRunning { worker.terminate() }
-        worker = nil
+        for worker in workers.reversed() where worker.isRunning { worker.terminate() }
+        workers.removeAll()
         engine.stop()
         players.forEach { $0.stop() }
         queued = 0
@@ -60,14 +60,14 @@ struct LiveChannel: Identifiable {
         status = message
     }
 
-    func start(_ address: String, bundle: URL = Bundle.main.bundleURL) {
+    func start(_ address: String, toolsFolder: String = "", bundle: URL = Bundle.main.bundleURL) {
         guard !running else { return }
         let text = address.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.utf8.count <= 4096, !text.contains(where: \.isNewline),
               let url = URL(string: text), let host = url.host?.lowercased(), !host.isEmpty,
               url.user == nil, url.password == nil,
-              url.scheme == "https" || (url.scheme == "http" && ["localhost", "127.0.0.1", "[::1]"].contains(host)) else {
-            status = "Enter a direct HTTPS link to an MP3 stream."
+              url.scheme == "https" || (url.scheme == "http" && ["localhost", "127.0.0.1", "::1", "[::1]"].contains(host)) else {
+            status = "Enter an HTTPS link to a YouTube song or MP3 stream."
             return
         }
         if host == "music.apple.com" || host == "spotify.com" || host.hasSuffix(".spotify.com") {
@@ -76,17 +76,26 @@ struct LiveChannel: Identifiable {
         }
         let process = Process()
         process.executableURL = bundle.appendingPathComponent("Contents/Helpers/Ultimate Vocal Remover.app/Contents/MacOS/Ultimate Vocal Remover")
-        process.arguments = ["--native-engine", "stream"]
         let input = Pipe(), audio = Pipe()
         process.standardInput = input
         process.standardOutput = audio
         process.standardError = FileHandle.nullDevice
+        let provider: [Process]
         do {
-            try input.fileHandleForWriting.write(contentsOf: Data((text + "\n").utf8))
-            try input.fileHandleForWriting.close()
-            try process.run()
-        } catch { status = error.localizedDescription; return }
-        worker = process
+            if let video = try YouTubeVideo.parse(url) {
+                provider = try video.pipeline(folder: toolsFolder, output: input)
+                process.arguments = ["--native-engine", "stream-pcm"]
+            } else {
+                provider = []
+                process.arguments = ["--native-engine", "stream"]
+                try input.fileHandleForWriting.write(contentsOf: Data((text + "\n").utf8))
+                try input.fileHandleForWriting.close()
+            }
+            for child in [process] + provider {
+                try child.run()
+                workers.append(child)
+            }
+        } catch { stop(error.localizedDescription); return }
         running = true
         received = 0
         status = "Loading Demucs and buffering audio…"
@@ -105,6 +114,14 @@ struct LiveChannel: Identifiable {
                 try Task.checkCancellation()
                 while process.isRunning { try await Task.sleep(for: .milliseconds(50)) }
                 guard process.terminationStatus != 3 else { throw StudioError("Couldn’t load Demucs 6. Check the installed model.") }
+                if !provider.isEmpty && process.terminationStatus == 0 {
+                    for child in provider {
+                        while child.isRunning { try await Task.sleep(for: .milliseconds(50)) }
+                    }
+                    guard received > 0, provider.allSatisfy({ $0.terminationStatus == 0 }) else {
+                        throw StudioError("Couldn’t play this video. Check availability, update yt-dlp and install Deno. Sign-in and protected streams aren’t supported.")
+                    }
+                }
                 guard process.terminationStatus == 0, received > 0 else {
                     throw StudioError("Stream unavailable or interrupted. Check the direct MP3 link and connection.")
                 }
@@ -186,6 +203,16 @@ struct StreamSheet: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var stream = LiveStream()
     @State private var address = ""
+    @AppStorage("streamToolsFolder") private var toolsFolder = ""
+
+    private func chooseTools() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.showsHiddenFiles = true
+        panel.message = "Choose a trusted folder containing yt-dlp or FFmpeg. Stem Studio will run tools from this folder."
+        if panel.runModal() == .OK, let url = panel.url { toolsFolder = url.path }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -194,10 +221,10 @@ struct StreamSheet: View {
                 Spacer()
                 Button("Done") { dismiss() }.keyboardShortcut(.cancelAction)
             }
-            Text("Use a direct MP3 stream you have permission to process. Playback starts after buffering about 12 seconds of audio. Apple Music and Spotify links belong in the song picker.")
+            Text("Paste a YouTube song, YouTube Music link or direct MP3 stream you have permission to process. Playback starts after about 12 seconds of audio are buffered.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
-                TextField("https://…/stream.mp3", text: $address).textFieldStyle(.roundedBorder)
+                TextField("YouTube or MP3 link", text: $address).textFieldStyle(.roundedBorder)
                     .disabled(stream.running)
                 if studio.catalog?.models.contains(where: { $0.file == Studio.band }) != true {
                     Button("Get Demucs 6 · 55 MB") { studio.install(instruments: true) }
@@ -207,10 +234,17 @@ struct StreamSheet: View {
                 } else {
                     Button("Start stream", systemImage: "play.fill") {
                         studio.stopAudio()
-                        stream.start(address)
+                        stream.start(address, toolsFolder: toolsFolder)
                     }.buttonStyle(.borderedProminent).disabled(studio.busy || address.isEmpty)
                 }
             }
+            HStack {
+                Text(toolsFolder.isEmpty ? "YouTube uses external yt-dlp and FFmpeg." : toolsFolder)
+                    .lineLimit(1).truncationMode(.middle).foregroundStyle(.secondary)
+                Spacer()
+                if !toolsFolder.isEmpty { Button("Use defaults") { toolsFolder = "" } }
+                Button("Choose tools folder…", action: chooseTools)
+            }.font(.caption).disabled(stream.running)
             HStack {
                 if studio.busy || (stream.running && !stream.playing) { ProgressView().controlSize(.small) }
                 Text(studio.busy ? studio.status : stream.status.isEmpty ? "Ready · No recording is saved" : stream.status)

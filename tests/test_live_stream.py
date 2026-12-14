@@ -6,6 +6,16 @@ import numpy as np
 
 @unittest.skipUnless(importlib.util.find_spec("miniaudio"), "requires macOS stream dependencies")
 class StreamTests(unittest.TestCase):
+    def test_ffmpeg_stereo_input(self):
+        from io import BytesIO
+        from uvr6.live_stream import decode_pcm
+        samples = np.arange(44110, dtype="<f4").reshape(-1, 2)
+        blocks = list(decode_pcm(BytesIO(samples.tobytes())))
+        self.assertEqual([block.shape for block in blocks], [(2, 22050), (2, 5)])
+        np.testing.assert_array_equal(np.concatenate(blocks, axis=1), samples.T)
+        with self.assertRaises(ValueError):
+            list(decode_pcm(BytesIO(b"short")))
+
     def test_overlap_preserves_frames(self):
         from uvr6.live_stream import separate_blocks
         for length in (0, 1, 7, 8, 9, 14, 15, 97):

@@ -49,6 +49,14 @@ def decode(url):
             raise source.error_in_readcallback
 
 
+def decode_pcm(source):
+    """FFmpeg supplies interleaved little-endian stereo float32 at 44.1 kHz."""
+    while data := source.read(RATE // 2 * 8):
+        if len(data) % 8:
+            raise ValueError("Incomplete stereo frame")
+        yield np.frombuffer(data, dtype="<f4").reshape(-1, 2).T
+
+
 def separate_blocks(chunks, predict, window=6 * RATE, fade=RATE // 2):
     """Hold back the overlap for a linear crossfade. Emit each frame once."""
     audio = np.empty((2, window), dtype=np.float32)
@@ -100,17 +108,17 @@ def predictor(repo):
     return predict
 
 
-def run(repo):
+def run(repo, *, pcm=False):
     # Keep signed URLs out of argv and diagnostics. stdout carries binary PCM.
     output = sys.stdout.buffer
     sys.stdout = sys.stderr
-    url = sys.stdin.readline().strip()
+    chunks = decode_pcm(sys.stdin.buffer) if pcm else decode(sys.stdin.readline().strip())
     try:
         predict = predictor(repo)
     except Exception:
         return 3
     try:
-        for stems in separate_blocks(decode(url), predict):
+        for stems in separate_blocks(chunks, predict):
             output.write(struct.pack("<I", stems.shape[-1]))
             output.write(stems.astype("<f4", copy=False).tobytes())
             output.flush()

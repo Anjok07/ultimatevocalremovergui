@@ -7,7 +7,14 @@ import AVFoundation
         let folder = URL(fileURLWithPath: args[3])
         let source = folder.appendingPathComponent("source.wav")
         try Separator.convert(URL(fileURLWithPath: args[1]), to: source)
-        let paths = try Separator.split(source, folder: folder, modelURL: URL(fileURLWithPath: args[2])) { print($0) }
+        let mode: SeparationMode = args.dropFirst(4).first == "six" ? .six : .two
+        var last = 0.0
+        let paths = try Separator.split(source, folder: folder, modelURL: URL(fileURLWithPath: args[2]), mode: mode) {
+            precondition($0 > last && $0 <= 1)
+            last = $0
+            print($0)
+        }
+        precondition(last == 1 && paths.count == mode.names.count)
         let files = try ([source] + paths).map { try AVAudioFile(forReading: $0) }
         precondition(files.allSatisfy { $0.length == files[0].length && $0.length > 0 })
         let buffers = files.map { AVAudioPCMBuffer(pcmFormat: $0.processingFormat, frameCapacity: 4096)! }
@@ -17,7 +24,9 @@ import AVFoundation
             for c in 0..<2 {
                 let b = buffers.map { $0.floatChannelData![c] }
                 for i in 0..<Int(buffers[0].frameLength) {
-                    error = max(error, abs(b[0][i] - (b[1][i] + b[2][i])))
+                    let mix = b.dropFirst().reduce(Float.zero) { $0 + $1[i] }
+                    precondition(mix.isFinite)
+                    error = max(error, abs(b[0][i] - mix))
                 }
             }
         }

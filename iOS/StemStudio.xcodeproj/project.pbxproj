@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		299DCADC597D5BEF817F383F /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA02CD86C29BE2F30430A1F /* Player.swift */; };
 		528199E038C16EA644150CA7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CCF15CFC81D9F7C8AF3CF09 /* Assets.xcassets */; };
+		766C33C848E899D3E6E46E76 /* Demucs6.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 331D428BF43020CA6C9F4424 /* Demucs6.mlpackage */; };
 		96185D99192F730FC43FBD7D /* Projects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F327CD6CA2C0B03E428FDA2C /* Projects.swift */; };
 		B8275783F23E74BCC030B16B /* InstHQ5.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 92571A136F78F3A48AB73775 /* InstHQ5.mlpackage */; };
 		BDC3B7259B048B303A640203 /* StemStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C17243C4C8E46EE5330343F /* StemStudio.swift */; };
@@ -18,6 +19,7 @@
 
 /* Begin PBXFileReference section */
 		1CCF15CFC81D9F7C8AF3CF09 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		331D428BF43020CA6C9F4424 /* Demucs6.mlpackage */ = {isa = PBXFileReference; path = Demucs6.mlpackage; sourceTree = "<group>"; };
 		78E663CE839C5191612C865C /* Separator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Separator.swift; sourceTree = "<group>"; };
 		7C17243C4C8E46EE5330343F /* StemStudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemStudio.swift; sourceTree = "<group>"; };
 		92571A136F78F3A48AB73775 /* InstHQ5.mlpackage */ = {isa = PBXFileReference; path = InstHQ5.mlpackage; sourceTree = "<group>"; };
@@ -31,6 +33,7 @@
 		17751568523270EAD09F5568 /* Generated */ = {
 			isa = PBXGroup;
 			children = (
+				331D428BF43020CA6C9F4424 /* Demucs6.mlpackage */,
 				92571A136F78F3A48AB73775 /* InstHQ5.mlpackage */,
 			);
 			path = Generated;
@@ -133,6 +136,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				766C33C848E899D3E6E46E76 /* Demucs6.mlpackage in Sources */,
 				B8275783F23E74BCC030B16B /* InstHQ5.mlpackage in Sources */,
 				F143D8CBDBA2E4AF648355AE /* Mixer.swift in Sources */,
 				299DCADC597D5BEF817F383F /* Player.swift in Sources */,

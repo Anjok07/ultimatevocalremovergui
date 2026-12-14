@@ -18,7 +18,7 @@ struct Project: Identifiable, Hashable {
 
     static var library: URL { URL.applicationSupportDirectory.appendingPathComponent("Projects") }
 
-    static func create(files: [URL], stems: Bool, progress: (Double) -> Void) throws -> Project {
+    static func create(files: [URL], stems: Bool, mode: SeparationMode = .two, progress: (Double) -> Void) throws -> Project {
         let fm = FileManager.default
         let folder = library.appendingPathComponent(UUID().uuidString)
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -45,10 +45,10 @@ struct Project: Identifiable, Hashable {
                     name = "Night Drive"
                     try demo(input)
                 }
-                guard let model = Bundle.main.url(forResource: "InstHQ5", withExtension: "mlmodelc") else {
-                    throw StudioError("Inst HQ 5 is missing from the app build.")
+                guard let model = Bundle.main.url(forResource: mode.rawValue, withExtension: "mlmodelc") else {
+                    throw StudioError("The selected model is missing from the app build.")
                 }
-                _ = try Separator.split(input, folder: folder, modelURL: model, progress: progress)
+                _ = try Separator.split(input, folder: folder, modelURL: model, mode: mode, progress: progress)
                 try fm.removeItem(at: input)
             }
             try Task.checkCancellation()
@@ -100,11 +100,11 @@ struct Project: Identifiable, Hashable {
         projects = (folders ?? []).compactMap { try? Project($0) }.sorted { $0.created > $1.created }
     }
 
-    func create(_ files: [URL], stems: Bool = false) {
+    func create(_ files: [URL], stems: Bool = false, mode: SeparationMode = .two) {
         guard work == nil else { return }
         progress = 0
         let job = Task.detached(priority: .userInitiated) {
-            try Project.create(files: files, stems: stems) { value in
+            try Project.create(files: files, stems: stems, mode: mode) { value in
                 Task { @MainActor in if self.work != nil { self.progress = value } }
             }
         }

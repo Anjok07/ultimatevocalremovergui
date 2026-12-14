@@ -9,6 +9,7 @@ targets:
     sources:
       - Sources
       - Generated/InstHQ5.mlpackage
+      - Generated/Demucs6.mlpackage
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: local.uvr6.studio.mobile

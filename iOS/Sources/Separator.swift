@@ -7,6 +7,16 @@ struct StudioError: LocalizedError {
     init(_ text: String) { errorDescription = text }
 }
 
+enum SeparationMode: String {
+    case two = "InstHQ5"
+    case six = "Demucs6"
+
+    // The order here matches the trained model. Mix.songs orders channels for display.
+    var names: [String] {
+        self == .six ? ["Drums", "Bass", "Other", "Vocals", "Guitar", "Piano"] : ["Vocals", "Instrumental"]
+    }
+}
+
 enum Separator {
     static let rate = 44100.0
     static var format: AVAudioFormat { AVAudioFormat(standardFormatWithSampleRate: rate, channels: 2)! }
@@ -50,18 +60,21 @@ enum Separator {
         guard output.length > 0 else { throw StudioError("This song contains no audio.") }
     }
 
-    static func split(_ input: URL, folder: URL, modelURL: URL, progress: (Double) -> Void) throws -> [URL] {
+    static func split(_ input: URL, folder: URL, modelURL: URL, mode: SeparationMode = .two, progress: (Double) -> Void) throws -> [URL] {
         let file = try AVAudioFile(forReading: input)
-        let model = try MLModel(contentsOf: modelURL)
-        let fft = try Transform()
-        let paths = ["Vocals", "Instrumental"].map { folder.appendingPathComponent("1_Song_(\($0)).wav") }
+        let configuration = MLModelConfiguration()
+        // Avoid lengthy Neural Engine compilation for the hybrid transformer.
+        if mode == .six { configuration.computeUnits = .cpuAndGPU }
+        let model = try MLModel(contentsOf: modelURL, configuration: configuration)
+        let fft = try Transform(mode)
+        let paths = mode.names.map { folder.appendingPathComponent("1_Song_(\($0)).wav") }
         let writers = try paths.map(writer)
-        let size = Transform.hop * 255
-        let context = 8192, overlap = 8192
+        let size = fft.size
+        let context = 8192, overlap = mode == .six ? 32768 : 8192
         let useful = size - 2 * context
         let length = Int(file.length)
         var start = 0
-        var tails = [[Float]](repeating: [], count: 2)
+        var tails = [[Float]](repeating: [], count: 2 * paths.count)
         while start < length {
             try Task.checkCancellation()
             let count = min(useful, length - start)
@@ -77,25 +90,25 @@ enum Separator {
                 audio[c].replaceSubrange(offset..<offset+samples.count, with: samples)
             }
             let estimate = try autoreleasepool { try fft.infer(audio, using: model) }
-            let vocal = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(emit))!
-            let backing = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(emit))!
-            vocal.frameLength = vocal.frameCapacity
-            backing.frameLength = backing.frameCapacity
-            for c in 0..<2 {
-                for i in 0..<emit {
-                    var value = estimate[c][i + context]
-                    if i < tails[c].count {
-                        let amount = Float(i) / Float(overlap)
-                        value = tails[c][i] * (1 - amount) + value * amount
+            let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(emit))!
+            output.frameLength = output.frameCapacity
+            for (stem, writer) in writers.enumerated() {
+                for c in 0..<2 {
+                    let channel = 2 * stem + c
+                    let samples = estimate[channel]
+                    for i in 0..<emit {
+                        var value = samples[i + context]
+                        if i < tails[channel].count {
+                            let amount = Float(i) / Float(overlap)
+                            value = tails[channel][i] * (1 - amount) + value * amount
+                        }
+                        guard value.isFinite else { throw StudioError("Invalid model output.") }
+                        output.floatChannelData![c][i] = value
                     }
-                    guard value.isFinite else { throw StudioError("Invalid model output.") }
-                    backing.floatChannelData![c][i] = value
-                    vocal.floatChannelData![c][i] = audio[c][i + context] - value
+                    if !final { tails[channel] = Array(samples[context+emit..<context+count]) }
                 }
-                if !final { tails[c] = Array(estimate[c][context+emit..<context+count]) }
+                try writer.write(from: output)
             }
-            try writers[0].write(from: vocal)
-            try writers[1].write(from: backing)
             start += emit
             progress(Double(start) / Double(length))
         }
@@ -103,73 +116,118 @@ enum Separator {
     }
 }
 
-// Match UVR's Inst HQ 5 periodic Hann STFT and [L.real, L.imag, R.real, R.imag] layout.
+// Both models use periodic Hann windows and [L.real, L.imag, R.real, R.imag].
 private final class Transform {
-    static let hop = 1024
-    let n = 5120, bins = 2560, frames = 256
+    let hop = 1024
+    let n: Int, bins: Int, frames: Int, size: Int
+    let demucs: Bool
     let forward: vDSP_DFT_Setup
     let inverse: vDSP_DFT_Setup
     let window: [Float]
 
-    init() throws {
-        guard let f = vDSP_DFT_zop_CreateSetup(nil, 5120, .FORWARD),
-              let r = vDSP_DFT_zop_CreateSetup(nil, 5120, .INVERSE) else {
+    init(_ mode: SeparationMode) throws {
+        demucs = mode == .six
+        let width = demucs ? 4096 : 5120
+        n = width
+        bins = width / 2
+        frames = demucs ? 160 : 256
+        size = hop * (demucs ? frames : frames - 1)
+        guard let f = vDSP_DFT_zop_CreateSetup(nil, vDSP_Length(width), .FORWARD),
+              let r = vDSP_DFT_zop_CreateSetup(nil, vDSP_Length(width), .INVERSE) else {
             throw StudioError("Cannot initialize the audio transform.")
         }
         forward = f
         inverse = r
-        window = (0..<5120).map { Float(0.5 - 0.5 * cos(2 * Double.pi * Double($0) / 5120)) }
+        window = (0..<width).map { Float(0.5 - 0.5 * cos(2 * Double.pi * Double($0) / Double(width))) }
     }
     deinit { vDSP_DFT_DestroySetup(forward); vDSP_DFT_DestroySetup(inverse) }
 
     func infer(_ audio: [[Float]], using model: MLModel) throws -> [[Float]] {
-        let input = try MLMultiArray(shape: [1, 4, 2560, 256], dataType: .float32)
+        let input = try MLMultiArray(shape: [1, 4, NSNumber(value: bins), NSNumber(value: frames)], dataType: .float32)
         let x = input.dataPointer.assumingMemoryBound(to: Float.self)
         let zeros = [Float](repeating: 0, count: n)
         var real = zeros, imag = zeros, time = zeros, unused = zeros
-        let length = audio[0].count
-        var norm = [Float](repeating: 0, count: length)
+        // Demucs trims two padded frames at each end and normalizes both transforms by sqrt(4096).
+        let padding = demucs ? 1536 : bins
+        let scale: Float = demucs ? 1 / 64 : 1
+        var norm = [Float](repeating: 0, count: size)
         for c in 0..<2 {
             for t in 0..<frames {
-                let base = t * Self.hop - bins
+                let base = t * hop - padding
                 for j in 0..<n {
                     let i = base + j
-                    let reflected = i < 0 ? -i : (i >= length ? 2 * length - 2 - i : i)
+                    let reflected = i < 0 ? -i : (i >= size ? 2 * size - 2 - i : i)
                     time[j] = audio[c][reflected] * window[j]
-                    if c == 0 && i >= 0 && i < length { norm[i] += window[j] * window[j] }
+                    if c == 0 && i >= 0 && i < size { norm[i] += window[j] * window[j] }
                 }
                 vDSP_DFT_Execute(forward, time, zeros, &real, &imag)
                 for k in 0..<bins {
                     let i = (2 * c * bins + k) * frames + t
-                    x[i] = k < 3 ? 0 : real[k]
-                    x[i + bins * frames] = k < 3 ? 0 : imag[k]
+                    x[i] = !demucs && k < 3 ? 0 : real[k] * scale
+                    x[i + bins * frames] = !demucs && k < 3 ? 0 : imag[k] * scale
                 }
             }
         }
+        var values = ["spectrum": input]
+        if demucs {
+            let pcm = try MLMultiArray(shape: [1, 2, NSNumber(value: size)], dataType: .float32)
+            let data = pcm.dataPointer.assumingMemoryBound(to: Float.self)
+            for c in 0..<2 { data.advanced(by: c * size).update(from: audio[c], count: size) }
+            values["audio"] = pcm
+        }
         try Task.checkCancellation()
-        let features = try MLDictionaryFeatureProvider(dictionary: ["spectrum": input])
-        guard let output = try model.prediction(from: features).featureValue(for: "instrumental")?.multiArrayValue,
-              output.dataType == .float32, output.shape == input.shape else { throw StudioError("Unexpected model output.") }
-        var result = [[Float]](repeating: [Float](repeating: 0, count: length), count: 2)
-        output.withUnsafeBufferPointer(ofType: Float.self) { y in
-            let stride = output.strides.map(\.intValue)
-            for c in 0..<2 {
+        let prediction = try model.prediction(from: MLDictionaryFeatureProvider(dictionary: values))
+        let expected = demucs ? [1, 6, 4, bins, frames] : [1, 4, bins, frames]
+        guard let output = prediction.featureValue(for: demucs ? "estimates" : "instrumental")?.multiArrayValue,
+              output.dataType == .float32, output.shape.map(\.intValue) == expected else {
+            throw StudioError("Unexpected spectrum output.")
+        }
+        let channels = demucs ? 12 : 2
+        var result = [[Float]](repeating: [Float](repeating: 0, count: size), count: channels)
+        try output.withUnsafeBufferPointer(ofType: Float.self) { y in
+            let stride = Array(output.strides.map(\.intValue).suffix(4))
+            for c in 0..<channels {
+                try Task.checkCancellation()
+                let offset = (c / 2) * stride[0] + 2 * (c % 2) * stride[1]
                 for t in 0..<frames {
                     real[bins] = 0
                     imag[bins] = 0
                     for k in 0..<bins {
-                        let i = 2 * c * stride[1] + k * stride[2] + t * stride[3]
+                        let i = offset + k * stride[2] + t * stride[3]
                         real[k] = y[i]
                         imag[k] = y[i + stride[1]]
                         if k > 0 { real[n-k] = real[k]; imag[n-k] = -imag[k] }
                     }
                     vDSP_DFT_Execute(inverse, real, imag, &time, &unused)
-                    let base = t * Self.hop - bins
-                    for j in max(0, -base)..<min(n, length - base) {
+                    let base = t * hop - padding
+                    for j in max(0, -base)..<min(n, size - base) {
                         result[c][base+j] += time[j] * window[j]
                     }
                 }
-                for i in 0..<length { result[c][i] *= 1.01 / (norm[i] * Float(n)) }
+                // Demucs includes zero frames in the overlap denominator (four Hann windows).
+                for i in 0..<size { result[c][i] *= demucs ? scale / 1.5 : 1.01 / (norm[i] * Float(n)) }
+            }
+        }
+        if !demucs {
+            let vocals = (0..<2).map { c in zip(audio[c], result[c]).map(-) }
+            return vocals + result
+        }
+        guard let wave = prediction.featureValue(for: "waveform")?.multiArrayValue,
+              wave.dataType == .float32, wave.shape.map(\.intValue) == [1, 6, 2, size] else {
+            throw StudioError("Unexpected waveform output.")
+        }
+        wave.withUnsafeBufferPointer(ofType: Float.self) { samples in
+            let stride = wave.strides.map(\.intValue)
+            for c in 0..<channels {
+                let offset = (c / 2) * stride[1] + (c % 2) * stride[2]
+                for i in 0..<size { result[c][i] += samples[offset + i * stride[3]] }
+            }
+        }
+        // Route the unassigned residual to Other so the default mix reconstructs the source.
+        for c in 0..<2 {
+            result[4 + c] = audio[c]
+            for stem in 0..<6 where stem != 2 {
+                for i in 0..<size { result[4 + c][i] -= result[2 * stem + c][i] }
             }
         }
         return result

@@ -15,6 +15,7 @@ extension Color {
 
 struct Home: View {
     @StateObject private var library = Library()
+    @AppStorage("separationMode") private var mode = SeparationMode.two
     @State private var importing = false
     @State private var stems = false
     @State private var deletion: Project?
@@ -47,7 +48,7 @@ struct Home: View {
         .fileImporter(isPresented: $importing, allowedContentTypes: [.audio], allowsMultipleSelection: stems) { result in
             do {
                 let urls = try result.get()
-                if !urls.isEmpty { library.create(urls, stems: stems) }
+                if !urls.isEmpty { library.create(urls, stems: stems, mode: mode) }
             } catch { library.error = error.localizedDescription }
         }
         .alert("Stem Studio", isPresented: Binding(get: { library.error != nil }, set: { if !$0 { library.error = nil } })) {
@@ -58,7 +59,7 @@ struct Home: View {
         }
         .sheet(isPresented: Binding(get: { library.progress != nil }, set: { _ in })) {
             VStack(spacing: 18) {
-                Text(stems ? "Preparing stems" : "Separating audio").font(.title2.bold())
+                Text(stems ? "Preparing stems" : "Separating \(mode.names.count) stems").font(.title2.bold())
                 ProgressView(value: library.progress ?? 0)
                 Text("Keep Stem Studio open while it works.").foregroundStyle(.secondary)
                 Button("Cancel", role: .cancel) { library.cancel() }
@@ -119,7 +120,13 @@ struct Home: View {
                     }
                 }.frame(height: 124).accessibilityHidden(true)
                 Text("Separate a song").font(.title.bold())
-                Text("Split vocals and instruments on this device. Mix them your way and share a WAV.")
+                Picker("Separation", selection: $mode) {
+                    Text("2 stems").tag(SeparationMode.two)
+                    Text("6 stems").tag(SeparationMode.six)
+                }.pickerStyle(.segmented)
+                Text(mode == .six
+                     ? "Vocals, drums, bass, guitar, piano and other. Takes longer and uses more storage."
+                     : "Vocals and instrumental. Separate on this device, mix and share a WAV.")
                     .multilineTextAlignment(.center).foregroundStyle(.secondary)
                 Button { stems = false; importing = true } label: {
                     Label("Choose audio", systemImage: "folder.fill").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 7)
@@ -128,7 +135,7 @@ struct Home: View {
             Button { stems = true; importing = true } label: {
                 Label("Open existing stems", systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 7)
             }.buttonStyle(.bordered)
-            Button("Try the demo", systemImage: "play.circle") { stems = false; library.create([]) }.padding(6)
+            Button("Try the demo", systemImage: "play.circle") { stems = false; library.create([], mode: mode) }.padding(6)
         }
     }
 }

@@ -8,6 +8,8 @@
     <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>CFBundleVersion</key><string>1</string>
     <key>CFBundleIconFile</key><string>Studio.icns</string>
+    <key>NSAppleEventsUsageDescription</key><string>Read the current Spotify song title and artist to help you find a local audio file.</string>
+    <key>NSAppleMusicUsageDescription</key><string>Browse your Music library to select a local audio file for stem separation.</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>CFBundleDocumentTypes</key><array><dict>
         <key>CFBundleTypeName</key><string>Audio</string>

@@ -81,6 +81,21 @@ swiftc -swift-version 6 -parse-as-library macOS/Sources/Studio.swift macOS/Tests
 build/studio-smoke "$PWD/dist/Stem Studio.app" "$PWD/song.wav" "$PWD/build/sample-output"
 ```
 
+#### Choose songs from Apple Music and Spotify
+
+Choose **Apple Music → Purchased** and allow Music library access if prompted. Search by album, artist or title, select a **Local** track, then click **Add song**. The filter uses the purchase information in your Mac’s Music library. Clear **Purchased only** to include imported audio. For missing purchases, open Music, choose **Account → Purchased** or **Family Purchases**, download the album, then click **Refresh** in Stem Studio.
+
+You can also drop a public Apple Music or Spotify song link into the workspace or paste it into the corresponding picker. **Look up** sends the song identifier to the service for metadata and fills in the library search. **Use current Spotify track** reads the track details from the running Spotify Mac app and may request Automation access. Check the recording and select your copy from the library or Finder.
+
+Separation requires an unprotected local file. Subscription downloads and streams cannot supply the audio. Choose **Instrumental** with Inst HQ 5 to remove vocals, or use the instrument mixer below.
+
+Run the picker smoke test with a local WAV or AAC file and an internet connection. It queries both public metadata services without opening your library.
+
+```sh
+swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/Sources/Studio.swift macOS/Sources/SongSource.swift macOS/Tests/SongSourceSmoke.swift -o build/song-source-smoke
+build/song-source-smoke "$PWD/song.wav"
+```
+
 #### Instrument mixer
 
 Choose **Get Demucs 6** (55 MB) or **Use Demucs 6**, add songs and click **Separate & mix**. Stem Studio verifies both downloaded files before registering the model. The six channels are vocals, drums, bass, guitar, piano and other sounds. The model estimates these groups, so instruments can bleed across channels. Choose WAV for lossless mixing.

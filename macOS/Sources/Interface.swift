@@ -37,6 +37,12 @@ struct Workspace: View {
     @ObservedObject var studio: Studio
     @Binding var expert: Bool
     @State private var hovering = false
+    private struct SongRequest: Identifiable {
+        let id = UUID()
+        let service: SongService
+        var link = ""
+    }
+    @State private var source: SongRequest?
     @State private var showLog = false
     @State private var showInstaller = false
     @State private var instruments = false
@@ -96,6 +102,15 @@ struct Workspace: View {
                     if empty { dropZone } else {
                         trackList(studio.inputs, sources: true)
                     }
+                    HStack(spacing: 12) {
+                        Text("Choose a song").foregroundStyle(.secondary)
+                        Spacer()
+                        ForEach(SongService.allCases) { service in
+                            Button(service.rawValue + "…", systemImage: service == .apple ? "music.note" : "link") {
+                                source = SongRequest(service: service)
+                            }
+                        }
+                    }
                     settings
                     if !studio.outputs.isEmpty {
                         HStack {
@@ -120,7 +135,11 @@ struct Workspace: View {
             .background(Color(nsColor: .windowBackgroundColor))
             .dropDestination(for: URL.self) { urls, _ in
                 guard !studio.busy else { return false }
-                studio.add(urls)
+                if urls.count == 1, let url = urls.first, let song = try? SongLink(url.absoluteString) {
+                    source = SongRequest(service: song.service, link: url.absoluteString)
+                } else {
+                    studio.add(urls)
+                }
                 return true
             } isTargeted: { hovering = $0 }
             .overlay { if hovering { RoundedRectangle(cornerRadius: 12).stroke(Color.accentColor, lineWidth: 3).padding(5) } }
@@ -132,6 +151,9 @@ struct Workspace: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(instruments ? "Get the six-stem model from Meta and its configuration from the UVR model repository. Both stay on this Mac." : "Download the vocals and instrumental model from the UVR model repository on GitHub. It stays on this Mac for offline use.")
+        }
+        .sheet(item: $source) { request in
+            SongPicker(studio: studio, service: request.service, link: request.link)
         }
         .sheet(isPresented: $showLog) {
             VStack(alignment: .leading) {

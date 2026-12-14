@@ -18,6 +18,7 @@ In an installed copy, the license texts of the bundled libraries are in the `lic
 | NVIDIA CUDA runtime libraries and cuDNN | NVIDIA Corporation | NVIDIA Software License Agreement (not open source) | https://developer.nvidia.com/cuda-toolkit |
 | AMD ROCm libraries | Advanced Micro Devices, Inc. | several, per library (see the project page) | https://www.amd.com/en/products/software/rocm.html |
 | FFmpeg | The FFmpeg developers | LGPL-3.0-or-later (FFmpeg 9.0, built with --enable-version3 and without --enable-gpl) | https://ffmpeg.org/ |
+| pyminiaudio | Irmen de Jong | MIT | https://github.com/irmen/pyminiaudio |
 | Rubber Band Library | Particular Programs Ltd (Breakfast Quay) | GPL-2.0-or-later | https://breakfastquay.com/rubberband/ |
 | Signalsmith Stretch and Signalsmith Linear | Geraint Luff, Signalsmith Audio Ltd | MIT | https://github.com/Signalsmith-Audio/signalsmith-stretch |
 | libsndfile | Erik de Castro Lopo and the libsndfile team | LGPL-2.1-or-later | https://libsndfile.github.io/libsndfile/ |

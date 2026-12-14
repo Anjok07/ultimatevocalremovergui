@@ -45,7 +45,7 @@ Please Note:
 ### Mac and Linux
 
 - **Windows:** available now.
-- **Mac:** follows shortly after.
+- **Mac:** Build [Stem Studio with SwiftUI](docs/BUILDING_FROM_SOURCE.md#stem-studio-with-swiftui) for Basic and Expert modes, or use the [full Apple Silicon desktop app](docs/BUILDING_FROM_SOURCE.md#macos-on-apple-silicon).
 - **Linux:** coming after the Mac version.
 
 ### Looking for UVR5?

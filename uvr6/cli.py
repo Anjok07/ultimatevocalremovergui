@@ -124,7 +124,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog=_prog(), description="Ultimate Vocal Remover 6 (headless)", epilog=EPILOG,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--version", action="version", version=f"Ultimate Vocal Remover 6 {VERSION} ({PATCH})")
-    p.add_argument("--models-dir", help="models folder (default: <app>/models or UVR_MODELS_DIR)")
+    p.add_argument("--models-dir", help="models folder (overrides UVR_MODELS_DIR)")
     p.add_argument("--user-data-dir", help="settings and cache folder (default: platform app data)")
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="command", required=True)
@@ -308,7 +308,7 @@ def _ensemble_choices(stem_pair: str, algorithm: str | None) -> tuple[str, str, 
     return pair, found, ""
 
 
-def cmd_separate(args, paths, registry, metadata, store) -> int:
+def cmd_separate(args, paths, registry, metadata, store, *, reporter=None, written=None) -> int:
     settings = Settings() if args.defaults else store.load()
     settings.export_path = args.output
     if args.cpu:
@@ -368,12 +368,14 @@ def cmd_separate(args, paths, registry, metadata, store) -> int:
     if long_note:
         print(long_note, file=sys.stderr)
 
-    reporter = ConsoleReporter()
+    reporter = reporter or ConsoleReporter()
     if args.timings:
         settings.is_show_timings = True
         settings.is_benchmark_mode = True     # exact stage times: the device is synchronized at stage ends
     result: JobResult = run_separation(job, paths, registry, metadata, reporter)
     registry.save_cache()
+    if written is not None:
+        written(result.written_files)
     if result.error:
         print(f"\nError: {result.error}", file=sys.stderr)
         return EXIT_FAILED

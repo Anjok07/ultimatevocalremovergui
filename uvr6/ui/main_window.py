@@ -750,6 +750,12 @@ class MainWindow(QMainWindow):
         self.ctx.hints.help_topic(self.output_row.browse, "select_output")
         self.paths_layout.addWidget(self.output_row)
         self.body_layout.addWidget(self.paths)
+        self.model_prompt = None
+        if sys.platform == "darwin":
+            from uvr6.ui.macos import model_prompt
+
+            self.model_prompt = model_prompt(self)
+            self.body_layout.addWidget(self.model_prompt)
 
         # The output format: a small dropdown at the end of the output row, before the folder
         # button. It reads WAV, FLAC or MP3 and is bound to save_format both ways.
@@ -940,9 +946,15 @@ class MainWindow(QMainWindow):
             "select_output": self.output_row.button, "input_manager": self.input_row.entry, "results": self.results_button,
             "settings": self.settings_button, "context_help": self.help_button, "workflow_separation": self.workflow,
         }
-        self.shortcuts: dict[str, QShortcut] = {}
+        self.shortcuts = {}
+        if sys.platform == "darwin":
+            from uvr6.ui.macos import install_menus
+
+            self.shortcuts = install_menus(self, slots)
         for row in accessibility.SHORTCUTS:
-            shortcut = QShortcut(QKeySequence(row.keys), self, activated=slots[row.action])
+            shortcut = self.shortcuts.get(row.action)
+            if shortcut is None:
+                shortcut = QShortcut(QKeySequence(row.keys), self, activated=slots[row.action])
             if row.action == "context_help":
                 shortcut.setContext(Qt.ApplicationShortcut)
                 self.help_shortcut = shortcut
@@ -954,7 +966,9 @@ class MainWindow(QMainWindow):
     def shortcut_keys(self, action: str) -> str:
         """The keys of an action's shortcut as this window installed them."""
         shortcut = self.shortcuts.get(action)
-        return shortcut.key().toString() if shortcut is not None else ""
+        if shortcut is None:
+            return ""
+        return (shortcut.key() if isinstance(shortcut, QShortcut) else shortcut.shortcut()).toString()
 
     def announce(self, text: str) -> bool:
         """Tell the screen reader something that happened away from the focused control."""
@@ -1569,6 +1583,7 @@ class MainWindow(QMainWindow):
         if self.panels.currentWidget() is not panel:
             self.panels.setCurrentWidget(panel)
         panel.on_shown()
+        self._update_model_prompt()
         self._follow_tool_inputs_window()       # Select Audio's window goes with the tool it belongs to
         self.panels_view.scroll_to_top()
         self._fit_splitter()
@@ -2791,9 +2806,15 @@ class MainWindow(QMainWindow):
         if self.ctx.registry.refresh():
             self.ctx.signals.models_changed.emit()
 
+    def _update_model_prompt(self) -> None:
+        if self.model_prompt is not None:
+            self.model_prompt.setVisible(self.panels.currentWidget() is not self.tools
+                                         and not self.ctx.registry.ensemble_tags())
+
     def _on_models_changed(self, metadata_changed: bool = False) -> None:
         """The installed models changed (a download, a deletion, a rescan): resolve the families of the
         new ones and keep the rest. ``metadata_changed`` (a model's settings were edited) resolves everything again."""
+        self._update_model_prompt()
         if metadata_changed:
             self.families.invalidate()
         else:

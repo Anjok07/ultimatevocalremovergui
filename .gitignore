@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+build/
+dist/
+/models/
+.DS_Store

@@ -1,4 +1,4 @@
-# macOS, Apple Silicon (MPS) and Intel. The default PyPI wheels include MPS support.
+# macOS, Apple Silicon (MPS or CPU). The default PyPI wheels include MPS support.
 #   pip install -r requirements/base.txt -r requirements/macos.txt
 torch>=2.9
 torchaudio>=2.9

@@ -61,7 +61,11 @@ class AppPaths:
         self.user_data_dir = Path(self.user_data_dir)
         if self.models_dir is None:
             env = os.environ.get("UVR_MODELS_DIR")
-            self.models_dir = Path(env) if env else self.base_dir / "models"
+            default = self.base_dir / "models"
+            # Keep existing source checkouts working. Never write into a signed .app.
+            if IS_MACOS and (_frozen_base() or not default.is_dir()):
+                default = self.user_data_dir / "models"
+            self.models_dir = Path(env) if env else default
         self.models_dir = Path(self.models_dir)
 
     # --- application files -------------------------------------------------

@@ -27,6 +27,36 @@ Please Note:
 - The Signalsmith engine is a small program of UVR's own. Its source and build scripts are in `tools/signalsmith`. Without it, UVR uses Rubber Band and says so in the console.
 - To use the models you already have from UVR5, point UVR6 at your UVR5 `models` folder: `python run_uvr6.py --models-dir "path\to\UVR5\models"`. Every model, alias, preset and model setting is picked up without changes.
 
+## macOS on Apple Silicon
+
+Use a native arm64 Python. The following commands use Python 3.12 and [uv](https://docs.astral.sh/uv/). Run them at the repository root.
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements/base.txt -r requirements/macos.txt
+.venv/bin/python run_uvr6.py
+```
+
+To build a local app that opens from Finder, quit the source app and run these commands. Rebuilding replaces the previous output of this build in `dist`.
+
+```sh
+uv pip install 'pyinstaller>=6.16,<7'
+.venv/bin/python -m PyInstaller --noconfirm tools/macos/UVR.spec
+open "dist/Ultimate Vocal Remover.app"
+```
+
+The `.app` is self-contained for basic separation. It is ad-hoc signed for local testing. It has no Developer ID signature, notarization or bundled model weights. Intel Macs are untested. The current PyTorch requirements target Apple Silicon.
+
+1. Choose **Models → Download Center** to get a model such as UVR-MDX-NET Inst HQ 5, or **Install Model** to import a local model. The download button is available after the connection check succeeds.
+2. Drag audio onto the app icon or press **⌘O** to select input. Choose the output folder with **⇧⌘O**.
+3. Choose the model and stems, then press **⌘Return** to start. GPU Conversion uses Metal (MPS) where supported. Turn it off in Run Options to use the CPU. Open Finished Results with **⌘R**.
+
+Settings and logs live in `~/Library/Application Support/UVR`. The app stores models in the `models` subfolder. **Models → Open Models Folder** opens it in Finder. Source runs retain an existing checkout-level `models` folder. Both the GUI and CLI accept `--models-dir` or `UVR_MODELS_DIR` to override the default.
+
+For extra formats, MP3 export and Rubber Band time and pitch tools, install the external programs with `brew install ffmpeg rubberband`. The Finder app checks Homebrew's standard binary directories.
+
+To run the desktop integration tests with the virtual environment, use `.venv/bin/python -m unittest discover -s tests -v`.
+
 ## The Command Line
 
 From a copy of the source code, the command line tool runs through Python:

@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="uvr6", description=f"Ultimate Vocal Remover {VERSION}")
-    parser.add_argument("--models-dir", help="models folder (default: <app>/models or UVR_MODELS_DIR)")
+    parser.add_argument("--models-dir", help="models folder (overrides UVR_MODELS_DIR)")
     parser.add_argument("--user-data-dir", help="settings, logs and presets folder (default: per user, or UVR_USER_DATA_DIR)")
     parser.add_argument("--debug", action="store_true", help="verbose logging to the terminal")
     parser.add_argument("--offline", action="store_true", help="skip the connectivity check (Download Center hidden)")
@@ -264,6 +264,11 @@ def main(argv: list[str] | None = None) -> int:
 
     keep_widgets_plain()        # before the application is made: no native child windows
     app = QApplication.instance() or QApplication(sys.argv[:1])
+    finder = None
+    if sys.platform == "darwin":
+        from uvr6.ui.macos import FinderOpens
+
+        finder = FinderOpens(app)
     app.setApplicationName("Ultimate Vocal Remover")
     app.setApplicationVersion(VERSION)
     app.setOrganizationName("UVR")
@@ -343,6 +348,8 @@ def main(argv: list[str] | None = None) -> int:
     from uvr6.ui.first_show import show_whole
 
     show_whole(app, window)
+    if finder is not None:
+        finder.attach(window)
     stages.report("ready")
     if splash is not None:
         splash.finish(window)

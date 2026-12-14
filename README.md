@@ -26,6 +26,10 @@ UVR6 is a complete rewrite of UVR5. It has a new interface, a Download Center wi
 - **Spanish and French.** The whole app, the Help Guide included.
 - **A Command Line Tool.** `UVR_CLI.exe` separates songs from a script, without opening the window.
 
+## iPhone and iPad
+
+[Build Stem Studio for iOS](iOS/README.md) to separate songs into two or six stems on device, search and stream public YouTube videos through the mixer, or mix and export local files.
+
 ## Download for Windows
 
 UVR6 needs a 64-bit version of Windows 10 or Windows 11. All downloads are on the [release page](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest). Pick the installer that matches your graphics card:

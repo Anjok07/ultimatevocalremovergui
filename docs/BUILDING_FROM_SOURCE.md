@@ -57,6 +57,30 @@ For extra formats, MP3 export and Rubber Band time and pitch tools, install the 
 
 To run the desktop integration tests with the virtual environment, use `.venv/bin/python -m unittest discover -s tests -v`.
 
+### Stem Studio with SwiftUI
+
+The native interface targets Apple Silicon and macOS 14 or newer. Use the Python environment above and a Swift 6 toolchain with the macOS SDK. From the repository root, build and launch the app with
+
+```sh
+uv pip install 'pyinstaller>=6.16,<7'
+macOS/build.sh
+open "dist/Stem Studio.app"
+```
+
+The build produces a locally signed app with the UVR engine and full desktop workspace inside it. The model library is shared with the desktop app. For Swift-only iterations, reuse the helper with `macOS/build.sh "build/native/Ultimate Vocal Remover.app"`. Rebuild without the argument after Python changes.
+
+- **Basic** opens audio from Finder, drag and drop, or ⌘O. Choose **Get Inst HQ 5** on a fresh install to download the 59 MB model from GitHub. The app verifies the SHA-256 checksum before installing. This model offers **Both**, **Vocals** and **Instrumental**. Other models use their default stems.
+- Choose WAV, FLAC or MP3, then press ⌘Return. Each run writes a new timestamped folder under the chosen destination. Play a stem or reveal the exported files in Finder. Playback and waveform previews depend on AVFoundation format support.
+- **Expert** (⌘E) adds searchable processing, model, stem and export settings. Edits last for the session. Basic ignores Expert overrides. The app remembers the mode. **Reset** clears all Expert overrides.
+- **Open full UVR workspace** opens the bundled PySide6 interface for ensembles, the full Download Center, Audio Tools and mixing. Use ⌘R in Stem Studio to refresh installed models. The two interfaces share models and have separate run settings.
+
+To exercise both modes with the packaged helper, install Inst HQ 5 first. Use a WAV longer than one second. The smoke test writes full stems and a one-second vocal sample into separate output folders.
+
+```sh
+swiftc -swift-version 6 -parse-as-library macOS/Sources/Studio.swift macOS/Tests/Smoke.swift -o build/studio-smoke
+build/studio-smoke "$PWD/dist/Stem Studio.app" "$PWD/song.wav" "$PWD/build/sample-output"
+```
+
 ## The Command Line
 
 From a copy of the source code, the command line tool runs through Python:

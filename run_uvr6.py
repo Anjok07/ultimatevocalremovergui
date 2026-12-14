@@ -12,4 +12,8 @@ if __name__ == "__main__":
         from multiprocessing import freeze_support
 
         freeze_support()
+    if sys.argv[1:2] == ["--native-engine"]:
+        from uvr6.native_engine import main as engine
+
+        sys.exit(engine(sys.argv[2:]))
     sys.exit(main())

@@ -53,6 +53,9 @@ struct StudioError: LocalizedError {
 }
 
 @MainActor final class Studio: ObservableObject {
+    static let bandOverrides: Set<String> = ["demucs_stems", "is_primary_stem_only_Demucs", "is_secondary_stem_only_Demucs",
+        "is_primary_stem_only", "is_secondary_stem_only", "mdx_stems"]
+    static let band = "htdemucs_6s"
     static let starter = "UVR-MDX-NET-Inst_HQ_5"
     @Published var catalog: Catalog?
     @Published var inputs: [URL] = []
@@ -92,6 +95,27 @@ struct StudioError: LocalizedError {
         if panel.runModal() == .OK {
             if folder, let url = panel.url { output = url } else { add(panel.urls) }
         }
+    }
+
+    func openStems() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.prompt = "Open stems"
+        panel.directoryURL = output
+        guard panel.runModal() == .OK, let folder = panel.url else { return }
+        do {
+            let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil,
+                                                                    options: .skipsHiddenFiles).filter {
+                let name = $0.deletingPathExtension().lastPathComponent
+                return ["wav", "flac", "mp3"].contains($0.pathExtension.lowercased()) &&
+                       name.contains("_(") && name.hasSuffix(")")
+            }
+            guard !files.isEmpty else { throw StudioError("Choose a folder containing UVR stems such as Song_(Vocals).wav.") }
+            stopAudio()
+            outputs = files
+            status = "Opened \(files.count) stems"
+        } catch { failure = error.localizedDescription }
     }
 
     func add(_ urls: [URL]) {
@@ -141,26 +165,54 @@ struct StudioError: LocalizedError {
         launch("Checking models…") { try await self.engine(["list-models"]); self.status = "" }
     }
 
-    func install() {
+    func install(instruments: Bool = false) {
         guard let catalog else { return }
-        launch("Downloading Inst HQ 5 · 59 MB") {
-            let name = Self.starter + ".onnx"
-            let source = URL(string: "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/" + name)!
-            let (tmp, response) = try await URLSession.shared.download(from: source)
-            defer { try? FileManager.default.removeItem(at: tmp) }
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw StudioError("The model download failed. Try again or use the Download Center in the full workspace.") }
-            let digest = SHA256.hash(data: try Data(contentsOf: tmp, options: .mappedIfSafe))
-            guard digest.map({ String(format: "%02x", $0) }).joined() == "811cb24095d865763752310848b7ec86aeede0626cb05749ab35350e46897000" else {
-                throw StudioError("The model checksum did not match. Nothing was installed.")
-            }
-            try Task.checkCancellation()
-            let folder = URL(fileURLWithPath: catalog.folder).appendingPathComponent("MDX_Net_Models")
+        let target = instruments ? Self.band : Self.starter
+        let title = instruments ? "Demucs 6 · 55 MB" : "Inst HQ 5 · 59 MB"
+        launch("Downloading " + title) {
+            let folder = URL(fileURLWithPath: catalog.folder).appendingPathComponent(
+                instruments ? "Demucs_Models/v3_v4_repo" : "MDX_Net_Models")
+            let repo = "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/"
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            try FileManager.default.moveItem(at: tmp, to: folder.appendingPathComponent(name))
-            self.modelID = ""
+            if instruments {
+                // Register the YAML only once its checkpoint is present.
+                try await Self.fetch("https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th",
+                    folder: folder, checksum: "34c22ccb381c6f9fdbf324f04e1e2fe21aaaf293f5ded163a162697ff9a02ddd")
+                try await Self.fetch(repo + target + ".yaml", folder: folder,
+                    checksum: "207405151270af8fd81c2373c25d27950916682ac91dca7884a11ce13dad6f58")
+            } else {
+                try await Self.fetch(repo + target + ".onnx", folder: folder,
+                    checksum: "811cb24095d865763752310848b7ec86aeede0626cb05749ab35350e46897000")
+            }
             try await self.engine(["list-models"])
+            guard let installed = self.catalog?.models.first(where: { $0.file == target }) else {
+                throw StudioError("The model is missing from the library. Refresh Models to try again.")
+            }
+            self.modelID = installed.id
             self.status = "Model installed"
         }
+    }
+
+    nonisolated private static func fetch(_ address: String, folder: URL, checksum: String) async throws {
+        let source = URL(string: address)!
+        let destination = folder.appendingPathComponent(source.lastPathComponent)
+        func matches(_ url: URL) throws -> Bool {
+            let digest = SHA256.hash(data: try Data(contentsOf: url, options: .mappedIfSafe))
+            return digest.map { String(format: "%02x", $0) }.joined() == checksum
+        }
+        if FileManager.default.fileExists(atPath: destination.path) {
+            guard try matches(destination) else {
+                throw StudioError("A different file already exists at " + destination.path + ". Check it before retrying.")
+            }
+            return
+        }
+        let (tmp, response) = try await URLSession.shared.download(from: source)
+        defer { try? FileManager.default.removeItem(at: tmp) }
+        guard (response as? HTTPURLResponse)?.statusCode == 200, try matches(tmp) else {
+            throw StudioError("Could not download and verify " + source.lastPathComponent + ". Try again or use the full Download Center.")
+        }
+        try Task.checkCancellation()
+        try FileManager.default.moveItem(at: tmp, to: destination)
     }
 
     func separate(expert: Bool) {
@@ -178,6 +230,7 @@ struct StudioError: LocalizedError {
         if expert {
             for option in options {
                 if model.file == Self.starter && option.key.contains("_stem_only") { continue }
+                if model.file == Self.band && Self.bandOverrides.contains(option.key) { continue }
                 if let v = values[option.key], v != option.initial {
                     guard option.valid(v) else { failure = "Check " + option.title; return }
                     args += ["--set", option.key + "=" + v]
@@ -233,6 +286,7 @@ struct StudioError: LocalizedError {
         try child.run()
         worker = child
         defer { worker = nil }
+        var written: [URL]?
         let decoder = JSONDecoder()
         for try await line in pipe.fileHandleForReading.bytes.lines {
             guard let event = try? decoder.decode(Event.self, from: Data(line.utf8)) else {
@@ -243,7 +297,7 @@ struct StudioError: LocalizedError {
                 catalog = info
                 if model == nil { modelID = (info.models.first { $0.file == Self.starter } ?? info.models.first)?.id ?? "" }
             }
-            if let files = event.files { outputs = files.map { URL(fileURLWithPath: $0) } }
+            if let files = event.files { written = files.map { URL(fileURLWithPath: $0) } }
             if let p = event.progress { progress = min(100, max(0, p)) }
             if let message = event.message, !message.isEmpty {
                 log += message + "\n"
@@ -251,6 +305,7 @@ struct StudioError: LocalizedError {
             }
         }
         child.waitUntilExit()
+        if let written { outputs = written }
         if cancelling { throw CancellationError() }
         if child.terminationStatus != 0 {
             throw StudioError(log.isEmpty ? "The separation engine stopped unexpectedly." : String(log.suffix(900)))

@@ -81,6 +81,23 @@ swiftc -swift-version 6 -parse-as-library macOS/Sources/Studio.swift macOS/Tests
 build/studio-smoke "$PWD/dist/Stem Studio.app" "$PWD/song.wav" "$PWD/build/sample-output"
 ```
 
+#### Instrument mixer
+
+Choose **Get Demucs 6** (55 MB) or **Use Demucs 6**, add songs and click **Separate & mix**. Stem Studio verifies both downloaded files before registering the model. The six channels are vocals, drums, bass, guitar, piano and other sounds. The model estimates these groups, so instruments can bleed across channels. Choose WAV for lossless mixing.
+
+- Press Space to play or pause. Drag the timeline to seek all channels together.
+- **Mute** turns off a channel. **Solo** plays only soloed channels, with mute taking priority. Adjust each level and pan while listening. Click the pan value to center it.
+- Switch between songs with the song picker. Each song keeps its own mix during the session. **Reset** restores the current song.
+- **Export mix** saves a new stereo 32-bit float WAV alongside the stems and reveals it in Finder. Lower the master level if the mix is too loud. The mixdown applies no automatic limiter or normalization.
+- **Setup** returns to the inputs. **Open stems** on the empty setup screen loads an existing folder of UVR files named like `1_song_(Vocals).wav`. Reopening a folder starts with the original stem levels.
+
+The mixer smoke test downloads Demucs 6 into an isolated folder and checks transport, routing and export. Use a short stereo WAV with audible vocals, at least two seconds long.
+
+```sh
+swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/Sources/Studio.swift macOS/Sources/Mixer.swift macOS/Tests/MixerSmoke.swift -o build/mixer-smoke
+UVR_USER_DATA_DIR="$PWD/build/mixer-test" build/mixer-smoke "$PWD/dist/Stem Studio.app" "$PWD/song.wav" "$PWD/build/mixer-test/out"
+```
+
 ## The Command Line
 
 From a copy of the source code, the command line tool runs through Python:

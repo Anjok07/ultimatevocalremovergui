@@ -19,6 +19,7 @@ struct Inspector: View {
                 ForEach(studio.groups, id: \.self) { group in
                     let options = (studio.catalog?.groups[group] ?? []).filter {
                         if studio.model?.file == Studio.starter && $0.key.contains("_stem_only") { return false }
+                        if studio.model?.file == Studio.band && Studio.bandOverrides.contains($0.key) { return false }
                         return search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.key.localizedCaseInsensitiveContains(search)
                     }
                     if !options.isEmpty {

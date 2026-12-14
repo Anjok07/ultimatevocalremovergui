@@ -17,7 +17,7 @@ struct StemStudio: App {
                     if studio.busy { studio.cancel() }
                 }
         }
-        .defaultSize(width: 780, height: 640)
+        .defaultSize(width: 820, height: 730)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("Add Audio…") { studio.choose() }.keyboardShortcut("o").disabled(studio.busy)
@@ -39,16 +39,56 @@ struct Workspace: View {
     @State private var hovering = false
     @State private var showLog = false
     @State private var showInstaller = false
+    @State private var instruments = false
+    @StateObject private var mixer = Mixer()
+    @State private var mixing = false
     private var empty: Bool { studio.inputs.isEmpty }
     private var needsModel: Bool { studio.catalog != nil && studio.model == nil }
     var body: some View {
+        Group {
+            if mixing && !mixer.songs.isEmpty {
+                MixView(mixer: mixer) { mixing = false }
+            } else {
+                setup
+            }
+        }
+        .onChange(of: studio.outputs) { _, files in
+            mixer.load(files)
+            mixing = mixer.songs.contains { $0.channels.count > 1 }
+        }
+        .onChange(of: mixer.error) { _, message in
+            if let message { studio.failure = message; mixer.error = nil }
+        }
+        .frame(minWidth: 560, minHeight: 470)
+        .toolbar {
+            if !mixing {
+                ToolbarItem(placement: .primaryAction) {
+                    Picker("Mode", selection: $expert) {
+                        Text("Basic").tag(false)
+                        Text("Expert").tag(true)
+                    }.pickerStyle(.segmented).labelsHidden().frame(width: 170).disabled(studio.busy)
+                }
+            }
+        }
+        .inspector(isPresented: Binding(get: { expert && !mixing }, set: { if !mixing { expert = $0 } })) {
+            Inspector(studio: studio).inspectorColumnWidth(min: 310, ideal: 345, max: 470)
+        }
+        .alert("Stem Studio", isPresented: Binding(get: { studio.failure != nil }, set: { if !$0 { studio.failure = nil } })) {
+            Button("OK") { studio.failure = nil }
+        } message: { Text(studio.failure ?? "") }
+    }
+
+    private var setup: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     HStack {
                         Text("Separate audio").font(.largeTitle.bold())
                         Spacer()
-                        if !empty {
+                        if empty {
+                            Button("Open stems…", systemImage: "slider.horizontal.3") { studio.openStems() }
+                                .help("Mix an existing folder of UVR stems")
+                        } else {
                             Button("Add files", systemImage: "plus") { studio.choose() }
                             Button("Clear") { studio.stopAudio(); studio.inputs = []; studio.outputs = []; studio.status = "" }
                         }
@@ -60,6 +100,11 @@ struct Workspace: View {
                     if !studio.outputs.isEmpty {
                         HStack {
                             Text("Your stems").font(.title2.bold())
+                            Button("Mixer", systemImage: "slider.horizontal.3") {
+                                studio.stopAudio()
+                                if mixer.songs.isEmpty { mixer.load(studio.outputs) }
+                                mixing = true
+                            }.buttonStyle(.borderedProminent)
                             Spacer()
                             Button("Show in Finder", systemImage: "folder") {
                                 NSWorkspace.shared.activateFileViewerSelecting(studio.outputs)
@@ -82,25 +127,12 @@ struct Workspace: View {
             Divider()
             footer
         }
-        .frame(minWidth: 560, minHeight: 470)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Picker("Mode", selection: $expert) {
-                    Text("Basic").tag(false)
-                    Text("Expert").tag(true)
-                }.pickerStyle(.segmented).labelsHidden().frame(width: 170).disabled(studio.busy)
-            }
-        }
-        .inspector(isPresented: $expert) {
-            Inspector(studio: studio).inspectorColumnWidth(min: 310, ideal: 345, max: 470)
-        }
-        .alert("Stem Studio", isPresented: Binding(get: { studio.failure != nil }, set: { if !$0 { studio.failure = nil } })) {
-            Button("OK") { studio.failure = nil }
-        } message: { Text(studio.failure ?? "") }
-        .confirmationDialog("Download Inst HQ 5?", isPresented: $showInstaller, titleVisibility: .visible) {
-            Button("Download 59 MB") { studio.install() }
+        .confirmationDialog(instruments ? "Download Demucs 6?" : "Download Inst HQ 5?", isPresented: $showInstaller, titleVisibility: .visible) {
+            Button(instruments ? "Download 55 MB" : "Download 59 MB") { studio.install(instruments: instruments) }
             Button("Cancel", role: .cancel) {}
-        } message: { Text("Download the vocals and instrumental model from the UVR model repository on GitHub. It stays on this Mac for offline use.") }
+        } message: {
+            Text(instruments ? "Get the six-stem model from Meta and its configuration from the UVR model repository. Both stay on this Mac." : "Download the vocals and instrumental model from the UVR model repository on GitHub. It stays on this Mac for offline use.")
+        }
         .sheet(isPresented: $showLog) {
             VStack(alignment: .leading) {
                 Text("Processing log").font(.title2.bold())
@@ -160,7 +192,7 @@ struct Workspace: View {
                 Spacer()
                 if needsModel {
                     Text("Vocals + instrumental").foregroundStyle(.secondary)
-                    Button("Get Inst HQ 5…") { showInstaller = true }
+                    Button("Get Inst HQ 5…") { instruments = false; showInstaller = true }
                 } else if let catalog = studio.catalog {
                     Picker("Model", selection: $studio.modelID) {
                         ForEach(catalog.models) { model in Text(model.name + " · " + model.family).tag(model.id) }
@@ -173,6 +205,25 @@ struct Workspace: View {
                         Button("Show Models in Finder") { NSWorkspace.shared.open(URL(fileURLWithPath: folder)) }
                     }
                 } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).fixedSize().help("Manage models")
+            }
+            Divider()
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label("Instrument mixer", systemImage: "slider.horizontal.3").font(.headline)
+                    Text("Vocals, drums, bass, guitar, piano and other sounds")
+                        .foregroundStyle(.secondary).font(.callout)
+                }
+                Spacer()
+                if let band = studio.catalog?.models.first(where: { $0.file == Studio.band }) {
+                    if studio.modelID == band.id {
+                        Label("6 channels", systemImage: "checkmark.circle.fill").foregroundStyle(.teal)
+                    } else {
+                        Button("Use Demucs 6") { studio.modelID = band.id }
+                    }
+                } else {
+                    Button("Get Demucs 6…") { instruments = true; showInstaller = true }
+                        .disabled(studio.catalog == nil)
+                }
             }
             if studio.model?.file == Studio.starter {
                 Divider()
@@ -218,7 +269,7 @@ struct Workspace: View {
             if studio.busy {
                 Button("Stop") { studio.cancel() }.disabled(studio.cancelling)
             } else {
-                Button("Separate", systemImage: "waveform.path") { studio.separate(expert: expert) }
+                Button(studio.model?.file == Studio.band ? "Separate & mix" : "Separate", systemImage: "waveform.path") { studio.separate(expert: expert) }
                     .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.return, modifiers: .command)
                     .disabled(empty || studio.model == nil || (expert && studio.invalid != nil))
             }
@@ -228,6 +279,7 @@ struct Workspace: View {
 
 struct Waveform: View {
     let url: URL
+    var tint: Color? = nil
     @State private var peaks = [Float]()
     var body: some View {
         Canvas { context, size in
@@ -239,7 +291,7 @@ struct Waveform: View {
                 path.move(to: CGPoint(x: x, y: size.height / 2 - h))
                 path.addLine(to: CGPoint(x: x, y: size.height / 2 + h))
             }
-            context.stroke(path, with: .linearGradient(Gradient(colors: [.teal, .indigo]), startPoint: .zero, endPoint: CGPoint(x: size.width, y: 0)), lineWidth: max(1, step * 0.6))
+            context.stroke(path, with: .linearGradient(Gradient(colors: [tint ?? .teal, tint ?? .indigo]), startPoint: .zero, endPoint: CGPoint(x: size.width, y: 0)), lineWidth: max(1, step * 0.6))
         }.task(id: url) {
             peaks = await Task.detached(priority: .utility) { Self.read(url) }.value
         }

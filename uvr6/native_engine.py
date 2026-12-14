@@ -55,6 +55,10 @@ def catalog(paths, registry):
 
 
 def main(argv):
+    if argv == ["stream"]:
+        from uvr6.live_stream import run
+        paths, *_ = cli.make_environment(cli.build_parser().parse_args(["list-models"]))
+        return run(paths.models_dir / "Demucs_Models" / "v3_v4_repo")
     args = cli.build_parser().parse_args(argv)
     paths, registry, metadata, store = cli.make_environment(args)
     if args.command == "list-models":

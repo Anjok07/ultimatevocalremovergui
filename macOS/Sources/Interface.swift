@@ -43,6 +43,7 @@ struct Workspace: View {
         var link = ""
     }
     @State private var source: SongRequest?
+    @State private var showStream = false
     @State private var showLog = false
     @State private var showInstaller = false
     @State private var instruments = false
@@ -103,7 +104,7 @@ struct Workspace: View {
                         trackList(studio.inputs, sources: true)
                     }
                     HStack(spacing: 12) {
-                        Text("Choose a song").foregroundStyle(.secondary)
+                        Button("Stream…", systemImage: "waveform") { showStream = true }
                         Spacer()
                         ForEach(SongService.allCases) { service in
                             Button(service.rawValue + "…", systemImage: service == .apple ? "music.note" : "link") {
@@ -152,6 +153,7 @@ struct Workspace: View {
         } message: {
             Text(instruments ? "Get the six-stem model from Meta and its configuration from the UVR model repository. Both stay on this Mac." : "Download the vocals and instrumental model from the UVR model repository on GitHub. It stays on this Mac for offline use.")
         }
+        .sheet(isPresented: $showStream) { StreamSheet(studio: studio) }
         .sheet(item: $source) { request in
             SongPicker(studio: studio, service: request.service, link: request.link)
         }

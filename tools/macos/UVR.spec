@@ -1,6 +1,6 @@
 """Build from the checkout root with pyinstaller --noconfirm tools/macos/UVR.spec."""
 from pathlib import Path
-from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules
+from PyInstaller.utils.hooks import copy_metadata, collect_data_files, collect_dynamic_libs, collect_submodules
 from uvr6.version import VERSION
 
 root = Path(SPECPATH).parents[1]
@@ -10,7 +10,7 @@ a = Analysis(
     pathex=[str(root)],
     # TorchVision loads _C_stable via torch.ops instead of Python imports.
     binaries=collect_dynamic_libs("torchvision", search_patterns=["*.so", "*.dylib"]),
-    datas=collect_data_files("uvr6") + [(str(root / f), ".") for f in ("LICENSE", "THIRD_PARTY_NOTICES.md")],
+    datas=copy_metadata("miniaudio") + collect_data_files("uvr6") + [(str(root / f), ".") for f in ("LICENSE", "THIRD_PARTY_NOTICES.md")],
     hiddenimports=collect_submodules("uvr6") + ["matchering", "samplerate", "resampy", "soxr", "spafe"],
 )
 pyz = PYZ(a.pure)

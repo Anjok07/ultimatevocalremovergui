@@ -96,6 +96,19 @@ swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/S
 build/song-source-smoke "$PWD/song.wav"
 ```
 
+#### Stream mixer
+
+Use **Stream…** on the setup screen for a direct HTTPS MP3 stream you have permission to process. Install **Demucs 6** if prompted. Paste the audio endpoint, then choose **Start stream**. Web players, playlists, HLS, Apple Music and Spotify subscription links cannot supply audio here. Loopback HTTP is supported for local sources.
+
+The stream mixer uses six-second windows with a half-second crossfade. Allow time for model loading, decoding and two buffered blocks (about 12 seconds of source audio). **Mute**, **Solo**, level and pan take effect during playback. Mute Vocals to hear the backing track. Playback may rebuffer if the connection or inference falls behind. **Stop** or closing the sheet ends the stream. The app keeps audio in memory and does not save a recording. Use the file mixer for seeking and export.
+
+After updating the macOS requirements, rebuild the Python helper with `macOS/build.sh`. To test playback silently, install Demucs 6 and supply a 30-second constant 128 kbps MP3. The fixture serves only that track on loopback at listening speed.
+
+```sh
+swiftc -swift-version 6 -target arm64-apple-macosx14.0 -parse-as-library macOS/Sources/Studio.swift macOS/Sources/LiveStream.swift macOS/Tests/StreamSmoke.swift -o build/stream-smoke
+python macOS/Tests/StreamFixture.py build/stream-smoke "dist/Stem Studio.app" song.mp3
+```
+
 #### Instrument mixer
 
 Choose **Get Demucs 6** (55 MB) or **Use Demucs 6**, add songs and click **Separate & mix**. Stem Studio verifies both downloaded files before registering the model. The six channels are vocals, drums, bass, guitar, piano and other sounds. The model estimates these groups, so instruments can bleed across channels. Choose WAV for lossless mixing.

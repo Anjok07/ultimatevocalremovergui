@@ -1,6 +1,6 @@
 # Stem Studio for iPhone and iPad
 
-This SwiftUI target runs Inst HQ 5 and HTDemucs locally with Core ML and Accelerate on iOS and iPadOS 17 or later. Audio stays on the device until you share it. The models are prepared once on the build Mac. The app needs neither a Python runtime nor a server.
+This SwiftUI target runs Inst HQ 5 and HTDemucs locally with Core ML and Accelerate on iOS and iPadOS 17 or later. Imported files stay on the device until you share them. The models are prepared once on the build Mac. The app needs neither a Python runtime nor a server.
 
 ## Build
 
@@ -23,7 +23,9 @@ Each script downloads its desktop model, checks its SHA-256 digest and generates
 - **Open existing stems** imports 2–12 aligned audio files from one song. Select the six WAVs from a desktop Demucs export to mix separate instruments.
 - Adjust mute, solo, levels and playback position. **Expert** adds pan, master level and individual stem sharing. Tap Pan to center a channel. **Export mix** renders a stereo float WAV, then **Share WAV** offers Files and other share destinations.
 - Projects retain the stems locally. Fader settings last until you leave the mix. Long-press a saved mix to delete it. Imports leave the source files untouched. A minute of stereo 44.1 kHz float audio takes about 21 MB per stem. Allow additional space for the converted source and export.
-- Desktop streaming, song services and Python model selection are outside this first mobile version.
+- **Stream YouTube** searches by song or artist and accepts individual YouTube and YouTube Music links. Choose two or six stems and tap a result. Playback begins after buffering. Mute, solo and adjust levels while listening. Expert adds pan and master gain. Stop or go back to return to results. Backgrounding the app ends playback.
+- Only use public videos you have permission to process. This supports on-demand stereo 44.1 kHz AAC streams. Live broadcasts, sign-in, protected media, seeking and stream export are unsupported. Searches and media requests go to YouTube and its delivery network. The app uses [YouTubeKit](https://github.com/alexeichhorn/YouTubeKit) with local extraction only. No desktop helper is required. Changes to YouTube can interrupt search or playback.
+- Short compressed fragments are decoded through temporary files and removed after decoding. The app keeps a small playback queue and never creates a library project from a stream. Slow connections or devices may cause rebuffering.
 
 ## Reconstruct a sample on the Mac
 
@@ -43,4 +45,15 @@ To check six-channel import and solo export, pass exactly six aligned WAVs from 
 ```sh
 swiftc -parse-as-library iOS/Sources/Projects.swift iOS/Sources/Separator.swift iOS/Sources/Mixer.swift iOS/Tests/ImportSmoke.swift -o build/import-smoke
 CFFIXED_USER_HOME="$(mktemp -d)" build/import-smoke /path/to/six-stems/*.wav
+```
+
+## Test streaming on the Mac
+
+This offline check uses FFmpeg to synthesize a fragmented AAC file. It tests link validation and search parsing, splits the input across arbitrary network boundaries and compares both channels against continuous decoding.
+
+```sh
+mkdir -p build
+ffmpeg -v error -f lavfi -i 'sine=frequency=445:sample_rate=44100:duration=14' -ac 2 -c:a aac -movflags +empty_moov+default_base_moof -frag_duration 4000000 -f mp4 build/yt-fixture.m4a
+swiftc -O -parse-as-library iOS/Sources/{Separator,YouTube,YouTubeAudio}.swift iOS/Tests/YouTubeSmoke.swift -o build/yt-test
+build/yt-test build/yt-fixture.m4a
 ```

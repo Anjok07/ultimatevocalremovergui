@@ -24,7 +24,10 @@ struct Player: View {
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 310), spacing: 14)], spacing: 14) {
                         ForEach(mixer.mix.channels.indices, id: \.self) { i in
-                            strip($mixer.mix.channels[i], i)
+                            let channel = $mixer.mix.channels[i]
+                            ChannelStrip(stem: channel.wrappedValue.parts.stem, index: i, expert: expert,
+                                         url: channel.wrappedValue.url, muted: channel.muted, solo: channel.solo,
+                                         volume: channel.volume, pan: channel.pan)
                         }
                     }
                     if expert {
@@ -127,9 +130,19 @@ struct Player: View {
             }
         }.padding(18).background(Color.panel, in: RoundedRectangle(cornerRadius: 24))
     }
+}
 
-    private func strip(_ channel: Binding<Channel>, _ index: Int) -> some View {
-        let stem = channel.wrappedValue.parts.stem
+struct ChannelStrip: View {
+    let stem: String
+    let index: Int
+    let expert: Bool
+    let url: URL?
+    @Binding var muted: Bool
+    @Binding var solo: Bool
+    @Binding var volume: Float
+    @Binding var pan: Float
+
+    var body: some View {
         let colors: [Color] = [.pink, .mint, .orange, .cyan, .purple, .yellow]
         let tint = colors[index % colors.count]
         return VStack(spacing: 10) {
@@ -137,18 +150,18 @@ struct Player: View {
                 Image(systemName: stem == "Vocals" ? "mic.fill" : "waveform").foregroundStyle(tint)
                 Text(stem).font(.headline).lineLimit(1).minimumScaleFactor(0.75)
                 Spacer()
-                Toggle("Mute", isOn: channel.muted).toggleStyle(.button).tint(.red).accessibilityLabel("Mute " + stem)
-                Toggle("Solo", isOn: channel.solo).toggleStyle(.button).tint(.orange).accessibilityLabel("Solo " + stem)
+                Toggle("Mute", isOn: $muted).toggleStyle(.button).tint(.red).accessibilityLabel("Mute " + stem)
+                Toggle("Solo", isOn: $solo).toggleStyle(.button).tint(.orange).accessibilityLabel("Solo " + stem)
             }
             HStack {
-                Slider(value: channel.volume, in: 0...1).tint(tint).accessibilityLabel(stem + " volume")
-                Text(channel.wrappedValue.volume, format: .percent.precision(.fractionLength(0))).font(.caption.monospacedDigit()).frame(width: 42)
+                Slider(value: $volume, in: 0...1).tint(tint).accessibilityLabel(stem + " volume")
+                Text(volume, format: .percent.precision(.fractionLength(0))).font(.caption.monospacedDigit()).frame(width: 42)
             }
             if expert {
                 HStack {
-                    Button("Pan") { channel.wrappedValue.pan = 0 }.accessibilityLabel("Center " + stem)
-                    Slider(value: channel.pan, in: -1...1).accessibilityLabel(stem + " pan")
-                    ShareLink(item: channel.wrappedValue.url) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("Share " + stem)
+                    Button("Pan") { pan = 0 }.accessibilityLabel("Center " + stem)
+                    Slider(value: $pan, in: -1...1).accessibilityLabel(stem + " pan")
+                    if let url { ShareLink(item: url) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("Share " + stem) }
                 }
             }
         }.padding(16).background(Color.panel, in: RoundedRectangle(cornerRadius: 18))

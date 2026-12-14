@@ -7,27 +7,47 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		13A9E5DB8F9DE4CF058CEDA1 /* YouTubeKit-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0961FAEC534DD9D3809CC21D /* YouTubeKit-LICENSE.txt */; };
 		299DCADC597D5BEF817F383F /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA02CD86C29BE2F30430A1F /* Player.swift */; };
 		528199E038C16EA644150CA7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CCF15CFC81D9F7C8AF3CF09 /* Assets.xcassets */; };
+		6FCE4D11C29B98FB75737270 /* StreamMixer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51ECAE0A6ED06D8B44D8B6E1 /* StreamMixer.swift */; };
 		766C33C848E899D3E6E46E76 /* Demucs6.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 331D428BF43020CA6C9F4424 /* Demucs6.mlpackage */; };
+		89AAD65A60B916C1E953A7F0 /* YouTubeAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31226FDFD6A76DA560120D2B /* YouTubeAudio.swift */; };
 		96185D99192F730FC43FBD7D /* Projects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F327CD6CA2C0B03E428FDA2C /* Projects.swift */; };
+		A3CC7F6AF510A1EFB5BDEE7D /* YouTubeKit in Frameworks */ = {isa = PBXBuildFile; productRef = E9996F4E451076958B87AB78 /* YouTubeKit */; };
 		B8275783F23E74BCC030B16B /* InstHQ5.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 92571A136F78F3A48AB73775 /* InstHQ5.mlpackage */; };
 		BDC3B7259B048B303A640203 /* StemStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C17243C4C8E46EE5330343F /* StemStudio.swift */; };
 		C899D2FA367A26A1680CA43B /* Separator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E663CE839C5191612C865C /* Separator.swift */; };
 		F143D8CBDBA2E4AF648355AE /* Mixer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B484138C8F6E2CDE6BD6B1F6 /* Mixer.swift */; };
+		F49345A5206620CFAD022822 /* YouTube.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60061B0DC01CD8BED21F7EC /* YouTube.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0961FAEC534DD9D3809CC21D /* YouTubeKit-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "YouTubeKit-LICENSE.txt"; sourceTree = "<group>"; };
 		1CCF15CFC81D9F7C8AF3CF09 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		31226FDFD6A76DA560120D2B /* YouTubeAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeAudio.swift; sourceTree = "<group>"; };
 		331D428BF43020CA6C9F4424 /* Demucs6.mlpackage */ = {isa = PBXFileReference; path = Demucs6.mlpackage; sourceTree = "<group>"; };
+		51ECAE0A6ED06D8B44D8B6E1 /* StreamMixer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamMixer.swift; sourceTree = "<group>"; };
 		78E663CE839C5191612C865C /* Separator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Separator.swift; sourceTree = "<group>"; };
 		7C17243C4C8E46EE5330343F /* StemStudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemStudio.swift; sourceTree = "<group>"; };
 		92571A136F78F3A48AB73775 /* InstHQ5.mlpackage */ = {isa = PBXFileReference; path = InstHQ5.mlpackage; sourceTree = "<group>"; };
 		B484138C8F6E2CDE6BD6B1F6 /* Mixer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mixer.swift; sourceTree = "<group>"; };
+		D60061B0DC01CD8BED21F7EC /* YouTube.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTube.swift; sourceTree = "<group>"; };
 		DB24537E0393BFCE9A8311F4 /* StemStudio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StemStudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F327CD6CA2C0B03E428FDA2C /* Projects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Projects.swift; sourceTree = "<group>"; };
 		FFA02CD86C29BE2F30430A1F /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		88D66227F6D54B9584332F02 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3CC7F6AF510A1EFB5BDEE7D /* YouTubeKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		17751568523270EAD09F5568 /* Generated */ = {
@@ -65,6 +85,10 @@
 				F327CD6CA2C0B03E428FDA2C /* Projects.swift */,
 				78E663CE839C5191612C865C /* Separator.swift */,
 				7C17243C4C8E46EE5330343F /* StemStudio.swift */,
+				51ECAE0A6ED06D8B44D8B6E1 /* StreamMixer.swift */,
+				D60061B0DC01CD8BED21F7EC /* YouTube.swift */,
+				31226FDFD6A76DA560120D2B /* YouTubeAudio.swift */,
+				0961FAEC534DD9D3809CC21D /* YouTubeKit-LICENSE.txt */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -78,6 +102,7 @@
 			buildPhases = (
 				79E4677850C17252FBE64803 /* Sources */,
 				91749CAA4301DCBE6C65FA4A /* Resources */,
+				88D66227F6D54B9584332F02 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -85,6 +110,7 @@
 			);
 			name = StemStudio;
 			packageProductDependencies = (
+				E9996F4E451076958B87AB78 /* YouTubeKit */,
 			);
 			productName = StemStudio;
 			productReference = DB24537E0393BFCE9A8311F4 /* StemStudio.app */;
@@ -110,6 +136,9 @@
 			);
 			mainGroup = A2A50205C442D1D648C28E44;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				04C92B5CB770ADBE7E2A0F93 /* XCRemoteSwiftPackageReference "YouTubeKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AD0B335830EBB9861FB5BA6A /* Products */;
 			projectDirPath = "";
@@ -126,6 +155,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				528199E038C16EA644150CA7 /* Assets.xcassets in Resources */,
+				13A9E5DB8F9DE4CF058CEDA1 /* YouTubeKit-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +173,9 @@
 				96185D99192F730FC43FBD7D /* Projects.swift in Sources */,
 				C899D2FA367A26A1680CA43B /* Separator.swift in Sources */,
 				BDC3B7259B048B303A640203 /* StemStudio.swift in Sources */,
+				6FCE4D11C29B98FB75737270 /* StreamMixer.swift in Sources */,
+				F49345A5206620CFAD022822 /* YouTube.swift in Sources */,
+				89AAD65A60B916C1E953A7F0 /* YouTubeAudio.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -338,6 +371,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		04C92B5CB770ADBE7E2A0F93 /* XCRemoteSwiftPackageReference "YouTubeKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/alexeichhorn/YouTubeKit.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.4.12;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E9996F4E451076958B87AB78 /* YouTubeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04C92B5CB770ADBE7E2A0F93 /* XCRemoteSwiftPackageReference "YouTubeKit" */;
+			productName = YouTubeKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DCFE156C2337227C02F18E3B /* Project object */;
 }

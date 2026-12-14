@@ -2,10 +2,16 @@ name: StemStudio
 options:
   deploymentTarget:
     iOS: "17.0"
+packages:
+  YouTubeKit:
+    url: https://github.com/alexeichhorn/YouTubeKit.git
+    exactVersion: 0.4.12
 targets:
   StemStudio:
     type: application
     platform: iOS
+    dependencies:
+      - package: YouTubeKit
     sources:
       - Sources
       - Generated/InstHQ5.mlpackage

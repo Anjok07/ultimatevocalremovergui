@@ -28,7 +28,7 @@ UVR6 is a complete rewrite of UVR5. It has a new interface, a Download Center wi
 
 ## iPhone and iPad
 
-[Build Stem Studio for iOS](iOS/README.md) to separate songs into two or six stems on device, mix existing stems and share WAV files.
+[Build Stem Studio for iOS](iOS/README.md) to separate songs into two or six stems on device, search and stream public YouTube videos through the mixer, or mix and export local files.
 
 ## Download for Windows
 

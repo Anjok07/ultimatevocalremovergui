@@ -16,6 +16,7 @@ extension Color {
 struct Home: View {
     @StateObject private var library = Library()
     @AppStorage("separationMode") private var mode = SeparationMode.two
+    @State private var youtube = false
     @State private var importing = false
     @State private var stems = false
     @State private var deletion: Project?
@@ -45,6 +46,7 @@ struct Home: View {
                 }
             }
         }
+        .sheet(isPresented: $youtube) { YouTubeSheet(mode: $mode) }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.audio], allowsMultipleSelection: stems) { result in
             do {
                 let urls = try result.get()
@@ -132,6 +134,10 @@ struct Home: View {
                     Label("Choose audio", systemImage: "folder.fill").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 7)
                 }.buttonStyle(.borderedProminent).foregroundStyle(Color.canvas).padding(.top, 8)
             }.padding(24).background(LinearGradient(colors: [.indigo.opacity(0.32), .panel], startPoint: .topTrailing, endPoint: .bottomLeading), in: RoundedRectangle(cornerRadius: 28))
+            Button { youtube = true } label: {
+                Label("Stream YouTube", systemImage: "play.rectangle.fill").font(.headline)
+                    .frame(maxWidth: .infinity).padding(.vertical, 7)
+            }.buttonStyle(.bordered)
             Button { stems = true; importing = true } label: {
                 Label("Open existing stems", systemImage: "slider.horizontal.3").frame(maxWidth: .infinity).padding(.vertical, 7)
             }.buttonStyle(.bordered)

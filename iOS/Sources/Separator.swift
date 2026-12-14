@@ -62,57 +62,82 @@ enum Separator {
 
     static func split(_ input: URL, folder: URL, modelURL: URL, mode: SeparationMode = .two, progress: (Double) -> Void) throws -> [URL] {
         let file = try AVAudioFile(forReading: input)
-        let configuration = MLModelConfiguration()
-        // Avoid lengthy Neural Engine compilation for the hybrid transformer.
-        if mode == .six { configuration.computeUnits = .cpuAndGPU }
-        let model = try MLModel(contentsOf: modelURL, configuration: configuration)
-        let fft = try Transform(mode)
+        let splitter = try StemWindows(mode: mode, modelURL: modelURL)
         let paths = mode.names.map { folder.appendingPathComponent("1_Song_(\($0)).wav") }
         let writers = try paths.map(writer)
-        let size = fft.size
-        let context = 8192, overlap = mode == .six ? 32768 : 8192
-        let useful = size - 2 * context
-        let length = Int(file.length)
-        var start = 0
-        var tails = [[Float]](repeating: [], count: 2 * paths.count)
-        while start < length {
+        let input = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 65536)!
+        var written = 0
+        while file.framePosition < file.length {
             try Task.checkCancellation()
-            let count = min(useful, length - start)
-            let final = start + count == length
-            let emit = final ? count : count - overlap
-            let offset = max(0, context - start)
-            file.framePosition = Int64(max(0, start - context))
-            let block = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(size))!
-            try file.read(into: block, frameCount: AVAudioFrameCount(size - offset))
-            var audio = [[Float]](repeating: [Float](repeating: 0, count: size), count: 2)
-            for c in 0..<2 {
-                let samples = UnsafeBufferPointer(start: block.floatChannelData![c], count: Int(block.frameLength))
-                audio[c].replaceSubrange(offset..<offset+samples.count, with: samples)
+            try file.read(into: input)
+            guard input.frameLength > 0 else { throw StudioError("Incomplete audio file.") }
+            splitter.append((0..<2).map {
+                Array(UnsafeBufferPointer(start: input.floatChannelData![$0], count: Int(input.frameLength)))
+            })
+            while let buffers = try splitter.next(ended: file.framePosition == file.length) {
+                for (writer, buffer) in zip(writers, buffers) { try writer.write(from: buffer) }
+                written += Int(buffers[0].frameLength)
+                progress(Double(written) / Double(file.length))
             }
-            let estimate = try autoreleasepool { try fft.infer(audio, using: model) }
-            let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(emit))!
-            output.frameLength = output.frameCapacity
-            for (stem, writer) in writers.enumerated() {
-                for c in 0..<2 {
-                    let channel = 2 * stem + c
-                    let samples = estimate[channel]
-                    for i in 0..<emit {
-                        var value = samples[i + context]
-                        if i < tails[channel].count {
-                            let amount = Float(i) / Float(overlap)
-                            value = tails[channel][i] * (1 - amount) + value * amount
-                        }
-                        guard value.isFinite else { throw StudioError("Invalid model output.") }
-                        output.floatChannelData![c][i] = value
-                    }
-                    if !final { tails[channel] = Array(samples[context+emit..<context+count]) }
-                }
-                try writer.write(from: output)
-            }
-            start += emit
-            progress(Double(start) / Double(length))
         }
         return paths
+    }
+}
+
+/// Keep context and crossfade tails across arbitrary file reads or network fragments.
+final class StemWindows {
+    private let model: MLModel
+    private let fft: Transform
+    private let context = 8192
+    private let overlap: Int
+    private var tails: [[Float]]
+    private var pcm: [[Float]]
+
+    init(mode: SeparationMode, modelURL: URL) throws {
+        let configuration = MLModelConfiguration()
+        if mode == .six { configuration.computeUnits = .cpuAndGPU }
+        model = try MLModel(contentsOf: modelURL, configuration: configuration)
+        fft = try Transform(mode)
+        overlap = mode == .six ? 32768 : 8192
+        tails = Array(repeating: [], count: mode.names.count * 2)
+        pcm = Array(repeating: Array(repeating: 0, count: context), count: 2)
+    }
+
+    func append(_ samples: [[Float]]) {
+        for c in 0..<2 { pcm[c].append(contentsOf: samples[c]) }
+    }
+
+    func next(ended: Bool) throws -> [AVAudioPCMBuffer]? {
+        try Task.checkCancellation()
+        let remaining = pcm[0].count - context
+        guard remaining > 0, ended || pcm[0].count >= fft.size else { return nil }
+        let useful = fft.size - 2 * context
+        let final = ended && remaining <= useful
+        let emit = final ? remaining : useful - overlap
+        let audio = pcm.map { Array($0.prefix(fft.size)) + Array(repeating: Float.zero, count: max(0, fft.size - $0.count)) }
+        let estimate = try autoreleasepool { try fft.infer(audio, using: model) }
+        var buffers: [AVAudioPCMBuffer] = []
+        for stem in 0..<(tails.count / 2) {
+            let output = AVAudioPCMBuffer(pcmFormat: Separator.format, frameCapacity: AVAudioFrameCount(emit))!
+            output.frameLength = output.frameCapacity
+            for c in 0..<2 {
+                let channel = 2 * stem + c
+                let samples = estimate[channel]
+                for i in 0..<emit {
+                    var value = samples[i + context]
+                    if i < tails[channel].count {
+                        let amount = Float(i) / Float(overlap)
+                        value = tails[channel][i] * (1 - amount) + value * amount
+                    }
+                    guard value.isFinite else { throw StudioError("Invalid model output.") }
+                    output.floatChannelData![c][i] = value
+                }
+                if !final { tails[channel] = Array(samples[context+emit..<context+useful]) }
+            }
+            buffers.append(output)
+        }
+        for c in 0..<2 { pcm[c].removeFirst(emit) }
+        return buffers
     }
 }
 

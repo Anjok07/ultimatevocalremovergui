@@ -1,11 +1,15 @@
 # Ultimate Vocal Remover 6
 
+Ultimate Vocal Remover (UVR) is published by Mixapart™.
+
 ![UVR6](docs/images/UVR6_screenshot.png)
 
 [![Release](https://img.shields.io/github/release/anjok07/ultimatevocalremovergui.svg)](https://github.com/anjok07/ultimatevocalremovergui/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/anjok07/ultimatevocalremovergui/total.svg)](https://github.com/anjok07/ultimatevocalremovergui/releases)
 
 ## About
+
+**Ultimate Vocal Remover™ by Mixapart™**
 
 Ultimate Vocal Remover (UVR) separates a song into its parts, such as vocals, instrumental, drums and bass. It uses state-of-the-art AI models and runs entirely on your own computer. It's free and open source.
 
@@ -73,6 +77,7 @@ The **Ultimate Vocal Remover** code is [MIT-licensed](LICENSE).
 Please Note:
 - The MIT license covers the UVR code only. It does not cover the libraries, programs, fonts, networks or models that UVR brings together. Each of those keeps its own license, set by its own authors. You can find every one of them, with their authors and licenses, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - The MIT license covers the code, not the name. The names **Ultimate Vocal Remover**, **UVR**, **UVR5** and **UVR6**, and the UVR logo, are not licensed for anyone else to use. You're welcome to build on the code, but please don't use these names or the logo for your own app, website, service or download page, or in any way that suggests it's official or made by us.
+- Mixapart™, Ultimate Vocal Remover™ and UVR™ are trademarks of Mixapart. Read [TRADEMARKS.md](TRADEMARKS.md) for how the names may and may not be used.
 - The models in the Download Center come from many people across the community. Please check each model's license before using it in your own work, and credit its authors.
 - For all third-party application developers who wish to use UVR's code or models, please honor the MIT license by providing credit to UVR and its developers.
 

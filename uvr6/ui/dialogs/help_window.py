@@ -713,7 +713,8 @@ def framed_picture(picture: QPixmap, side: int, radius: float, edge: str) -> QPi
 
 
 class _CreditsPage(_DocumentPage):
-    """UVR5's Credits tab: the picture, then every group with its names and their messages, centered."""
+    """UVR5's Credits tab: the picture and the tagline, then every group with its names and their messages,
+    centered, and the trademark line at the end."""
 
     def __init__(self, groups: list[CreditGroup], parent: QWidget | None = None):
         super().__init__(tr(S.CREDITS_TEXT), parent)
@@ -733,6 +734,7 @@ class _CreditsPage(_DocumentPage):
             scaled.setDevicePixelRatio(ratio)
             self.browser.document().addResource(QTextDocument.ImageResource, QUrl(CREDITS_PICTURE), scaled)
             parts.append(f"<p class='picture' align='center'><img src='{CREDITS_PICTURE}' width='{width}' height='{width}'/></p>")
+        parts.append(f"<p class='message' align='center'>{html.escape(S.MIXAPART_TAGLINE_TEXT)}</p>")
         for group in self.groups:
             parts.append(f"<p class='group' align='center'>{html.escape(theme.heading_text(group.title))}</p>")
             core = group is self.groups[0]
@@ -743,6 +745,7 @@ class _CreditsPage(_DocumentPage):
                     parts.append(f"<p class='{'name-core' if core else 'name'}' align='center'>{html.escape(credit.name)}</p>")
                 if credit.message:
                     parts.append(f"<p class='message' align='center'>{html.escape(credit.message)}</p>")
+        parts.append(f"<p class='message' align='center'>{html.escape(S.MIXAPART_FOOTER_TEXT)}</p>")
         return "".join(parts)
 
 

@@ -325,6 +325,9 @@ UNRECOGNIZED_MODEL = ("Unrecognized Model Detected",
 
 # ---- Help window: Credits and Resources (UVR5 menu_help, verbatim) ----
 CREDITS_TEXT = 'Credits'
+# who publishes UVR: the Credits page's tagline and its last line, shown as written in every language
+MIXAPART_TAGLINE_TEXT = 'Ultimate Vocal Remover™ by Mixapart™'
+MIXAPART_FOOTER_TEXT = '© 2026 Mixapart™. Mixapart™, Ultimate Vocal Remover™ and UVR™ are trademarks of Mixapart.'
 RESOURCES_TEXT = 'Resources'
 LICENSE_TEXT_TITLE = 'License'
 ADDITIONAL_INFORMATION_TEXT = 'Additional Information'

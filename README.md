@@ -111,6 +111,7 @@ UVR6 runs these networks. Thank you to their authors.
 - [Bandit v2](https://github.com/kwatcharasupat/bandit-v2): Karn N. Watcharasupat, Chih-Wei Wu and Iroro Orife
 - [Dynamic Band Splitting (DBS-BSRNN)](https://github.com/JusperLee/Dynamic-Band-Splitting): Kai Li (JusperLee)
 - [SubRoformer](https://github.com/ArchiMickey/SubRoformer): ArchiMickey
+- [DeFormer](https://github.com/facebookresearch/DeFormer): Or Tal and Yossi Adi (Meta FAIR). Code and weights CC-BY-NC 4.0 (non-commercial).
 - [Music source separation (ViT Mel RoFormer reference)](https://github.com/qiuqiangkong/music_source_separation): Qiuqiang Kong
 - [Apollo](https://github.com/JusperLee/Apollo): Kai Li (JusperLee)
 - [MedleyVox](https://github.com/jeonchangbin49/MedleyVox): Chang-Bin Jeon and co-authors

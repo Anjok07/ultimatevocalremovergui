@@ -84,6 +84,7 @@ NETWORKS = [
     {"name": "Dynamic Band Splitting (DBS-BSRNN)", "author": "Kai Li (JusperLee)", "license": "Apache-2.0",
      "url": "https://github.com/JusperLee/Dynamic-Band-Splitting"},
     {"name": "SubRoformer", "author": "ArchiMickey", "license": "MIT", "url": "https://github.com/ArchiMickey/SubRoformer"},
+    {"name": "DeFormer", "author": "Or Tal and Yossi Adi (Meta FAIR)", "license": "CC-BY-NC-4.0", "url": "https://github.com/facebookresearch/DeFormer"},
     {"name": "Music source separation (ViT Mel RoFormer reference)", "author": "Qiuqiang Kong", "license": SEE,
      "url": "https://github.com/qiuqiangkong/music_source_separation"},
     {"name": "Apollo (audio restoration)", "author": "Kai Li (JusperLee)", "license": SEE, "url": "https://github.com/JusperLee/Apollo"},

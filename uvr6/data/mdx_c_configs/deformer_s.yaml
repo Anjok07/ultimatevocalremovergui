@@ -1,0 +1,44 @@
+# DeFormer-S, 46.0M parameters (Meta AI, CC-BY-NC 4.0, non-commercial use only): https://huggingface.co/facebook/DeFormer
+# The model section is the checkpoint's own config (configs/model in https://github.com/facebookresearch/DeFormer),
+# the training only activation checkpointing options left out. The stems are listed in the network's output order,
+# named the way UVR shows them (drums, bass, vocals, piano, ac_guitar, e_guitar, wind, pitched_perc, keys, sitar,
+# sfx, strings). The window is part of the architecture: UVR always runs 4 s chunks, whatever the Segment Size.
+audio:
+  sample_rate: 44100
+  chunk_size: 176400
+  num_channels: 2
+  min_mean_abs: 0.0
+model:
+  sample_rate: 44100
+  audio_channels: 2
+  segment_samples: 176400
+  dims: [4, 256, 512]
+  nfft: 4096
+  hop_size: 1024
+  band_ratios: [0.175, 0.392, 0.433]
+  band_strides: [1, 4, 16]
+  band_kernels: [3, 4, 16]
+  band_depths: [3, 2, 1]
+  band_compress: [4, 4, 4]
+  conv_kernel: 3
+  slot_width: 512
+  n_demix_layers: 6
+  mlp_ratio: 4.0
+training:
+  instruments:
+  - Drums
+  - Bass
+  - Vocals
+  - Piano
+  - Acoustic Guitar
+  - Electric Guitar
+  - Wind Inst
+  - Pitched Percussion
+  - Keys
+  - Sitar
+  - SFX
+  - Strings
+  target_instrument: null
+inference:
+  batch_size: 1
+  num_overlap: 2

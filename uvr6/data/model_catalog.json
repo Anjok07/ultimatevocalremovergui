@@ -2109,6 +2109,186 @@
       "model_type": "Upscale"
     },
     {
+      "id": "mdx.deformer-s",
+      "name": "DeFormer Model: DeFormer-S 12 Stem | (by Meta AI)",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "Meta AI (Tal and Adi)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/facebook/DeFormer/blob/main/LICENSE"
+      },
+      "description": {
+        "short": "The small DeFormer (46M parameters), the fastest of the four. Twelve stems in one pass: drums, bass, vocals, piano, acoustic guitar, electric guitar, wind, pitched percussion, keys, sitar, sound effects and strings.",
+        "technical": "44.1 kHz, stereo, 4 s windows (fixed by the architecture, whatever the Segment Size), Hann overlap add as in the reference Separator. CC-BY-NC 4.0: non-commercial use only."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "deformer_s.ckpt",
+            "url": "https://huggingface.co/facebook/DeFormer/resolve/main/deformer_s.pt",
+            "kind": "model",
+            "sha256": "b29e871046261030f0d8a589d7d5f6db57b5779897cd9c0c4ede0c9f18dd2718",
+            "size": 184163829
+          }
+        ]
+      },
+      "install": {
+        "hash": "43d7af6ae7589e2b8a0bacfe8f719c45",
+        "config": "deformer_s.yaml",
+        "params": {
+          "is_roformer": false,
+          "model_type": "DeFormer",
+          "is_karaoke": false
+        }
+      }
+    },
+    {
+      "id": "mdx.deformer-m",
+      "name": "DeFormer Model: DeFormer-M 12 Stem | (by Meta AI)",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "Meta AI (Tal and Adi)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/facebook/DeFormer/blob/main/LICENSE"
+      },
+      "description": {
+        "short": "The medium DeFormer (152.5M parameters), the best scoring of the four. Twelve stems in one pass: drums, bass, vocals, piano, acoustic guitar, electric guitar, wind, pitched percussion, keys, sitar, sound effects and strings.",
+        "technical": "44.1 kHz, stereo, 4 s windows (fixed by the architecture, whatever the Segment Size), Hann overlap add as in the reference Separator. CC-BY-NC 4.0: non-commercial use only."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "deformer_m.ckpt",
+            "url": "https://huggingface.co/facebook/DeFormer/resolve/main/deformer_m.pt",
+            "kind": "model",
+            "sha256": "71e7349625f591af13ecfb2a6dee3411f80609be7066bb278826ef0952d6f7ae",
+            "size": 610106807
+          }
+        ]
+      },
+      "install": {
+        "hash": "4025b1a8fc1386d7fb232cc1c65cebcd",
+        "config": "deformer_m.yaml",
+        "params": {
+          "is_roformer": false,
+          "model_type": "DeFormer",
+          "is_karaoke": false
+        }
+      }
+    },
+    {
+      "id": "mdx.deformer-paper",
+      "name": "DeFormer Model: DeFormer (Paper) 12 Stem | (by Meta AI)",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "Meta AI (Tal and Adi)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/facebook/DeFormer/blob/main/LICENSE"
+      },
+      "description": {
+        "short": "The DeFormer of the paper (155.8M parameters). Twelve stems in one pass: drums, bass, vocals, piano, acoustic guitar, electric guitar, wind, pitched percussion, keys, sitar, sound effects and strings.",
+        "technical": "44.1 kHz, stereo, 4 s windows (fixed by the architecture, whatever the Segment Size), Hann overlap add as in the reference Separator. CC-BY-NC 4.0: non-commercial use only."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "deformer_paper.ckpt",
+            "url": "https://huggingface.co/facebook/DeFormer/resolve/main/deformer_paper.pt",
+            "kind": "model",
+            "sha256": "817259d48fdd71925e966dde29cfc5a0f018b7733fe054d60080de37d0ad8b81",
+            "size": 623316505
+          }
+        ]
+      },
+      "install": {
+        "hash": "74d586146f349c497bd1dcf045f61ff8",
+        "config": "deformer_paper.yaml",
+        "params": {
+          "is_roformer": false,
+          "model_type": "DeFormer",
+          "is_karaoke": false
+        }
+      }
+    },
+    {
+      "id": "mdx.deformer-paper-adv",
+      "name": "DeFormer Model: DeFormer (Paper, Adversarial) 12 Stem | (by Meta AI)",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "Meta AI (Tal and Adi)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/facebook/DeFormer/blob/main/LICENSE"
+      },
+      "description": {
+        "short": "The DeFormer of the paper with adversarial fine-tuning (155.8M parameters). Twelve stems in one pass: drums, bass, vocals, piano, acoustic guitar, electric guitar, wind, pitched percussion, keys, sitar, sound effects and strings.",
+        "technical": "44.1 kHz, stereo, 4 s windows (fixed by the architecture, whatever the Segment Size), Hann overlap add as in the reference Separator. CC-BY-NC 4.0: non-commercial use only."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "deformer_paper_adv.ckpt",
+            "url": "https://huggingface.co/facebook/DeFormer/resolve/main/deformer_paper_adv.pt",
+            "kind": "model",
+            "sha256": "5e7c18ff9bf9c1b5e515fb752f804f79cd1b717744fa0323ab06a58f7609ae98",
+            "size": 623319872
+          }
+        ]
+      },
+      "install": {
+        "hash": "09208a9670767f0971999294dbfe2b47",
+        "config": "deformer_paper.yaml",
+        "params": {
+          "is_roformer": false,
+          "model_type": "DeFormer",
+          "is_karaoke": false
+        }
+      }
+    },
+    {
       "id": "mdx.subroformer-base-4stem",
       "name": "Roformer Model: SubRoformer Base 4 Stem | (by ArchiMickey)",
       "network": "SubRoformer",

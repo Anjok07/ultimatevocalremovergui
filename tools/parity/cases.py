@@ -296,6 +296,44 @@ UNIVERSR_WEIGHTS = {
 }
 
 
+DEFORMER_REPO = "https://github.com/facebookresearch/DeFormer"
+DEFORMER_REVISION = "5adac7a7b51dab825457565a207fcfaae3d838cd"      # main on 17 December 2026
+DEFORMER_DIR = "refs/deformer_5adac7a7/DeFormer"
+DEFORMER_STEMS = (("drums", "Drums"), ("bass", "Bass"), ("vocals", "Vocals"), ("piano", "Piano"), ("ac_guitar", "Acoustic Guitar"),
+                  ("e_guitar", "Electric Guitar"), ("wind", "Wind Inst"), ("pitched_perc", "Pitched Percussion"), ("keys", "Keys"),
+                  ("sitar", "Sitar"), ("sfx", "SFX"), ("strings", "Strings"))
+# (checkpoint, its sha256 at facebook/DeFormer 83902a63, the repository's model yaml, its sha256, UVR6's yaml, label)
+DEFORMER_WEIGHTS = {
+    "s": ("deformer/deformer_s.pt", "b29e871046261030f0d8a589d7d5f6db57b5779897cd9c0c4ede0c9f18dd2718",
+          "deformer_s.yaml", "32739e527847d6dd131118dd03766c2b7e9201359fc241f40dfb3116cba6273f", "DeFormer-S"),
+    "m": ("deformer/deformer_m.pt", "71e7349625f591af13ecfb2a6dee3411f80609be7066bb278826ef0952d6f7ae",
+          "deformer_m.yaml", "e5b716101b9494db93b36a50a89be248149fd67141bb2ef42eb455be42b6e439", "DeFormer-M"),
+    "paper": ("deformer/deformer_paper.pt", "817259d48fdd71925e966dde29cfc5a0f018b7733fe054d60080de37d0ad8b81",
+              "deformer_paper.yaml", "b5bfc0881ebc6a284b63ea7ae8e2726390034b7e71f828f857004c5806b52757", "DeFormer (Paper)"),
+    "paper_adv": ("deformer/deformer_paper_adv.pt", "5e7c18ff9bf9c1b5e515fb752f804f79cd1b717744fa0323ab06a58f7609ae98",
+                  "deformer_paper.yaml", "b5bfc0881ebc6a284b63ea7ae8e2726390034b7e71f828f857004c5806b52757", "DeFormer (Paper, Adversarial)"),
+}
+
+
+def _deformer(key: str) -> ParityCase:
+    """One DeFormer checkpoint against the repository's own ``Separator`` (its defaults: half a
+    window of overlap, one window per pass). The checkpoint carries its architecture, so the
+    reference reads nothing else; the repository's model yaml is pinned as the config UVR6's own
+    yaml was written from. CPU only: on a GPU both sides compute in bf16, which no two runs reproduce,
+    and the reference's unsliced attention needs far more memory than UVR6's."""
+    model, sha, yaml_name, yaml_sha, label = DEFORMER_WEIGHTS[key]
+    return ParityCase(
+        key="deformer_" + key, row=35, model_name=f"{label} 12 Stem (Meta AI)", kind="DeFormer", arch="mdxc",
+        model=model, model_sha256=sha, config=f"{DEFORMER_DIR}/configs/model/{yaml_name}", config_sha256=yaml_sha,
+        uvr6_config=f"uvr6/data/mdx_c_configs/{yaml_name}",
+        reference=Reference(kind="deformer", repo=DEFORMER_REPO, revision=DEFORMER_REVISION, tree=DEFORMER_DIR,
+                            note="the repository's Separator through ref_drivers/deformer_float.py"),
+        outputs=DEFORMER_STEMS, max_abs=1e-4, min_snr_db=80.0,
+        tolerance_note="float32 on the CPU: UVR6 runs the attention and MLP rows in slices and decodes one stem at a "
+                       "time (the same arithmetic in another summation order), so not bit identical",
+        devices=("cpu",))
+
+
 def _universr(key: str, weights: str, fixture: str, seed: int, steps: int, method: str, guidance: float) -> ParityCase:
     """One UniverSR run: the repository's ``UniverSR.enhance`` (its own API, seeded, through a driver
     because ``scripts/inference.py`` has no seed option) against the Upscale Audio tool with the same
@@ -693,6 +731,11 @@ CASES = (
         uvr6_config="uvr6/data/mdx_c_configs/sub_roformer_base_4stem_silu.yaml",
         reference=_msst_new("sub_roformer", note="48 kHz: the reference's stems are brought to 44.1 kHz with the same resampler"),
         outputs=(("vocals", "Vocals"), ("bass", "Bass"), ("drums", "Drums"), ("other", "Other")), devices=("cpu", "cuda")),
+    # ---------------------------------------------------------------- DeFormer (12 stems)
+    _deformer("s"),
+    _deformer("m"),
+    _deformer("paper"),
+    _deformer("paper_adv"),
     # ---------------------------------------------------------------- Dynamic Band Splitting (the DnR model, mono)
     # No MSST yaml exists for the published model: the yaml UVR6 bundles (written from the author's
     # config.json, key for key) is the config of both sides. One chunk per pass on both sides: with

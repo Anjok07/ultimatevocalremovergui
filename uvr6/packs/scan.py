@@ -107,7 +107,7 @@ VARIANTS_MODULE = "uvr6.inference.variants"
 VARIANTS_API = frozenset({
     "ModelVariant", "Signals", "StemSpec", "ChannelSpec", "InferenceSpec", "stem_spec", "channel_spec",
     "yaml_inference_spec", "unwrap_state_dict", "strip_parallel_prefix", "state_dict_keys", "config_section",
-    "section_value", "canonical_stem", "known_pair", "MONO_PER_CHANNEL", "MONO_DOWNMIX", "CHUNK_FADES", "CHUNK_PLAIN",
+    "section_value", "canonical_stem", "known_pair", "MONO_PER_CHANNEL", "MONO_DOWNMIX", "CHUNK_FADES", "CHUNK_PLAIN", "CHUNK_HANN",
     "UPMIX_STEM", "DEFAULT_SAMPLE_RATE", "STATE_DICT_KEYS", "UnsupportedModelOptions", "MissingDependency",
 })
 # the plain values a pack may take from a bundled network module (nothing it could change in place)

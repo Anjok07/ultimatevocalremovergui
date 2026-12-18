@@ -410,6 +410,25 @@ def run_universr(case: ParityCase, env: Env, device: str, fixture: Path, config_
     return {"upscaled": [out]}, info
 
 
+def run_deformer(case: ParityCase, env: Env, device: str, fixture: Path, work: Path, model_path: Path) -> tuple:
+    """The DeFormer repository's ``Separator`` with its defaults, through the driver (the CLI writes
+    no float output): one float file per stem, under the package's stem names."""
+    tree = env.path(case.reference.tree)
+    if not (tree / "deformer" / "inference.py").is_file():
+        raise ParityError(f"DeFormer checkout missing: {tree}")
+    out_dir = work / "ref_out"
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    cmd = [env.python, DRIVERS / "deformer_float.py", tree, model_path, fixture, out_dir, device]
+    info = _run(cmd, tree, work / "reference.log")
+    outputs = {ref: [out_dir / f"{ref}.wav"] for ref, *_ in case.outputs if (out_dir / f"{ref}.wav").is_file()}
+    if not outputs:
+        raise ParityError("the reference wrote no output")
+    info["tree"] = str(tree)
+    return outputs, info
+
+
 def run_hist_denoiser(case: ParityCase, env: Env, device: str, fixture: Path, work: Path, model_path: Path) -> tuple:
     """The repository's ``inference_pipeline.py`` with the denoiser alone (hydra, its 16 bit PCM
     output beside the input) and the same code driven to a float output. The pipeline takes the
@@ -612,8 +631,8 @@ def run_uvr6(case: ParityCase, env: Env, device: str, fixture: Path, config_path
         return _run_uvr6_installed(case, env, device, fixture, src, models_dir, user, export)
     if case.arch == "mdxc":
         folder = "MDX_Net_Models"
-        # a Roformer saved as .pth (the xlance models) is installed as .ckpt, as the installer does
-        suffix = ".ckpt" if src.suffix.lower() == ".pth" else src.suffix
+        # a Roformer saved as .pth (the xlance models) or a DeFormer .pt is installed as .ckpt, as the installer does
+        suffix = ".ckpt" if src.suffix.lower() in (".pth", ".pt") else src.suffix
         dst = models_dir / folder / (case.key + suffix)
         shutil.copy2(src, dst)
         cfg_name = case.key + ".yaml"
@@ -1098,6 +1117,8 @@ def run_case(case: ParityCase, env: Env, device: str = "cpu", keep_work: bool = 
             ref_outputs, ref_info = run_audiosr(case, env, device, fixture, work, model_path)
         elif kind == "universr":
             ref_outputs, ref_info = run_universr(case, env, device, fixture, config_path, work, model_path)
+        elif kind == "deformer":
+            ref_outputs, ref_info = run_deformer(case, env, device, fixture, work, model_path)
         elif kind == "published":
             ref_outputs, ref_info = published_outputs(case, env)
         else:

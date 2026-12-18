@@ -176,7 +176,7 @@ def config_number_limit(key: str) -> int:
     key = str(key).lower()
     if key.startswith("num_"):
         return CONFIG_SIZE_LIMIT                    # a count, whatever else its name holds (num_scales)
-    if "chunk" in key or "rate" in key or key in ("fs", "sr"):
+    if "chunk" in key or "rate" in key or "samples" in key or key in ("fs", "sr"):     # a length in samples (DeFormer's segment_samples) is a chunk
         return CONFIG_RATE_LIMIT
     if any(word in key for word in _SPECTRUM_WORDS):
         return CONFIG_SPECTRUM_LIMIT

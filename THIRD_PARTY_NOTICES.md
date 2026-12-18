@@ -41,6 +41,7 @@ In an installed copy, the license texts of the bundled libraries are in the `lic
 | Bandit v2 | Karn N. Watcharasupat, Chih-Wei Wu and Iroro Orife | Apache-2.0 | https://github.com/kwatcharasupat/bandit-v2 |
 | Dynamic Band Splitting (DBS-BSRNN) | Kai Li (JusperLee) | Apache-2.0 | https://github.com/JusperLee/Dynamic-Band-Splitting |
 | SubRoformer | ArchiMickey | MIT | https://github.com/ArchiMickey/SubRoformer |
+| DeFormer | Or Tal and Yossi Adi (Meta FAIR) | CC-BY-NC-4.0 | https://github.com/facebookresearch/DeFormer |
 | Music source separation (ViT Mel RoFormer reference) | Qiuqiang Kong | see the project page | https://github.com/qiuqiangkong/music_source_separation |
 | Apollo (audio restoration) | Kai Li (JusperLee) | see the project page | https://github.com/JusperLee/Apollo |
 | MedleyVox | Chang-Bin Jeon and co-authors | see the project page | https://github.com/jeonchangbin49/MedleyVox |

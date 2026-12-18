@@ -720,6 +720,30 @@
         "model_type": "SubRoformer",
         "is_karaoke": false
     },
+    "09208a9670767f0971999294dbfe2b47": {
+        "config_yaml": "deformer_paper.yaml",
+        "is_roformer": false,
+        "model_type": "DeFormer",
+        "is_karaoke": false
+    },
+    "43d7af6ae7589e2b8a0bacfe8f719c45": {
+        "config_yaml": "deformer_s.yaml",
+        "is_roformer": false,
+        "model_type": "DeFormer",
+        "is_karaoke": false
+    },
+    "74d586146f349c497bd1dcf045f61ff8": {
+        "config_yaml": "deformer_paper.yaml",
+        "is_roformer": false,
+        "model_type": "DeFormer",
+        "is_karaoke": false
+    },
+    "4025b1a8fc1386d7fb232cc1c65cebcd": {
+        "config_yaml": "deformer_m.yaml",
+        "is_roformer": false,
+        "model_type": "DeFormer",
+        "is_karaoke": false
+    },
     "27aaff92559c6ff971bdf306737191dd": {
         "config_yaml": "sub_roformer_base_4stem_silu.yaml",
         "is_roformer": true,

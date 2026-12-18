@@ -47,6 +47,7 @@ MEL_ROFORMER = "Mel-Band Roformer"
 ROFORMER = "Roformer"            # a Roformer whose variant the config does not reveal
 SUBROFORMER = "SubRoformer"          # a community variant's family (uvr6.archs.variants.sub_roformer)
 DBS_BSRNN = "DBS-BSRNN"              # Dynamic Band Splitting on a BSRNN separator
+DEFORMER = "DeFormer"                # Meta AI's twelve stem latent separator (uvr6.archs.variants.deformer)
 SCNET = "SCNet"
 BANDIT = "Bandit"
 BANDIT_V2 = "Bandit v2"
@@ -172,6 +173,7 @@ BUILTIN_KIND_FAMILIES = {
     "BS-Roformer (PoPE)": "BS-Roformer",
     "DBS BS-Roformer": "BS-Roformer",
     "DBS-BSRNN": "DBS-BSRNN",
+    "DeFormer": "DeFormer",
     "DBS Mel-Band Roformer": "Mel-Band Roformer",
     "HTDemucs (MSST)": "Demucs v4",
     "Mel-Band Roformer (Official)": "Mel-Band Roformer",
@@ -270,6 +272,8 @@ def family_from_label(label: str, arch: str = "") -> ModelFamily:
         return family(VR, c.VR_ARCH_TYPE)
     if low == SUBROFORMER.lower():
         return family(SUBROFORMER, c.MDX_ARCH_TYPE)
+    if low == DEFORMER.lower():
+        return family(DEFORMER, c.MDX_ARCH_TYPE)
     if low.startswith(DBS_BSRNN.lower()):
         return family(DBS_BSRNN, c.MDX_ARCH_TYPE)
     if "mel" in low and "roformer" in low:
@@ -304,7 +308,7 @@ def family_from_label(label: str, arch: str = "") -> ModelFamily:
 
 
 # The order the families are listed in when they stand side by side (the Download Center filter).
-FAMILY_ORDER = (VR, MDX_NET, MDX23C, BS_ROFORMER, MEL_ROFORMER, ROFORMER, SUBROFORMER, SCNET, BANDIT, BANDIT_V2, DBS_BSRNN, DEMUCS,
+FAMILY_ORDER = (VR, MDX_NET, MDX23C, BS_ROFORMER, MEL_ROFORMER, ROFORMER, SUBROFORMER, SCNET, BANDIT, BANDIT_V2, DBS_BSRNN, DEFORMER, DEMUCS,
                 APOLLO, MEDLEYVOX, UNIVERSR, HISTORICAL_DENOISER, AUDIOSR, MUSCRIPTOR)
 
 

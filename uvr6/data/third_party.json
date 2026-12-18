@@ -654,6 +654,12 @@
    "url": "https://github.com/ArchiMickey/SubRoformer"
   },
   {
+   "name": "DeFormer",
+   "author": "Or Tal and Yossi Adi (Meta FAIR)",
+   "license": "CC-BY-NC-4.0",
+   "url": "https://github.com/facebookresearch/DeFormer"
+  },
+  {
    "name": "Music source separation (ViT Mel RoFormer reference)",
    "author": "Qiuqiang Kong",
    "license": "see the project page",

@@ -176,6 +176,7 @@ class ChannelSpec:
 
 CHUNK_FADES = "fades"       # UVR5 / MSST generic: reflect padded borders, fade in and out windows
 CHUNK_PLAIN = "plain"       # MSST demucs mode: segment sized chunks, plain overlap add, no fades, no border
+CHUNK_HANN = "hann"         # DeFormer's Separator: fixed size chunks, the last flush with the end, floored Hann weights
 
 
 @dataclass(frozen=True)
@@ -827,4 +828,4 @@ __all__ = ["StemSpec", "ChannelSpec", "InferenceSpec", "Signals", "ModelVariant"
            "kind_of_state_dict", "canonical_stem", "canonical_training", "known_pair", "family_of_kind", "stem_spec", "channel_spec", "unwrap_state_dict",
            "state_dict_keys", "accepted_kwargs", "unsupported_options", "UnsupportedModelOptions", "MissingDependency",
            "legacy_class", "check_legacy_options", "describe", "MONO_PER_CHANNEL", "MONO_DOWNMIX", "CHUNK_FADES",
-           "CHUNK_PLAIN", "config_section", "section_value", "UPMIX_STEM", "UPMIX_PAIRS"]
+           "CHUNK_PLAIN", "CHUNK_HANN", "config_section", "section_value", "UPMIX_STEM", "UPMIX_PAIRS"]

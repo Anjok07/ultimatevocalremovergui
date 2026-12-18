@@ -480,6 +480,8 @@ class MDXCSeparator(Separator):
         inference_spec = self.spec_inference
         if inference_spec.chunk_mode == variants.CHUNK_PLAIN:
             return self._demix_plain(model, mix, num_instruments, inference_spec, chunk_add)
+        if inference_spec.chunk_mode == variants.CHUNK_HANN:
+            return self._demix_hann(model, mix, num_instruments, inference_spec, chunk_add)
         device = self.device
         with timing.stage(timing.PREPROCESS):
             mix = torch.tensor(mix, dtype=torch.float32)
@@ -630,6 +632,54 @@ class MDXCSeparator(Separator):
             with timing.stage(timing.POSTPROCESS):
                 result /= counter.clamp(min=1e-10)
                 estimated_sources = result.cpu().numpy()
+        return estimated_sources
+
+    @staticmethod
+    def hann_starts(n: int, chunk_size: int, step: int) -> list[int]:
+        """Chunk starts covering [0, n): stepped by ``step``, the last one flush with the end
+        (DeFormer's ``Separator._window_starts``). ``n`` is at least ``chunk_size``."""
+        starts = list(range(0, max(n - chunk_size, 0) + 1, step))
+        if starts[-1] + chunk_size < n:
+            starts.append(n - chunk_size)
+        return starts
+
+    def _demix_hann(self, model, mix, num_instruments, inference_spec, chunk_add=2):
+        """DeFormer's whole song overlap add (``deformer.inference.Separator.separate_tensor``): fixed
+        size chunks, the last flush with the end so no chunk but a too short song's is padded, each
+        weighted by a periodic Hann window floored at 1e-2 and the sum divided by the summed weights.
+        The floor gives the first and last samples of the song a weight, so nothing fades in or out."""
+        device = self.device
+        length = mix.shape[-1]
+        chunk_size = int(inference_spec.chunk_size or self.gen_model_config.audio.chunk_size)
+        blend = self.blend_device(max(length, chunk_size), num_instruments, mix.shape[0])
+        with timing.stage(timing.PREPROCESS):
+            mix = torch.tensor(mix, dtype=torch.float32, device=blend)
+            mix = nn.functional.pad(mix, (0, max(0, chunk_size - length)))
+        num_overlap = max(1, int(self.overlap_mdx23))
+        step = max(1, int(round(chunk_size / num_overlap)))
+        starts = self.hann_starts(mix.shape[-1], chunk_size, step)
+        weight = torch.hann_window(chunk_size, periodic=True).clamp_min(1e-2).to(blend)
+        batch_size = max(1, int(getattr(self, "mdx_batch_size", 1) or 1))
+        batch_len = len(starts) * (chunk_add if self.demud_applies() else 1)
+        self.is_use_torch_inference_mode = False if self.is_using_directml else self.is_use_torch_inference_mode
+        with torch.inference_mode() if self.is_use_torch_inference_mode else torch.no_grad():
+            result = torch.zeros((num_instruments,) + mix.shape, dtype=torch.float32, device=blend)
+            counter = torch.zeros((1, 1, mix.shape[-1]), dtype=torch.float32, device=blend)
+            for b in range(0, len(starts), batch_size):
+                batch = starts[b:b + batch_size]
+                arr = torch.stack([mix[:, s:s + chunk_size] for s in batch]).to(device)
+                with timing.stage(timing.INFERENCE):
+                    x = model(arr).float()
+                    if x.device != result.device:
+                        x = x.to(result.device)
+                with timing.stage(timing.POSTPROCESS):
+                    for j, s in enumerate(batch):
+                        self.running_inference_progress_bar(batch_len)
+                        result[..., s:s + chunk_size] += x[j] * weight
+                        counter[..., s:s + chunk_size] += weight
+            with timing.stage(timing.POSTPROCESS):
+                result /= counter.clamp(min=1e-8)
+                estimated_sources = result[..., :length].cpu().numpy()
         return estimated_sources
 
     def _demix_variant(self, model, mix, num_instruments, chunk_add):

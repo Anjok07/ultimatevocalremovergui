@@ -137,6 +137,7 @@ class _Page(QWidget):
         self.ctx = ctx
         self.page_key = title
         self.reset_page_button: QPushButton | None = None
+        self.donate_button: QPushButton | None = None
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         self.scroll = QScrollArea()
@@ -176,6 +177,7 @@ class _Page(QWidget):
             widget.setFixedWidth(width)
         for hl in self._button_rows:
             hl.setSpacing(t.inline_gap)
+        self._dress_donate()
 
     # --- the margins -------------------------------------------------------------------------------
     def _bar_reserve(self) -> int:
@@ -241,8 +243,29 @@ class _Page(QWidget):
             self.reset_page_button = self.action(tr_noop("Reset This Page"), lambda: self.reset_page_requested.emit(self.page_key),
                                                  topic="reset_page")
             self.reset_page_button.setObjectName("reset_page_button")
-            form.addRow(self.reset_page_button)
+            # Donate in the other corner of the same row: a standard button, as quiet as Reset This
+            # Page, with a see-through heart beside the word (UVR5's donate heart)
+            self.donate_button = self.action(DONATE_TEXT, open_donation_page, hint=DONATE_HINT)
+            self.donate_button.setObjectName("donate_button")
+            self._dress_donate()
+            row = QWidget()
+            hl = QHBoxLayout(row)
+            hl.setContentsMargins(0, 0, 0, 0)
+            hl.setSpacing(theme.current().inline_gap)
+            hl.addWidget(self.reset_page_button)
+            hl.addStretch(1)
+            hl.addWidget(self.donate_button)
+            form.addRow(row)
+            self._button_rows.append(hl)
         self.layout_.addStretch(1)
+
+    def _dress_donate(self) -> None:
+        """The heart beside Donate, in the theme's icon colours at the current size (again on every restyle)."""
+        from uvr6.ui import icons
+
+        if self.donate_button is not None:
+            self.donate_button.setIcon(icons.themed_icon(DONATE_ICON))
+            self.donate_button.setIconSize(icons.icon_size())
 
     def heading_texts(self) -> list[str]:
         """The group headings of the page, in order."""
@@ -417,6 +440,18 @@ class _Page(QWidget):
 
 
 # the help of every control lives in uvr6.ui.help_topics: one text, two levels
+
+DONATE_TEXT = tr_noop("Donate")
+DONATE_HINT = tr_noop('Opens the official UVR "Buy Me a Coffee" page in your browser for project donations!')
+DONATE_ICON = "heart_outline.svg"
+
+
+def open_donation_page() -> None:
+    """UVR's official Buy Me a Coffee page (the link UVR5's heart opened), in the default browser."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QDesktopServices
+
+    QDesktopServices.openUrl(QUrl(c.DONATE_LINK_BMAC))
 
 
 class GeneralPage(_Page):
@@ -2099,6 +2134,8 @@ class SettingsDialog(QDialog):
             page.clear_cache.connect(self.clear_cache_requested.emit)
         elif attr == "downloads":
             page.status_changed.connect(self.notify)
+            # Install Model for a model behind a sign-in: the window opens it, as for the Installed Models page
+            page.install_requested.connect(self.install_requested.emit)
         elif attr == "models":
             page.install_requested.connect(self.install_requested.emit)
             page.edit_requested.connect(self.edit_requested.emit)

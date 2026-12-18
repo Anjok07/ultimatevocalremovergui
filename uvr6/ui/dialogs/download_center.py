@@ -93,6 +93,7 @@ SEARCH_DEBOUNCE_MS = 80       # the list is rebuilt once the typing pauses, not 
 class DownloadCenterPage(QWidget):
     models_installed = Signal(list)   # installed file paths
     status_changed = Signal(str)      # short text for the console
+    install_requested = Signal(str)   # Install Model for a model behind a sign-in (the arch it goes to)
 
     def __init__(self, ctx: UIContext, parent=None):
         super().__init__(parent)
@@ -114,6 +115,7 @@ class DownloadCenterPage(QWidget):
         self._cells: dict = {}           # entry key -> the values of its columns, kept until the catalog or the language changes
         self._rows: dict = {}            # (entry key, installed, family shown) -> its table row, kept as long (a sort builds nothing)
         self.details_dialog = None
+        self.gated_dialog = None         # How to get a model behind a sign-in (gated_model), one at a time
         self._search_timer = QTimer(self)
         self._search_timer.setSingleShot(True)
         self._search_timer.setInterval(SEARCH_DEBOUNCE_MS)
@@ -201,6 +203,8 @@ class DownloadCenterPage(QWidget):
         self.list.customContextMenuRequested.connect(self._row_menu)
         self.list.details_requested.connect(self._details_for_key)
         self.list.link_clicked.connect(self._link_clicked)       # the maintainer link of a row: asks, then opens
+        # a model behind a sign-in can't be ticked: a click (or Space) on it shows how to get it
+        self.list.gated_clicked.connect(self._gated_for_key)
         layout.addWidget(self.list, 1)
 
         # not bound to its source text: a language switch would put "Loading" back over the status
@@ -358,7 +362,10 @@ class DownloadCenterPage(QWidget):
 
     def _retranslate(self) -> None:
         self._forget_rows()
-        self.list.set_labels(self.column_labels(), tr("Installed"), tr("Download"), tr("Available"), tr("Not available"))
+        from uvr6.ui.dialogs.gated_model import SIGN_IN_FIRST
+
+        self.list.set_labels(self.column_labels(), tr("Installed"), tr("Download"), tr("Available"), tr("Not available"),
+                             tr(SIGN_IN_FIRST))
         # the label the maintainer column shows while its full one does not fit (the tooltip keeps the full one)
         self.list.set_short_label(COL_MAINTAINER, tr("Maintainer"))
         self._fit_tag_columns()
@@ -472,7 +479,8 @@ class DownloadCenterPage(QWidget):
 
     def status_rank(self, entry) -> int:
         """Where an entry's Status puts it: 0 for a model that can be downloaded (ticked or not),
-        1 for one that is installed, 2 for one the catalog has nothing to download for."""
+        1 for one that is installed, 2 for one the catalog has nothing to download for (a model
+        behind a sign-in among them)."""
         if self._is_installed(entry):
             return 1
         return 0 if self.is_available(entry) else 2
@@ -580,7 +588,12 @@ class DownloadCenterPage(QWidget):
 
     def show_tool_family(self, name: str) -> None:
         """Download More Models from an Audio Tool: show that tool's models. The filter is the
-        application's, not the user's, so the next arrival by another way shows everything again."""
+        application's, not the user's, so the next arrival by another way shows everything again.
+        The tool names its model folder: the family of that folder is what the filter shows (the
+        MIDI folder's models are MuScriptor)."""
+        found = F.resolve_family(name)
+        if found.name != F.UNKNOWN:
+            name = F.family_group_name(found)
         self.select_family(name)
         self._auto_family = name if (self.current_family == name or self._wanted_family == name) else ""
 
@@ -732,10 +745,14 @@ class DownloadCenterPage(QWidget):
 
     def _fit_tag_columns(self) -> None:
         """Tell the table which words its License and Status tags can hold with this catalog."""
+        from uvr6.ui.dialogs.gated_model import SIGN_IN_FIRST
+
         entries = self.catalog.entries if self.catalog is not None else []
         statuses = [tr("Installed"), tr("Download"), tr("Available")]
-        if any(not self.is_available(e) for e in entries):
+        if any(not self.is_available(e) and not e.gated for e in entries):
             statuses.append(tr("Not available"))
+        if any(e.gated for e in entries):
+            statuses.append(tr(SIGN_IN_FIRST))
         cells = [self._cell_values(e) for e in entries]
         self.list.set_content_words(sorted({e.license_name for e in entries if e.license_name}), statuses,
                                     networks=[c[1] for c in cells], kinds=[c[2] for c in cells],
@@ -778,6 +795,11 @@ class DownloadCenterPage(QWidget):
         # a missing license is a red "N/A" tag. Its tooltip says which kind of missing, and nothing
         # about the model: no license on record is not a permission and not a verdict
         tips = {} if license_name else {COL_LICENSE: license_tip(entry)}
+        if entry.gated and not installed:
+            # resting on its Sign in tag says why and what a click does (it wraps like the preview)
+            from uvr6.ui.dialogs.gated_model import TAG_HINT
+
+            tips[COL_STATUS] = tooltip_html([tr(TAG_HINT)])
         described = bool(entry.meta.best_for or entry.meta.short)
         return TableRow(
             key=entry.key,
@@ -796,26 +818,31 @@ class DownloadCenterPage(QWidget):
             tag=network if (not chosen or network != chosen) else "",
             legacy_text=self._item_text(entry, installed),
             dim=dim,
+            gated=entry.gated,
         )
 
     def hover_lines(self, entry) -> list:
         """What resting on a model's name shows. With a description in the catalog: what the model
         is best for and the short overview. Without one: the curated use case when there is one,
         the files, and what the publisher declared. Never anything made up."""
+        from uvr6.ui.dialogs.gated_model import TAG_HINT
+
         meta = entry.meta
+        # a model behind a sign-in ends with what a click on it does (not once it is installed)
+        steps = [tr(TAG_HINT)] if entry.gated and not self._is_installed(entry) else []
         if meta.best_for or meta.short:
             lines = []
             if meta.best_for:
                 lines.append(tr("Best for: {0}").format(meta.best_for))
             if meta.short:
                 lines.append(meta.short)
-            return lines
+            return lines + steps
         lines = [f.name for f in entry.files]
         use_line = U.describe(self.use_cases_of(entry), tr)
         if use_line:
             lines.insert(0, use_line)
         lines.extend(self.info_lines(entry))
-        return lines
+        return lines + steps
 
     def hover_text(self, entry) -> str:
         """The hover preview of an entry as plain lines."""
@@ -881,6 +908,14 @@ class DownloadCenterPage(QWidget):
             previous.deleteLater()
         menu = QMenu(self)
         menu.setToolTipsVisible(True)
+        self.get_model = None
+        if entry.gated:
+            # a model behind a sign-in: how to get it comes first
+            self.get_model = QAction(tr("How to Get It..."), menu)
+            self.get_model.setToolTip(tr("See how to get this model from its page and bring it into UVR."))
+            self.get_model.triggered.connect(lambda: self.open_gated(entry))
+            menu.addAction(self.get_model)
+            menu.addSeparator()
         self.view_details = QAction(tr("View Details"), menu)
         self.view_details.setToolTip(tr("Show everything the catalog records about this model."))
         self.view_details.triggered.connect(lambda: self.open_details(entry))
@@ -940,6 +975,27 @@ class DownloadCenterPage(QWidget):
         from uvr6.ui.dialogs.model_details import open_link
 
         open_link(entry.license_url)
+
+    def _gated_for_key(self, key) -> None:
+        entry = self.entry_of(key)
+        if entry is not None:
+            self.open_gated(entry)
+
+    def open_gated(self, entry):
+        """How to get a model behind a sign-in: the steps, its page and Install Model. Returns the
+        window, which is open and modal to the Settings Guide (a second click on the same model
+        brings the open one forward)."""
+        from uvr6.ui.dialogs import gated_model
+
+        if entry is None or not entry.gated:
+            return None
+        self.gated_dialog = gated_model.open_for(self.ctx, entry, self, on_install=self._install_gated,
+                                                 previous=self.gated_dialog)
+        return self.gated_dialog
+
+    def _install_gated(self, entry) -> None:
+        """Install Model for the model's folder, opened by the main window (it owns that window)."""
+        self.install_requested.emit(entry.meta.gated_arch or entry.arch)
 
     def _details_for_key(self, key) -> None:
         entry = self.entry_of(key)
@@ -1329,11 +1385,20 @@ class ManualDownloadsDialog(QDialog):
         if entry is None:
             self.details.setText("")
             return
+        if getattr(entry, "gated", False):
+            from uvr6.ui.dialogs.gated_model import file_text
+
+            # nothing here can be downloaded by a link: its page, the file to get there, and Install Model
+            self.details.setText(tr("Sign in on the model page to download {file}, then bring it into UVR with Install "
+                                    "Model.").format(file=file_text(entry)) + "\n" + entry.meta.gated_page)
+            return
         lines = [f"{f.name}  ->  {os.path.dirname(str(f.dest_for(self.ctx.paths)))}" for f in entry.files]
         self.details.setText("\n".join(lines))
 
     def _links(self) -> list[str]:
         entry = self._current()
+        if entry is not None and getattr(entry, "gated", False):
+            return [entry.meta.gated_page] if entry.meta.gated_page else []
         return [f.url for f in entry.files] if entry else []
 
     def _open_link(self) -> None:

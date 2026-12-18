@@ -611,6 +611,92 @@ UVR_VIOLET = Theme(
     banner_mark_hue=250.0, banner_six_lift=0.30,
 )
 
+# UVR Ultra Dark: UVR Dark on a true black page, for OLED screens and dark rooms. The page and the banner are
+# pure black, the controls sit one quiet step above it, the edges are a shade softer than UVR Dark's, and the
+# text is a touch below UVR Dark's so nothing glares. The logo's teal stays the accent.
+UVR_ULTRA_DARK = replace(
+    UVR_DARK, name="UVR Ultra Dark",
+    bg="#000000", bg_raised="#0a0a0b", bg_sunken="#000000", card_bg="#060607",
+    border="#1e1e22", border_soft="#141417",
+    accent_dim="#0b3d48", accent_faint="#09252b",
+    text="#dededf", text_dim="#86868d", text_faint="#66666e",
+    accent_text="#000000", selection_text="#000000",
+    console_bg="#000000", console_frame="#0a0a0b",
+    icon="#dededf", icon_disabled="#66666e",
+    banner_bg="#000000", banner_halo="#000000", banner_toggle_ink="#d5dee2",
+    segment_bg="#000000", segment_border="#86868d",
+)
+
+# UVR Amber: a warm near black page with an amber accent, and waves that run from gold through amber to a
+# burnt orange, no teal anywhere. Warm and calm, nothing neon: the amber is the colour of a valve's glow.
+AMBER_WAVE = ((0.00, "#f5ab3b"), (0.30, "#d98218"), (0.60, "#c06a1e"), (1.00, "#9a4c20"))
+UVR_AMBER = Theme(
+    name="UVR Amber",
+    bg="#0c0a08", bg_raised="#181410", bg_sunken="#070605", card_bg="#120f0c",
+    border="#332a1f", border_soft="#241d15",
+    accent="#d98218", accent_bright="#f5ab3b", accent_dim="#5e360c", accent_faint="#33200a",
+    text="#efeae0", text_dim="#b0a691", text_faint="#7a715f", heading="#d49f5c",
+    accent_text="#0c0a08", selection_text="#0c0a08",
+    danger="#b8554a", danger_text="#e89080", warning="#e3cf7a", success="#5fae7a",
+    console_text=CONSOLE_GREY,
+    icon="#efeae0", icon_hover="#f5ab3b", icon_disabled="#7a715f",
+    banner_bg="#0c0a08", banner_dot="#f5ab3b", banner_halo="#0c0a08", banner_logo_ink="", banner_toggle_ink="#efe6d6",
+    banner_wave=AMBER_WAVE, banner_wave_alpha=0.92, banner_halo_alpha=0, banner_zone=0.35,
+    banner_subtitle_ink="#d49f5c", banner_mark_hue=33.0, banner_six_lift=0.30,
+)
+
+# The three other themes of the website's design (v6.0.2), each on the design's own colours.
+# UVR Obsidian: a cool blue black page with a clear cyan teal, the website's own default look.
+OBSIDIAN_WAVE = ((0.00, "#128f8c"), (0.35, "#1c95a8"), (0.70, "#1e7cb8"), (1.00, "#1e64b8"))
+UVR_OBSIDIAN = Theme(
+    name="UVR Obsidian",
+    bg="#090b0d", bg_raised="#121619", bg_sunken="#050709", card_bg="#0d1013",
+    border="#272d33", border_soft="#1a1f24",
+    accent="#1c95a8", accent_bright="#2ec4d6", accent_dim="#0d3e4a", accent_faint="#0b2a33",
+    text="#e8edf1", text_dim="#a2aeb8", text_faint="#697580", heading="#58a6b6",
+    accent_text="#090b0d", selection_text="#090b0d",
+    danger="#b54f4f", danger_text="#e68888", warning="#cfaa50", success="#52ab76",
+    console_text=CONSOLE_GREY,
+    icon="#e8edf1", icon_hover="#2ec4d6", icon_disabled="#697580",
+    banner_bg="#090b0d", banner_dot="#2ec4d6", banner_halo="#090b0d", banner_logo_ink="", banner_toggle_ink="#dde7ec",
+    banner_wave=OBSIDIAN_WAVE, banner_wave_alpha=0.95, banner_halo_alpha=0, banner_zone=0.35,
+    banner_subtitle_ink="#58a6b6",
+)
+
+# UVR Cobalt: a deep blue black page with a bright cobalt blue, and waves from cyan to royal blue.
+COBALT_WAVE = ((0.00, "#22c3ee"), (0.35, "#2f9df6"), (0.70, "#2f7df6"), (1.00, "#2a4fc0"))
+UVR_COBALT = Theme(
+    name="UVR Cobalt",
+    bg="#080b10", bg_raised="#111622", bg_sunken="#05070b", card_bg="#0c1018",
+    border="#262e42", border_soft="#19202e",
+    accent="#2f7df6", accent_bright="#53b3ff", accent_dim="#143872", accent_faint="#101f3c",
+    text="#e8edf6", text_dim="#9eabc0", text_faint="#6a7689", heading="#6ea9e6",
+    accent_text="#080b10", selection_text="#080b10",
+    danger="#b85050", danger_text="#e88a8a", warning="#d1ad52", success="#55b07a",
+    console_text=CONSOLE_GREY,
+    icon="#e8edf6", icon_hover="#53b3ff", icon_disabled="#6a7689",
+    banner_bg="#080b10", banner_dot="#53b3ff", banner_halo="#080b10", banner_logo_ink="", banner_toggle_ink="#dfe7f2",
+    banner_wave=COBALT_WAVE, banner_wave_alpha=0.92, banner_halo_alpha=0, banner_zone=0.35,
+    banner_subtitle_ink="#6ea9e6", banner_mark_hue=216.0, banner_six_lift=0.35,
+)
+
+# UVR Emerald: a deep green black page with an emerald green, and waves from mint through emerald to sea blue.
+EMERALD_WAVE = ((0.00, "#34d399"), (0.35, "#10a370"), (0.70, "#0e9a94"), (1.00, "#0e86c4"))
+UVR_EMERALD = Theme(
+    name="UVR Emerald",
+    bg="#080c0a", bg_raised="#111915", bg_sunken="#050806", card_bg="#0c120f",
+    border="#25342d", border_soft="#18231e",
+    accent="#10a370", accent_bright="#34d399", accent_dim="#0b4632", accent_faint="#0b2c21",
+    text="#e6f0eb", text_dim="#9bb0a6", text_faint="#66796f", heading="#58b896",
+    accent_text="#080c0a", selection_text="#080c0a",
+    danger="#b85555", danger_text="#e89090", warning="#cfae55", success="#5fb27c",
+    console_text=CONSOLE_GREY,
+    icon="#e6f0eb", icon_hover="#34d399", icon_disabled="#66796f",
+    banner_bg="#080c0a", banner_dot="#34d399", banner_halo="#080c0a", banner_logo_ink="", banner_toggle_ink="#dcebe4",
+    banner_wave=EMERALD_WAVE, banner_wave_alpha=0.92, banner_halo_alpha=0, banner_zone=0.35,
+    banner_subtitle_ink="#58b896", banner_mark_hue=159.0, banner_six_lift=0.25,
+)
+
 # The light family: three light bodies under a true light masthead. Each light theme
 # owns its masthead the way the dark themes do: the field is a pale tint of the theme, a step lighter
 # than the page; the wordmark and the glyph are redrawn in a deep shade of the theme's own colour (deep
@@ -759,6 +845,108 @@ UVR_SEAFOAM = Theme(
     is_dark=False, **_LIGHT_MASTHEAD,
 )
 
+ULTRA_LIGHT_NAME = "UVR Ultra Light"
+AMBER_LIGHT_NAME = "UVR Amber Light"
+
+# UVR Ultra Light: UVR Ultra Dark in daylight, and the brightest of the light family. A near white page under
+# pure white controls, the firmest edges and the darkest text of the light themes, and UVR Light's teal.
+UVR_ULTRA_LIGHT = replace(
+    UVR_LIGHT, name=ULTRA_LIGHT_NAME,
+    bg="#f3f4f5", bg_raised="#ffffff", bg_sunken="#e8eaec", card_bg="#fbfbfc",
+    border="#9ea6ac", border_soft="#cfd4d8",
+    accent="#0a6577", accent_bright="#085363", accent_dim="#bcdbe3", accent_faint="#d3e7ec",
+    text="#0b0e10", text_dim="#3b444b", text_faint="#59636a", heading="#1c5d6d",
+    icon="#161b1f", icon_hover="#0a6577", icon_disabled="#89929a",
+    primary_bg="#0a6577", primary_hover="#085566", primary_pressed="#064552",
+    console_bg="#ffffff", waveform="#66737c", waveform_played="#0a6577", playhead="#0b0e10",
+    banner_bg="#ffffff", banner_halo="#ffffff", banner_toggle_ink="#1b3840", banner_logo_ink="#17434e",
+    banner_dot="#7fbccb", banner_subtitle_ink="#0a6577",
+)
+
+# UVR Amber Light: UVR Amber in daylight. A warm off-white page (a restrained tint, as on every light theme) under white controls, and the amber deepened to
+# a dark honey so it reads on white (the Start button and the chosen workflow carry white text on it). Its
+# masthead is a pale cream with deep brown lettering and Amber's own gold to burnt orange waves.
+UVR_AMBER_LIGHT = Theme(
+    name=AMBER_LIGHT_NAME,
+    bg="#ebe7e2", bg_raised="#ffffff", bg_sunken="#e0dbd3", card_bg="#f8f6f2",
+    border="#b6ab97", border_soft="#d5ccbb",
+    accent="#8c5200", accent_bright="#744400", accent_dim="#f3d9a8", accent_faint="#ffdbb8",
+    text="#1c1810", text_dim="#4c4538", text_faint="#695f4f", heading="#6f4e12",
+    accent_text="#ffffff", selection_text="#ffffff",
+    danger="#b3433d", danger_text="#9d342f", warning="#7a4a10", success="#2b7549",
+    console_text="#505457",
+    icon="#29241a", icon_hover="#8c5200", icon_disabled="#928a7a",
+    primary_bg="#8c5200", primary_text="#ffffff", primary_hover="#7a4700", primary_pressed="#663b00",
+    console_bg="#fdfcf9", waveform="#7c7463", waveform_played="#8c5200", playhead="#1c1810",
+    banner_bg="#faf7f0", banner_halo="#faf7f0", banner_toggle_ink="#4a3a1a", banner_logo_ink="#573b0c",
+    banner_wave=AMBER_WAVE, banner_wave_alpha=0.55, banner_dot="#e3b864", banner_subtitle_ink="#8c5200",
+    banner_mark_hue=35.0,
+    is_dark=False, **_LIGHT_MASTHEAD,
+)
+
+OBSIDIAN_LIGHT_NAME = "UVR Obsidian Light"
+COBALT_LIGHT_NAME = "UVR Cobalt Light"
+EMERALD_LIGHT_NAME = "UVR Emerald Light"
+
+# UVR Obsidian Light: UVR Obsidian in daylight, the website design's own light look. A cool blue white page
+# under white controls and Obsidian's cyan teal, deepened to read on white.
+UVR_OBSIDIAN_LIGHT = Theme(
+    name=OBSIDIAN_LIGHT_NAME,
+    bg="#eef1f3", bg_raised="#ffffff", bg_sunken="#e2e7ea", card_bg="#f7f9fa",
+    border="#a5afb7", border_soft="#cdd4d9",
+    accent="#0f6f80", accent_bright="#0b5a68", accent_dim="#bfdde3", accent_faint="#d2e8ec",
+    text="#10171e", text_dim="#3f4c57", text_faint="#5f6c77", heading="#1d5f6c",
+    accent_text="#ffffff", selection_text="#ffffff",
+    danger="#b3433d", danger_text="#9d342f", warning="#7c560c", success="#2b7549",
+    console_text="#505457",
+    icon="#1c242b", icon_hover="#0f6f80", icon_disabled="#88939c",
+    primary_bg="#0f6f80", primary_text="#ffffff", primary_hover="#0c5f6e", primary_pressed="#094e5a",
+    console_bg="#fbfcfd", waveform="#67757f", waveform_played="#0f6f80", playhead="#10171e",
+    banner_bg="#f6f9fa", banner_halo="#f6f9fa", banner_toggle_ink="#1c3a42", banner_logo_ink="#143d49",
+    banner_wave=OBSIDIAN_WAVE, banner_wave_alpha=0.55, banner_dot="#7fc0cc", banner_subtitle_ink="#0f6f80",
+    is_dark=False, **_LIGHT_MASTHEAD,
+)
+
+# UVR Cobalt Light: UVR Cobalt in daylight. A cool grey white page under white controls and a deep cobalt blue,
+# brighter and bluer than UVR Pearl's slate. Its masthead is a pale blue white with deep cobalt lettering.
+UVR_COBALT_LIGHT = Theme(
+    name=COBALT_LIGHT_NAME,
+    bg="#e6e9ed", bg_raised="#ffffff", bg_sunken="#dadee4", card_bg="#f5f6f9",
+    border="#a7b0bd", border_soft="#ccd2db",
+    accent="#1c5abf", accent_bright="#184ea6", accent_dim="#c3d5f2", accent_faint="#d3e0f6",
+    text="#111926", text_dim="#3d4a5c", text_faint="#5c6879", heading="#254f8f",
+    accent_text="#ffffff", selection_text="#ffffff",
+    danger="#ae413e", danger_text="#99322e", warning="#7b560f", success="#2c744b",
+    console_text="#505457",
+    icon="#1e2733", icon_hover="#1c5abf", icon_disabled="#858f9c",
+    primary_bg="#1c5abf", primary_text="#ffffff", primary_hover="#1a52ad", primary_pressed="#154490",
+    console_bg="#fafbfd", waveform="#627080", waveform_played="#1c5abf", playhead="#111926",
+    banner_bg="#f4f7fc", banner_halo="#f4f7fc", banner_toggle_ink="#1c335a", banner_logo_ink="#1a3a70",
+    banner_wave=COBALT_WAVE, banner_wave_alpha=0.55, banner_dot="#8fb4ec", banner_subtitle_ink="#1c5abf",
+    banner_mark_hue=217.0,
+    is_dark=False, **_LIGHT_MASTHEAD,
+)
+
+# UVR Emerald Light: UVR Emerald in daylight. A pale green white page under white controls and a deep emerald,
+# greener than UVR Seafoam's teal. Its masthead is a pale mint white with deep green lettering.
+UVR_EMERALD_LIGHT = Theme(
+    name=EMERALD_LIGHT_NAME,
+    bg="#e9eeeb", bg_raised="#ffffff", bg_sunken="#dce3df", card_bg="#f6f9f7",
+    border="#a6b5ad", border_soft="#cbd6d0",
+    accent="#0b6b4a", accent_bright="#095a3e", accent_dim="#bfe3d3", accent_faint="#d0ebde",
+    text="#111a16", text_dim="#3d4d45", text_faint="#5c6d64", heading="#1f5f47",
+    accent_text="#ffffff", selection_text="#ffffff",
+    danger="#b3433d", danger_text="#9d342f", warning="#7c560c", success="#2b7549",
+    console_text="#505457",
+    icon="#1d2823", icon_hover="#0b6b4a", icon_disabled="#84928a",
+    primary_bg="#0b6b4a", primary_text="#ffffff", primary_hover="#095c40", primary_pressed="#074c35",
+    console_bg="#fbfcfb", waveform="#66786f", waveform_played="#0b6b4a", playhead="#111a16",
+    banner_bg="#f3f9f6", banner_halo="#f3f9f6", banner_toggle_ink="#1b3d30", banner_logo_ink="#124a36",
+    banner_wave=EMERALD_WAVE, banner_wave_alpha=0.55, banner_dot="#86cdb0", banner_subtitle_ink="#0b6b4a",
+    banner_mark_hue=159.0,
+    is_dark=False, **_LIGHT_MASTHEAD,
+)
+
 # The light family's secondary buttons against its fields (in light mode the fields blend too much
 # into these buttons otherwise, so they take the dark family's contrast). Three
 # looks, chosen by one letter:
@@ -848,8 +1036,11 @@ def _light_kinds(t: Theme, choice: str = LIGHT_KINDS_CHOICE) -> Theme:
     return t
 
 
-UVR_LIGHT, UVR_PEARL, UVR_LAVENDER, UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM = (
-    _light_kinds(_light_keys(t)) for t in (UVR_LIGHT, UVR_PEARL, UVR_LAVENDER, UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM))
+(UVR_LIGHT, UVR_PEARL, UVR_LAVENDER, UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM, UVR_ULTRA_LIGHT,
+ UVR_AMBER_LIGHT, UVR_OBSIDIAN_LIGHT, UVR_COBALT_LIGHT, UVR_EMERALD_LIGHT) = (
+    _light_kinds(_light_keys(t)) for t in (UVR_LIGHT, UVR_PEARL, UVR_LAVENDER, UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM,
+                                           UVR_ULTRA_LIGHT, UVR_AMBER_LIGHT, UVR_OBSIDIAN_LIGHT, UVR_COBALT_LIGHT,
+                                           UVR_EMERALD_LIGHT))
 
 
 
@@ -867,8 +1058,10 @@ def _console_as_field(t: Theme) -> Theme:
     return replace(t, console_bg=t.bg_raised, console_frame=t.border, console_frame_px=1, console_text=text.name())
 
 
-UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET = (
-    _console_as_field(t) for t in (UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET))
+(UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET, UVR_ULTRA_DARK, UVR_AMBER, UVR_OBSIDIAN,
+ UVR_COBALT, UVR_EMERALD) = (
+    _console_as_field(t) for t in (UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET,
+                                   UVR_ULTRA_DARK, UVR_AMBER, UVR_OBSIDIAN, UVR_COBALT, UVR_EMERALD))
 
 # Labels and console notes. The
 # small headings over the controls are a soft tone of each theme's own colour, quieter than the accent
@@ -883,12 +1076,22 @@ LABEL_AND_CONSOLE = {
     "UVR Graphite": ("#86b0bb", "#9aabb2"),
     "UVR Teal": ("#78b5ad", "#8fb0aa"),
     "UVR Violet": ("#a79cd0", "#a49dbd"),
+    "UVR Ultra Dark": ("#6d9eac", "#8b9ea5"),
+    "UVR Amber": ("#cfa268", "#aba08b"),
+    "UVR Obsidian": ("#6fa3b0", "#8fa1a9"),
+    "UVR Cobalt": ("#7aa6d8", "#93a3b8"),
+    "UVR Emerald": ("#6bb598", "#93aba0"),
     "UVR Light": ("#2f6470", "#34474d"),
     "UVR Pearl": ("#3d5878", "#374558"),
     "UVR Lavender": ("#5c4c82", "#453d5a"),
     CLASSIC_LIGHT_NAME: ("#22606f", "#3a4448"),
     SILVER_NAME: ("#3a5a66", "#3a464d"),
     SEAFOAM_NAME: ("#2b6159", "#344a46"),
+    ULTRA_LIGHT_NAME: ("#2f6470", "#2f4046"),
+    AMBER_LIGHT_NAME: ("#6f4e12", "#4a4234"),
+    OBSIDIAN_LIGHT_NAME: ("#2c626d", "#33464c"),
+    COBALT_LIGHT_NAME: ("#34558a", "#374459"),
+    EMERALD_LIGHT_NAME: ("#2a6350", "#34493f"),
 }
 
 
@@ -898,14 +1101,20 @@ def _studied(t: "Theme") -> "Theme":
 
 
 (UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET, UVR_LIGHT, UVR_PEARL, UVR_LAVENDER,
- UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM) = (
+ UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM, UVR_ULTRA_DARK, UVR_AMBER, UVR_ULTRA_LIGHT, UVR_AMBER_LIGHT,
+ UVR_OBSIDIAN, UVR_COBALT, UVR_EMERALD, UVR_OBSIDIAN_LIGHT, UVR_COBALT_LIGHT, UVR_EMERALD_LIGHT) = (
     _studied(t) for t in (UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET,
-                          UVR_LIGHT, UVR_PEARL, UVR_LAVENDER, UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM))
+                          UVR_LIGHT, UVR_PEARL, UVR_LAVENDER, UVR_CLASSIC_LIGHT, UVR_SILVER, UVR_SEAFOAM,
+                          UVR_ULTRA_DARK, UVR_AMBER, UVR_ULTRA_LIGHT, UVR_AMBER_LIGHT,
+                          UVR_OBSIDIAN, UVR_COBALT, UVR_EMERALD, UVR_OBSIDIAN_LIGHT, UVR_COBALT_LIGHT,
+                          UVR_EMERALD_LIGHT))
 
 # the dark themes first, then the light family, each light theme in the place of its dark counterpart
-THEMES: dict[str, Theme] = {t.name: t for t in (UVR_DARK, UVR_CLASSIC, UVR_MIDNIGHT, UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET,
-                                                 UVR_LIGHT, UVR_CLASSIC_LIGHT, UVR_PEARL, UVR_SILVER, UVR_SEAFOAM,
-                                                 UVR_LAVENDER)}
+THEMES: dict[str, Theme] = {t.name: t for t in (UVR_DARK, UVR_ULTRA_DARK, UVR_OBSIDIAN, UVR_CLASSIC, UVR_MIDNIGHT,
+                                                 UVR_GRAPHITE, UVR_TEAL, UVR_VIOLET, UVR_AMBER, UVR_COBALT, UVR_EMERALD,
+                                                 UVR_LIGHT, UVR_ULTRA_LIGHT, UVR_OBSIDIAN_LIGHT, UVR_CLASSIC_LIGHT,
+                                                 UVR_PEARL, UVR_SILVER, UVR_SEAFOAM, UVR_LAVENDER, UVR_AMBER_LIGHT,
+                                                 UVR_COBALT_LIGHT, UVR_EMERALD_LIGHT)}
 DEFAULT_THEME = UVR_DARK.name
 LIGHT_THEMES: tuple[str, ...] = tuple(t.name for t in THEMES.values() if not t.is_dark)
 DARK_THEMES: tuple[str, ...] = tuple(t.name for t in THEMES.values() if t.is_dark)
@@ -915,11 +1124,16 @@ DARK_THEMES: tuple[str, ...] = tuple(t.name for t in THEMES.values() if t.is_dar
 # goes from a theme to its counterpart and back, whichever way the theme was chosen.
 THEME_PAIRS: tuple[tuple[str, str], ...] = (
     (UVR_DARK.name, UVR_LIGHT.name),
+    (UVR_ULTRA_DARK.name, UVR_ULTRA_LIGHT.name),
+    (UVR_OBSIDIAN.name, UVR_OBSIDIAN_LIGHT.name),
     (UVR_CLASSIC.name, UVR_CLASSIC_LIGHT.name),
     (UVR_MIDNIGHT.name, UVR_PEARL.name),
     (UVR_GRAPHITE.name, UVR_SILVER.name),
     (UVR_TEAL.name, UVR_SEAFOAM.name),
     (UVR_VIOLET.name, UVR_LAVENDER.name),
+    (UVR_AMBER.name, UVR_AMBER_LIGHT.name),
+    (UVR_COBALT.name, UVR_COBALT_LIGHT.name),
+    (UVR_EMERALD.name, UVR_EMERALD_LIGHT.name),
 )
 
 

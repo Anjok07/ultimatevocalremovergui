@@ -177,6 +177,7 @@ BALANCE_VALUES = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
 DEMUCS_2_SOURCE = ["instrumental", "vocals"]
 DEMUCS_4_SOURCE = ["drums", "bass", "other", "vocals"]
+DEMUCS_6_SOURCE = ["drums", "bass", "other", "vocals", "guitar", "piano"]
 DEMUCS_2_SOURCE_MAPPER = {INST_STEM: 0, VOCAL_STEM: 1}
 DEMUCS_4_SOURCE_MAPPER = {BASS_STEM: 0, DRUM_STEM: 1, OTHER_STEM: 2, VOCAL_STEM: 3}
 DEMUCS_6_SOURCE_MAPPER = {BASS_STEM: 0, DRUM_STEM: 1, OTHER_STEM: 2, VOCAL_STEM: 3, GUITAR_STEM: 4, PIANO_STEM: 5}
@@ -415,6 +416,18 @@ REG_ALIGN = r"^[-+]?[0-9]\d*?$"
 REG_VOL_COMP = r"^\d+\.\d{1,9}$"
 
 # ---------------------------------------------------------------- helpers
+
+
+def demucs_output_map(sources) -> dict:
+    """Stem name to row of the separated array, for a Demucs model whose file lists ``sources``
+    (any number of them). UVR swaps the first two rows after separating (demix_demucs, as UVR5
+    did), so the standard four and six stem models give DEMUCS_4_SOURCE_MAPPER and
+    DEMUCS_6_SOURCE_MAPPER exactly, in the same order."""
+    rows = list(range(len(sources)))
+    if len(rows) >= 2:
+        rows[0], rows[1] = 1, 0
+    pairs = [(str(name).strip().capitalize(), row) for name, row in zip(sources, rows)]
+    return dict(sorted(pairs, key=lambda pair: pair[1]))
 
 
 def secondary_stem(stem: str) -> str:

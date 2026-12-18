@@ -173,6 +173,12 @@ class ModelDetailsDialog(QDialog):
 
         meta = entry.meta
         not_available = tr("N/A")
+        gated = bool(getattr(entry, "gated", False))
+        if gated and not installed:
+            # a model behind a sign-in: how to get it comes first (the Download Center can't download it)
+            from uvr6.ui.dialogs.gated_model import how_to_get
+
+            self._field("how_to_get", tr("How to Get It"), how_to_get(entry))
         self._field("network", tr("Network"), network or entry.network_name or not_available)
         self._field("model_type", tr("Model Type"), entry.model_type or not_available)
         if meta.tier:
@@ -201,8 +207,23 @@ class ModelDetailsDialog(QDialog):
         if meta.contributor:
             self._field("contributor", tr("Description Contributed By"), meta.contributor)
         self._field("license", tr("License"), license_text(entry))
-        self._field("status", tr("Status"), tr("Installed") if installed else tr("Not installed"))
-        self._field("files", tr("Files"), "\n".join(f.name for f in entry.files) or not_available)
+        if installed:
+            status = tr("Installed")
+        elif gated:
+            from uvr6.ui.dialogs.gated_model import SIGN_IN_FIRST
+
+            status = tr(SIGN_IN_FIRST)
+        else:
+            status = tr("Not installed")
+        self._field("status", tr("Status"), status)
+        if gated:
+            # the file the user downloads from the model page, as the steps name it
+            from uvr6.ui.dialogs.gated_model import file_text
+
+            files = file_text(entry)
+        else:
+            files = "\n".join(f.name for f in entry.files)
+        self._field("files", tr("Files"), files or not_available)
         self.body_layout.addStretch(1)
 
         buttons = QHBoxLayout()

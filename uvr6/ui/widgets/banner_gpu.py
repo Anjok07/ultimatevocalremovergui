@@ -17,6 +17,10 @@ How it fits in the banner (BannerWidget is what shows where this cannot run):
   same sum in the shader), so they stop and start where they are, with no Python per frame. The
   height of the swing under a job eases the same way (rise_at).
 - A theme change lays a picture of the old look over the new one and fades it out with the window's own fade.
+- When the lines stand still for good (Animate Banner off, Reduce motion, another application in front), the
+  view stops drawing: a picture of its last frame shows in the banner beneath, the same pixels, and nothing is
+  drawn until something moves or changes again (issue 2486: drawn at the screen's rate for ever, the clock's
+  animator kept an idle laptop's graphics card busy).
 - Loaded behind the splash (BannerWidget.attach_gpu, from MainWindow.prepare_settings_guide's place in app.py):
   the QML, the shader and Qt Quick's libraries load there, and a failure leaves the QWidget banner in place.
 
@@ -39,11 +43,13 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QEvent, QObject, QSize, Qt, QTimer, QUrl, Slot
 from PySide6.QtGui import QColor, QGuiApplication, QImage
+from PySide6.QtWidgets import QWidget
 
 log = logging.getLogger(__name__)
 
 PERIOD = 3600.0             # the render thread's clock runs 0 to PERIOD seconds, then again (banner.qml)
 REANCHOR_S = 600.0          # at a steady speed the anchor moves on this often, so it never nears half a period
+REST_AFTER_S = 1.0          # the lines stood still this long: the view stops drawing (GpuLayer._try_rest)
 QML_DIR = Path(__file__).resolve().parent.parent / "resources" / "banner"
 QML_FILE = QML_DIR / "banner.qml"
 PROVIDER = "uvrbanner"
@@ -310,6 +316,12 @@ class GpuLayer(QObject):
         self._cover_drop = QTimer(self)
         self._cover_drop.setSingleShot(True)
         self._cover_drop.timeout.connect(self._drop_cover)
+        self._resting = False       # the lines stand still and the view draws nothing: a picture of it shows
+        self._rest_picture: QImage | None = None
+        self._rest_began = 0.0
+        self._rest = QTimer(self)
+        self._rest.setSingleShot(True)
+        self._rest.timeout.connect(self._try_rest)
         self.load_ms = 0.0
 
     # --- loading ---------------------------------------------------------------------------------------------
@@ -376,8 +388,10 @@ class GpuLayer(QObject):
 
     def close(self) -> None:
         self._let_go_of_frames()
-        for timer in (self._refresh, self._resume, self._reanchor, self._cover_drop):
+        for timer in (self._refresh, self._resume, self._reanchor, self._cover_drop, self._rest):
             timer.stop()
+        self._resting = False
+        self._rest_picture = None
         if self.container is not None:
             self.container.hide()
             self.container.setParent(None)
@@ -448,15 +462,21 @@ class GpuLayer(QObject):
     def steer(self, target: float, ease: float) -> None:
         """Ease the lines' speed to ``target`` (0 standing still, 1 full speed) over ``ease`` seconds, from
         where and how fast they go now."""
-        now = time.perf_counter()
         if self._target == target:
+            if target == 0.0:
+                self._rest_soon(0.0)
             return
+        if target > 0.0:
+            self.wake()
+        now = time.perf_counter()
         self._target = target
         c, v = self.clock(now), self.speed(now)
         if abs(v - target) < 1e-6:
             ease = 1e-4
         self._anchor = (now, c, v, float(target), float(ease))
         self._push_anchor()
+        if target == 0.0:
+            self._rest_soon(ease)
 
     def stand(self) -> None:
         """The lines stand still where they are, at once (Reduce motion, a theme change's pictures)."""
@@ -466,6 +486,74 @@ class GpuLayer(QObject):
         self._anchor = (now, c, 0.0, 0.0, 1e-4)
         self._push_anchor()
         self._sync_now()
+        self._rest_soon(0.0)
+
+    # --- resting: nothing drawn while the lines stand still -------------------------------------------------------
+    def _rest_soon(self, after: float) -> None:
+        """The lines are to stand still: the view rests once they do (``after`` seconds from now, plus a moment)."""
+        if self._target == 0.0 and self.view is not None and not self._resting:
+            self._rest.start(int((max(0.0, float(after)) + REST_AFTER_S) * 1000))
+
+    def _try_rest(self) -> None:
+        """The lines stand still for good: a picture of the view's last frame goes into the banner beneath (the
+        same pixels) and the view is hidden, so the render thread draws nothing until they move again or what
+        the view shows changes (wake)."""
+        if self._resting or self.view is None or self.container is None or self._target != 0.0:
+            return
+        now = time.perf_counter()
+        at, _c0, _v0, v1, ease = self._anchor
+        r_at, _r0, _r1, r_ease = self._rise
+        wait = max(at + ease - now, r_at + r_ease - now, self._held_until - now)
+        if wait > 0.0 or self._cover is not None or self._cover_shown or not self._seen_first:
+            self._rest.start(int((max(0.0, wait) + REST_AFTER_S) * 1000))   # still slowing, easing or fading
+            return
+        if v1 != 0.0:
+            return
+        banner = self.banner
+        window = banner.window()
+        if not banner.isVisible() or (window is not None and window.isMinimized()):
+            return          # nothing is drawn now anyway: tried again when the window shows (steer)
+        if not self.view.isExposed():
+            self._rest.start(int(REST_AFTER_S * 1000))     # the view is about to show: tried again in a moment
+            return
+        try:
+            picture = self.view.grabWindow()
+        except RuntimeError:
+            return
+        dpr = picture.devicePixelRatio() if not picture.isNull() else 0.0
+        if dpr <= 0.0 or abs(picture.width() / dpr - banner.width()) > 1.0 or abs(picture.height() / dpr - banner.height()) > 1.0:
+            self._rest.start(int(REST_AFTER_S * 1000))     # the view has not reached the banner's new size yet
+            return
+        self._rest_picture = picture
+        self._resting = True
+        QWidget.repaint(banner)         # the picture is there beneath before the view goes
+        self.container.hide()
+        self._rest_began = time.perf_counter()
+
+    def wake(self) -> None:
+        """The view draws again: the lines are about to move, or what it shows changes."""
+        self._rest.stop()
+        if not self._resting:
+            return
+        self._resting = False
+        self._rest_picture = None
+        container = self.container
+        if container is not None:
+            container.setGeometry(self.banner.rect())
+            container.show()
+            container.raise_()
+        # hidden, the view's clock stood (measured, tl_bgr1): Python's map of it moves on by as long, so the
+        # lines go on from where they stand when they next move
+        if self._t0:
+            self._t0 += time.perf_counter() - self._rest_began
+        self._push_anchor()
+
+    def resting(self) -> bool:
+        return self._resting
+
+    def rest_picture(self) -> QImage | None:
+        """The view's last frame while it rests (the banner beneath paints it), else None."""
+        return self._rest_picture if self._resting else None
 
     def _move_anchor(self) -> None:
         """At a steady speed the anchor moves on (the same motion), so it never nears half the clock's period."""
@@ -484,8 +572,12 @@ class GpuLayer(QObject):
         current = self.rise(now)
         if abs(self._rise[2] - target) < 1e-6:
             return
+        self.wake()
+        now = time.perf_counter()
+        current = self.rise(now)
         self._rise = (now, current, float(target), float(ease))
         self._push_anchor()
+        self._rest_soon(ease)
 
     def _push_anchor(self) -> None:
         if self.root is None:
@@ -518,6 +610,7 @@ class GpuLayer(QObject):
         """A theme change: the lines stand where they are now. The first call (``ms`` 0, before the restyle)
         pictures the old look for the cover; the second (the fade's length) lays that picture over the new look
         and fades it out with the window, then the lines gather speed again."""
+        self.wake()
         self.stand()
         if ms <= 0:
             self._cover = self.banner.picture_now()
@@ -572,6 +665,7 @@ class GpuLayer(QObject):
         key = banner.layers_key()
         if not force and key == self._layers_key:
             return
+        self.wake()
         self._layers_key = key
         under, over = banner.layer_pictures()
         self._serial += 1
@@ -583,3 +677,4 @@ class GpuLayer(QObject):
             root.setProperty(name, value)
         root.setProperty("underSource", QUrl(f"image://{PROVIDER}/under?{self._serial}"))
         root.setProperty("overSource", QUrl(f"image://{PROVIDER}/over?{self._serial}"))
+        self._rest_soon(0.0)        # standing lines rest again once the new pictures are drawn

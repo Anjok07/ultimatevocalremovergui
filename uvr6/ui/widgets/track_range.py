@@ -28,12 +28,25 @@ clip of the range and names the outputs after it. Ranges live with the
 session, never in a preset. The peaks and the duration come from the
 shared WaveformCache off the GUI thread, and a track whose peaks have not
 arrived shows its length as soon as that is known.
+
+Time fields and zoom: an In and an Out field beside Set In and Set Out
+always show the range's two times to the millisecond, and a time typed
+into one moves its handle (``TimeCombo``, an editable dropdown like every
+number of UVR6). A typed In point stops just before the Out point and a
+typed Out point just after the In point, so the other handle never moves
+by itself, and a time past the end stops at the end. Zoom Out, Zoom In and
+Whole Song sit above the waveform's right end (Ctrl and the wheel zoom
+around the pointer, see RangeWaveformView). While zoomed, the editor reads
+finer peaks of the part on screen off the GUI thread
+(``compute_window_peaks``), the fields' lists offer round times across
+that part, and playback turns the page when the playhead runs off it.
 """
 from __future__ import annotations
 
 import os
 
-from PySide6.QtCore import QObject, Qt, Signal
+import shiboken6
+from PySide6.QtCore import QCoreApplication, QEvent, QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QSpacerItem, QVBoxLayout, QWidget
 
@@ -41,11 +54,15 @@ from uvr6.platform import open_path
 from uvr6.ui import i18n, theme
 from uvr6.ui.i18n import tr, tr_noop
 from uvr6.ui.waveform.cache import PRIORITY_NOW
-from uvr6.ui.waveform.view import RangeWaveformView, format_clock, format_range
+from uvr6.ui.waveform.view import MIN_RANGE_SECONDS, RangeWaveformView, format_clock, format_range
 from uvr6.ui.widgets.common import IconButton, PathRow, plain_tooltip, section_label, title_label
 from uvr6.ui.widgets.play_button import PlayButton
+from uvr6.ui.widgets.time_field import TimeCombo, clock_text, round_times
 
 END_MARGIN = 0.02        # seconds before the Out point that count as having reached it
+GROUP_GAP = 8            # the room between the groups of the range row (at scale 1.0)
+LIST_WAIT_MS = 150       # the fields' lists follow the part on screen once it has rested this long
+DETAIL_QUIT_WAIT_MS = 2000   # how long the application's exit waits for finer peaks being read
 
 
 class RangePlayer(QObject):
@@ -237,15 +254,40 @@ class TrackRangeEditor(QWidget):
         self.root.setContentsMargins(0, 0, 0, 0)
 
         head = QHBoxLayout()
+        self.head_layout = head
         self.track_heading = section_label(heading, inline=True)
         self.track_name = QLabel("")
         self.track_name.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         self.track_name.setMinimumWidth(theme.pixel(80))
+        self.track_name.installEventFilter(self)    # elided again whenever the row gives it another width
         self.position_label = QLabel("")
         self.position_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         self.position_label.setProperty("role", "status")
+        # zoom: above the waveform's right end, where the eye already is
+        from uvr6.ui.accessibility import native_keys
+
+        self.zoom_out_button = IconButton("zoom_out.svg")
+        i18n.bind(self.zoom_out_button, lambda: self.zoom_out_button.setToolTip(
+            tr("Zoom out (-, or {0} and the mouse wheel)").format(native_keys("Ctrl"))))
+        i18n.bind_text(self.zoom_out_button, "Zoom Out", "setAccessibleName")
+        self.zoom_out_button.clicked.connect(lambda: self.wave.zoom_out())
+        self.zoom_in_button = IconButton("zoom_in.svg")
+        i18n.bind(self.zoom_in_button, lambda: self.zoom_in_button.setToolTip(
+            tr("Zoom in on the range (+, or {0} and the mouse wheel)").format(native_keys("Ctrl"))))
+        i18n.bind_text(self.zoom_in_button, "Zoom In", "setAccessibleName")
+        self.zoom_in_button.clicked.connect(lambda: self.wave.zoom_in())
+        self.whole_button = QPushButton()
+        i18n.bind_text(self.whole_button, "Whole Song")
+        i18n.bind(self.whole_button, lambda: self.whole_button.setToolTip(
+            tr("Show the whole song again ({0}). The range stays as it is.").format(native_keys("Ctrl+0"))))
+        self.whole_button.clicked.connect(lambda: self.wave.show_whole())
         head.addWidget(self.track_heading)
         head.addWidget(self.track_name, 1)
+        head.addWidget(self.zoom_out_button)
+        head.addWidget(self.zoom_in_button)
+        head.addWidget(self.whole_button)
+        self.head_gap = QSpacerItem(0, 0)
+        head.addItem(self.head_gap)
         head.addWidget(self.position_label)
         self.root.addLayout(head)
 
@@ -258,6 +300,9 @@ class TrackRangeEditor(QWidget):
         self.wave.scrub_finished.connect(self._on_scrub_finished)
         self._resume_after_scrub = False
         self.wave.range_changed.connect(self._on_range_changed)
+        self.wave.view_changed.connect(self._on_view_changed)
+        self.wave.zoom_changed.connect(lambda _zoomed: self._update_zoom_buttons())
+        self.wave.detail_wanted.connect(self._load_detail)
         self.root.addWidget(self.wave)
 
         range_row = QHBoxLayout()
@@ -276,7 +321,8 @@ class TrackRangeEditor(QWidget):
         self.back_button.clicked.connect(self.back_to_in)
         range_row.addWidget(self.play_button)
         range_row.addWidget(self.back_button)
-        range_row.addSpacing(theme.pixel(8))
+        self.transport_gap = QSpacerItem(0, 0)
+        range_row.addItem(self.transport_gap)
         self.set_in_button = QPushButton()
         i18n.bind_text(self.set_in_button, "Set In")
         i18n.bind_text(self.set_in_button, "Start the range at the playhead (I)", "setToolTip")
@@ -285,6 +331,18 @@ class TrackRangeEditor(QWidget):
         i18n.bind_text(self.set_out_button, "Set Out")
         i18n.bind_text(self.set_out_button, "End the range at the playhead (O)", "setToolTip")
         self.set_out_button.clicked.connect(lambda: self.wave.set_out())
+        # the two times of the range, always shown, typed to the millisecond
+        self._syncing_fields = False
+        self.in_field = TimeCombo()
+        i18n.bind_text(self.in_field, "In point", "setAccessibleName")
+        i18n.bind_text(self.in_field, "Where the range starts. Type a time, such as 1:23.5, or pick one from the list.",
+                       "setToolTip")
+        self.in_field.valueChanged.connect(lambda seconds: self._on_field("in", seconds))
+        self.out_field = TimeCombo()
+        i18n.bind_text(self.out_field, "Out point", "setAccessibleName")
+        i18n.bind_text(self.out_field, "Where the range ends. Type a time, such as 2:10, or pick one from the list.",
+                       "setToolTip")
+        self.out_field.valueChanged.connect(lambda seconds: self._on_field("out", seconds))
         self.reset_button = QPushButton()
         i18n.bind_text(self.reset_button, "Full Track")
         i18n.bind_text(self.reset_button, "Process the whole track again", "setToolTip")
@@ -293,20 +351,45 @@ class TrackRangeEditor(QWidget):
         self.range_label.setProperty("role", "value")
         self.range_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         range_row.addWidget(self.set_in_button)
+        range_row.addWidget(self.in_field)
+        self.in_gap = QSpacerItem(0, 0)
+        range_row.addItem(self.in_gap)
         range_row.addWidget(self.set_out_button)
+        range_row.addWidget(self.out_field)
+        self.out_gap = QSpacerItem(0, 0)
+        range_row.addItem(self.out_gap)
         range_row.addWidget(self.reset_button)
-        range_row.addSpacing(theme.pixel(8))
+        self.label_gap = QSpacerItem(0, 0)
+        range_row.addItem(self.label_gap)
         range_row.addWidget(self.range_label, 1)
         self.root.addLayout(range_row)
 
         # the editor's keys belong to the editor (the waveform and the fields beside it), not to the
-        # whole window: Space on a focused button clicks the button
+        # whole window: Space on a focused button clicks the button. A key typed into a time field is
+        # the field's (the field takes the keys it types)
         for keys, slot in (("Space", self.toggle_play), ("I", lambda: self.wave.set_in()), ("O", lambda: self.wave.set_out()),
                            # the handles from the keyboard: [ and ] move the In point, Shift with them the Out point
                            ("[", lambda: self.nudge("in", -1.0)), ("]", lambda: self.nudge("in", 1.0)),
-                           ("Shift+[", lambda: self.nudge("out", -1.0)), ("Shift+]", lambda: self.nudge("out", 1.0))):
+                           ("Shift+[", lambda: self.nudge("out", -1.0)), ("Shift+]", lambda: self.nudge("out", 1.0)),
+                           # zoom from anywhere in the editor (= is the + key without Shift)
+                           ("+", lambda: self.wave.zoom_in()), ("=", lambda: self.wave.zoom_in()),
+                           ("-", lambda: self.wave.zoom_out()),
+                           ("Ctrl+=", lambda: self.wave.zoom_in()), ("Ctrl++", lambda: self.wave.zoom_in()),
+                           ("Ctrl+-", lambda: self.wave.zoom_out()), ("Ctrl+0", lambda: self.wave.show_whole())):
             shortcut = QShortcut(QKeySequence(keys), self, activated=slot)
             shortcut.setContext(Qt.WidgetWithChildrenShortcut)
+
+        # the fields' lists follow the part of the waveform on screen once it rests
+        self._list_timer = QTimer(self)
+        self._list_timer.setSingleShot(True)
+        self._list_timer.setInterval(LIST_WAIT_MS)
+        self._list_timer.timeout.connect(self._refresh_field_lists)
+        # finer peaks of the part on screen of a zoomed waveform, read off the GUI thread one at a time
+        self._detail_job = None         # (worker, its stop flag)
+        self._detail_next = None        # the newest request while one runs
+        app = QCoreApplication.instance()
+        if app is not None:
+            app.aboutToQuit.connect(self._stop_detail_for_exit)    # a bound method: it goes with the editor
 
         self.cache.ready.connect(self._on_peaks_ready)
         self.cache.duration_ready.connect(self._on_duration_ready)
@@ -319,6 +402,15 @@ class TrackRangeEditor(QWidget):
         t = theme.current()
         self.root.setSpacing(t.inline_gap)
         self.range_layout.setSpacing(t.inline_gap)
+        if hasattr(self, "head_layout"):
+            self.head_layout.setSpacing(t.inline_gap)
+            gap = theme.pixel(GROUP_GAP)
+            for spacer in (self.head_gap, self.transport_gap, self.in_gap, self.out_gap, self.label_gap):
+                spacer.changeSize(gap, 0, QSizePolicy.Fixed, QSizePolicy.Minimum)
+            self.head_layout.invalidate()
+            self.range_layout.invalidate()
+            for field in (self.in_field, self.out_field):
+                field.fit()
         if hasattr(self, "wave") and hasattr(self, "position_label"):
             self._reserve_position_width(force=True)      # the font or the scale changed
 
@@ -328,6 +420,9 @@ class TrackRangeEditor(QWidget):
 
     def show_track(self, path: str, track_range=None) -> None:
         """Show ``path`` with ``track_range`` ((start, end) or None); "" shows nothing."""
+        if (path or "") != self._path:
+            self.wave.reset_view()          # another track: the whole of it
+            self._cancel_detail()
         self._path = path or ""
         self.player.set_path(self._path)
         self.wave.setEnabled(bool(path))
@@ -339,6 +434,7 @@ class TrackRangeEditor(QWidget):
             self.range_label.setText("")
             self.position_label.setText("")
             self._update_buttons()
+            self._refresh_field_lists()
             return
         self._set_track_text(path)
         peaks = self.cache.request(path, PRIORITY_NOW)
@@ -354,6 +450,7 @@ class TrackRangeEditor(QWidget):
         self._update_range_label()
         self._update_position_label()
         self._update_buttons()
+        self._refresh_field_lists()
 
     def range(self):
         """The range shown ((start, end) or None for the full track)."""
@@ -385,6 +482,7 @@ class TrackRangeEditor(QWidget):
                 self._update_range_label()
                 self._update_position_label()
                 self._update_buttons()
+                self._refresh_field_lists()
         self._on_duration_ready(path, self.cache.duration(path) or 0.0)
 
     def _on_duration_ready(self, path: str, seconds: float) -> None:
@@ -392,6 +490,7 @@ class TrackRangeEditor(QWidget):
             self.wave.set_duration(float(seconds))
             self._update_range_label()
             self._update_buttons()
+            self._refresh_field_lists()
 
     def _on_failed(self, path: str, message: str) -> None:
         if path == self._path:
@@ -412,6 +511,11 @@ class TrackRangeEditor(QWidget):
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         self._elide_track_text()
+
+    def eventFilter(self, watched, event) -> bool:
+        if watched is getattr(self, "track_name", None) and event.type() == QEvent.Resize:
+            self._elide_track_text()    # a neighbour in the row grew or shrank (the time beside it, a longer song)
+        return super().eventFilter(watched, event)
 
     def _on_scrub_started(self) -> None:
         """A drag on the waveform: the sound waits (a seek on every mouse movement would restart the
@@ -472,8 +576,10 @@ class TrackRangeEditor(QWidget):
         self.player.stop(start)
 
     def _on_play_position(self, seconds: float) -> None:
+        before = self.wave.position()
         self.wave.set_position(seconds)
         self._update_position_label()
+        self.wave.follow(before, seconds)       # a zoomed waveform turns the page with the playhead
 
     def _on_playing_changed(self, playing: bool) -> None:
         self.play_button.set_playing(playing)
@@ -482,6 +588,7 @@ class TrackRangeEditor(QWidget):
 
     def hideEvent(self, event) -> None:  # noqa: N802
         self.player.release()           # a hidden editor never plays on, and gives its audio thread back
+        self._cancel_detail()
         super().hideEvent(event)
 
     def _on_range_changed(self, _start: float, _end: float) -> None:
@@ -491,15 +598,148 @@ class TrackRangeEditor(QWidget):
         self._update_buttons()
         self.range_changed.emit(self._path, self.wave.range())
 
+    # --- the time fields ------------------------------------------------------------------------------
+    def _clock(self, seconds: float) -> str:
+        return clock_text(seconds, self.wave.duration() >= 3600.0)
+
+    def _sync_fields(self) -> None:
+        """The fields show the range's two times (the whole track's start and end without a range)."""
+        ready = self.is_ready()
+        duration = self.wave.duration() if ready else 0.0
+        start, end = self.wave.effective_range() if ready else (0.0, 0.0)
+        self._syncing_fields = True
+        try:
+            for field, seconds in ((self.in_field, start), (self.out_field, end)):
+                field.set_maximum(duration)
+                if field.hasFocus() and field.lineEdit().isModified() and abs(field.value() - seconds) < 0.0005:
+                    continue        # a time being typed here stays until it is taken
+                field.setValue(seconds)
+        finally:
+            self._syncing_fields = False
+
+    def _on_field(self, which: str, seconds: float) -> None:
+        """A time typed (or picked) in the In or the Out field: its handle goes there. The other handle
+        never moves: a typed In point stops just before the Out point, a typed Out point just after the
+        In point, and a short note under the field says so."""
+        if self._syncing_fields or not self.is_ready():
+            return
+        duration = self.wave.duration()
+        start, end = self.wave.effective_range()
+        seconds = min(max(0.0, float(seconds)), duration)
+        note = ""
+        if which == "in":
+            field = self.in_field
+            limit = max(0.0, end - MIN_RANGE_SECONDS)
+            if seconds > limit + 0.0005:
+                note = tr("The In point stays before the Out point ({0}).").format(self._clock(end))
+            target = min(seconds, limit)
+            self.wave.set_range(target, end)
+        else:
+            field = self.out_field
+            least = min(duration, start + MIN_RANGE_SECONDS)
+            if seconds < least - 0.0005:
+                note = tr("The Out point stays after the In point ({0}).").format(self._clock(start))
+            target = max(seconds, least)
+            self.wave.set_range(start, target)
+        self._sync_fields()             # the field shows where its handle is now
+        self.wave.reveal(target)        # a zoomed waveform shows the handle that moved
+        if note:
+            field.show_note(note)
+
+    def _refresh_field_lists(self) -> None:
+        """Round times across the part of the waveform on screen: a zoomed waveform gives a finer list."""
+        if not self.is_ready():
+            self.in_field.set_times(())
+            self.out_field.set_times(())
+            return
+        duration = round(self.wave.duration(), 3)
+        start, end = self.wave.view_window()
+        times = round_times(start, end)
+        self.in_field.set_times([t for t in times if t < duration - 1e-6])
+        ends = [t for t in times if 1e-6 < t < duration - 1e-6]
+        if end >= self.wave.duration() - 1e-6:
+            ends.append(duration)           # the end of the song, always offered when it is on screen
+        self.out_field.set_times(ends)
+
+    # --- zoom -------------------------------------------------------------------------------------------
+    def _on_view_changed(self, _start: float, _end: float) -> None:
+        self._update_zoom_buttons()
+        self._list_timer.start()
+
+    def _update_zoom_buttons(self) -> None:
+        ready = self.is_ready()
+        zoomed = ready and self.wave.is_zoomed()
+        self.zoom_in_button.setEnabled(ready and self.wave.can_zoom_in())
+        self.zoom_out_button.setEnabled(zoomed)
+        self.whole_button.setEnabled(zoomed)
+
+    def _load_detail(self, start: float, end: float, bins: int) -> None:
+        """Finer peaks of a part of the track for the zoomed waveform, read off the GUI thread. One read at
+        a time: a newer request stops the one in flight at its next block and follows it."""
+        if not self._path:
+            return
+        request = (self._path, float(start), float(end), int(bins))
+        if self._detail_job is not None:
+            self._detail_job[1]["stop"] = True
+            self._detail_next = request
+            return
+        self._start_detail(request)
+
+    def _start_detail(self, request) -> None:
+        from uvr6.ui.waveform.peaks import compute_window_peaks
+        from uvr6.ui.workers import FunctionWorker
+
+        path, start, end, bins = request
+        flag = {"stop": False}
+
+        def read():
+            return compute_window_peaks(path, start, end, bins, should_stop=lambda: flag["stop"])
+
+        def finished(result=None) -> None:
+            if not shiboken6.isValid(self):
+                return
+            self._detail_job = None
+            if result is not None and not flag["stop"] and path == self._path:
+                self.wave.set_detail(result)
+            waiting, self._detail_next = self._detail_next, None
+            if waiting is not None and waiting[0] == self._path and self.isVisible():
+                self._start_detail(waiting)
+
+        worker = FunctionWorker(read, None, on_done=finished, on_fail=lambda _message: finished(None))
+        self._detail_job = (worker, flag)
+        worker.start()
+
+    def _cancel_detail(self) -> None:
+        self._detail_next = None
+        if self._detail_job is not None:
+            self._detail_job[1]["stop"] = True
+
+    def _stop_detail_for_exit(self) -> None:
+        """The application closes: a read in flight stops at its next block, and the exit waits for it."""
+        self._cancel_detail()
+        job = self._detail_job
+        if job is not None and shiboken6.isValid(job[0]) and job[0].isRunning():
+            job[0].wait(DETAIL_QUIT_WAIT_MS)
+
+    # --- the labels ---------------------------------------------------------------------------------------
+    @staticmethod
+    def _length_text(seconds: float) -> str:
+        """A length for the range label: 0:03.5 under ten seconds, 3:45 above."""
+        if seconds < 10.0:
+            return f"0:{max(0.0, seconds):04.1f}"
+        return format_clock(seconds, millis=False)
+
     def _update_range_label(self) -> None:
         track_range = self.wave.range()
-        if not self._path or self.wave.duration() <= 0:
+        duration = self.wave.duration()
+        if not self._path or duration <= 0:
             self.range_label.setText("")
         elif track_range is None:
-            self.range_label.setText(tr("Full Track") + f"   ({format_clock(self.wave.duration(), millis=False)})")
+            self.range_label.setText(tr("Full Track") + f"   ({self._length_text(duration)})")
         else:
+            # the fields show the two times, the label how much of the song that is
             length = track_range[1] - track_range[0]
-            self.range_label.setText(f"{format_range(*track_range)}   ({format_clock(length, millis=False)})")
+            self.range_label.setText(tr("{0} of {1}").format(self._length_text(length), self._length_text(duration)))
 
     def _update_position_label(self) -> None:
         if not self._path or self.wave.duration() <= 0:
@@ -527,9 +767,17 @@ class TrackRangeEditor(QWidget):
         self.set_in_button.setEnabled(ready)
         self.set_out_button.setEnabled(ready)
         self.reset_button.setEnabled(ready and self.wave.has_range())
+        self.in_field.setEnabled(ready)
+        self.out_field.setEnabled(ready)
+        self._sync_fields()
+        self._update_zoom_buttons()
 
     def range_text(self) -> str:
-        return self.range_label.text()
+        """The range in words: its two times and its length, or Full Track and the song's length."""
+        track_range = self.wave.range()
+        if track_range is None or not self._path:
+            return self.range_label.text()
+        return f"{format_range(*track_range)}   ({self._length_text(track_range[1] - track_range[0])})"
 
 
 def describe_track(path: str, track_range=None, duration: float | None = None) -> str:
@@ -599,7 +847,9 @@ class TrackDialog(QDialog):
         self.done_button.setDefault(True)
         # the window opens at its content's height
         fit_minimum(self, theme.pixel(560), theme.pixel(300))
-        fit_size(self, theme.pixel(720), max(theme.pixel(300), self.sizeHint().height()))
+        self._fit_width()
+        fit_size(self, max(theme.pixel(720), self.minimumWidth()), max(theme.pixel(300), self.sizeHint().height()))
+        i18n.bind(self, lambda: QTimer.singleShot(0, self, self._fit_width))
 
     def rescale(self) -> None:
         from uvr6.ui.windows import surface_margins
@@ -611,6 +861,21 @@ class TrackDialog(QDialog):
         self.title_gap.changeSize(0, max(0, t.row_gap + 2 - t.inline_gap))
         self.root.invalidate()
         self.done_button.setMinimumWidth(theme.pixel(110))
+        # after the editor has fitted its own rows for the new size
+        QTimer.singleShot(0, self, self._fit_width)
+
+    def _fit_width(self) -> None:
+        """The window is never narrower than its rows. The time fields beside Set In and Set Out
+        and a large Text Size can need more than the design's minimum."""
+        from PySide6.QtWidgets import QLayout
+
+        from uvr6.ui.windows import fit_minimum
+
+        self.ensurePolished()
+        for layout in self.findChildren(QLayout):
+            layout.invalidate()
+        needed = self.root.minimumSize().width()
+        fit_minimum(self, max(theme.pixel(560), needed), theme.pixel(300))
 
     def path(self) -> str:
         return self._path

@@ -785,6 +785,50 @@ def load_demucs_package(path_or_file, map_location="cpu"):
     return _restricted_load(path_or_file, map_location, _DEMUCS_PICKLE)[0]
 
 
+# characters a stem name may not hold: it becomes part of a file name ("<song>_(<stem>).wav")
+_BAD_STEM_CHARACTERS = set('\\/:*?"<>|')
+
+
+def _usable_stem_name(name) -> bool:
+    return (isinstance(name, str) and 0 < len(name.strip()) <= 40 and name.strip() not in (".", "..")
+            and not any(ch in _BAD_STEM_CHARACTERS or ord(ch) < 32 for ch in name))
+
+
+def read_demucs_sources(path) -> tuple | None:
+    """The stem names a Demucs v3/v4 package lists (its model's ``sources``), read without loading
+    the weights: the file is mapped, not read, and every class it names stays an inert
+    placeholder. None when the file is not such a package, cannot be read that way, or names its
+    stems in a way UVR cannot use as part of a file name."""
+    try:
+        stat = os.stat(path)
+    except (OSError, TypeError, ValueError):
+        return None
+    return _demucs_sources(str(path), stat.st_size, stat.st_mtime_ns)
+
+
+@functools.lru_cache(maxsize=64)
+def _demucs_sources(path: str, size: int, mtime: int) -> tuple | None:
+    try:
+        package = _restricted_load(path, "cpu", _TOLERANT_PICKLE, mmap=True)[0]
+    except Exception as exc:            # an older file format, a damaged file, not a package
+        log.debug("stems of %s not read: %s", path, exc)
+        return None
+    if not isinstance(package, dict):
+        return None
+    kwargs, args = package.get("kwargs"), package.get("args")
+    sources = kwargs.get("sources") if isinstance(kwargs, dict) else None
+    if sources is None and isinstance(args, (list, tuple)) and args:
+        sources = args[0]
+    if not isinstance(sources, (list, tuple)) or not 1 <= len(sources) <= 64:
+        return None
+    if not all(_usable_stem_name(name) for name in sources):
+        return None
+    names = tuple(name.strip() for name in sources)
+    if len({name.capitalize() for name in names}) != len(names):
+        return None
+    return names
+
+
 def demucs_model_class(klass):
     """``klass`` of a Demucs package when it is one of the Demucs classes of UVR6, else a clear error."""
     if not isinstance(klass, type) or issubclass(klass, InertObject) or not klass.__module__.startswith(_VENDORED_DEMUCS + "."):

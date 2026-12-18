@@ -306,8 +306,13 @@ def blend_times(saved, measured: dict) -> dict:
 
 
 def logo_source_stamp(logo_path: str) -> list:
-    info = os.stat(logo_path)
-    return [info.st_size, int(info.st_mtime)]
+    """What the kept logo was made from: the logo file's size and a hash of its bytes. Not its time: a
+    patch writes the same logo again with a new time, and the first splash after it showed the plain logo."""
+    import hashlib
+
+    with open(logo_path, "rb") as f:
+        data = f.read()
+    return [len(data), hashlib.sha1(data).hexdigest()]
 
 
 def remember(user_data_dir, link=None) -> None:
@@ -442,6 +447,17 @@ def splash_palette(theme_name) -> dict:
                 ink.setHsl(h, sat, min(255, lightness + 3) if dark_field else max(0, lightness - 3), a)
             return ink
 
+        def shows(line: QColor, *fields: QColor) -> QColor:
+            """A wave line moved away from the field only as far as it takes to show on every part of it
+            (3 to 1, a line and not text). A line that shows already keeps its colour exactly."""
+            for _ in range(60):
+                if all(theme.contrast_ratio(line.name(), f.name()) >= 3.0 for f in fields):
+                    break
+                h, sat, lightness, a = line.getHsl()
+                dark_field = fields[0].lightness() < 128
+                line.setHsl(h, sat, min(255, lightness + 3) if dark_field else max(0, lightness - 3), a)
+            return line
+
         stops = [colour for _, colour in (chosen.banner_wave or theme.DESIGN_WAVE)]
         back = QColor(chosen.banner_bg)
         light = not chosen.is_dark
@@ -450,7 +466,7 @@ def splash_palette(theme_name) -> dict:
         top, bottom = back.lighter(125), (back.darker(106) if light else back.darker(125))
         palette.update({
             "top": top, "bottom": bottom,
-            "wave_a": wave_a, "wave_b": wave_b,
+            "wave_a": shows(wave_a, top, bottom), "wave_b": wave_b,
             "bar_a": QColor(chosen.accent), "bar_b": QColor(chosen.accent_bright),
             "track": back.lighter(240) if back.lightness() < 40 else back.darker(115),
             "text": readable(QColor(chosen.banner_subtitle_ink or chosen.accent_bright), top, bottom),

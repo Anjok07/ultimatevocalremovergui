@@ -25,6 +25,11 @@ the download lists, which is what the Download Center identifies an entry by), s
 ticks, installed state, favorites and aliases are untouched. ``id`` is the stable identity:
 a later rename of the display name keeps it.
 
+A model whose publisher asks every user to sign in and accept terms first (MuScriptor on Hugging
+Face, 13 December 2026) carries ``gated`` instead: the page the user downloads it from, the file
+to download there, its size and the name Install Model gives it. The Download Center lists it and
+says how to get it, and never fetches it: such an entry can have no ``download`` and no ``match``.
+
 Nothing here runs on the GUI thread on its own and nothing here touches inference.
 """
 from __future__ import annotations
@@ -61,9 +66,12 @@ DOWNLOAD_HOSTS = ("huggingface.co", "github.com", "raw.githubusercontent.com", "
 
 MODEL_TYPES = ("Vocals", "Instrumental", "Karaoke", "Multi-Stem", "Dereverb", "Denoise", "De-echo", "Restoration",
                "Upscale", "Specialty", "Drums", "Bass", "Guitar", "Piano", "Strings", "Wind", "Crowd", "Cinematic",
-               "Lead and Backing Vocals", "Keys", "Synthesizer", "Percussion", "Orchestra", "Other")
+               "Lead and Backing Vocals", "Keys", "Synthesizer", "Percussion", "Orchestra", "MIDI", "Other")
 FILE_KINDS = ("model", "config")
 ARCHS = (c.VR_ARCH_TYPE, c.MDX_ARCH_TYPE, c.DEMUCS_ARCH_TYPE, "Apollo", "MedleyVox", "AudioSR", "Historical Denoiser", "UniverSR")
+# the model folders a model behind a sign-in may name (``gated``): the user brings its file in with
+# Install Model, which puts it there. Never a download list's folder: nothing here is ever fetched
+GATED_ARCHS = (c.MIDI_TYPE,)
 
 _ID = re.compile(r"^[a-z0-9][a-z0-9._-]{1,95}$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -212,8 +220,44 @@ def validate_model(model) -> list[str]:
                 problems.append("install.params must hold plain values only (text, numbers, true or false, lists, objects)")
     if model.get("capabilities") is not None and not (isinstance(model["capabilities"], dict) and _plain(model["capabilities"])):
         problems.append("capabilities must be an object of plain values")
-    if match is None and download is None:
-        problems.append("the entry needs match (a model of the download lists) or download (its own files)")
+    gated = model.get("gated")
+    if gated is not None:
+        problems += _validate_gated(gated)
+        if download is not None or match is not None:
+            # UVR never fetches a model whose publisher asks for a sign-in: such an entry has no file to download
+            problems.append("a model behind a sign-in (gated) can have no download and no match")
+        if not isinstance(model.get("name"), str) or not model.get("name"):
+            problems.append("a model behind a sign-in needs a name")
+    if match is None and download is None and gated is None:
+        problems.append("the entry needs match (a model of the download lists), download (its own files) "
+                        "or gated (a model the user downloads from its page)")
+    return problems
+
+
+def _validate_gated(gated) -> list[str]:
+    """The problems of a ``gated`` block: the folder, the page the user signs in on, the file they
+    download there, its size and the name Install Model gives it."""
+    if not isinstance(gated, dict):
+        return ["gated must be an object (arch, page, file, size, installs_as)"]
+    problems = []
+    if gated.get("arch") not in GATED_ARCHS:
+        problems.append(f"gated.arch must be one of {', '.join(GATED_ARCHS)}")
+    page = gated.get("page")
+    if not page:
+        problems.append("gated.page is missing (the page the user downloads the model from)")
+    else:
+        why = check_url(page)
+        if why:
+            problems.append(f"gated.page: {why}")
+    for key in ("file", "installs_as"):
+        name = gated.get(key)
+        if not isinstance(name, str) or not _FILE_NAME.match(name) or name in (".", ".."):
+            problems.append(f"gated.{key} must be a plain file name")
+        elif _download_name_problem(name):
+            problems.append(f"gated.{key}: {_download_name_problem(name)}")
+    size = gated.get("size")
+    if size is not None and not (isinstance(size, int) and not isinstance(size, bool) and size > 0):
+        problems.append("gated.size must be a whole number of bytes")
     return problems
 
 
@@ -470,6 +514,23 @@ class ModelMeta:
         value = self.data.get("capabilities")
         return dict(value) if isinstance(value, dict) else {}
 
+    # --- a model behind a sign-in (``gated``): "" or None when the catalog has no such block ---
+    @property
+    def gated(self) -> bool:
+        """True for a model whose publisher asks every user to sign in and accept terms: UVR lists
+        it and says how to get it, and never downloads it."""
+        return isinstance(self.data.get("gated"), dict)
+
+    gated_arch = property(lambda self: self._s("gated", "arch"))
+    gated_page = property(lambda self: self._s("gated", "page"))
+    gated_file = property(lambda self: self._s("gated", "file"))
+    gated_installs_as = property(lambda self: self._s("gated", "installs_as"))
+
+    @property
+    def gated_size(self) -> int | None:
+        value = self.data.get("gated", {}).get("size") if self.gated else None
+        return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+
 
 def download_lists(models: list[dict]) -> dict:
     """The download of every model that carries its own, in the shape of the download lists
@@ -488,9 +549,14 @@ def download_lists(models: list[dict]) -> dict:
     return lists
 
 
+def gated_models(models: list[dict]) -> list[dict]:
+    """The models behind a sign-in (``gated``), in catalog order."""
+    return [model for model in models if isinstance(model.get("gated"), dict)]
+
+
 def entry_name(model: dict) -> str:
     """The name a model has in the download lists: ``match.name``, or its own name for a model
-    that carries its download."""
+    that carries its download (or sits behind a sign-in)."""
     match = model.get("match")
     if isinstance(match, dict) and match.get("name"):
         return match["name"]
@@ -502,7 +568,7 @@ def index_by_entry(models: list[dict]) -> dict:
     index: dict = {}
     for model in models:
         match = model.get("match") if isinstance(model.get("match"), dict) else {}
-        arch = match.get("arch") or (model.get("download") or {}).get("arch") or ""
+        arch = match.get("arch") or (model.get("download") or {}).get("arch") or (model.get("gated") or {}).get("arch") or ""
         index[(arch, entry_name(model))] = model
         index.setdefault(("", entry_name(model)), model)
     return index

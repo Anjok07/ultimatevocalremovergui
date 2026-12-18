@@ -1916,9 +1916,37 @@ class AudioToolsPanel(ModePanel):
         from uvr6.models.families import resolve_family
 
         badge = resolve_family(arch).badge
-        self.model_combo.set_models(names, self.model_actions(), current=saved, families={n: badge for n in names})
+        self.model_combo.set_models(names, self.model_actions(), current=saved, families={n: badge for n in names},
+                                    locked=self._gated_rows(arch, names))
         shown = self.model_combo.current_model()
         self._on_model_selected(shown, persist=shown != saved, quiet=True)
+
+    def _gated_rows(self, arch: str, names: list) -> dict:
+        """The models of ``arch`` UVR can't download (their makers ask for a sign-in) and that are not
+        installed: grayed out in the list with their tag, chosen they show how to get them (the
+        Audio to MIDI tool's MuScriptor). A catalog that can't be read lists none."""
+        from uvr6.models.model_catalog import GATED_ARCHS
+        from uvr6.ui.dialogs.gated_model import SIGN_IN_FIRST
+
+        self._gated = {}
+        if arch not in GATED_ARCHS:
+            return {}           # only the MIDI folder has such a model: the other tools read nothing
+        try:
+            from uvr6.models.catalog import gated_offline
+
+            for entry in gated_offline(self.ctx.paths, arch):
+                if entry.display_name not in names and not entry.is_installed(self.ctx.paths):
+                    self._gated[entry.display_name] = entry
+        except Exception:  # noqa: BLE001 (the installed models are listed whatever the catalog holds)
+            import logging
+
+            logging.getLogger(__name__).warning("the models behind a sign-in were not listed", exc_info=True)
+            self._gated = {}
+        return {name: SIGN_IN_FIRST for name in self._gated}
+
+    def gated_entry(self, name: str):
+        """The catalog entry of a grayed out model of the list (None for any other name)."""
+        return getattr(self, "_gated", {}).get(name)
 
     def reload_from_settings(self) -> None:
         """The two files and the batch of pairs as the settings hold them now (after a preset or a

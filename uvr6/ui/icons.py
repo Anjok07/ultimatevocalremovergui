@@ -2,9 +2,9 @@
 
 The artwork lives in ``resources/icons`` as plain SVG silhouettes on a 24
 unit grid (2 unit strokes, round joins): folder, wrench, help, stop, play,
-pause, clear, copy, download, key, heart, the chevrons, sliders, refresh
-and external. They are black on transparent and carry no theme: UVR treats
-every icon as a mask and fills it with the theme's icon colors, so the same
+pause, clear, copy, download, key, heart, the chevrons, sliders, refresh,
+external and the two zoom magnifiers. They are black on transparent and
+carry no theme: UVR treats every icon as a mask and fills it with the theme's icon colors, so the same
 shapes read on UVR Dark, UVR Classic and UVR Light.
 
 Centering is measured. Each icon is rendered once
@@ -39,9 +39,9 @@ ICON_DIR = theme.RESOURCES / "icons"
 # The vector set. Every entry is a silhouette that gets tinted.
 VECTOR_ICONS = (
     "folder.svg", "wrench.svg", "help.svg", "stop.svg", "play.svg", "pause.svg", "clear.svg", "copy.svg",
-    "download.svg", "key.svg", "heart.svg", "chevron_down.svg", "chevron_up.svg", "chevron_left.svg",
+    "download.svg", "key.svg", "heart.svg", "heart_outline.svg", "chevron_down.svg", "chevron_up.svg", "chevron_left.svg",
     "chevron_right.svg", "sliders.svg", "refresh.svg", "external.svg", "star.svg", "star_outline.svg",
-    "run_branch.svg", "stop_circle.svg", "more.svg", "stack.svg",
+    "run_branch.svg", "stop_circle.svg", "more.svg", "stack.svg", "zoom_in.svg", "zoom_out.svg",
 )
 MONOCHROME = set(VECTOR_ICONS)
 

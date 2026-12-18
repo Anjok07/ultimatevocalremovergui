@@ -810,6 +810,11 @@ class MainWindow(QMainWindow):
             panel.message.connect(self.console_note)
             if panel.model_combo is not None:
                 panel.model_combo.action_triggered.connect(lambda action, p=panel: self._model_action(p, action))
+                # a grayed out model of the list (MuScriptor before its file is here): how to get it. Only the
+                # Audio Tools list has such rows (the Separation list is a picker of its own)
+                locked = getattr(panel.model_combo, "locked_chosen", None)
+                if locked is not None:
+                    locked.connect(lambda name, p=panel: self._gated_model_chosen(p, name))
         ul.addWidget(self.panels_view, 1)
         # The rows over a sliding drawer hold still, so their pixels are kept. Qt paints a widget
         # whole again whenever it changes size, and every frame of the drawer resizes the pane, the
@@ -2916,6 +2921,15 @@ class MainWindow(QMainWindow):
         ctx = self._job_context(c.VR_ARCH_PM if arch == c.VR_ARCH_TYPE else arch)
 
         def work():
+            try:
+                return read()
+            except Exception:
+                # the panel keeps what the model's family says (its Overlap, its page): the reason goes to the
+                # log, so a user's Save Logs for Support names it (it was only a debug line before)
+                log.warning("the details of the model %s could not be read", name, exc_info=True)
+                raise
+
+        def read():
             from uvr6.inference.model_data import ModelData
 
             md = ModelData(name, settings, ctx, arch, is_dry_check=True)
@@ -3029,10 +3043,24 @@ class MainWindow(QMainWindow):
             # from an Audio Tool, the Download Center opens on that tool's models
             self._open_download_center(arch if panel.process_method == c.AUDIO_TOOLS else "")
 
+    def _gated_model_chosen(self, panel, name: str) -> None:
+        """A grayed out model of a tool's list was chosen (its makers ask for a sign-in, UVR can't
+        download it): the window that says how to get it, with its page and Install Model."""
+        from uvr6.ui.dialogs import gated_model
+
+        entry = panel.gated_entry(name) if hasattr(panel, "gated_entry") else None
+        if entry is None:
+            return
+        self.gated_dialog = gated_model.open_for(
+            self.ctx, entry, self, on_install=lambda e: self.open_install_model(e.meta.gated_arch or e.arch),
+            previous=getattr(self, "gated_dialog", None))
+
     def open_install_model(self, arch: str | None = None) -> None:
         """The Install Model window (one at a time), favouring ``arch`` when a checkpoint could be
-        more than one thing. A finished install rescans and the lists follow."""
-        from uvr6.ui.dialogs.install_model import InstallModelDialog
+        more than one thing. A finished install rescans and the lists follow. For the MIDI folder it
+        opens on its Manual tab: MuScriptor, the one MIDI model, can only come from a file the user
+        downloaded (its makers ask for a sign-in, so UVR can't fetch it)."""
+        from uvr6.ui.dialogs.install_model import SOURCE_MANUAL, InstallModelDialog
 
         if self.install_dialog is None:
             self.install_dialog = InstallModelDialog(self.ctx, arch, self)
@@ -3041,6 +3069,9 @@ class MainWindow(QMainWindow):
             self.install_dialog.finished.connect(self._install_dialog_closed)
         else:
             self.install_dialog.arch_hint = arch
+        dialog = self.install_dialog
+        if arch == c.MIDI_TYPE and not (dialog.is_installing() or dialog.hf_page.is_busy()):
+            dialog.show_source(SOURCE_MANUAL)
         self.focus_return.opening(self.install_dialog)
         self.install_dialog.show()
         self.install_dialog.raise_()
@@ -4197,8 +4228,12 @@ class MainWindow(QMainWindow):
                 self.remove_inputs(gone)
             else:
                 gone = []
-        self.ctx.save_settings()
-        job, problem = self._build_job(override_settings, input_paths, base_job=base_job)
+        try:
+            self.ctx.save_settings()
+            job, problem = self._build_job(override_settings, input_paths, base_job=base_job)
+        except Exception as error:  # noqa: BLE001
+            self._start_failed(error)
+            return
         if problem:
             QMessageBox.warning(self, tr("Cannot Start"), problem)
             return
@@ -4444,6 +4479,22 @@ class MainWindow(QMainWindow):
                 self.results_window.reload()
         if retry_on_cpu:
             self._retry_on_cpu(result)
+
+    def _start_failed(self, error: BaseException) -> None:
+        """A run that could not even be prepared (an Audio Tool whose libraries would not load, say) says so
+        as a failed run does: the error dialog with Open Error Log, the Error Log and last_error.txt, and
+        the traceback in uvr6.log. Start did nothing at all before (a tester's recording of 13 December
+        2026, Align Inputs: no line, no dialog, nothing in the log)."""
+        log.error("the run could not be prepared", exc_info=(type(error), error, error.__traceback__))
+        try:
+            self.last_error_text = error_log_text(self.settings.chosen_process_method, error,
+                                                  json.dumps(self.settings.preset_dict(), indent=2))
+            self._write_error_log()
+            if self.settings_dialog is not None:
+                self.settings_dialog.set_error_text(self.last_error_text)
+        except Exception:  # noqa: BLE001 (the dialog still says what went wrong)
+            log.exception("the Error Log could not be written")
+        self._show_error(error, None, None)
 
     # --- a failed run: the category, the words, the way out ------------------------------------------
     def _show_error(self, error, report, result) -> bool:
@@ -4825,7 +4876,8 @@ class MainWindow(QMainWindow):
             event.ignore()
             return
         for window in (self.results_window, self.help_window, self.settings_dialog, self.input_manager,
-                       self.tool_input_manager, self.automashup_window):
+                       self.tool_input_manager, self.automashup_window, getattr(self, "gated_dialog", None),
+                       getattr(getattr(self.settings_dialog, "downloads", None), "gated_dialog", None)):
             if window is not None:
                 window.close()
         if self.uvr5_import_window is not None:

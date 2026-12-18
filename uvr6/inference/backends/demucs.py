@@ -110,9 +110,13 @@ class DemucsSeparator(Separator):
                 if len(source) == 2:
                     self.demucs_source_map = c.DEMUCS_2_SOURCE_MAPPER
                 else:
-                    self.demucs_source_map = c.DEMUCS_6_SOURCE_MAPPER if len(source) == 6 else c.DEMUCS_4_SOURCE_MAPPER
+                    if len(self.demucs_source_map) != len(source):
+                        # the stems the model file named (model_data) when they match its output,
+                        # else UVR5's lists
+                        self.demucs_source_map = c.DEMUCS_6_SOURCE_MAPPER if len(source) == 6 else c.DEMUCS_4_SOURCE_MAPPER
 
-                    if len(source) == 6 and self.process_data.is_ensemble_master or len(source) == 6 and self.is_secondary_model:
+                    if (len(source) == 6 and c.GUITAR_STEM in self.demucs_source_map and c.PIANO_STEM in self.demucs_source_map
+                            and (self.process_data.is_ensemble_master or self.is_secondary_model)):
                         is_no_piano_guitar = True
                         six_stem_other_source = [i for n, i in enumerate(source) if n in [self.demucs_source_map[c.OTHER_STEM], self.demucs_source_map[c.GUITAR_STEM], self.demucs_source_map[c.PIANO_STEM]]]
                         other_source = np.zeros_like(six_stem_other_source[0])
@@ -129,7 +133,10 @@ class DemucsSeparator(Separator):
                 # each stem blends only its own secondary model: an earlier stem's estimate and
                 # scale must not carry over to a stem that has none (UVR5 let them carry over)
                 stem_source_secondary, model_scale = None, None
-                if self.is_secondary_model_activated and not self.is_secondary_model and not stem_value >= 4:
+                # the four secondary models stand for Bass, Drums, Other and Vocals: a model with
+                # stems of its own (a drum splitter) does not get them by row
+                if (self.is_secondary_model_activated and not self.is_secondary_model and not stem_value >= 4
+                        and c.DEMUCS_4_SOURCE_MAPPER.get(stem_name) == stem_value):
                     if self.secondary_model_4_stem[stem_value]:
                         model_scale = self.secondary_model_4_stem_scale[stem_value]
                         stem_source_secondary = process_secondary_model(self.secondary_model_4_stem[stem_value], self.process_data,

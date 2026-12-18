@@ -71,6 +71,7 @@ TAG_AVAILABLE = "available"         # Status: can be downloaded (green)
 TAG_INSTALLED = "installed"         # Status: the files are here (blue)
 TAG_DOWNLOAD = "download"           # Status: ticked for download (the theme's accent)
 TAG_UNAVAILABLE = "unavailable"     # Status: nothing to download (red)
+TAG_SIGN_IN = "sign-in"             # Status: its publisher asks for a sign-in, the user gets it from its page (violet)
 TAG_NETWORK = "network"             # Network: gray, the tone of the family beside a name in the model lists
 TAG_NO_LICENSE = "no-license"       # License: none on record, "N/A" (red)
 TAG_LICENSE_OTHER = "license"       # License: a name outside the table below (neutral)
@@ -91,6 +92,7 @@ TAG_HUES = {
     TAG_AVAILABLE: "#2f9e5c",
     TAG_INSTALLED: "#3d82c6",
     TAG_UNAVAILABLE: "#d14b4b",
+    TAG_SIGN_IN: "#7f6bd0",
     TAG_NO_LICENSE: "#d14b4b",
     "license-mit": "#2f9e7a",
     "license-apache": "#2a9aa6",
@@ -175,6 +177,7 @@ class TableRow:
     license_tag: str = TAG_NO_LICENSE   # the tag of the License cell (``license_tag``)
     link: str = ""                  # the page of the maintainer's repository when it is an outside one
     tips: dict = field(default_factory=dict)    # column -> what that cell itself has to say on hover
+    gated: bool = False             # its publisher asks for a sign-in: grayed out, a click shows how to get it
 
 
 class ModelTableModel(QAbstractTableModel):
@@ -194,6 +197,7 @@ class ModelTableModel(QAbstractTableModel):
         self.status_ticked = "Download"
         self.status_open = "Available"
         self.status_unavailable = "Not available"
+        self.status_sign_in = "Sign in"
         self.header_tip = None          # callable(section) -> the tooltip of a column header
         self._row_of: dict[str, int] = {}
 
@@ -205,10 +209,12 @@ class ModelTableModel(QAbstractTableModel):
         self._row_of = {row.key: i for i, row in enumerate(self.rows)}
         self.endResetModel()
 
-    def set_labels(self, headers: list, installed: str, ticked: str, available: str, unavailable: str = "Not available") -> None:
+    def set_labels(self, headers: list, installed: str, ticked: str, available: str, unavailable: str = "Not available",
+                   sign_in: str = "Sign in") -> None:
         self.headers = list(headers)
         self.status_installed, self.status_ticked, self.status_open = installed, ticked, available
         self.status_unavailable = unavailable
+        self.status_sign_in = sign_in
         self.headerDataChanged.emit(Qt.Horizontal, 0, COLUMN_COUNT - 1)
 
     def is_placeholder(self) -> bool:
@@ -245,16 +251,24 @@ class ModelTableModel(QAbstractTableModel):
     def toggle(self, row: int) -> bool:
         return self.set_ticked(row, not self.is_ticked(row))
 
+    def is_gated(self, row: int) -> bool:
+        """A row whose model its publisher keeps behind a sign-in, and that is not installed: a click
+        or Space on it shows how to get it."""
+        found = self.row_at(row)
+        return found is not None and found.gated and not found.installed
+
     def status_tag(self, row: TableRow) -> str:
         """The state of a row, as the name of its Status tag."""
         if row.installed:
             return TAG_INSTALLED
+        if row.gated:
+            return TAG_SIGN_IN
         if not row.available:
             return TAG_UNAVAILABLE
         return TAG_DOWNLOAD if row.key in self.ticked else TAG_AVAILABLE
 
     def status_text(self, row: TableRow) -> str:
-        return {TAG_INSTALLED: self.status_installed, TAG_UNAVAILABLE: self.status_unavailable,
+        return {TAG_INSTALLED: self.status_installed, TAG_UNAVAILABLE: self.status_unavailable, TAG_SIGN_IN: self.status_sign_in,
                 TAG_DOWNLOAD: self.status_ticked, TAG_AVAILABLE: self.status_open}[self.status_tag(row)]
 
     def tag_of(self, row: TableRow, column: int) -> str | None:
@@ -325,7 +339,8 @@ class ModelTableModel(QAbstractTableModel):
         if role == _LINK:
             return row.link if column == COL_MAINTAINER else ""
         if role == _COLOR:
-            if row.installed:
+            if row.installed or row.gated:
+                # an installed model and one behind a sign-in are grayed out (the second can't be ticked)
                 return QBrush(QColor(theme.current().text_faint))
             if column in row.dim:
                 return QBrush(QColor(theme.current().text_dim))
@@ -512,7 +527,8 @@ class ModelTableDelegate(QStyledItemDelegate):
         kind = model.tag_of(row, column)
         if kind is not None:
             self._panel(painter, opt, index)
-            self._paint_tag(painter, opt, index.data(Qt.DisplayRole) or "", kind, faded=row.installed and column != COL_STATUS)
+            self._paint_tag(painter, opt, index.data(Qt.DisplayRole) or "", kind,
+                            faded=(row.installed or row.gated) and column != COL_STATUS)
             return
         if column == COL_MAINTAINER and row.link:
             self._panel(painter, opt, index)
@@ -646,7 +662,7 @@ class ModelTableDelegate(QStyledItemDelegate):
         font = QFont(opt.font)
         font.setUnderline(hot)
         painter.save()
-        if row.installed or not (opt.state & QStyle.State_Enabled):
+        if row.installed or row.gated or not (opt.state & QStyle.State_Enabled):
             painter.setOpacity(0.55)
         painter.setFont(font)
         painter.setPen(QColor(t.accent_bright if hot else t.accent))
@@ -673,6 +689,12 @@ class ModelTableDelegate(QStyledItemDelegate):
             if event.type() == QEvent.MouseButtonRelease:
                 self.table.link_clicked.emit(index.data(Qt.UserRole))
             return event.type() != QEvent.MouseButtonPress
+        if self.table.rows_model.is_gated(index.row()):
+            # nothing to tick: the click shows how to get the model, once, on the release
+            if event.type() == QEvent.MouseButtonRelease:
+                self.table.gated_clicked.emit(index.data(Qt.UserRole))
+                return True
+            return event.type() == QEvent.MouseButtonDblClick
         if not self.table.rows_model.can_tick(index.row()):
             return False
         if event.type() == QEvent.MouseButtonDblClick:
@@ -713,7 +735,10 @@ class ModelTableDelegate(QStyledItemDelegate):
         elided = self.is_elided(option, index)
         if column in row.tips:
             note = row.tips[column]
-            return "<p>" + html.escape(text) + "</p><p>" + html.escape(note) + "</p>" if elided and text else note
+            if not (elided and text):
+                return note
+            # a note already in paragraphs (one that wraps) is not escaped again
+            return "<p>" + html.escape(text) + "</p>" + (note if note.startswith("<p>") else "<p>" + html.escape(note) + "</p>")
         if column == COL_MODEL:
             return ""
         return text if elided else ""
@@ -815,6 +840,7 @@ class ModelTable(QTreeView):
 
     details_requested = Signal(object)      # the entry key of the current row (Enter)
     link_clicked = Signal(object)           # the entry key of the row whose maintainer link was clicked
+    gated_clicked = Signal(object)          # the entry key of a row behind a sign-in that was clicked (or Space)
 
     def __init__(self, ticked: set, parent=None):
         super().__init__(parent)
@@ -893,8 +919,9 @@ class ModelTable(QTreeView):
             self.doItemsLayout()            # the range is right only once the rows are laid out
         bar.setValue(min(scroll, bar.maximum()))
 
-    def set_labels(self, headers: list, installed: str, ticked: str, available: str, unavailable: str = "Not available") -> None:
-        self.rows_model.set_labels(headers, installed, ticked, available, unavailable)
+    def set_labels(self, headers: list, installed: str, ticked: str, available: str, unavailable: str = "Not available",
+                   sign_in: str = "Sign in") -> None:
+        self.rows_model.set_labels(headers, installed, ticked, available, unavailable, sign_in)
         self._wants = None
         self.fit_columns()
         self.viewport().update()
@@ -1332,6 +1359,10 @@ class ModelTable(QTreeView):
                 event.accept()
                 return
         if plain and key in (Qt.Key_Space, Qt.Key_Select):
+            if self.rows_model.is_gated(row):
+                self.gated_clicked.emit(self.rows_model.row_at(row).key)
+                event.accept()
+                return
             if self.rows_model.row_at(row) is not None:
                 self.rows_model.toggle(row)
                 event.accept()
@@ -1354,5 +1385,5 @@ class ModelTable(QTreeView):
 
 __all__ = ["ModelTable", "ModelTableModel", "ModelTableDelegate", "RowItem", "TableRow", "COLUMN_COUNT", "SORTABLE_COLUMNS",
            "COL_MODEL", "COL_NETWORK", "COL_TYPE", "COL_MAINTAINER", "COL_LICENSE", "COL_STATUS", "TAG_ROLE", "LINK_ROLE",
-           "TAG_AVAILABLE", "TAG_INSTALLED", "TAG_DOWNLOAD", "TAG_UNAVAILABLE", "TAG_NETWORK", "TAG_NO_LICENSE",
+           "TAG_AVAILABLE", "TAG_INSTALLED", "TAG_DOWNLOAD", "TAG_UNAVAILABLE", "TAG_SIGN_IN", "TAG_NETWORK", "TAG_NO_LICENSE",
            "TAG_LICENSE_OTHER", "LICENSE_TAGS", "TAG_HUES", "license_tag", "tag_colors"]

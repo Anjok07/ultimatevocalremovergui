@@ -125,11 +125,31 @@ DRIFT_WINDOW_SECONDS = 6.0
 DRIFT_SPAN_SECONDS = 45.0
 DRIFT_MIN_ANCHORS = 5
 DRIFT_RANGE_SECONDS = 0.060
+# A big drift leaves the anchor search (the range above): the anchors the line predicts beyond this
+# share of the range (where the first search no longer accepts a peak) are searched again around
+# the line, in at most this many passes, once the first search found at least this many anchors.
+DRIFT_TRACK_FROM = 0.8
+DRIFT_TRACK_PASSES = 4
+DRIFT_TRACK_MIN_FOUND = 4
+# The refit after the drift correction may move the slope by this much, or by this share of the
+# slope when that is more (a first estimate from one side of a big drift can be off by more).
+DRIFT_REFIT_PPM = 50.0
+DRIFT_REFIT_SHARE = 0.15
+# Polarity: windows along the track overrule the whole track's correlation peak (which a drift
+# smears over many lags, so a side lobe of the other sign can win) when at least this many windows
+# agree and their weight is at least this many times the other sign's.
+POLARITY_VOTE_WINDOWS = 3
+POLARITY_VOTE_RATIO = 2.0
+# only windows with a peak this clear vote (noise rarely passes 7, related music gives 10 to 40)
+POLARITY_VOTE_PROMINENCE = 10.0
 # EQ estimation never builds the spectrogram of a whole track: at most this many frames per estimate.
 EQ_MAX_FRAMES = 2048
 # The drift and local timing stages need related material: this much windowed match (percent),
 # or the confidence threshold when it is lower, is the least they run on.
 RELATED_FLOOR = 10.0
+# When the narrow confirmation fails, the windows are matched again within a drift this large over
+# the whole track (a film transfer runs 1000 ppm slow).
+RELATED_WIDE_PPM = 1500.0
 # Hard echo: a residual that still correlates this much with the aligned B at another lag.
 ECHO_LEVEL = 0.32
 ECHO_RANGE_SECONDS = 0.060
@@ -689,6 +709,15 @@ def estimate_global_offset(a_m: np.ndarray, b_m: np.ndarray, sr: int, settings: 
         log(tr("Offset candidates disagree ({method_a} {advance_a} vs {method_b} {advance_b} samples), keeping the one "
                "that matches better").format(method_a=confirmed[0][4], advance_a=confirmed[0][2].advance,
                                              method_b=confirmed[1][4], advance_b=confirmed[1][2].advance))
+    # the sign of one peak over the whole track is a weak witness once the timing drifts: the peak
+    # smears over many lags and a side lobe of the other sign can win. Short windows along the track
+    # vote, and a clear majority for the other sign flips it (the offset is then confirmed again).
+    wp, wn, cp, cn = polarity_votes(a_m, b_m, sr, d_int, cancel)
+    w_same, w_other, c_other = (wp, wn, cn) if polarity > 0 else (wn, wp, cp)
+    if c_other >= POLARITY_VOTE_WINDOWS and w_other >= POLARITY_VOTE_RATIO * w_same:
+        polarity = -polarity
+        found = windowed_match(a_m, b_m * polarity, d_int, search, sign=1)
+        d_int, match = found.advance, found.match
     advance = float(d_int)
     if settings.subsample:
         if cancel:
@@ -712,6 +741,99 @@ def estimate_global_offset(a_m: np.ndarray, b_m: np.ndarray, sr: int, settings: 
 
 
 # --- drift and local timing --------------------------------------------------------------------
+def _drift_anchor(a_m: np.ndarray, b_m: np.ndarray, pos: int, win: int, rng: int, center: int) -> float | None:
+    """One drift anchor: the advance of the window at ``pos`` searched within +/- ``rng`` samples
+    around ``center``, or None when it has no clear peak there."""
+    s0 = pos + center
+    if s0 < 0 or s0 + win > len(b_m) or pos + win > len(a_m):
+        return None
+    a = a_m[pos:pos + win]
+    b = b_m[s0:s0 + win]
+    if rms(a) > 1e-4 and rms(b) > 1e-4:
+        d, prom, _pol = cross_correlate(a, b, rng, phat=True, sign=1, subsample=True)
+        if prom > 6.0 and abs(d) < rng * 0.8:
+            return center + d
+    return None
+
+
+def _robust_line(t: np.ndarray, lag: np.ndarray) -> tuple[float, float]:
+    """Theil-Sen: the median of the pairwise slopes and the median intercept, so a wrong anchor or
+    two cannot tilt the line. Returns (slope, intercept)."""
+    i, j = np.triu_indices(len(t), 1)
+    dt = t[j] - t[i]
+    ok = dt > 0
+    if not ok.any():
+        return 0.0, float(np.median(lag))
+    slope = float(np.median((lag[j] - lag[i])[ok] / dt[ok]))
+    return slope, float(np.median(lag - slope * t))
+
+
+def _track_drift_anchors(a_m: np.ndarray, b_m: np.ndarray, positions: list, found: dict, win: int, rng: int,
+                         cancel: Callable[[], None] | None = None) -> bool:
+    """Searches the anchors the first pass missed again, around the line through the ones it found,
+    wherever that line has left the first search. Adds them to ``found``. True when any was added."""
+    added_any = False
+    tried: dict[int, int] = {}
+    for _ in range(DRIFT_TRACK_PASSES):
+        keys = sorted(found)
+        t = np.asarray([p + win / 2 for p in keys], np.float64)
+        lag = np.asarray([found[p] for p in keys], np.float64)
+        slope, icpt = _robust_line(t, lag)
+        added = False
+        for pos in positions:
+            if pos in found:
+                continue
+            center = int(round(slope * (pos + win / 2) + icpt))
+            if abs(center) < DRIFT_TRACK_FROM * rng:
+                continue                      # the first search covered it
+            if pos in tried and abs(tried[pos] - center) < DRIFT_TRACK_FROM * rng:
+                continue                      # searched there already
+            tried[pos] = center
+            if cancel:
+                cancel()
+            d = _drift_anchor(a_m, b_m, pos, win, rng, center)
+            if d is not None:
+                found[pos] = d
+                added = added_any = True
+        if not added:
+            break
+    return added_any
+
+
+def polarity_votes(a_m: np.ndarray, b_m: np.ndarray, sr: int, advance: int,
+                   cancel: Callable[[], None] | None = None) -> tuple[float, float, int, int]:
+    """Short windows along the track, each correlated at both signs near ``advance`` (B's own axis):
+    (weight for normal, weight for inverted, windows for normal, windows for inverted), the weights
+    being the peaks' prominences. Nothing for a track shorter than the drift stage needs."""
+    wp = wn = 0.0
+    cp = cn = 0
+    if len(a_m) < DRIFT_MIN_SECONDS * sr:
+        return wp, wn, cp, cn
+    n = min(len(a_m), len(b_m))
+    win = int(DRIFT_WINDOW_SECONDS * sr)
+    step = int(max(8.0 * sr, n / 14))
+    rng = int(DRIFT_RANGE_SECONDS * sr)
+    pos = 0
+    while pos + win <= len(a_m):
+        s0 = pos + int(advance)
+        if 0 <= s0 and s0 + win <= len(b_m):
+            if cancel:
+                cancel()
+            a = a_m[pos:pos + win]
+            b = b_m[s0:s0 + win]
+            if rms(a) > 1e-4 and rms(b) > 1e-4:
+                d, prom, pol = cross_correlate(a, b, rng, phat=True, sign=0, subsample=False)
+                if prom > POLARITY_VOTE_PROMINENCE and abs(d) < rng * 0.8:
+                    if pol > 0:
+                        wp += prom
+                        cp += 1
+                    else:
+                        wn += prom
+                        cn += 1
+        pos += step
+    return wp, wn, cp, cn
+
+
 def estimate_drift(a_m: np.ndarray, b_m: np.ndarray, sr: int,
                    cancel: Callable[[], None] | None = None) -> tuple[float, float, float, int]:
     """A robust line through anchor offsets along an already aligned pair.
@@ -723,19 +845,37 @@ def estimate_drift(a_m: np.ndarray, b_m: np.ndarray, sr: int,
     win = int(DRIFT_WINDOW_SECONDS * sr)
     step = int(max(8.0 * sr, n / 14))
     rng = int(DRIFT_RANGE_SECONDS * sr)
-    ts, ls = [], []
+    positions = []
     pos = 0
     while pos + win <= n:
+        positions.append(pos)
+        pos += step
+    found: dict[int, float] = {}
+    for pos in positions:
         if cancel:
             cancel()
-        a = a_m[pos:pos + win]
-        b = b_m[pos:pos + win]
-        if rms(a) > 1e-4 and rms(b) > 1e-4:
-            d, prom, _pol = cross_correlate(a, b, rng, phat=True, sign=1, subsample=True)
-            if prom > 6.0 and abs(d) < rng * 0.8:
-                ts.append(pos + win / 2)
-                ls.append(d)
-        pos += step
+        d = _drift_anchor(a_m, b_m, pos, win, rng, 0)
+        if d is not None:
+            found[pos] = d
+    # A big drift (a film transfer runs 1000 ppm slow, 1001/1000) carries the timing out of the
+    # anchor search within a minute of the offset: the anchors there are searched again around the
+    # line through the ones found, so the fit sees the whole track and not one side of it.
+    use = found
+    if len(found) >= DRIFT_TRACK_MIN_FOUND:
+        first = dict(found)
+        if _track_drift_anchors(a_m, b_m, positions, found, win, rng, cancel):
+            # a line robust to the odd wrong peak picks the inliers, then the same least squares
+            # line as below runs on them. Without enough inliers the first search's anchors stand.
+            keys = sorted(found)
+            t0 = np.asarray([p + win / 2 for p in keys], np.float64)
+            lag0 = np.asarray([found[p] for p in keys], np.float64)
+            slope0, icpt0 = _robust_line(t0, lag0)
+            resid = lag0 - (slope0 * t0 + icpt0)
+            mad = float(np.median(np.abs(resid - np.median(resid)))) + 1e-9
+            keep = np.abs(resid) < max(4.0 * 1.4826 * mad, 0.0005 * sr)
+            use = {p: found[p] for p, k in zip(keys, keep) if k} if keep.sum() >= DRIFT_MIN_ANCHORS else first
+    ts = [pos + win / 2 for pos in sorted(use)]
+    ls = [use[pos] for pos in sorted(use)]
     if len(ts) < DRIFT_MIN_ANCHORS or (max(ts) - min(ts)) < DRIFT_SPAN_SECONDS * sr:
         return 0.0, 0.0, 0.0, len(ts)
     t = np.asarray(ts, np.float64)
@@ -1209,10 +1349,21 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
         say(tr("Polarity: Track B is inverted against Track A, flipping it"))
     # how well the tracks match around that offset decides whether the finer stages have anything
     # to work with: drift and local timing on unrelated material would only invent corrections
-    related = method == GLOBAL_OFF or found.match * 100.0 >= min(settings.min_confidence, RELATED_FLOOR)
+    floor = min(settings.min_confidence, RELATED_FLOOR)
+    related = method == GLOBAL_OFF or found.match * 100.0 >= floor
+    poor_text = tr("The tracks match poorly at that offset ({match:.0f}%), skipping the drift and local timing "
+                   "stages").format(match=100.0 * max(0.0, found.match))
+    wide_only = False
+    if not related and settings.drift_correction and n / sr >= DRIFT_MIN_SECONDS:
+        # a big drift (a film transfer) leaves every window but those near the offset outside the
+        # confirmation's narrow search: the windows are measured again with a search as wide as
+        # such a drift. A pair let through only here must then show that drift (below), or the
+        # local timing stage stays off as for unrelated material.
+        wide = windowed_match(a_m, b_m, int(round(advance)), int(RELATED_WIDE_PPM * 1e-6 * n) + 8, sign=1)
+        related = wide_only = wide.match * 100.0 >= floor
+
     if not related:
-        say(tr("The tracks match poorly at that offset ({match:.0f}%), skipping the drift and local timing "
-               "stages").format(match=100.0 * max(0.0, found.match)))
+        say(poor_text)
     b_shift_m = apply_advance(b_m, advance, n, taps=taps)
     tick(0.2)
 
@@ -1249,7 +1400,8 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
             b_base_m = apply_time_curve(b_m, curve, n, taps=taps, cancel=cancel)
             i2, s2, ppm2, n2 = estimate_drift(a_m, b_base_m, sr, cancel)
             del b_base_m
-            if n2 >= DRIFT_MIN_ANCHORS and abs(s2) < 50e-6 and abs(i2) < 0.05 * sr:
+            refit_limit = max(DRIFT_REFIT_PPM * 1e-6, DRIFT_REFIT_SHARE * abs(slope))
+            if n2 >= DRIFT_MIN_ANCHORS and abs(s2) < refit_limit and abs(i2) < 0.05 * sr:
                 curve = curve + i2 + s2 * axis()
                 slope += s2
                 report.drift_ppm = slope * 1e6
@@ -1259,6 +1411,9 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
                 ppm=ppm, drift_min_ppm=settings.drift_min_ppm))
         else:
             say(tr("Clock drift: track too short for an estimate, skipped"))
+    if wide_only and not report.drift_applied:
+        related = False                       # no drift line to show for the wide match
+        say(poor_text)
     tick(0.4)
 
     # 3. local timing
@@ -1387,7 +1542,7 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
 __all__ = [
     "AlignmentSettings", "AlignmentReport", "AlignmentResult", "AlignmentRefused", "AlignmentCancelled", "STRICT_REFUSED_TEXT",
     "align_arrays", "cross_correlate", "estimate_global_offset", "GlobalOffset", "windowed_match", "WindowedMatch",
-    "estimate_drift", "estimate_block_lags",
+    "estimate_drift", "estimate_block_lags", "polarity_votes",
     "apply_time_curve", "apply_advance", "shift_integer", "robust_gain", "adaptive_gain_curve",
     "estimate_transfer", "build_transfer", "block_correlation", "cancellation_depth", "detect_hard_echo",
     "resample_to", "reconcile_channels", "to_mono", "eq_fft_size",

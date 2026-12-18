@@ -429,26 +429,30 @@ _t("help_hints_var", "Help Hints",
    page=PAGE_GENERAL, keywords=("hints", "tooltips", "help"))
 
 _t("ui_theme", "Theme",
-   "Sets the colors of the window. There are six dark themes, each with a light theme to match, and a change "
+   "Sets the colors of the window. There are eleven dark themes, each with a light theme to match, and a change "
    "shows in every window right away.",
-   "There are twelve themes to choose from on the General page: six dark ones, each with a light theme to match. "
+   "There are twenty-two themes to choose from on the General page: eleven dark ones, each with a light theme to match. "
    "The sun and moon switch on the banner flips between a theme and its match, for example from UVR Violet to "
    "UVR Lavender and back.\n"
    "- UVR Dark: the default.\n"
+   "- UVR Ultra Dark: UVR Dark on a true black page, for OLED screens and dark rooms.\n- UVR Obsidian: a cool blue black with a clear cyan teal, the look of the UVR website.\n"
    "- UVR Classic: UVR5's grays, fonts and capital headings.\n"
    "- UVR Midnight: a deep cool navy.\n"
    "- UVR Graphite: neutral grays.\n"
    "- UVR Teal: the green teal of the logo's wave.\n"
    "- UVR Violet: lavender and violet over a deep plum.\n"
+   "- UVR Amber: warm amber and gold over a deep brown black.\n- UVR Cobalt: bright cobalt blue over a deep blue black.\n- UVR Emerald: emerald green over a deep green black.\n"
    "- UVR Light: neutral off-white with a teal accent. It matches UVR Dark.\n"
+   "- UVR Ultra Light: the brightest theme, near white with a teal accent. It matches UVR Ultra Dark.\n- UVR Obsidian Light: cool blue white with cyan teal accents. It matches UVR Obsidian.\n"
    "- UVR Classic Light: UVR5's plain grays in light, with UVR Classic's fonts and capital headings.\n"
    "- UVR Pearl: cool pearl gray with slate blue accents. It matches UVR Midnight.\n"
    "- UVR Silver: cool silver gray with steel teal accents. It matches UVR Graphite.\n"
    "- UVR Seafoam: pale sea green with green teal accents. It matches UVR Teal.\n"
    "- UVR Lavender: soft lavender off-white with muted violet accents. It matches UVR Violet.\n"
+   "- UVR Amber Light: warm cream with deep honey accents. It matches UVR Amber.\n- UVR Cobalt Light: cool gray white with deep cobalt accents. It matches UVR Cobalt.\n- UVR Emerald Light: pale green white with deep emerald accents. It matches UVR Emerald.\n"
    "The light themes have a light banner of their own. A new theme shows at once in every open window, with no restart.",
    page=PAGE_GENERAL, keywords=("theme", "dark", "light", "pearl", "lavender", "classic", "midnight", "graphite",
-                                "teal", "violet", "silver", "seafoam", "match", "colors"))
+                                "teal", "violet", "silver", "seafoam", "amber", "ultra", "black", "oled", "obsidian", "cobalt", "emerald", "match", "colors"))
 
 _t("ui_font", "Font",
    "Sets the font of the window and the banner. The theme's colors stay as they are.",
@@ -2060,7 +2064,7 @@ _t("universr_seed", "Seed (UniverSR)",
 
 _t("audio_to_midi", "Audio to MIDI",
    "Writes the notes of a song or a stem as a MIDI file, <name>_(MIDI).mid, that you can open in a DAW or a "
-   "notation program. The model is not in the Download Center, and the Help Guide says how to get it.",
+   "notation program. UVR can't download its model for you. Choose it in the model list to see how to get it.",
    "Audio to MIDI listens to the file and writes down what is played: which notes, when they start and stop, "
    "and on which instrument. Piano, guitar, bass, drums, voice and many more can come out, each on a track of "
    "its own.\n"
@@ -2076,8 +2080,9 @@ _t("audio_to_midi", "Audio to MIDI",
    "point, not a finished score.\n"
    "- A whole song takes minutes on a graphics card, and much longer on the processor alone. With DirectML, or "
    "a card that can't run the model, UVR uses the processor and says so in the console.\n"
-   "Choose a MIDI model first. The MuScriptor model is not in the Download Center, because its makers ask every "
-   "user to accept their terms. To get it:\n"
+   "Choose a MIDI model first. UVR can't download the MuScriptor model for you, because its makers ask every "
+   "user to sign in and accept their terms. Until you have it, it's grayed out with a Sign in tag in this "
+   "tool's model list and in the Download Center. Choose it there to see these steps:\n"
    "1. Open huggingface.co/MuScriptor/muscriptor-medium in your browser and sign in to Hugging Face. Make an "
    "account if you don't have one.\n"
    "2. Accept the conditions on that page.\n"
@@ -2355,7 +2360,9 @@ _t("align_level", "Level Matching",
    "- Automatic: the default. One volume adjustment per channel for the whole track. Right for two versions "
    "of the same master.\n"
    "- Adaptive: follows the volume as the track plays. Use it for versions with different fades or different "
-   "compression.\n"
+   "compression. The lined up Track B is saved with these volume changes, so it can dip where the two tracks "
+   "differ, such as where the song has vocals. Choose Automatic if you want the lined up Track B at one steady "
+   "volume.\n"
    "- Manual: applies the Manual Gain you set.\n"
    "- None: leaves Track B's volume unchanged.\n"
    "The report in the console says how much gain was applied.",
@@ -3160,23 +3167,37 @@ _t("input_manager", "Input Manager",
                                      "add folder", "remove"), keys=("input_paths",))
 
 _t("processing_ranges", "Processing Ranges",
-   "Lets you process only part of a track. Set In and Set Out mark the start and end on the waveform, and "
-   "Full Track goes back to the whole song. Your original file is never changed.",
+   "Lets you process only part of a track. Set In and Set Out mark the start and end on the waveform, or "
+   "you can type the times beside them. Full Track goes back to the whole song. Your original file is "
+   "never changed.",
    "A processing range is the part of a track you want UVR to work on, such as one chorus. It is a quick way "
    "to try settings on one section before you run the whole song.\n"
    "1. Select a track in the Input Manager, click the Select Audio path of a single-file Audio Tool, or "
    "click the path of a Track A or Track B row. Its waveform appears.\n"
    "2. Click or drag on the waveform to move the playhead (the current play position).\n"
    "3. Press Set In and Set Out to mark the start and the end of the part to process.\n"
+   "4. To be exact, type a time in the field beside Set In or Set Out, or pick one from its list.\n"
+   "Times can be typed as minutes and seconds (1:23.5), as seconds (83.5) or with hours for a long file "
+   "(1:02:03). The fields are exact to the millisecond.\n"
+   "Zooming in:\n"
+   "- The magnifier buttons above the waveform zoom in on the range and back out.\n"
+   "- Hold Ctrl and turn the mouse wheel to zoom in or out where the pointer is.\n"
+   "- When zoomed in, the mouse wheel moves along the song. You can also drag the strip at the bottom of "
+   "the waveform.\n"
+   "- Whole Song shows the whole song again. The range stays as it is.\n"
    "Keys:\n"
    "- Space: play or pause.\n"
    "- I and O: Set In and Set Out.\n"
    "- [ and ]: move the In point by one second.\n"
    "- Shift+[ and Shift+]: move the Out point by one second.\n"
-   "- Left and Right: move the playhead by 5 seconds, or 30 with Shift.\n"
+   "- Left and Right: move the playhead by 5 seconds, or 30 with Shift. Zoomed in, the steps are smaller.\n"
    "- Home and End: jump to the start or the end.\n"
+   "- + and -: zoom in and out.\n"
+   "- Ctrl+0: show the whole song.\n"
    "Please Note:\n"
    "- You can also drag the In and Out handles. A range is at least 0.1 seconds long.\n"
+   "- The In point always stays before the Out point. A time past the end of the track stops at the end.\n"
+   "- Zooming only changes what you see. It never changes the sound.\n"
    "- Play plays the range, so you can choose it by ear. It stops at the Out point.\n"
    "- Full Track removes the range.\n"
    "- A track with a range is processed as exactly that part, even when Sample Mode is on.\n"
@@ -3185,7 +3206,7 @@ _t("processing_ranges", "Processing Ranges",
    "beside the path.\n"
    "- Ranges are remembered the next time UVR starts. They are not part of saved settings.",
    section=SECTION_INPUTS, keywords=("range", "in", "out", "set in", "set out", "full track", "waveform", "part",
-                                     "play", "listen", "audition"),
+                                     "play", "listen", "audition", "time", "zoom", "whole song"),
    keys=("input_ranges", "audio_tool_ranges", "dual_ranges"))
 
 _t("track_windows", "Track Windows and Pair Ranges",
@@ -3194,8 +3215,8 @@ _t("track_windows", "Track Windows and Pair Ranges",
    "Click the path of a Track A or Track B row to open that track's window. For Matchering and Phase "
    "Swapper, the two rows are the target and the reference.\n"
    "- Choose File picks another file. Open Location opens the file's folder.\n"
-   "- The waveform, Set In, Set Out and Full Track work as they do in the Input Manager, so you can process "
-   "only part of the track.\n"
+   "- The waveform and its zoom, Set In, Set Out, the time fields and Full Track work as they do in the Input "
+   "Manager, so you can process only part of the track.\n"
    "- The range is shown beside the path.\n"
    "When you process several pairs at once (a batch):\n"
    "- Range... in the Batch Pairs window opens the same window for the selected file.\n"
@@ -3644,8 +3665,9 @@ _t("download_table_headers", "Download Center Columns",
    "means no license is on record. That never means the model is free to use for anything, and it says "
    "nothing about how good the model is. Rest the mouse on it to see whether the publisher declared no "
    "license or nothing is recorded at all.\n"
-   "- Status: a green Available, Download for a model you ticked, Installed, or a red Not available when the "
-   "catalog has no file to download.\n"
+   "- Status: a green Available, Download for a model you ticked, Installed, a red Not available when the "
+   "catalog has no file to download, or a violet Sign in when the model's makers ask you to sign in on "
+   "its page before you download it. Click that model to see how to get it.\n"
    "Please Note:\n"
    "- Rows with no value in the sorted column always come last, whichever way you sort.\n"
    "- Choosing an order in Sort By replaces the order you set with a header.\n"
@@ -3716,6 +3738,28 @@ _t("download_view_license", "View License",
    "A model without a declared license is not free of terms.",
    section=SECTION_DOWNLOADS, page=PAGE_DOWNLOADS, keywords=("license", "licence", "terms", "non commercial",
                                                              "download center"))
+_t("download_sign_in", "Sign In First",
+   "Some models can only be downloaded after you sign in on their page and accept their makers' terms. UVR "
+   "can't do that for you, so it shows you how to get them.",
+   "A few models are kept behind a sign-in by their makers, who ask every user to accept their terms first. "
+   "MuScriptor, the model of the Audio to MIDI tool, is one of them. UVR never downloads these models for you, so "
+   "until you have one, it's grayed out with a Sign in tag in the Download Center and in the model list "
+   "of its tool.\n"
+   "Click it in the Download Center, or choose it in the model list, and a window shows the steps:\n"
+   "1. Open the model page and sign in to Hugging Face. Make an account if you don't have one.\n"
+   "2. Accept the conditions on that page.\n"
+   "3. Download the file the window names.\n"
+   "4. Back in UVR, choose Install Model, click Manual, press Choose Model File... and pick the file you "
+   "downloaded. Then press Install.\n"
+   "The buttons of that window:\n"
+   "- Open Model Page: opens the page in your browser. UVR asks before it opens it.\n"
+   "- Install Model...: opens the Install Model window on its Manual tab.\n"
+   "Once it's installed, the model shows in the model list like any other, and the Download Center marks it "
+   "Installed.\n"
+   "Please Note: Read the model's license and conditions on its page. Following them is between you and its "
+   "makers.",
+   section=SECTION_DOWNLOADS, page=PAGE_DOWNLOADS, keywords=("sign in", "sign-in", "login", "log in", "gated", "hugging face",
+                                                             "account", "terms", "muscriptor", "midi", "download center"))
 _t("download_sort", "Sort By",
    "Sets the order of the Download Center's model table. You can sort by any column, or by use case.",
    "- Catalog order: the order the model list is published in.\n"

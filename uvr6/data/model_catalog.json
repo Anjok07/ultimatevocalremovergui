@@ -1,7 +1,7 @@
 {
   "schema": "uvr6-model-catalog",
   "version": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-12-13",
   "models": [
     {
       "id": "vr.1-hp-uvr",
@@ -2248,6 +2248,40 @@
       "install": {
         "hash": "2ddf7b78082c785a0311dce558cb1cca",
         "config": "dereverb_bs_roformer_anvuew_sdr_22.5050.yaml"
+      }
+    },
+    {
+      "id": "midi.muscriptor-medium",
+      "name": "MuScriptor Model: MuScriptor Medium",
+      "network": "MuScriptor",
+      "model_type": "MIDI",
+      "author": "Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Defossez (Kyutai, Mirelo AI, IRCAM)",
+      "maintainer": {
+        "repository": "MuScriptor/muscriptor-medium",
+        "url": "https://huggingface.co/MuScriptor/muscriptor-medium"
+      },
+      "source_url": "https://github.com/muscriptor/muscriptor",
+      "model_url": "https://huggingface.co/MuScriptor/muscriptor-medium",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Writes the notes of a song or a stem as a MIDI file. It's the model of the Audio to MIDI tool.",
+        "details": "MuScriptor listens to a recording and writes down what is played: which notes, when they start and stop, and on which instrument. Piano, guitar, bass, drums, voice and many more can come out, each on a track of its own. UVR runs it in the Audio to MIDI tool.",
+        "limitations": [
+          "Every note has the same loudness. The model doesn't hear how hard a note is played.",
+          "A drum hit is written as a very short note.",
+          "For non-commercial use only, and only on music you have the rights to. Both are conditions of its makers."
+        ],
+        "technical": "The medium model, one safetensors file of 1.1 GB. The code is MIT licensed. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MIDI",
+        "page": "https://huggingface.co/MuScriptor/muscriptor-medium",
+        "file": "model.safetensors",
+        "size": 1228144472,
+        "installs_as": "MuScriptor_Medium.safetensors"
       }
     }
   ]

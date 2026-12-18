@@ -28,7 +28,7 @@ import math
 import os
 import time
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, Qt, QTimer
+from PySide6.QtCore import QEvent, QModelIndex, QObject, QPersistentModelIndex, QPoint, QPointF, QRect, QRectF, Qt, QTimer
 from PySide6.QtGui import QPainter, QPixmap, QRegion
 from PySide6.QtWidgets import (
     QAbstractButton, QAbstractItemView, QAbstractSpinBox, QApplication, QCheckBox, QComboBox, QLabel, QLineEdit,
@@ -50,7 +50,7 @@ MAX_AREA = 900 * 120    # bigger than this is not a control: no picture is taken
 # grays out fade with it.
 ENABLE_MS = 288         # options becoming available or grayed out after a check box or a switch
 ROW_IN_MS = 180         # a list row under the pointer
-ROW_OUT_MS = 270        # a list row the pointer left
+ROW_OUT_MS = 300        # a list row the pointer left: it dims from its first frame and trails off softly
 SELECT_MS = 198         # a list's selection moving to the row clicked
 MAX_PAGE_AREA = 1100 * 900      # the most of a page that is pictured when a check box changes it
 MAX_LIST_AREA = 900 * 900       # the most of a list that is pictured when its selection changes
@@ -153,8 +153,8 @@ def _ease_out(t: float) -> float:
 
 
 def _ease_quick(t: float) -> float:
-    """OutSine, for a page, an area or a drawer's content changing at a click, never for a hover or a
-    state fade (those keep InOutSine above). Switching modes, Settings Guide pages and Help tabs
+    """OutSine, for a page, an area or a drawer's content changing at a click, and for a list's rows under a
+    moving pointer, never for a control's hover or a state fade (those keep InOutSine above). Switching modes, Settings Guide pages and Help tabs
     must change the moment the mouse is clicked, with no delay before the fade starts. InOutSine moves under
     10 percent in the first quarter of a fade, so the click would look unanswered for that
     long. OutSine moves from its first frame and settles as gently. Not OutCubic: its start reads
@@ -247,6 +247,7 @@ class _Layer(QWidget):
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.setAttribute(Qt.WA_NoSystemBackground)
         self.setFocusPolicy(Qt.NoFocus)
+        self.row = False            # True: one row of a list (each row the pointer crosses fades on its own)
         self.picture = None
         self.origin = None          # the picture's corner from the control's corner, device pixels (snapshot)
         self.opacity = 0.0
@@ -356,6 +357,33 @@ def _paint_badge(painter: QPainter, area: QRectF, badge: dict) -> None:
     painter.restore()
 
 
+def _plain(index):
+    """A persistent index as a plain one (None stays None)."""
+    return QModelIndex(index) if isinstance(index, QPersistentModelIndex) else index
+
+
+def _same_model(index, view) -> bool:
+    """``index`` is a row of ``view``'s own model. The rows under the pointer are kept per list by the
+    list's id, and a list that is gone can leave its id to a new one: a row kept for the old list is
+    never faded on the new one."""
+    if index is None or not index.isValid():
+        return True
+    try:
+        import shiboken6
+
+        return shiboken6.getCppPointer(index.model())[0] == shiboken6.getCppPointer(view.model())[0]
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _own_layer(widget: QWidget):
+    """The control's own fade layer (not one of a list's row layers), or None."""
+    for child in widget.children():
+        if isinstance(child, _Layer) and not child.row:
+            return child
+    return None
+
+
 class _Fade:
     __slots__ = ("layer", "start", "duration", "from_opacity", "still", "grace", "quick")
 
@@ -374,7 +402,8 @@ class _Fader(QObject):
 
     def __init__(self, app: QApplication):
         super().__init__(app)
-        self.fades: dict[int, tuple[QWidget, _Fade]] = {}
+        # a control's own fade under id(control), a list row's under (id(viewport), row, parent)
+        self.fades: dict[object, tuple[QWidget, _Fade]] = {}
         self.timer = QTimer(self)
         self.timer.setInterval(TICK_MS)
         self.timer.setTimerType(Qt.PreciseTimer)    # Windows' coarse timer steps unevenly
@@ -384,20 +413,30 @@ class _Fader(QObject):
 
     # --- the fades -------------------------------------------------------------------------------
     def begin(self, widget: QWidget, picture, duration: int, origin=None, part: QRect | None = None,
-              still=None, cheap: bool = False, from_opacity: float = 1.0, after=None, grace: int = 0) -> None:
+              still=None, cheap: bool = False, from_opacity: float = 1.0, after=None, grace: int = 0,
+              key=None, quick: bool = False) -> None:
         """Lay ``picture`` (the control's old look) over ``widget`` and fade it out over ``duration``.
-        ``origin``: where ``snapshot`` took it, for a pixel exact picture (None: drawn over the control)."""
+        ``origin``: where ``snapshot`` took it, for a pixel exact picture (None: drawn over the control).
+        ``key``: a list row's own fade (``_row_key``), beside the other rows' (None: the control's one fade).
+        ``quick``: the change moves from its first frame (``_ease_quick``)."""
         if isinstance(picture, tuple):
             picture, origin = picture
+        own = id(widget) if key is None else key
         if picture is None or picture.isNull() or resting(cheap):
             # no fade (the picture broke the budget, or the fades rest): the control shows its true look
             # now, and an older fade on it ends too, so no old picture lies over the new look
-            self.finish(widget)
+            if key is None:
+                self.finish(widget)
+            else:
+                self._end(key)
             return
-        entry = self.fades.get(id(widget))
-        layer = entry[1].layer if entry is not None else widget.findChild(_Layer, LAYER_NAME, Qt.FindDirectChildrenOnly)
-        if layer is None:
-            layer = _Layer(widget)
+        entry = self.fades.get(own)
+        if entry is not None:
+            layer = entry[1].layer
+        elif key is not None:
+            layer = self._row_layer(widget)
+        else:
+            layer = _own_layer(widget) or _Layer(widget)
         layer.picture = picture
         layer.origin = origin
         layer.hole = None
@@ -419,19 +458,19 @@ class _Fader(QObject):
         # with a picture of the new look, or a cheap one): the change shows in the very first paint
         # after the click. The fade's clock starts one tick back and the layer is laid at that tick's
         # opacity, about 16 percent of the way, instead of the old picture whole for a frame
-        fade.quick = fade.grace > 0 or layer.after is not None or bool(cheap)
+        fade.quick = bool(quick) or fade.grace > 0 or layer.after is not None or bool(cheap)
         if fade.quick:
             fade.start -= TICK_MS / 1000.0
             layer.opacity = from_opacity * (1.0 - _ease_quick(TICK_MS / fade.duration))
-        self.fades[id(widget)] = (widget, fade)
+        self.fades[own] = (widget, fade)
         self.started += 1
         if not self.timer.isActive():
             self.last_tick = time.perf_counter()
             self.timer.start()
 
-    def finish(self, widget: QWidget) -> None:
-        """End the fade of ``widget`` now: the control shows its own look."""
-        entry = self.fades.pop(id(widget), None)
+    def _end(self, key) -> None:
+        """End one fade now (a control's, or one row's of a list)."""
+        entry = self.fades.pop(key, None)
         if entry is None:
             return
         try:
@@ -443,9 +482,30 @@ class _Fader(QObject):
         if not self.fades:
             self.timer.stop()
 
+    def row_keys(self, widget: QWidget) -> list:
+        """The keys of the row fades running on ``widget`` (a list's viewport)."""
+        wid = id(widget)
+        return [key for key in self.fades if isinstance(key, tuple) and key[0] == wid]
+
+    def _row_layer(self, port: QWidget) -> "_Layer":
+        """A row layer of ``port`` that no running fade uses (they are kept and used again), else a new one."""
+        used = {id(entry[1].layer) for key, entry in self.fades.items() if isinstance(key, tuple) and key[0] == id(port)}
+        for child in port.children():
+            if isinstance(child, _Layer) and child.row and id(child) not in used:
+                return child
+        layer = _Layer(port)
+        layer.row = True
+        return layer
+
+    def finish(self, widget: QWidget) -> None:
+        """End the fade of ``widget`` now, and the fades of its rows (a list's): the control shows its own look."""
+        self._end(id(widget))
+        for key in self.row_keys(widget):
+            self._end(key)
+
     def finish_all(self) -> None:
-        for widget, _fade in list(self.fades.values()):
-            self.finish(widget)
+        for key in list(self.fades):
+            self._end(key)
 
     last_tick = 0.0
 
@@ -474,7 +534,7 @@ class _Fader(QObject):
             try:
                 t = (now - fade.start) * 1000.0 / fade.duration
                 if t >= 1.0 or not widget.isVisible() or (fade.still is not None and not fade.still()):
-                    self.finish(widget)
+                    self._end(key)
                     continue
                 fade.layer.opacity = fade.from_opacity * (1.0 - (_ease_quick(t) if fade.quick else _ease_out(t)))
                 fade.layer.update()
@@ -537,7 +597,40 @@ class _Fader(QObject):
         if entry is not None:
             rect = rect.united(entry[1].layer.geometry()).intersected(port.rect())
         picture, origin = snapshot(port, rect)
+        if picture is not None and rect == port.rect():
+            for key in self.row_keys(port):     # the picture holds the rows' fades as they are now
+                self._end(key)
         self.begin(port, picture, duration, origin, part=rect, still=self._still(view))
+
+    @staticmethod
+    def _row_key(port, index):
+        """What tells one row of a list from another (a table's cells of one row are one row)."""
+        return (id(port), index.row(), index.internalId())
+
+    def _rows_fade(self, view, left, entered, left_ms: int) -> None:
+        """The pointer moved from row ``left`` to row ``entered`` (either may be None or invalid): each
+        fades on its own picture, the row left out over ``left_ms``, the row reached in over ROW_IN_MS,
+        both from their very first frame. One picture of both rows, taken again at every row, held the old
+        light still while the pointer moved fast and let it jump only once it stopped (a user's
+        recording of 13 December 2026, the model list): now the light follows the pointer, a fast
+        pointer leaving a short fading trail.
+
+        The row left dims from its first frame and trails off over ROW_OUT_MS (OutSine), whether the pointer
+        went on to another row or out of the list. InOutSine over the row-in time held it lit and then dropped
+        it, a blink at the end of every row of the trail that the same user found too sudden and too noticeable
+        (14 December 2026)."""
+        port = view.viewport()
+        rows = []
+        for index, ms, quick in ((left, left_ms, True), (entered, ROW_IN_MS, True)):
+            if index is None or not index.isValid():
+                continue
+            rect = self._row_rect(view, index).intersected(port.rect())
+            if not rect.isEmpty():
+                rows.append((self._row_key(port, index), rect, ms, quick))
+        # every picture first, so each holds the screen as it is now, then the layers
+        pictures = [snapshot(port, rect) for _key, rect, _ms, _quick in rows]
+        for (key, rect, ms, quick), (picture, origin) in zip(rows, pictures):
+            self.begin(port, picture, ms, origin, part=rect, still=self._still(view), key=key, quick=quick)
 
     def _list_event(self, view, kind, event) -> None:
         port = view.viewport()
@@ -545,18 +638,23 @@ class _Fader(QObject):
         if kind in (QEvent.HoverMove, QEvent.HoverEnter, QEvent.MouseMove):
             pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
             index = view.indexAt(pos)
-            before = self.hovered.get(key)
-            same = before is not None and before.isValid() and index.isValid() and before == index
-            if same or (not index.isValid() and (before is None or not before.isValid())):
+            # kept as a persistent index: a list refilled since (the model list after an install) never
+            # leaves a row that is gone to be asked about
+            before = _plain(self.hovered.get(key))
+            if not _same_model(before, view):
+                before = None
+            had = before is not None and before.isValid()
+            same = had and index.isValid() and self._row_key(port, before) == self._row_key(port, index)
+            if same or (not index.isValid() and not had):
                 return
-            rect = self._row_rect(view, before).united(self._row_rect(view, index))
-            self.hovered[key] = index
-            duration = ROW_IN_MS if index.isValid() else ROW_OUT_MS
-            self._row_fade(view, rect, duration)
+            self.hovered[key] = QPersistentModelIndex(index)
+            self._rows_fade(view, before, index, ROW_OUT_MS)
         elif kind in (QEvent.HoverLeave, QEvent.Leave):
-            before = self.hovered.pop(key, None)
+            before = _plain(self.hovered.pop(key, None))
+            if not _same_model(before, view):
+                before = None
             if before is not None and before.isValid():
-                self._row_fade(view, self._row_rect(view, before), ROW_OUT_MS)
+                self._rows_fade(view, before, None, ROW_OUT_MS)
         elif kind == QEvent.MouseButtonPress and event.button() == Qt.LeftButton:
             pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
             index = view.indexAt(pos)
@@ -886,7 +984,7 @@ def hold(widget: QWidget, picture, badge: dict | None = None) -> None:
     if pix is None or pix.isNull():
         return
     try:
-        layer = widget.findChild(_Layer, LAYER_NAME, Qt.FindDirectChildrenOnly) or _Layer(widget)
+        layer = _own_layer(widget) or _Layer(widget)
         if layer.live is not None:
             layer.live = None
             layer.clearMask()
@@ -1100,7 +1198,7 @@ def leave_live(widget: QWidget, part: QWidget) -> None:
 
 def fading(widget: QWidget) -> bool:
     """Whether ``widget`` is fading now."""
-    return _fader is not None and id(widget) in _fader.fades
+    return _fader is not None and (id(widget) in _fader.fades or bool(_fader.row_keys(widget)))
 
 
 def install(reduce_motion=None) -> "_Fader | None":

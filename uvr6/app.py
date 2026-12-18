@@ -124,6 +124,10 @@ def build_context(paths: AppPaths):
     binder = SettingsBinder(settings)
     hints = HoverHint()
     hints.set_enabled(bool(settings.help_hints_var))
+    # a help hint shows only once the pointer rests on a control, never the moment it passes over one
+    from uvr6.ui import hint_pace
+
+    hint_pace.install()
 
     from uvr6.models.favorites import FavoriteStore
 
@@ -203,6 +207,30 @@ def _configure_logging(debug: bool, paths: AppPaths) -> None:
     logging.basicConfig(level=level, format="%(asctime)s %(levelname)s %(name)s: %(message)s", handlers=handlers)
     if not debug:
         logging.getLogger("uvr6.audio.spec_utils").setLevel(logging.WARNING)
+    _log_uncaught()
+
+
+def _log_uncaught() -> None:
+    """An error no code caught (a click's handler that raised: Qt hands it to sys.excepthook) goes into
+    uvr6.log. The windowed build has no console, so such an error vanished and the click simply did
+    nothing (a tester's Start with Align Inputs, 13 December 2026). Another hook already set (a test
+    runner's) is still called after."""
+    previous = sys.excepthook
+    if getattr(previous, "uvr_logs", False):
+        return
+
+    def hook(kind, value, trace):
+        if not issubclass(kind, KeyboardInterrupt):
+            try:
+                logging.getLogger("uvr6").error("an error no code caught", exc_info=(kind, value, trace))
+            except Exception:  # noqa: BLE001
+                pass
+            if previous is sys.__excepthook__:
+                return          # already in the log (and on the console, when there is one)
+        previous(kind, value, trace)
+
+    hook.uvr_logs = True
+    sys.excepthook = hook
 
 
 def freeze_startup_objects(collect: bool = False) -> None:

@@ -155,6 +155,8 @@ def config_file_name(name) -> str:
 #
 #   lengths in samples and rates (chunk_size, sample_rate, fs, sr)   largest real 960,000   limit 16,000,000
 #   sizes of the spectrum (n_fft, hop, win, dim_f, dim_t, freq ...)   largest real 12,288    limit 131,072
+#   and filter lengths in samples (SubRoformer's bandpass_filter_len and upsample_filter_len,
+#   48,000 and 12,000 by default)
 #   everything else (widths, depths, counts of layers and heads)      largest real 1,024     limit 8,192
 #
 # and a list holds at most 1,024 values (largest real 63) nested at most 16 deep (largest real 5).
@@ -168,7 +170,7 @@ CONFIG_LIST_LIMIT = 1_024
 CONFIG_DEPTH_LIMIT = 16
 _TRAINING_SECTIONS = ("training", "augmentations", "loss_multistft", "optimizer", "scheduler", "loss")
 _SPECTRUM_WORDS = ("fft", "win", "hop", "freq", "bin", "rope", "position", "period", "dim_f", "dim_t", "scale", "stop",
-                   "start", "end", "crop", "hl", "lpf", "band")
+                   "start", "end", "crop", "hl", "lpf", "band", "filter_len")
 
 
 def config_number_limit(key: str) -> int:

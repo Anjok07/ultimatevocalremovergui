@@ -83,6 +83,25 @@ MENU_FAVORITES = tr_noop("Favorites")
 ENTRY_ROLE = Qt.UserRole
 
 
+def demucs_stem_options(info: dict | None) -> list[str]:
+    """The Output Stems list for a Demucs model: All Stems and every stem the model makes, any
+    number of them. The standard four and six stem models keep UVR5's order (Vocals first); a
+    model with stems of its own (a drum splitter, a custom model) lists them as its file does."""
+    if not info:
+        return list(c.DEMUCS_4_STEM_OPTIONS)
+    if info.get("stem_count") == 2:
+        return list(c.DEMUCS_2_STEM_OPTIONS)
+    if info.get("custom_stems"):
+        return [c.ALL_STEMS, *info["custom_stems"]]
+    stems = [str(stem) for stem in info.get("stems") or []]
+    for options in (c.DEMUCS_4_STEM_OPTIONS, c.DEMUCS_6_STEM_OPTIONS):
+        if stems and sorted(stems) == sorted(options[1:]):
+            return list(options)
+    if len(stems) >= 3:
+        return [c.ALL_STEMS, *stems]
+    return list(c.DEMUCS_6_STEM_OPTIONS if info.get("stem_count") == 6 else c.DEMUCS_4_STEM_OPTIONS)
+
+
 @dataclass(frozen=True)
 class ModelEntry:
     arch: str
@@ -709,6 +728,10 @@ class SeparationPanel(ModePanel):
         self._refresh_favorite_button()
         # the chosen model's guidance rides on the picker's hint: its family and, when curated, its use case
         self.ctx.hints.set_detail(self.model_combo, (lambda e=entry: f"{e.name}: {e.describe()}") if entry else None)
+        # the family the list shows decides the drawer at once (MDX-Net's Overlap or the newer models' own),
+        # never the model chosen before while this one's details are read: that check can be slow, or fail
+        # (a tester's recording of 13 December 2026: every Roformer kept MDX-Net's Overlap list)
+        self.is_mdx_c = self._family_is_mdx_c(method, entry)
         self._apply_method(method)
         if persist:
             # the model key first: the method change makes the window re-read it
@@ -724,6 +747,17 @@ class SeparationPanel(ModePanel):
             win.describe_model_for_panel(self, ARCH_OF_METHOD[method], name, quiet=not persist)
 
     # --- per architecture state --------------------------------------------------------------
+    def _family_is_mdx_c(self, method: str, entry: ModelEntry | None) -> bool:
+        """Whether the chosen model is one of the newer MDX-Net folder models (MDX23C, the Roformers,
+        SCNet, Bandit and the community networks), from its family: these have their own Overlap and
+        Settings Guide page. A model of unknown family keeps what was known until its details are read."""
+        if method != c.MDX_ARCH_TYPE:
+            return False
+        family = entry.family if entry is not None else None
+        if family is None or family.name == F.UNKNOWN or family.arch != c.MDX_ARCH_TYPE:
+            return self.is_mdx_c
+        return family.name != F.MDX_NET
+
     def _apply_method(self, method: str) -> None:
         self._method = method
         self.primary_only, self.secondary_only = self._pair_demucs if method == c.DEMUCS_ARCH_TYPE else self._pair_default
@@ -1110,7 +1144,13 @@ class SeparationPanel(ModePanel):
         """Called by the window once the model's metadata is known (off the GUI thread)."""
         self._info = info
         method = self._method
-        is_mdx_c = bool(info and info.get("is_mdx_c")) if method == c.MDX_ARCH_TYPE else False
+        if method != c.MDX_ARCH_TYPE:
+            is_mdx_c = False
+        elif info:
+            is_mdx_c = bool(info.get("is_mdx_c"))
+        else:
+            # nothing could be read (the file is gone, or the check found nothing): the family decides
+            is_mdx_c = self._family_is_mdx_c(method, self.current_entry())
         if is_mdx_c != self.is_mdx_c:
             self.is_mdx_c = is_mdx_c
             self._update_drawer()
@@ -1177,18 +1217,8 @@ class SeparationPanel(ModePanel):
 
     def _apply_demucs_info(self, info: dict | None) -> None:
         """UVR5 update_button_states: the stem list follows the chosen Demucs model."""
-        if not info:
-            options = c.DEMUCS_4_STEM_OPTIONS
-        elif info.get("stem_count") == 2:
-            options = c.DEMUCS_2_STEM_OPTIONS
-        elif info.get("stem_count") == 6:
-            options = c.DEMUCS_6_STEM_OPTIONS
-        elif info.get("custom_stems"):
-            options = (c.ALL_STEMS, *info["custom_stems"])
-        else:
-            options = c.DEMUCS_4_STEM_OPTIONS
         self.multi_stem = True
-        self._show_choice("demucs_stems", list(options))
+        self._show_choice("demucs_stems", demucs_stem_options(info))
 
     def on_shown(self) -> None:
         self._sync_current(persist=False)

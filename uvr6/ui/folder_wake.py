@@ -15,12 +15,15 @@ What this module does:
                    ``MOST_S`` is not waited for: the box then opens where Windows puts it.
 
 A listing kept in memory answers while the disk sleeps, so the drive is really read: 64 KB of one file of the
-folder, past Windows' file cache. Nothing is ever written.
+folder, past Windows' file cache. Nothing is ever written. The file is an audio file where there is one, never an
+installer or an archive (``_rank``). A drive that took a second or more to answer is written in the log with its
+drive letter, so a report of a file box that froze the PC shows whether a drive was asleep.
 
 Off on the offscreen platform, and with ``UVR6_FOLDER_WAKE=off``.
 """
 from __future__ import annotations
 
+import logging
 import os
 import sys
 import threading
@@ -34,6 +37,15 @@ MOST_S = 20.0           # a drive or a share that has not answered by now is not
 NUDGE_EVERY_S = 60.0    # the same folder is not started more often than this
 LOOK_AT = 48            # the folder's first entries, among which a file to read is picked
 CLOUD_ONLY = 0x1000 | 0x40000 | 0x400000    # offline, recall on open, recall on data access
+WAKE_BYTES = 65536      # one read of the drive itself
+SLOW_S = 1.0            # a drive slower than this to answer is written in the log (a sleeping disk, a share)
+# installers, archives and disk images: an antivirus opens them up and reads them whole when they are opened,
+# which can keep the disk and the processor busy for many seconds. Never the file that is read.
+PACKED = frozenset((".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".dll", ".sys", ".scr", ".com",
+                    ".cab", ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".zst", ".lzh", ".arj",
+                    ".jar", ".apk", ".iso", ".img", ".vhd", ".vhdx", ".vmdk", ".dmg", ".pkg", ".wim", ".esd"))
+
+log = logging.getLogger(__name__)
 
 _enabled: "bool | None" = None      # None: by the platform, True or False overrides it
 _under_way: set[str] = set()        # folders whose drive is being read now
@@ -49,11 +61,31 @@ def active() -> bool:
     return QApplication.instance() is not None and QApplication.platformName() != "offscreen"
 
 
+def _audio_kinds() -> frozenset:
+    try:
+        from uvr6.inference.job import INPUT_EXT
+
+        return frozenset(INPUT_EXT)
+    except Exception:       # noqa: BLE001
+        return frozenset((".wav", ".flac", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".aif", ".aiff", ".wma"))
+
+
+def _rank(name: str, size: int, audio: frozenset):
+    """How fit a file is to be read, the lowest first. None: never read. An audio file before any other, and of
+    each the smallest that fills one read: a large file can be an installer or an archive, which an antivirus
+    reads whole when it is opened."""
+    kind = os.path.splitext(name)[1].lower()
+    if size <= 0 or kind in PACKED:
+        return None
+    return (0 if kind in audio else 1, 0 if size >= WAKE_BYTES else 1, size if size >= WAKE_BYTES else -size)
+
+
 def _a_file_of(folder: str) -> str:
-    """One file to read: the largest among the folder's first entries, or among those of a folder above it."""
+    """One file to read among the folder's first entries, or among those of a folder above it (see ``_rank``)."""
+    audio = _audio_kinds()
     place = folder
     for _up in range(4):
-        best, size = "", -1
+        best, rank = "", None
         try:
             with os.scandir(place) as entries:
                 for count, entry in enumerate(entries):
@@ -65,8 +97,9 @@ def _a_file_of(folder: str) -> str:
                         told = entry.stat(follow_symlinks=False)
                         if getattr(told, "st_file_attributes", 0) & CLOUD_ONLY:
                             continue            # kept online only (OneDrive): a read would fetch it
-                        if told.st_size > size:
-                            best, size = entry.path, told.st_size
+                        fit = _rank(entry.name, told.st_size, audio)
+                        if fit is not None and (rank is None or fit < rank):
+                            best, rank = entry.path, fit
                     except OSError:
                         continue
         except OSError:
@@ -136,11 +169,15 @@ def _start(folder: str) -> "threading.Event | None":
     done = threading.Event()
 
     def work() -> None:
+        began = time.monotonic()
         try:
             touch(folder)
         except Exception:       # noqa: BLE001
             pass
         finally:
+            took = time.monotonic() - began
+            if took >= SLOW_S:
+                log.info("the drive %s took %.1f s to answer", drive_of(folder), took)
             with _lock:
                 _under_way.discard(folder)
             done.set()
@@ -218,6 +255,7 @@ def ready(folder, fallback: str = "") -> str:
     hold = _Hold(done, end)
     app.installEventFilter(hold)
     app.setOverrideCursor(Qt.BusyCursor)
+    began = time.monotonic()
     try:
         while not done.is_set() and time.monotonic() < end:
             app.processEvents()
@@ -225,4 +263,16 @@ def ready(folder, fallback: str = "") -> str:
     finally:
         app.restoreOverrideCursor()
         app.removeEventFilter(hold)
-    return folder if done.is_set() else fallback
+    if done.is_set():
+        log.info("a file box waited %.1f s for the drive %s", time.monotonic() - began, drive_of(folder))
+        return folder
+    log.info("the drive %s did not answer in %.0f s: the file box opens elsewhere", drive_of(folder), MOST_S)
+    return fallback
+
+
+def drive_of(folder: str) -> str:
+    """The drive letter or the share of ``folder`` (no folder names in the log)."""
+    try:
+        return os.path.splitdrive(os.path.abspath(folder))[0] or "?"
+    except (OSError, ValueError):
+        return "?"

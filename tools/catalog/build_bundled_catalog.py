@@ -102,8 +102,10 @@ def build(paths) -> dict:
                 if key in old and key not in model:
                     model[key] = old[key]             # stated by hand where the tree states nothing
         models.append(model)
-    # a model that carries its own download is not in the download lists: it stays as it is
-    models += [m for m in existing if isinstance(m.get("download"), dict) and not isinstance(m.get("match"), dict)]
+    # a model that carries its own download, or sits behind a sign-in (gated), is not in the download
+    # lists: it stays as it is
+    models += [m for m in existing if (isinstance(m.get("download"), dict) or isinstance(m.get("gated"), dict))
+               and not isinstance(m.get("match"), dict)]
     document = MC.new_document(models)
     if target.is_file():
         old_document = MC.read_file(target)

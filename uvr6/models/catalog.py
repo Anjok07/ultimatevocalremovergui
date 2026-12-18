@@ -275,6 +275,13 @@ class CatalogEntry:
         return bool(self.author or self.source_url or self.license_name or self.license_url)
 
     @property
+    def gated(self) -> bool:
+        """True for a model whose publisher asks every user to sign in and accept terms first
+        (the model catalog's ``gated``). It has no file to download: the user gets it from its page
+        and brings it in with Install Model."""
+        return bool(getattr(self.meta, "gated", False))
+
+    @property
     def display_name(self) -> str:
         """The text after the first colon ("UVR-MDX-NET Inst HQ 1"), the whole name without one."""
         _, sep, rest = self.name.partition(":")
@@ -307,13 +314,35 @@ class CatalogEntry:
         return seen
 
     def is_installed(self, paths: AppPaths | None = None) -> bool:
-        """True when every model file exists. Config files do not count."""
+        """True when every model file exists. Config files do not count. A model behind a sign-in
+        is installed under the name Install Model gives it, or under any other name when a file
+        of its exact size is in its folder (a browser that saved it as "model (1).safetensors")."""
         models = self.model_files
+        if self.gated and models:
+            return models[0].exists(paths) or _same_size_in_folder(models[0], paths)
         return bool(models) and all(f.exists(paths) for f in models)
 
     def missing_files(self, paths: AppPaths | None = None) -> list[CatalogFile]:
         """Every file (model and config) not present on disk."""
         return [f for f in self.files if not f.exists(paths)]
+
+
+def _same_size_in_folder(model_file: CatalogFile, paths: AppPaths | None) -> bool:
+    """Whether the folder of ``model_file`` holds a file of its extension and of exactly its
+    expected size (one listing and a size per file of that kind, nothing is read)."""
+    size = model_file.expected_size
+    if not size:
+        return False
+    target = model_file.dest_for(paths)
+    suffix = target.suffix.lower()
+    try:
+        with os.scandir(target.parent) as found:
+            for item in found:
+                if item.name.lower().endswith(suffix) and item.is_file() and item.stat().st_size == size:
+                    return True
+    except OSError:
+        return False
+    return False
 
 
 @dataclass
@@ -1012,15 +1041,69 @@ def apply_model_catalog(catalog: Catalog, models: list) -> Catalog:
     return catalog
 
 
+# the folder a model behind a sign-in is installed into, by the model catalog's ``gated.arch``
+GATED_FOLDERS = {c.MIDI_TYPE: "midi_models_dir"}
+
+
+def gated_entries(models: list, paths: AppPaths) -> list[CatalogEntry]:
+    """The Download Center's entries of the models behind a sign-in (the model catalog's
+    ``gated``). Each has its one model file where Install Model puts it, with no web address:
+    nothing can download it, and ``is_downloadable`` says so."""
+    from uvr6.models import model_catalog as MC
+
+    out = []
+    for model in MC.gated_models(models):
+        meta = MC.ModelMeta(model)
+        folder = GATED_FOLDERS.get(meta.gated_arch)
+        name = MC.entry_name(model)
+        file_name = _safe_name(meta.gated_installs_as) if meta.gated_installs_as else ""
+        if not folder or not file_name or _has_markup(name) or _cells_have_markup(model):
+            log.warning("model catalog: %s is behind a sign-in but cannot be listed", model.get("id"))
+            continue
+        target = Path(getattr(paths, folder)) / file_name
+        files = [CatalogFile(url="", dest=target, kind=MODEL_KIND, folder=folder, expected_size=meta.gated_size)]
+        out.append(CatalogEntry(meta.gated_arch, name, family_label(name, meta.gated_arch), files, meta=meta))
+    return out
+
+
+_gated_cache: dict = {}
+_gated_lock = threading.Lock()
+
+
+def gated_offline(paths: AppPaths, arch: str | None = None) -> list[CatalogEntry]:
+    """The models behind a sign-in the model catalog lists, read without going online (the bundled
+    catalog under the last published copy), for the model lists of the tools. Read once per pair
+    of files (a newer published copy is read again). ``arch`` keeps one model folder's."""
+    from uvr6.models import model_catalog as MC
+
+    def stamp(path):
+        try:
+            return path.stat().st_mtime_ns
+        except OSError:
+            return None
+
+    key = (str(MC.bundled_file(paths)), stamp(MC.bundled_file(paths)), str(MC.cache_file(paths)), stamp(MC.cache_file(paths)))
+    with _gated_lock:
+        models = _gated_cache.get(key)
+        if models is None:
+            models = MC.gated_models(MC.load_models(paths, use_remote=False)[0])
+            _gated_cache.clear()
+            _gated_cache[key] = models
+    return [entry for entry in gated_entries(models, paths) if arch is None or entry.arch == arch]
+
+
 def build_catalog(data: dict, paths: AppPaths, models: list | None = None) -> Catalog:
     """The catalog of one source: its download lists, UVR6's additions, the downloads the model
-    catalog carries itself, then the model catalog's metadata on every entry it knows."""
+    catalog carries itself, the models behind a sign-in it lists, then the model catalog's metadata
+    on every entry it knows."""
     from uvr6.models import model_catalog as MC
 
     if models is None:
         models = MC.load_models(paths, use_remote=False)[0]
     merged = merge_catalog_data(merge_catalog_data(data, uvr6_catalog_data(paths)), MC.download_lists(models))
     catalog = apply_moved_downloads(parse_download_checks(merged, paths), moved_downloads(paths))
+    known = {entry.key for entry in catalog.entries}
+    catalog.entries += [entry for entry in gated_entries(models, paths) if entry.key not in known]
     return apply_model_catalog(catalog, models)
 
 

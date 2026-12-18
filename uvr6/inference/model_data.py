@@ -30,6 +30,29 @@ from uvr6.settings import Settings
 log = logging.getLogger(__name__)
 
 
+def demucs_package_file(model_path, bag) -> str | None:
+    """The Demucs file that holds a model's stem names: the file itself for a single package, the
+    first model of a yaml bag otherwise (the bag lists signatures, the release files are named
+    signature-checksum.th beside it). None when there is none."""
+    path = Path(str(model_path or ""))
+    suffix = path.suffix.lower()
+    if suffix == ".th":
+        return str(path)
+    if suffix not in (".yaml", ".yml") or not isinstance(bag, dict):
+        return None
+    names = bag.get("models")
+    if not isinstance(names, list) or not names:
+        return None
+    signature = str(names[0])
+    if not signature or not all(ch.isalnum() or ch in "_-" for ch in signature):
+        return None
+    exact = path.with_name(f"{signature}.th")
+    if exact.is_file():
+        return str(exact)
+    found = sorted(path.parent.glob(f"{signature}-*.th"))
+    return str(found[0]) if found else None
+
+
 class ModelData:
     def __init__(self, model_name: str, settings: Settings, ctx: JobContext,
                  selected_process_method: str = c.ENSEMBLE_MODE,
@@ -388,6 +411,10 @@ class ModelData:
                 self.secondary_model_data(primary_stem)
 
         if self.process_method == c.DEMUCS_ARCH_TYPE and not is_secondary_model:
+            if self.pre_proc_model_activated and c.VOCAL_STEM not in self.demucs_source_map:
+                # the Pre-process Model takes the vocals out first: a model without a Vocals stem
+                # (a drum splitter) has nothing to give them back to
+                self.pre_proc_model_activated = False
             if self.demucs_stem_count >= 3 and self.pre_proc_model_activated:
                 self.pre_proc_model = chain.determine_demucs_pre_proc_model(settings, ctx, self.primary_stem)
                 self.pre_proc_model_activated = True if self.pre_proc_model else False
@@ -501,11 +528,38 @@ class ModelData:
                 version = demucs_model_data[c.VERSION_KEY]
                 self.demucs_version = version if version in c.VERSION_LIST_DEMUCS else self.demucs_version
 
+        if (not self.is_custom_demucs and c.DEMUCS_UVR_MODEL not in self.model_name
+                and self.demucs_version not in (c.DEMUCS_V1, c.DEMUCS_V2)):
+            self._demucs_stems_from_file(demucs_model_data)
+
+    def _demucs_stems_from_file(self, bag) -> None:
+        """The stems a Demucs v3/v4 model names in its own file, any number of them. UVR5 knew
+        three lists by the model's name (2, 4 and 6 stems), so a model with stems of its own
+        (DrumSep's kick, snare, cymbals and toms) was shown and written under the four standard
+        names (issue 2485 was htdemucs_6s shown with four). For the standard models the file
+        gives the same list, rows and order as before."""
+        from uvr6.inference.checkpoint import read_demucs_sources
+        package = demucs_package_file(self.model_path, bag)
+        sources = read_demucs_sources(package) if package else None
+        if not sources or len(sources) < 3:
+            return
+        self.demucs_source_list = list(sources)
+        self.demucs_source_map = c.demucs_output_map(sources)
+        self.demucs_stem_count = len(sources)
+        if not self.is_ensemble_mode and self.demucs_stems not in (c.ALL_STEMS, *self.demucs_source_map):
+            # a stem left from another model's choice becomes All Stems, as the panel shows
+            self.demucs_stems = c.ALL_STEMS
+            self.primary_stem = c.PRIMARY_STEM
+            self.secondary_stem = c.secondary_stem(self.primary_stem)
+
     def get_demucs_model_data(self) -> None:
         self.demucs_version = self.ctx.registry.demucs_version_from_name(self.model_name)
 
         if c.DEMUCS_UVR_MODEL in self.model_name:
             self.demucs_source_list, self.demucs_source_map, self.demucs_stem_count = c.DEMUCS_2_SOURCE, c.DEMUCS_2_SOURCE_MAPPER, 2
+        elif c.DEMUCS_6_STEM_MODEL in self.model_name and not self.is_custom_demucs:
+            # htdemucs_6s by its name when its file cannot be read (UVR5's rule, issue 2485)
+            self.demucs_source_list, self.demucs_source_map, self.demucs_stem_count = c.DEMUCS_6_SOURCE, c.DEMUCS_6_SOURCE_MAPPER, 6
         elif not self.is_custom_demucs:
             self.demucs_source_list, self.demucs_source_map, self.demucs_stem_count = c.DEMUCS_4_SOURCE, c.DEMUCS_4_SOURCE_MAPPER, 4
 

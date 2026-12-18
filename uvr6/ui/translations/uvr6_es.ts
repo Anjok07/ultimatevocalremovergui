@@ -19367,5 +19367,157 @@ Hash: {model_hash}</translation>
         <source>Model Weights (Locked While Processing)</source>
         <translation>Pesos de los modelos (bloqueados durante el procesamiento)</translation>
     </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="1"/>
+        <source>You have the latest version of UVR!</source>
+        <translation>¡Tienes la versión más reciente de UVR!</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="1"/>
+        <source>Ultimate Vocal Remover {version} is available!
+
+Would you like to open the download page?</source>
+        <translation>¡Ultimate Vocal Remover {version} ya está disponible!
+
+¿Quieres abrir la página de descarga?</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="1"/>
+        <source>UVR could not check for updates. Please check your internet connection and try again.</source>
+        <translation>UVR no pudo buscar actualizaciones. Comprueba tu conexión a Internet e inténtalo de nuevo.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="1"/>
+        <source>Checks online for a newer version of UVR.</source>
+        <translation>Busca en línea una versión más reciente de UVR.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1"/>
+        <source>Save Logs for Support...</source>
+        <translation>Guardar registros para soporte...</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1"/>
+        <source>Save Logs for Support</source>
+        <translation>Guardar registros para soporte</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1"/>
+        <source>Saves UVR's logs and crash report as one zip file you can send when you report a problem. The logs name the files and folders you processed.</source>
+        <translation>Guarda los registros de UVR y el informe de fallos en un solo archivo zip que puedes enviar cuando informes de un problema. Los registros nombran los archivos y carpetas que procesaste.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1"/>
+        <source>Zip files (*.zip)</source>
+        <translation>Archivos zip (*.zip)</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1"/>
+        <source>Your logs are saved! Send this file when you report a problem:
+
+{0}</source>
+        <translation>¡Tus registros están guardados! Envía este archivo cuando informes de un problema:
+
+{0}</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Ask before stopping a process</source>
+        <translation>Preguntar antes de detener un proceso</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Ask Before Stopping</source>
+        <translation>Preguntar antes de detener</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Asks you to confirm before a running process is stopped.</source>
+        <translation>Te pide confirmación antes de detener un proceso en curso.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>When this is on, UVR asks you to confirm before it stops a run, so a slip of the mouse doesn't end a long batch. Turn it off if you stop runs on purpose and don't want the extra click.</source>
+        <translation>Cuando está activado, UVR te pide confirmación antes de detener una ejecución, para que un clic por error no termine un lote largo. Desactívalo si detienes las ejecuciones a propósito y no quieres el clic extra.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Looks online for a newer version of UVR and tells you what it finds.
+- UVR also looks by itself each time it opens. When there is a newer version, a line in the console says so.
+- When there is one, UVR offers to open its download page. Nothing is downloaded or installed for you.
+Please Note: This needs an internet connection.</source>
+        <translation>Busca en línea una versión más reciente de UVR y te dice lo que encuentra.
+- UVR también busca por sí mismo cada vez que se abre. Cuando hay una versión más reciente, una línea en la consola lo indica.
+- Cuando la hay, UVR ofrece abrir su página de descarga. No se descarga ni se instala nada por ti.
+Nota: Esto necesita conexión a internet.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Puts UVR&apos;s logs and its crash report in one zip file, so you can send it when you report a problem.
+- UVR asks where to save the file. It suggests your Desktop.
+- A short text file inside says which version of UVR made it and on what kind of computer.
+- Your settings are included, so the problem can be repeated. Your Windows user name is taken out of every path.
+Please Note: The logs name the files and folders you processed. Look inside the zip first if that matters to you.</source>
+        <translation>Pone los registros de UVR y su informe de fallos en un solo archivo zip, para que puedas enviarlo cuando informes de un problema.
+- UVR pregunta dónde guardar el archivo. Sugiere tu Escritorio.
+- Un breve archivo de texto dentro indica qué versión de UVR lo creó y en qué tipo de equipo.
+- Tus ajustes van incluidos, para que el problema se pueda repetir. Tu nombre de usuario de Windows se quita de todas las rutas.
+Nota: Los registros nombran los archivos y carpetas que procesaste. Mira dentro del zip primero si eso te importa.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Offer to save a report after a crash</source>
+        <translation>Ofrecer guardar un informe tras un fallo</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Report After a Crash</source>
+        <translation>Informe tras un fallo</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>After a crash, UVR offers to save a report the next time it opens.</source>
+        <translation>Tras un fallo, UVR ofrece guardar un informe la próxima vez que se abre.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>If UVR closes unexpectedly, it tells you the next time it opens and offers to save a report. The report is one zip file with UVR&apos;s logs, the same one Save Logs for Support makes.
+- Nothing is sent anywhere. The file is yours to send when you report the problem.
+- UVR only asks after a real crash. A power cut or a restart of your computer does not count.
+Please Note: The logs name the files and folders you processed.</source>
+        <translation>Si UVR se cierra de forma inesperada, te lo dice la próxima vez que se abre y ofrece guardar un informe. El informe es un archivo zip con los registros de UVR, el mismo que crea Guardar registros para soporte.
+- No se envía nada a ningún sitio. El archivo es tuyo para enviarlo cuando informes del problema.
+- UVR solo pregunta tras un fallo real. Un corte de luz o un reinicio del equipo no cuentan.
+Nota: Los registros nombran los archivos y carpetas que procesaste.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>UVR Closed Unexpectedly</source>
+        <translation>UVR se cerró de forma inesperada</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>UVR closed unexpectedly the last time it was open.
+
+Would you like to save a report? You can send it when you report the problem, and it helps get it fixed.</source>
+        <translation>UVR se cerró de forma inesperada la última vez que estuvo abierto.
+
+¿Quieres guardar un informe? Puedes enviarlo cuando informes del problema, y ayuda a solucionarlo.</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Save Report</source>
+        <translation>Guardar informe</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Don&apos;t ask again</source>
+        <translation>No volver a preguntar</translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1"/>
+        <source>Report a Problem...</source>
+        <translation>Informar de un problema...</translation>
+    </message>
 </context>
 </TS>

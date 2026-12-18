@@ -41,19 +41,19 @@ Process complete
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="379"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="389"/>
         <source>  Skipped, {line}
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1111"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1109"/>
         <source> (resumed)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\backends\mdx.py" line="481"/>
-        <location filename="uvr6\inference\backends\mdxc.py" line="759"/>
+        <location filename="uvr6\inference\backends\mdx.py" line="477"/>
+        <location filename="uvr6\inference\backends\mdxc.py" line="752"/>
         <source> De-mudding Instrumental stem...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -85,7 +85,7 @@ Process complete
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1319"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1311"/>
         <source> and </source>
         <translation type="unfinished"></translation>
     </message>
@@ -117,28 +117,28 @@ Would you like to enter its settings now? UVR needs them to run the model correc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2370"/>
-        <location filename="uvr6\models\installer.py" line="2376"/>
+        <location filename="uvr6\models\installer.py" line="2380"/>
+        <location filename="uvr6\models\installer.py" line="2386"/>
         <source>"{alias}" is already the name of another model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2411"/>
+        <location filename="uvr6\models\installer.py" line="2421"/>
         <source>"{model_name}" is now shown as "{alias}".</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2051"/>
+        <location filename="uvr6\models\installer.py" line="2063"/>
         <source>"{name}" already exists in the model folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2065"/>
+        <location filename="uvr6\models\installer.py" line="2077"/>
         <source>"{name}" is already there and identical, it is used as it is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="463"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="473"/>
         <source>"{name}" is missing or corrupted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -148,28 +148,28 @@ Would you like to enter its settings now? UVR needs them to run the model correc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1662"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1667"/>
         <source>(limiter {0:.1f} dB)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="157"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="176"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="156"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="175"/>
         <source>(not available)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1664"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1669"/>
         <source>(the mix passed full scale by {0:+.1f} dB: clipped, the limiter was off)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1666"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1671"/>
         <source>(the mix passed full scale by {0:+.1f} dB: encoded without clipping, the playback level depends on the player)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1669"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1674"/>
         <source>(the mix passed full scale by {0:+.1f} dB: kept, because a float WAV can store it)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -179,22 +179,22 @@ Would you like to enter its settings now? UVR needs them to run the model correc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1276"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1268"/>
         <source>+ 1 remix track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1274"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1266"/>
         <source>+ no remix tracks yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1277"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1269"/>
         <source>+ {count} remix tracks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2348"/>
+        <location filename="uvr6\ui\help_topics.py" line="2390"/>
         <source>- Automatic: the default. Runs both methods below and keeps the clearer answer. Right for almost everything.
 - Cross Correlation: compares the two tracks directly at every possible shift.
 - Phase Correlation: a sharper version of the same comparison.
@@ -202,7 +202,7 @@ Would you like to enter its settings now? UVR needs them to run the model correc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3673"/>
+        <location filename="uvr6\ui\help_topics.py" line="3721"/>
         <source>- Catalog order: the order the model list is published in.
 - Name: the whole list in alphabetical order.
 - Network: groups the models by architecture (the type of network a model is built on), in the same order the model lists use. Inside each group the names are alphabetical.
@@ -219,21 +219,21 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2111"/>
+        <location filename="uvr6\ui\help_topics.py" line="2153"/>
         <source>- Chunked: the default. The file is processed in 15 second pieces that overlap by 2 seconds, and the pieces fade into each other where they meet. Use it for anything longer than a short clip.
 - Whole file: the whole file in one pass. Memory use and time grow quickly with length, so a whole song won't fit on a graphics card.
 Note: The two modes sound slightly different where the pieces join and in overall level.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1917"/>
+        <location filename="uvr6\ui\help_topics.py" line="1948"/>
         <source>- Chunked: the default. The track is processed in 3 second pieces, each overlapping the one before by three quarters. UVR matches the two voices of each piece to the piece before, so a singer doesn't jump from Voice 1 to Voice 2 partway through. Memory use stays low, whatever the length of the track.
 - Whole file: the way the model's authors run it. The whole track is processed in one go, so a long track can run out of memory.
 Note: The two modes give slightly different results. If you are unsure, start with Chunked. On a short track you can try Whole file to compare.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1649"/>
+        <location filename="uvr6\ui\help_topics.py" line="1681"/>
         <source>- Compound: the default, good for most music.
 - Percussive: listens for hits, as older Rubber Band versions did. Can suit drums.
 - Soft: listens more gently, which can suit piano and soft music.
@@ -241,20 +241,20 @@ Note: Finer doesn't use this setting, and a Crispness other than 5 sets it itsel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1042"/>
+        <location filename="uvr6\ui\help_topics.py" line="1069"/>
         <source>- Copy: the default and the safer choice. Your file stays where it was, and UVR keeps its own copy.
 - Move: puts the model in UVR and deletes your original only after the installed copy has loaded successfully. If the model fails its check, you never lose the file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3767"/>
+        <location filename="uvr6\ui\help_topics.py" line="3814"/>
         <source>- Default: UVR chooses the card.
 - A named card: UVR uses that card. This works for NVIDIA (CUDA) cards and DirectML cards.
 The Detected GPUs line under GPU Safe Mode shows which cards were found. UVR uses the processor (CPU) instead when GPU Conversion is off or no supported card was found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4497"/>
+        <location filename="uvr6\ui\help_topics.py" line="4563"/>
         <source>- Main Vocals Only: the default. The vocal stem from the main model.
 - Lead Vocals Only: the lead vocals from the vocal splitter.
 - Backing Vocals Only: the backing vocals from the vocal splitter.
@@ -263,7 +263,7 @@ Note: The lead and backing choices need Enable Vocal Split Mode turned on, since
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2905"/>
+        <location filename="uvr6\ui\help_topics.py" line="2948"/>
         <source>- Mute (M): this song is left out of the next remix, without taking it out of the list.
 - Solo (S): only the soloed remix tracks are used. Solo more than one to use those together.
 A song that is left out is dimmed, and its row says so.
@@ -271,7 +271,7 @@ Note: The M and S buttons show on a remix track's row while Fine Tuning is open.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4132"/>
+        <location filename="uvr6\ui\help_topics.py" line="4192"/>
         <source>- None: the default. The output is left as the model made it.
 - Standard: the model runs a second time on a copy of the song with its polarity flipped (the waveform turned upside down), and the two results are averaged. This cancels the model's own noise and takes twice as long.
 - Denoise Model: Standard, followed by the UVR-DeNoise-Lite cleanup model. If that model isn't installed, it works like Standard.
@@ -279,55 +279,55 @@ Please Note: These choices are for the original MDX-Net models. For an MDX23C or
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4464"/>
+        <location filename="uvr6\ui\help_topics.py" line="4530"/>
         <source>- On: after the main model, the Vocal Splitter Model runs on the vocal stem and writes the lead vocals and the backing vocals. This adds one model run.
 - Off: the default. Only the main model's stems are written.
 A model must be chosen in Vocal Splitter Model for this to work, and it does not run in Ensemble Mode, where several models are run and combined. The check box is labeled Enable Vocal Split Mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4391"/>
+        <location filename="uvr6\ui\help_topics.py" line="4457"/>
         <source>- On: every secondary model chosen in this group runs along with the main model, and its result is blended in according to its Scale.
 - Off: the default. Your choices are kept, but nothing extra runs.
 Only the group that matches the main model's type is used: VR Architecture, MDX-Net or Demucs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4428"/>
+        <location filename="uvr6\ui\help_topics.py" line="4494"/>
         <source>- On: the Pre-process Model runs first, and the main model takes its instrument stems from that instrumental, with less vocal bleed, meaning fewer traces of the vocals in those stems.
 - Off: the default. The main model runs on the song itself.
 A model must be chosen in Pre-process Model, on the same page, for this to have an effect. The guide of Pre-process Model lists the models it works with.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1667"/>
+        <location filename="uvr6\ui\help_topics.py" line="1699"/>
         <source>- On: the default.
 - Off: can sound a bit more natural on some sounds, and more phasey on others.
 Note: Finer doesn't use this setting, and a Crispness other than 5 sets it itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2369"/>
+        <location filename="uvr6\ui\help_topics.py" line="2411"/>
         <source>- On: the default. After the time difference is found in whole samples, the leftover fraction of a sample is measured and Track B is moved by that much too. How precisely that is done is set by Interpolation.
 - Off: Track B is moved by whole samples only, so this step doesn't recalculate any of its samples. The cancellation is usually less complete.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3819"/>
+        <location filename="uvr6\ui\help_topics.py" line="3866"/>
         <source>- On: the default. Demucs cuts the song into segments and works on one at a time. See Segment for how long each piece is.
 - Off: Demucs v1, v2 and v3 models take the whole song at once, which needs much more memory.
 Please Note: Demucs v4 models always work in segments, whatever this switch says. The Conservative Memory profile turns Split Mode on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1383"/>
+        <location filename="uvr6\ui\help_topics.py" line="1414"/>
         <source>- On: the default. Each model's stems are saved too, in a subfolder of the output folder named after the ensemble.
 - Off: only the merged stems are kept.
 Use it to judge which models earn their place in the ensemble, or to merge the files again later with the Manual Ensemble tool.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1658"/>
+        <location filename="uvr6\ui\help_topics.py" line="1690"/>
         <source>- On: the default. The attacks stay sharp.
 - Off: smoother, with softer attacks. Can suit pads, strings and voice.
 - Band-limited: keeps the attacks sharp only in the very low and very high frequencies.
@@ -335,21 +335,21 @@ Note: Finer doesn't use this setting, and a Crispness other than 5 sets it itsel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1684"/>
+        <location filename="uvr6\ui\help_topics.py" line="1716"/>
         <source>- On: the default. The result comes out at the level of the input, the way UVR has always done it.
 - Off: when the result would clip, Rubber Band starts over at a lower level. A loud file comes out quieter, each channel can be turned down by a different amount, and the run can take twice as long.
 Note: Only Time Stretch and Change Pitch use it. Key &amp; Tempo Match and AutoMashup never clip, so they don't need it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3529"/>
+        <location filename="uvr6\ui\help_topics.py" line="3577"/>
         <source>- Read directly: WAV, FLAC, OGG, AIFF (files ending in .aiff or .aif) and MP3.
 - With FFmpeg (a free program that reads many audio and video formats) installed: every other format it can decode, such as M4A, AAC, WMA, OPUS, MP4, MKV and WEBM.
 - More than two channels: UVR works in stereo. A file read directly keeps its first two channels. A file read through FFmpeg is mixed down to stereo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="645"/>
+        <location filename="uvr6\ui\help_topics.py" line="662"/>
         <source>- Screen readers: NVDA, Narrator, JAWS and VoiceOver read each control's name, state and value. A control's Help Hint is read as its description, in your language.
 - Keyboard: Tab moves through the window in reading order, Enter presses the selected button and Escape closes a window. The Keyboard Shortcuts entry lists every key.
 - Options: the Accessibility section of the General page holds Reduce motion, Announce progress to screen readers, High contrast outlines and the Keyboard Shortcuts list.
@@ -358,7 +358,7 @@ Note: Only Time Stretch and Change Pitch use it. Key &amp; Tempo Match and AutoM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3909"/>
+        <location filename="uvr6\ui\help_topics.py" line="3969"/>
         <source>- Silence from an MDX23C, Roformer, SCNet or Bandit model: turn Inference Mode off on the Roformer &amp; MDX23C page. Some graphics cards don't support it.
 - Silence or wrong output with DirectML: turn Use DirectML off, or turn GPU Conversion off in Run Options.
 - Hiss from an original MDX-Net model: use Denoise Output on the MDX-Net page.
@@ -366,14 +366,14 @@ Note: Only Time Stretch and Change Pitch use it. Key &amp; Tempo Match and AutoM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1641"/>
+        <location filename="uvr6\ui\help_topics.py" line="1673"/>
         <source>- Standard: the default.
 - Long: smoother for slow, sustained sound, but attacks get softer. Faster only.
 - Short: sharper attacks, may be good for drums. With Finer, Short is a quick draft mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="312"/>
+        <location filename="uvr6\ui\help_topics.py" line="314"/>
         <source>- Use Input Folder: saves each song's results in the same folder as that song. It's the same setting as Save to Input Path on the General page of the Settings Guide. Choosing an output folder yourself turns it off.
 - Save Current Output Path as Default: remembers the current folder so you can come back to it.
 - Restore Default Output Path: goes back to the folder you saved, or to UVR's own default folder if you never saved one.
@@ -382,7 +382,7 @@ Note: Only Time Stretch and Change Pitch use it. Key &amp; Tempo Match and AutoM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="864"/>
+        <location filename="uvr6\ui\help_topics.py" line="892"/>
         <source>- WAV: uncompressed audio, saved at the WAV Type (bit depth) chosen on the General page.
 - FLAC: the same audio, made smaller without losing anything, at the FLAC Compression Level.
 - MP3: made much smaller by dropping some detail, at the MP3 Bitrate. It needs FFmpeg, a free audio converter that comes with UVR on Windows.
@@ -391,7 +391,7 @@ Please Note: Without FFmpeg, an MP3 result is saved as WAV instead, and the cons
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3886"/>
+        <location filename="uvr6\ui\help_topics.py" line="3940"/>
         <source>- Without FFmpeg: WAV, FLAC, OGG, AIFF and MP3 files still open, and WAV and FLAC files can still be saved.
 - With FFmpeg: every other input format opens too, and MP3 output works.
 - If you choose MP3 and FFmpeg is missing, the file is saved as a WAV instead, and the console tells you.
@@ -399,22 +399,22 @@ See FFmpeg under Resources for an installation guide, then restart UVR.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="640"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="632"/>
         <source>1 matching entry for "{0}"</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1846"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1852"/>
         <source>1 model installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2087"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2098"/>
         <source>1 part: {names}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="894"/>
+        <location filename="uvr6\ui\panels\separation.py" line="887"/>
         <source>1 pass per file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -424,17 +424,17 @@ See FFmpeg under Resources for an installation guide, then restart UVR.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1374"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1371"/>
         <source>1 stem added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1360"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1357"/>
         <source>1 stem is no longer where UVR saved it, so it was left out. Run the separation again to make it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="37"/>
+        <location filename="uvr6\tools\automashup_results.py" line="38"/>
         <source>1 stem selected. A remix needs at least 2, so select another one or add more later.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -445,7 +445,7 @@ See FFmpeg under Resources for an installation guide, then restart UVR.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1454"/>
+        <location filename="uvr6\ui\help_topics.py" line="1485"/>
         <source>1. Select two or more files as the input.
 2. Choose the Algorithm, which decides how the files are merged.
 3. Press Start Processing.
@@ -458,7 +458,7 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="286"/>
+        <location filename="uvr6\constants.py" line="284"/>
         <source>12 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -468,12 +468,12 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="286"/>
+        <location filename="uvr6\constants.py" line="284"/>
         <source>16 kHz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="286"/>
+        <location filename="uvr6\constants.py" line="284"/>
         <source>24 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -493,7 +493,7 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="286"/>
+        <location filename="uvr6\constants.py" line="284"/>
         <source>8 kHz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -528,7 +528,7 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2080"/>
+        <location filename="uvr6\ui\help_topics.py" line="2122"/>
         <source>A MIDI file carries a tempo. It does not change when the notes sound, only how a DAW or a notation program draws its bars and beats around them.
 - On: the default. The tempo comes from the same detector Key &amp; Tempo Match uses, and the Process Log names it.
 - Off: the file is written at 120 BPM. Choose this when the detected tempo is wrong, such as half or double, or when you plan to set the tempo yourself.
@@ -576,7 +576,7 @@ Note: The notes keep their real times either way. A song that speeds up or slows
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3790"/>
+        <location filename="uvr6\ui\help_topics.py" line="3837"/>
         <source>A VR model cuts the song into pieces, and the batch size is how many of those pieces go through the model together.
 - Larger: can be a little faster on an NVIDIA card, and needs more of the card's memory.
 - Default: one piece at a time.
@@ -586,7 +586,7 @@ The box is on the VR Architecture page of the Settings Guide.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3963"/>
+        <location filename="uvr6\ui\help_topics.py" line="4023"/>
         <source>A VR model works on a spectrogram, which is a picture of the sound's frequencies over time, one slice at a time. The window size is the width of that slice, counted in frames (the small time steps of the picture).
 - 512: the default, and a good balance of quality and speed.
 - 320: slower. Some listeners find the result cleaner.
@@ -595,7 +595,7 @@ You can also type any whole number from 32 to 8192. A larger window needs more m
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4044"/>
+        <location filename="uvr6\ui\help_topics.py" line="4104"/>
         <source>A VR6 model expects the song at the sample rate it was trained at. UVR converts the song to this rate for the model, and converts the result back.
 - 44100: the default.
 - 48000: only for a model whose download page names it.
@@ -614,7 +614,7 @@ Note: A wrong rate gives a worse result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2709"/>
+        <location filename="uvr6\ui\help_topics.py" line="2751"/>
         <source>A chorus or drop can take more than one part at a time, such as a vocal and a drum part from two different songs. Each layer comes from a different song, and two tracks of the same kind, such as two vocals, are never stacked. Each extra layer has to fit a little better than the minimum to be added.
 - 1: one part at a time, the cleanest.
 - 2: up to two parts. Recommended.
@@ -632,7 +632,7 @@ If this error persists, please report it on the UVR GitHub page (linked under Re
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1945"/>
+        <location filename="uvr6\ui\help_topics.py" line="1976"/>
         <source>A denoiser model file doesn't say which sample rate it was trained at. UVR works it out from the model's structure, suggests it, and saves your choice with the model.
 - 22050: the published model.
 - 44100: the larger version described in the authors' paper.
@@ -640,17 +640,17 @@ Please Note: With the wrong rate, the model hears everything at the wrong pitch,
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3919"/>
+        <location filename="uvr6\ui\help_topics.py" line="3979"/>
         <source>A detailed record of your recent runs: the model, the device, how long each step took and how the run ended. Use it to track down a problem or to compare speeds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2070"/>
+        <location filename="uvr6\models\installer.py" line="2082"/>
         <source>A different "{name}" is already there: this one is installed as "{new_sig}.th" and the model refers to it by that name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2083"/>
+        <location filename="uvr6\models\installer.py" line="2095"/>
         <source>A different config named "{source}" is already in UVR's folder: this one is imported as "{name}".</source>
         <translation type="unfinished"></translation>
     </message>
@@ -660,7 +660,7 @@ Please Note: With the wrong rate, the model hears everything at the wrong pitch,
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3423"/>
+        <location filename="uvr6\ui\help_topics.py" line="3471"/>
         <source>A digital file stores the sound as a series of samples. On playback, a player rebuilds the smooth wave between them, and that wave can rise higher than any stored sample. These hidden peaks are called true peaks.
 - Off: the default. The Ceiling is checked against the stored samples only.
 - On: the Limiter also measures the peaks between the samples, the way the ITU-R BS.1770 standard describes, and keeps them under the Ceiling too. This takes longer.
@@ -693,12 +693,12 @@ Note: The measurement can read a very high peak slightly low. That's one reason 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="1095"/>
+        <location filename="uvr6\ui\panels\separation.py" line="1087"/>
         <source>A filter is on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2067"/>
+        <location filename="uvr6\ui\help_topics.py" line="2108"/>
         <source>A full mix is hard to transcribe, because the instruments cover each other. With Stem-aware on, the song is separated into vocals, drums, bass and the rest, and each stem is transcribed alone. The drum stem can only give drums and the bass stem only bass, so fewer notes land on the wrong instrument.
 - Off: the default. The file is transcribed as it is. Use this for a stem or a solo instrument.
 - On: best for full songs. The separation runs first, so the run takes longer.
@@ -706,7 +706,7 @@ The stems are only used inside the tool. No stem files are saved. The model that
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1824"/>
+        <location filename="uvr6\ui\help_topics.py" line="1855"/>
         <source>A limiter turns the sound down for a moment when a peak is too loud, then lets it come back up.
 - Fast: the level comes back sooner. Louder, but busy music can pump (you hear the level breathing).
 - Standard: the default, and what earlier versions always did.
@@ -715,22 +715,22 @@ The peak never goes above the Output Ceiling at any setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3060"/>
+        <location filename="uvr6\ui\help_topics.py" line="3107"/>
         <source>A longer fade blends a part in gently, a shorter one brings it in on the beat. The main track's dip follows the same length.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
         <source>A major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
         <source>A minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4066"/>
+        <location filename="uvr6\ui\help_topics.py" line="4126"/>
         <source>A model cuts the song into segments and works on one at a time. The size is counted in frames (the small time steps the model works in), in steps of 32.
 - Default: the model's own size. For most original MDX-Net models that's 256.
 - Larger, such as 512: can sound slightly better, and needs more memory.
@@ -743,17 +743,17 @@ The Conservative Memory profile sets 256.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4763"/>
+        <location filename="uvr6\ui\main_window.py" line="4823"/>
         <source>A model is still being installed. Please wait for it to finish before you close UVR.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4758"/>
+        <location filename="uvr6\ui\main_window.py" line="4818"/>
         <source>A model is still downloading. Please stop the download before you close UVR. You can start it again later, and it will continue where it left off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="722"/>
+        <location filename="uvr6\ui\help_topics.py" line="750"/>
         <source>A model is the trained network that separates the song. Every installed separation model is in this list, with its architecture (the kind of network it is, such as Roformer or Demucs) at the right of each row.
 - Star: click the star at the left of a row to make the model a favorite. Favorites sit at the top of the list.
 - Filter: the small button beside the list narrows it down by architecture, by what a model is best for (such as Vocals or Instrumental), or to your favorites.
@@ -773,7 +773,7 @@ Note for UVR5 users: Picking a model sets the process method for you, so saved s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4201"/>
+        <location filename="uvr6\ui\help_topics.py" line="4266"/>
         <source>A model works through a song in pieces, called segments, rather than all at once. MDX23C and Roformer models come with a settings file that names the segment size they were trained with.
 - On: the default. The model uses the size from its settings file.
 - Off: the Segment Size box, just below this check box, decides the size. When that box says Default, the model's own size is still used.
@@ -782,7 +782,7 @@ Note: The Conservative Memory performance profile, on the General page, turns th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1233"/>
+        <location filename="uvr6\ui\help_topics.py" line="1260"/>
         <source>A multi stem model makes three or more stems, such as vocals, drums, bass and other. While Output Stems says All Stems, every stem is saved, and the Advanced Controls only tell you how to save one.
 When you pick a single stem in Output Stems, two switches named after that stem appear in the Advanced Controls:
 - The first saves only the stem you picked, for example just the drums.
@@ -792,7 +792,7 @@ Note: Only one of the two can be on at a time. With a two stem model, you make t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1248"/>
+        <location filename="uvr6\ui\help_topics.py" line="1275"/>
         <source>A multi stem model separates a song into three or more parts, called stems. It offers:
 - All Stems: saves every stem the model makes, usually drums, bass, other and vocals. Six stem Demucs models add guitar and piano.
 - One stem: the run focuses on that stem. Two switches in the Advanced Controls then let you save that stem alone, or the mix without it.</source>
@@ -804,7 +804,7 @@ Note: Only one of the two can be on at a time. With a two stem model, you make t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3711"/>
+        <location filename="uvr6\ui\help_topics.py" line="3759"/>
         <source>A performance profile only decides how memory is spent. Mainly it sets the batch size, which is how many pieces of the song a model works on at the same time. More at once is faster and needs more memory.
 - Auto (Recommended): the default. On an NVIDIA card every model works on one piece at a time, as UVR5 did. On Apple Silicon and DirectML it keeps your own values.
 - Conservative Memory: the smallest batches, a Segment Size of 256 for MDX-Net, Roformer and MDX23C models, and Split Mode on for Demucs (the Demucs Segment stays as you set it). Choose it for a card that runs out of memory or is shared with other programs.
@@ -820,14 +820,14 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2337"/>
+        <location filename="uvr6\ui\help_topics.py" line="2379"/>
         <source>A poor match usually means the two files are not the same recording. An echo warning means the line up may have locked onto a repeat of the sound instead of the real starting point. Either way, the difference track looks like a result, but it isn't one.
 - Off: the default. The files are saved, with a warning in the console report.
 - On: the run stops and tells you why, and nothing is saved. In a batch, that pair is skipped and the next pair runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3117"/>
+        <location filename="uvr6\ui\help_topics.py" line="3165"/>
         <source>A processing range is the part of a track you want UVR to work on, such as one chorus. It is a quick way to try settings on one section before you run the whole song.
 1. Select a track in the Input Manager, click the Select Audio path of a single-file Audio Tool, or click the path of a Track A or Track B row. Its waveform appears.
 2. Click or drag on the waveform to move the playhead (the current play position).
@@ -855,12 +855,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="41"/>
+        <location filename="uvr6\tools\automashup_results.py" line="42"/>
         <source>A remix needs a second song. Send these stems, then click Add Songs in the AutoMashup window.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3005"/>
+        <location filename="uvr6\ui\help_topics.py" line="3052"/>
         <source>A remix track is brought to the main track's tempo. Half and double time count as a match, so a 140 BPM song can sit on a 70 BPM one without any change.
 - Automatic: every song you added is used. A song within 8% is changed that little. A song further away is changed as far as it needs, and AutoMashup tells you it may sound loose.
 - A number you set is a firm limit. Small values keep every song sounding natural, but a song whose tempo is further away is left out of the remix, and the console says so.
@@ -868,7 +868,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3646"/>
+        <location filename="uvr6\ui\help_topics.py" line="3694"/>
         <source>A repository is the online place where a maintainer keeps model files. Right click a row in the Download Center, or press the Menu key, and choose View Model Repository. The repository opens in your browser.
 - The Maintainer / Repository column names the repository. For an outside repository, the name is a link that opens the same page.
 - UVR shows you the address and asks before it opens the page. Cancel is the default answer, so nothing opens unless you choose Open.
@@ -877,7 +877,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2325"/>
+        <location filename="uvr6\ui\help_topics.py" line="2367"/>
         <source>A sample is the smallest unit of digital audio, and the time difference between two tracks is rarely a whole number of them. To move Track B by a fraction of a sample, UVR has to calculate new samples between the old ones. The quality of that calculation limits how completely the shared sound can cancel.
 - Standard: quick.
 - High: the default, and the right choice when you are unsure.
@@ -886,12 +886,12 @@ Note: A shift by a whole number of samples is exact at every setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4356"/>
+        <location filename="uvr6\ui\help_topics.py" line="4421"/>
         <source>A second model that runs on the same song, with its result blended into the main model's. Use it when two models each get part of a song right and you want the strengths of both.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4358"/>
+        <location filename="uvr6\ui\help_topics.py" line="4423"/>
         <source>A secondary model runs on the same song as your main model, and the stems the two make are blended together. A stem is one separated part of the song, such as the vocals or the drums.
 - The Secondary Models page of the Settings Guide has a group for each model type: VR Architecture, MDX-Net and Demucs. The group that matches your main model's type is the one used. MDX23C, Roformer, SCNet and Bandit models use the MDX-Net group.
 - Each group has a model and a Scale for each stem pair: Vocals/Instrumental, Other/No Other, Bass/No Bass and Drums/No Drums.
@@ -900,7 +900,7 @@ Note: Each secondary model adds its own run, so the separation takes longer.</so
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4120"/>
+        <location filename="uvr6\ui\help_topics.py" line="4180"/>
         <source>A semitone is one step on a piano keyboard. The song is shifted in pitch before the model runs, and the stems (the separated parts) are shifted back afterwards, so your results keep the original pitch.
 - A model handles a voice best near the usual singing range. Raising a very deep voice, or lowering a very high one, can help it.
 - A positive number raises the pitch the model hears. A negative number lowers it.
@@ -909,17 +909,17 @@ Note: Each secondary model adds its own run, so the separation takes longer.</so
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3434"/>
+        <location filename="uvr6\ui\help_topics.py" line="3482"/>
         <source>A separated stem can come out louder than a file normally holds. Float WAV and MP3 keep those peaks. PCM WAV and FLAC cut them off, which can distort, and the console tells you when that happens.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3045"/>
+        <location filename="uvr6\ui\help_topics.py" line="3092"/>
         <source>A small dip makes room for the part so the two don't fight. The dip comes in and goes out smoothly with the part. Under a vocal the dip is never deeper than -1.5 dB, so the music stays strong.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4105"/>
+        <location filename="uvr6\ui\help_topics.py" line="4165"/>
         <source>A small volume correction for original MDX-Net models that makes the second stem come out cleaner. Leave it on Auto unless the model's download page names a value.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -929,7 +929,7 @@ Note: Each secondary model adds its own run, so the separation takes longer.</so
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1221"/>
+        <location filename="uvr6\ui\help_topics.py" line="1248"/>
         <source>A stem is one part of the song the model separates out, such as the vocals or the drums.
 - Two stem model, such as one that makes vocals and instrumental: save both stems, only the first or only the second.
 - Multi stem model (three or more stems, such as Demucs): save All Stems or pick one stem. Open the list to see every stem the model makes. When you pick one, two switches named after it appear in the Advanced Controls. One saves that stem alone, the other saves the mix without it.
@@ -948,7 +948,7 @@ When it's done, the Play button on the same row opens the Finished Results playe
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4146"/>
+        <location filename="uvr6\ui\help_topics.py" line="4206"/>
         <source>A stem is one separated part of the song, such as the vocals or the instrumental. An original MDX-Net model makes one stem itself, and the second stem is the song with that stem taken out. Many of these models stop short of the highest frequencies, so everything above the model's range would end up in the second stem.
 - On: the default. The song is trimmed to the model's range first, so both stems end at the same frequency.
 - Off: the second stem keeps the song's full top end, including everything above the model's range.
@@ -956,7 +956,7 @@ It applies when the model's main stem is Vocals or Instrumental. On the MDX-Net 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4107"/>
+        <location filename="uvr6\ui\help_topics.py" line="4167"/>
         <source>A stem is one separated part of the song, such as the vocals or the instrumental. An original MDX-Net model makes one stem, and UVR makes the other by subtracting that stem from the song. Before the subtraction, the model's stem is turned up by a tiny amount, a number just above 1 such as 1.035, so the subtraction comes out clean.
 - Auto: the default. Uses the value stored for the model.
 - Calculate: UVR measures the value from the song. This works for a model whose own stem is the instrumental. For any other model it does the same as Auto.
@@ -964,7 +964,7 @@ It applies when the model's main stem is Vocals or Instrumental. On the MDX-Net 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4160"/>
+        <location filename="uvr6\ui\help_topics.py" line="4220"/>
         <source>A stem is one separated part of the song, such as the vocals. Most models make one stem, and the second stem is the song with that stem taken out. This option changes how that subtraction is done.
 - Off: the default. The subtraction is done on the waveform, the sound wave itself.
 - On: the subtraction is done on the spectrogram, a picture of the sound's frequencies over time. It is a little slower and can leave fewer traces of the first stem in the second.
@@ -977,17 +977,17 @@ It works with MDX-Net, MDX23C, Roformer and Demucs models. The check box is on t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="885"/>
+        <location filename="uvr6\inference\checkpoint.py" line="884"/>
         <source>A tensor lies outside the file: it is incomplete or damaged.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3494"/>
+        <location filename="uvr6\ui\help_topics.py" line="3542"/>
         <source>A time stamp (a number taken from the clock) is put in front of every output file name. When you run the same song again with other settings, each result gets a different number, so every result is kept side by side for comparison.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2399"/>
+        <location filename="uvr6\ui\help_topics.py" line="2441"/>
         <source>A track with inverted polarity has its waveform upside down. Subtracting it from Track A would then add the two tracks together instead of canceling them.
 - Automatic: the default. Flips Track B when it matches Track A better that way.
 - Normal: never flips it.
@@ -1001,7 +1001,7 @@ The report in the console says what was done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4399"/>
+        <location filename="uvr6\ui\help_topics.py" line="4465"/>
         <source>A vocal model that removes the vocals first, so the main model can pull the drums, guitar, bass or other instruments out of a cleaner instrumental. Choose one when those stems have vocal bleed, meaning traces of the vocals leaking into them. It makes the separation take longer.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1011,7 +1011,7 @@ The report in the console says what was done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4034"/>
+        <location filename="uvr6\ui\help_topics.py" line="4094"/>
         <source>A vocal-remover v6 model, VR6 for short, keeps most of its settings inside the model file. The hop length, the step between the frames the model looks at, is not stored there, so you set it here.
 - Default: half the window. That's 1024 for a model with a 2048 window.
 - The other choices are a quarter and an eighth of the window.
@@ -1019,12 +1019,12 @@ Note: A wrong value changes the result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
         <source>A# major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
         <source>A# minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1034,12 +1034,12 @@ Note: A wrong value changes the result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="441"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="439"/>
         <source>APOLLO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="493"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="491"/>
         <source>AUDIOSR</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1049,83 +1049,83 @@ Note: A wrong value changes the result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
         <source>Ab major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
         <source>Ab minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1864"/>
+        <location filename="uvr6\ui\help_topics.py" line="1895"/>
         <source>Above this frequency, the target takes most of its phase from the reference. Lower it if you want the swap to reach further down into the sound.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3516"/>
+        <location filename="uvr6\ui\help_topics.py" line="3564"/>
         <location filename="uvr6/ui/strings.py" line="112"/>
         <source>Accept Any Input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="553"/>
-        <location filename="uvr6\ui\help_topics.py" line="642"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="555"/>
+        <location filename="uvr6\ui\help_topics.py" line="659"/>
         <source>Accessibility</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4425"/>
+        <location filename="uvr6\ui\help_topics.py" line="4491"/>
         <location filename="uvr6/ui/strings.py" line="113"/>
         <source>Activate Pre-process Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4388"/>
+        <location filename="uvr6\ui\help_topics.py" line="4454"/>
         <location filename="uvr6/ui/strings.py" line="114"/>
         <source>Activate Secondary Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="88"/>
         <source>Adaptive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="378"/>
+        <location filename="uvr6\cli.py" line="415"/>
         <source>Add --author with your name or Hugging Face user name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="352"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="349"/>
         <source>Add Audio Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="389"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="386"/>
         <location filename="uvr6\ui\dialogs\dual_batch.py" line="383"/>
         <source>Add Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="162"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="160"/>
         <source>Add Files...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="387"/>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="360"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="384"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="357"/>
         <source>Add Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="165"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="163"/>
         <source>Add Folder...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2303"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2314"/>
         <source>Add Songs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1135,18 +1135,18 @@ Note: A wrong value changes the result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="453"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="449"/>
         <source>Add Stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="616"/>
-        <location filename="uvr6\ui\help_topics.py" line="622"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="621"/>
+        <location filename="uvr6\ui\help_topics.py" line="639"/>
         <source>Add UVR to the command line (PATH)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2822"/>
+        <location filename="uvr6\ui\help_topics.py" line="2864"/>
         <source>Add a pile of songs and stems, then click Suggest. AutoMashup compares their tempo, their key and the kind of track each one is, and lists the groups that fit best: a main track and up to three songs to add to it.
 - Choose a suggestion to use it. Its first song becomes the main track, and the songs that are not in it are muted. Nothing is removed, so you can unmute a song at any time.
 - Rest the pointer on a suggestion to see why it fits, such as "close in tempo, the same key".
@@ -1156,17 +1156,17 @@ Note: Parts of one and the same song are never suggested with each other.</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1571"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1568"/>
         <source>Add at least one song to remix the main track with.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="865"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="859"/>
         <source>Add at least two sources.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="225"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="223"/>
         <source>Add audio files to the inputs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1176,17 +1176,17 @@ Note: Parts of one and the same song are never suggested with each other.</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="226"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="224"/>
         <source>Add every audio file of a folder to the inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2834"/>
+        <location filename="uvr6\ui\help_topics.py" line="2876"/>
         <source>Add from Results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2838"/>
+        <location filename="uvr6\ui\help_topics.py" line="2880"/>
         <source>Add from Results opens Choose Stems, the list of the songs and stems of your last separation. Select what you want and click Add to AutoMashup.
 - You can start small and add more at any time. The stems stay available until your next separation.
 - Stems that are already in the list are marked and cannot be added twice.
@@ -1201,7 +1201,7 @@ Note: If you have not run a separation since UVR was opened, there is nothing to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="1003"/>
+        <location filename="uvr6\ui\panels\separation.py" line="996"/>
         <source>Add the chosen model to Favorites</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1211,13 +1211,13 @@ Note: If you have not run a separation since UVR was opened, there is nothing to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="655"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1103"/>
         <location filename="uvr6\ui\panels\separation.py" line="225"/>
         <source>Add to Favorites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="1009"/>
+        <location filename="uvr6\ui\panels\separation.py" line="1002"/>
         <source>Add {0} to Favorites</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1242,27 +1242,27 @@ Note: If you have not run a separation since UVR was opened, there is nothing to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3492"/>
+        <location filename="uvr6\ui\help_topics.py" line="3540"/>
         <source>Adds a unique number to the front of every output file name, so test runs never replace each other. Useful when you try many settings on one song.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2835"/>
+        <location filename="uvr6\ui\help_topics.py" line="2877"/>
         <source>Adds stems of your last separation to the list. You choose which ones, and they arrive labeled as Vocals, Drums and so on. You can also drag a stem by its name from the Finished Results window into this one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="684"/>
+        <location filename="uvr6\ui\help_topics.py" line="701"/>
         <source>Adds technical details to the console, such as how the work was split up and how long each step took. Leave it off unless you want to watch those details live.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1391"/>
+        <location filename="uvr6\ui\help_topics.py" line="1422"/>
         <source>Adds the ensemble's name to the output file names, so the results of different ensembles are easy to tell apart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3500"/>
+        <location filename="uvr6\ui\help_topics.py" line="3548"/>
         <source>Adds the name of the model to every output file name. Use it to compare several models on the same song.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1272,7 +1272,7 @@ Note: If you have not run a separation since UVR was opened, there is nothing to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="336"/>
+        <location filename="uvr6\constants.py" line="334"/>
         <source>Adjust Clips</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1282,8 +1282,8 @@ Note: If you have not run a separation since UVR was opened, there is nothing to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="838"/>
-        <location filename="uvr6\ui\panels\base.py" line="346"/>
+        <location filename="uvr6\ui\help_topics.py" line="866"/>
+        <location filename="uvr6\ui\panels\base.py" line="340"/>
         <source>Advanced Controls</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1323,7 +1323,12 @@ Note: If you have not run a separation since UVR was opened, there is nothing to
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2742"/>
+        <location filename="uvr6\ui\help_topics.py" line="734"/>
+        <source>After a crash, UVR offers to save a report the next time it opens.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="2784"/>
         <source>After a separation, the stems in the Finished Results player can go straight into AutoMashup, the Audio Tool that remixes one song with parts of others.
 - Click Remix in AutoMashup, beside Export Mix. The Choose Stems window opens with the songs of the run.
 - The song you are listening to is already selected. Click Open in AutoMashup and its stems are there.
@@ -1341,7 +1346,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3937"/>
+        <location filename="uvr6\ui\help_topics.py" line="3997"/>
         <source>After an error, the Error Log page of the Settings Guide holds the message, the traceback (the technical trail that shows where the error happened) and the settings you were using.
 - Copy Log and Save Log... let you take the text with you.
 - Open Log Folder opens the logs folder. It holds last_error.txt, which has the most recent error only, and uvr6.log, the running log of the application.
@@ -1350,17 +1355,17 @@ Attach the error log whenever you report an issue.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3935"/>
+        <location filename="uvr6\ui\help_topics.py" line="3995"/>
         <source>After an error, the Error Log page of the Settings Guide shows the message, the technical details and the settings you were using. The same text is saved as last_error.txt in the logs folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2490"/>
+        <location filename="uvr6\ui\help_topics.py" line="2532"/>
         <source>After every alignment, the console prints a report of what was found and how well the two tracks cancel. It warns you about a poor match or a suspected echo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2448"/>
+        <location filename="uvr6\ui\help_topics.py" line="2490"/>
         <source>After lining the tracks up, Align Inputs gives a confidence score: how much of Track A the aligned Track B accounts for. A high score means the two files really contain the same recording.
 - The range is 0 to 100 percent. The default is 25.
 - A result below this threshold is flagged as a poor match in the report.
@@ -1369,7 +1374,7 @@ A song and its own instrumental normally score far above 25 percent, so the defa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4453"/>
+        <location filename="uvr6\ui\help_topics.py" line="4519"/>
         <source>After the main model makes the vocal stem, the Vocal Splitter Model runs on it and writes two more files: the lead vocals and the backing vocals.
 - The list holds the VR and MDX-Net karaoke and backing vocal models you have installed.
 - Enable Vocal Split Mode, on the same page, turns it on.
@@ -1377,12 +1382,12 @@ A song and its own instrumental normally score far above 25 percent, so the defa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2285"/>
+        <location filename="uvr6\ui\help_topics.py" line="2327"/>
         <source>After the overall line up, also fixes timing that wanders during the track, one short piece at a time. Automatic suits almost everything. Off skips this step.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4483"/>
+        <location filename="uvr6\ui\help_topics.py" line="4549"/>
         <source>After the vocal stem is made, the UVR-DeEcho-DeReverb model takes the reverb and echo out of it.
 - Your original vocal file is kept. Two more are written, one marked (Deverbed) and one marked (Reverb Only).
 - De-reverb, beside the check box, chooses which vocals are treated.
@@ -1397,12 +1402,12 @@ The check box is labeled De-reverb Vocals.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3972"/>
+        <location filename="uvr6\ui\help_topics.py" line="4032"/>
         <source>Aggression Setting (VR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3976"/>
+        <location filename="uvr6\ui\help_topics.py" line="4036"/>
         <source>Aggression sets how much of the sound a VR model hands to the vocals.
 - Higher: fewer vocal remains in the instrumental, but the instrumental may lose some of the music.
 - Lower: more of the music is kept, and more of the vocals may stay in the instrumental.
@@ -1412,25 +1417,25 @@ Note: It has no effect on VR6 models.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1466"/>
+        <location filename="uvr6\ui\help_topics.py" line="1497"/>
         <source>Algorithm (Manual Ensemble)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="613"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1792"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="610"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1798"/>
         <source>Alias</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="81"/>
         <location filename="uvr6\settings\sections.py" line="179"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1208"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1216"/>
         <source>Align Inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2211"/>
+        <location filename="uvr6\ui\help_topics.py" line="2253"/>
         <source>Align Inputs is for two versions of the same recording, such as a song and its instrumental. Once the two are lined up exactly, subtracting one from the other cancels everything they share and leaves only what is different.
 1. Track A: choose the full version, usually the song.
 2. Track B: choose the other version, usually the instrumental.
@@ -1444,12 +1449,12 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1175"/>
+        <location filename="uvr6\audio\alignment.py" line="1174"/>
         <source>Align Inputs needs two tracks with audio in them. One of the two files is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2421"/>
+        <location filename="uvr6\ui\help_topics.py" line="2463"/>
         <source>Align Inputs subtracts one track from the other, and whatever the two share cancels out. Two versions that were mastered or EQ'd differently won't cancel cleanly, however well they are lined up in time, because their tone is different. EQ Matching measures that difference at each frequency and corrects Track B to match Track A.
 - Off: the default. The tone of Track B is left alone.
 - Global: one correction for the whole track. Right when the difference stays the same from start to finish. The Precise alignment mode uses this.
@@ -1457,26 +1462,26 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2456"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="427"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="432"/>
+        <location filename="uvr6\ui\help_topics.py" line="2498"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="425"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="430"/>
         <source>Align Outputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1289"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1281"/>
         <source>Aligned</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1307"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1299"/>
         <source>Alignment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1209"/>
-        <location filename="uvr6\ui\help_topics.py" line="2269"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="423"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1217"/>
+        <location filename="uvr6\ui\help_topics.py" line="2311"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="421"/>
         <source>Alignment Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1491,8 +1496,8 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="474"/>
-        <location filename="uvr6\constants.py" line="474"/>
+        <location filename="uvr6\constants.py" line="472"/>
+        <location filename="uvr6\constants.py" line="472"/>
         <source>All Available Models Downloaded</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1523,7 +1528,7 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2794"/>
+        <location filename="uvr6\ui\help_topics.py" line="2836"/>
         <source>All Vocals, All Drums and Select None</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1549,22 +1554,22 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2471"/>
+        <location filename="uvr6\ui\help_topics.py" line="2513"/>
         <source>Also saves Track B after it has been lined up with Track A. Use it when you want that matched version as a file of its own, not only the difference.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4436"/>
+        <location filename="uvr6\ui\help_topics.py" line="4502"/>
         <source>Also saves a third file: the music with both the vocals and one instrument taken out. For example, choosing Drums, or using a drums model, gives you a drumless instrumental in the same run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4472"/>
+        <location filename="uvr6\ui\help_topics.py" line="4538"/>
         <source>Also saves two instrumentals from the vocal split: one that keeps only the lead vocals, and one that keeps only the backing vocals, which is the usual karaoke track.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="327"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="326"/>
         <source>Always</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1579,7 +1584,7 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1102"/>
+        <location filename="uvr6\ui\help_topics.py" line="1129"/>
         <source>An alias is the name UVR shows for a model everywhere: the model lists, the Ensemble list, the secondary model lists, saved settings and saved ensembles. You can set it while installing a model, or later on the Installed Models page of the Settings Guide.
 - Allowed: letters, digits, spaces and hyphens, up to 25 characters (20 for Apollo models). Each word starts with a capital letter.
 - It must be different from the name of every other model of the same architecture.
@@ -1589,12 +1594,12 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1100"/>
+        <location filename="uvr6\ui\help_topics.py" line="1127"/>
         <source>An alias is your own display name for a model. It can use letters, digits, spaces and hyphens, up to 25 characters (20 for Apollo models). The file itself keeps its name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2363"/>
+        <location filename="uvr6\models\installer.py" line="2373"/>
         <source>An alias uses letters, digits, spaces and hyphens, up to {alias_limit} characters.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1604,7 +1609,7 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3925"/>
+        <location filename="uvr6\ui\main_window.py" line="3985"/>
         <source>An ensemble needs at least two models. Please select two or more, then save it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1614,7 +1619,7 @@ After each run, the console prints a report and warns you if the two tracks didn
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1261"/>
+        <location filename="uvr6\ui\help_topics.py" line="1288"/>
         <source>An ensemble runs every model you tick on the song, then merges their versions of each stem (each separated part, such as the vocal). Different models make different mistakes, so the merged result is usually cleaner than any one of them. It takes one run per model, so it takes longer.
 1. Main Stem Pair: choose which stems the ensemble makes, for example Vocals/Instrumental.
 2. Ensemble Algorithm: choose how the versions are merged.
@@ -1625,19 +1630,19 @@ Note: Saved Ensembles lets you save and load whole ensembles. The output options
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2807"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1089"/>
+        <location filename="uvr6\ui\help_topics.py" line="2849"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1088"/>
         <source>Analyze</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2554"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="358"/>
+        <location filename="uvr6\ui\help_topics.py" line="2596"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="357"/>
         <source>Analyze Both</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2557"/>
+        <location filename="uvr6\ui\help_topics.py" line="2599"/>
         <source>Analyze Both listens to both tracks and fills in the key and the tempo on each track's row.
 - The values are suggestions. Change any of them before the run if they look wrong.
 - Hover over a detected value to see how confident the analysis is, in percent.
@@ -1647,39 +1652,39 @@ Note: If you skip Analyze Both, or a value the run needs is still Unknown, the r
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2808"/>
+        <location filename="uvr6\ui\help_topics.py" line="2850"/>
         <source>Analyzes your songs again: their tempo, key and sections. AutoMashup does this by itself when you add songs, so you only need it to see it happen or to run it once more.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1218"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1210"/>
         <source>Analyzing new tracks...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1446"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1437"/>
         <source>Analyzing the key and tempo of both tracks...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1757"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1754"/>
         <source>Analyzing your songs. The suggestions open when it is done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1599"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1596"/>
         <source>Analyzing your songs...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\player\automashup_window.py" line="593"/>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="267"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="265"/>
         <source>Analyzing...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="545"/>
-        <location filename="uvr6\ui\help_topics.py" line="549"/>
+        <location filename="uvr6\ui\help_topics.py" line="566"/>
         <source>Animate the banner</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1689,8 +1694,8 @@ Note: If you skip Analyze Both, or a value the run needs is still Unknown, the r
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="555"/>
-        <location filename="uvr6\ui\help_topics.py" line="566"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="557"/>
+        <location filename="uvr6\ui\help_topics.py" line="583"/>
         <source>Announce progress to screen readers</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1705,7 +1710,7 @@ Note: If you skip Analyze Both, or a value the run needs is still Unknown, the r
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1532"/>
+        <location filename="uvr6\ui\help_topics.py" line="1563"/>
         <source>Any value from -48 to 48 semitones, which is four octaves either way, in steps of half a semitone. The default is 2.
 - 12: one octave up. -12: one octave down.
 - 1: one key on a piano, for example from C to C sharp.
@@ -1713,7 +1718,7 @@ The speed stays the same unless Quality is set to Resample.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1509"/>
+        <location filename="uvr6\ui\help_topics.py" line="1540"/>
         <source>Any value from 0.05 to 20, decimals included. The default is 0.75, three quarters speed, which suits learning or writing down a part.
 - 1.0: the original speed.
 - 0.75: three quarters speed, and a third longer.
@@ -1729,12 +1734,12 @@ The speed stays the same unless Quality is set to Resample.</source>
     <message>
         <location filename="uvr6\settings\sections.py" line="106"/>
         <location filename="uvr6\settings\sections.py" line="185"/>
-        <location filename="uvr6\ui\help_topics.py" line="1887"/>
+        <location filename="uvr6\ui\help_topics.py" line="1918"/>
         <source>Apollo Restore</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="797"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="808"/>
         <source>Apollo chunk size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1745,7 +1750,7 @@ The speed stays the same unless Quality is set to Resample.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2186"/>
+        <location filename="uvr6\ui\help_topics.py" line="2228"/>
         <source>Apollo restores the track in pieces, called chunks, and overlaps them so you can't hear where one ends and the next begins. Each new chunk starts one chunk length divided by this value after the one before. You can set from 0 to 50.
 - 2: the default. Every part of the track is restored twice.
 - Higher: more passes over every part, smoother joins, longer processing.
@@ -1753,7 +1758,7 @@ The speed stays the same unless Quality is set to Resample.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2173"/>
+        <location filename="uvr6\ui\help_topics.py" line="2215"/>
         <source>Apollo works through the track in pieces, called chunks, of this many seconds. You can set from 1 to 120.
 - 5: the default.
 - Larger: the model hears more of the track at once, which can make the joins between chunks smoother, but it needs more memory.
@@ -1762,7 +1767,7 @@ Note: Your performance profile may set this value for you. To set it yourself, c
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1390"/>
+        <location filename="uvr6\ui\help_topics.py" line="1421"/>
         <location filename="uvr6/ui/strings.py" line="125"/>
         <source>Append Ensemble Name</source>
         <translation type="unfinished"></translation>
@@ -1773,7 +1778,7 @@ Note: Your performance profile may set this value for you. To set it yourself, c
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="589"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="590"/>
         <source>Application</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1793,12 +1798,12 @@ Note: Your performance profile may set this value for you. To set it yourself, c
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="913"/>
+        <location filename="uvr6\ui\help_topics.py" line="941"/>
         <source>Architectures</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3795"/>
+        <location filename="uvr6\ui\main_window.py" line="3856"/>
         <source>Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1813,6 +1818,21 @@ The application will need to be restarted.
     <message>
         <location filename="uvr6/ui/strings.py" line="42"/>
         <source>Are you sure you want to remove this entry?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="727"/>
+        <source>Ask Before Stopping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="550"/>
+        <source>Ask before stopping a process</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="728"/>
+        <source>Asks you to confirm before a running process is stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1836,19 +1856,19 @@ The application will need to be restarted.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="207"/>
+        <location filename="uvr6\ui\main_window.py" line="210"/>
         <location filename="uvr6\ui\help_topics.py" line="66"/>
         <source>Audio Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="65"/>
+        <location filename="uvr6\ui\accessibility.py" line="64"/>
         <source>Audio Tools workflow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\main_window.py" line="88"/>
-        <location filename="uvr6\ui\widgets\common.py" line="23"/>
+        <location filename="uvr6\ui\widgets\common.py" line="22"/>
         <source>Audio files ({patterns});;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1860,17 +1880,17 @@ The application will need to be restarted.
     <message>
         <location filename="uvr6\settings\sections.py" line="112"/>
         <location filename="uvr6\settings\sections.py" line="189"/>
-        <location filename="uvr6\ui\help_topics.py" line="2030"/>
+        <location filename="uvr6\ui\help_topics.py" line="2061"/>
         <source>Audio to MIDI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="49"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="53"/>
         <source>Audio to MIDI is using the CPU, because {reason}. This is slower, and the result is the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2033"/>
+        <location filename="uvr6\ui\help_topics.py" line="2064"/>
         <source>Audio to MIDI listens to the file and writes down what is played: which notes, when they start and stop, and on which instrument. Piano, guitar, bass, drums, voice and many more can come out, each on a track of its own.
 A MIDI file holds notes, not sound. Open it in a DAW (music production software) or a notation program to play the notes with any instrument, edit them or turn them into sheet music. It's saved in your output folder as &lt;name&gt;_(MIDI).mid. When it's done, the Finished Results player plays a listening copy, a simple piano and drums version of the notes, so you can hear what was written.
 - A clean stem gives a far better result than a full mix. Separate the song first, or turn on Stem-aware in the Advanced Controls drawer and UVR does it for you.
@@ -1893,7 +1913,7 @@ Please Note: The model is for non-commercial use only, and you may only transcri
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2093"/>
+        <location filename="uvr6\ui\help_topics.py" line="2135"/>
         <source>AudioSR creates the high frequencies a recording has lost, for speech, music and sound effects. It finds where the real sound in your file ends, keeps everything below that point and generates everything above it.
 - There are two models: Basic for any audio, and Speech for voice. Each one is a download of about 6 GB.
 - Processing is slow, even on a graphics card. Turn on Sample Mode in Run Options to try it on a short clip first.
@@ -1903,7 +1923,7 @@ Choose an AudioSR model first. In the Download Center, use the Model Family filt
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2121"/>
+        <location filename="uvr6\ui\help_topics.py" line="2163"/>
         <source>AudioSR keeps the sound below the cutoff and replaces everything above it with newly generated sound.
 - Auto: the default. UVR measures where almost all of the sound's energy is and cuts there.
 - 4, 6, 8, 10, 12, 16 or 20 kHz: a fixed cutoff that you choose.
@@ -1911,7 +1931,7 @@ Note: If there is hiss or noise above the real sound, Auto treats the noise as c
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2163"/>
+        <location filename="uvr6\ui\help_topics.py" line="2205"/>
         <source>AudioSR starts from random noise, so every seed gives a slightly different result. The default is 42.
 - The authors suggest trying a few seeds and keeping the one that sounds best.
 - Keep the same seed to get exactly the same result again.
@@ -1936,19 +1956,19 @@ Please Note: A result only repeats exactly on the same device. Your processor an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="71"/>
+        <location filename="uvr6\inference\performance.py" line="67"/>
         <source>Auto (Recommended)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="286"/>
+        <location filename="uvr6\constants.py" line="284"/>
         <source>Auto (file rate)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="101"/>
         <location filename="uvr6\settings\sections.py" line="182"/>
-        <location filename="uvr6\ui\help_topics.py" line="2645"/>
+        <location filename="uvr6\ui\help_topics.py" line="2687"/>
         <source>AutoMashup</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1958,12 +1978,12 @@ Please Note: A result only repeats exactly on the same device. Your processor an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2728"/>
+        <location filename="uvr6\ui\help_topics.py" line="2770"/>
         <source>AutoMashup Songs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2810"/>
+        <location filename="uvr6\ui\help_topics.py" line="2852"/>
         <source>AutoMashup analyzes every song as soon as you add it. It finds the tempo, the key and the sections, picks the song that suits best as the main track, and tells you in one line what the remix will be.
 - Click Analyze to run the analysis again.
 - The line under the buttons says which song is the main track and which songs are added to it.
@@ -1972,7 +1992,7 @@ Please Note: A result only repeats exactly on the same device. Your processor an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="129"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="127"/>
         <source>AutoMashup cannot find this file: {name}. It may have been moved or deleted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1982,7 +2002,7 @@ Please Note: A result only repeats exactly on the same device. Your processor an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1164"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1156"/>
         <source>AutoMashup could not analyze {name}: {why}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2002,7 +2022,7 @@ Please Note: A result only repeats exactly on the same device. Your processor an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2875"/>
+        <location filename="uvr6\ui\help_topics.py" line="2917"/>
         <source>AutoMashup finds each song's key when you add it, and the line under the song's name shows it. Match Key then moves the other songs to fit the main track's key.
 - Automatic: the key the analysis found.
 - Any other choice: the key you know is right. The line under the name shows your key, and the next remix uses it.
@@ -2012,7 +2032,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2889"/>
+        <location filename="uvr6\ui\help_topics.py" line="2931"/>
         <source>AutoMashup finds each song's tempo when you add it, and the line under the song's name shows it.
 - Automatic: the tempo the analysis found.
 - To correct it, open the list and pick a tempo, or type one from 40 to 250 BPM. The tempo that was found is in the list, so a small correction is easy.
@@ -2029,7 +2049,7 @@ Note: Half and double time count as the same tempo. A song read at 70 BPM sits o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="130"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="128"/>
         <source>AutoMashup found no other version with these songs and settings. Try a different Remix Amount, Remix Verses, or other remix tracks.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2039,7 +2059,7 @@ Note: Half and double time count as the same tempo. A song read at 70 BPM sits o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4117"/>
+        <location filename="uvr6\ui\main_window.py" line="4177"/>
         <source>AutoMashup is still creating a remix. Please wait for it to finish, or stop it, before starting another process.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2049,7 +2069,7 @@ Note: Half and double time count as the same tempo. A song read at 70 BPM sits o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3017"/>
+        <location filename="uvr6\ui\help_topics.py" line="3064"/>
         <source>AutoMashup moves a remix track by the smallest step that makes its key fit. A bigger limit lets more songs fit, but a voice moved by more than 2 or 3 semitones starts to sound unnatural.
 0 is the same as turning Match Key off.</source>
         <translation type="unfinished"></translation>
@@ -2060,7 +2080,7 @@ Note: Half and double time count as the same tempo. A song read at 70 BPM sits o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2700"/>
+        <location filename="uvr6\ui\help_topics.py" line="2742"/>
         <source>AutoMashup places parts on the main track's bars, in blocks of this length.
 - 4 bars: shorter parts that change more often.
 - 8 bars: the length of most musical phrases. Recommended.
@@ -2069,12 +2089,12 @@ A short main track automatically uses shorter blocks.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2913"/>
+        <location filename="uvr6\ui\help_topics.py" line="2957"/>
         <source>AutoMashup sets every part to a level that sits with the main track. Turn a track down if its parts stand out too much, or up if they get lost. The main track itself is never changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2648"/>
+        <location filename="uvr6\ui\help_topics.py" line="2690"/>
         <source>AutoMashup works like a DJ who knows every song by heart. It finds the tempo, the beats, the key and the sections (intro, verse, chorus, break, outro) of every song you give it, then looks for the parts of the other songs that fit the main track best, and layers them in.
 1. Choose AutoMashup in Choose Audio Tool and click Mashup Console at the end of the Select Audio row. Songs you pick with Select Audio go into AutoMashup too, and the first one is the main track.
 2. Drop your songs into the AutoMashup window, or click Add Songs. The first song is the main track.
@@ -2094,7 +2114,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="326"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="325"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="117"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="629"/>
         <source>Automatic</source>
@@ -2106,35 +2126,35 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3093"/>
+        <location filename="uvr6\ui\help_topics.py" line="3141"/>
         <source>Automatic by default. AutoMashup also gives a later chorus the same part as the earlier one, so the hook comes back as it does in a song.
 Off: the parts can jump around inside a song, which can sound like a collage.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3084"/>
+        <location filename="uvr6\ui\help_topics.py" line="3132"/>
         <source>Automatic by default: AutoMashup decides for each part. A part that begins on a strong hit sounds best when it starts right on it, while a part that begins quietly sounds best when it fades in.
 Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3083"/>
+        <location filename="uvr6\ui\help_topics.py" line="3131"/>
         <source>Automatic: a part that starts or ends strongly comes in right away, and only quiet edges get the long fade.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3091"/>
+        <location filename="uvr6\ui\help_topics.py" line="3139"/>
         <source>Automatic: when a part continues, AutoMashup prefers the next phrase of the same song, so it sounds like one performance.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="361"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="738"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="736"/>
         <source>Available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1358"/>
+        <location filename="uvr6\ui\help_topics.py" line="1385"/>
         <source>Available Models</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2189,12 +2209,12 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="96"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
         <source>B major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="96"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
         <source>B minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2204,7 +2224,7 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2575"/>
+        <location filename="uvr6\ui\help_topics.py" line="2617"/>
         <source>BPM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2235,7 +2255,7 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="453"/>
-        <location filename="uvr6\ui\help_topics.py" line="3420"/>
+        <location filename="uvr6\ui\help_topics.py" line="3468"/>
         <source>BS.1770 True Peak</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2260,12 +2280,12 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="217"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="216"/>
         <source>Backing vocal model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="223"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="222"/>
         <source>Backing vocal rebalance</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2275,7 +2295,7 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="99"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
         <source>Band-limited</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2290,7 +2310,7 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1086"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1094"/>
         <location filename="uvr6\constants.py" line="223"/>
         <source>Bass/No Bass</source>
         <translation type="unfinished"></translation>
@@ -2302,14 +2322,14 @@ Off: every part gets only a very short fade, enough to avoid a click.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="341"/>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="356"/>
-        <location filename="uvr6\ui\help_topics.py" line="1480"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="339"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="354"/>
+        <location filename="uvr6\ui\help_topics.py" line="1511"/>
         <source>Batch Manual Ensemble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1483"/>
+        <location filename="uvr6\ui\help_topics.py" line="1514"/>
         <source>Batch Manual Ensemble is for when you've run the same songs through several models and each model's results sit in a folder of their own.
 - The stack button at the end of the Select Audio row opens the window where you build the plan.
 - While a plan is set, the Select Audio box shows it, for example Batch: 6 ensembles from 18 files. The small x at the end of the box clears the plan and goes back to your input files.
@@ -2320,18 +2340,18 @@ The plan takes the place of the input list and runs when you press Start Process
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="253"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="252"/>
         <source>Batch Manual Ensemble...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="375"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="385"/>
         <source>Batch Manual Ensemble: {plan}
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2250"/>
+        <location filename="uvr6\ui\help_topics.py" line="2292"/>
         <source>Batch Pairs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2346,44 +2366,44 @@ The plan takes the place of the input list and runs when you press Start Process
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="866"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="953"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="877"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="963"/>
         <location filename="uvr6/ui/strings.py" line="130"/>
         <source>Batch Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3801"/>
+        <location filename="uvr6\ui\help_topics.py" line="3848"/>
         <source>Batch Size (MDX23C and Roformer)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3786"/>
+        <location filename="uvr6\ui\help_topics.py" line="3833"/>
         <source>Batch Size (VR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1045"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1039"/>
         <source>Batch: 1 ensemble from {files} files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1046"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1040"/>
         <source>Batch: {songs} ensembles from {files} files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
         <source>Bb major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="95"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
         <source>Bb minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1853"/>
+        <location filename="uvr6\ui\help_topics.py" line="1884"/>
         <source>Below this frequency, the Phase Swapper leaves the target's phase almost as it was. Raise it if you want more of the low end left alone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2394,13 +2414,13 @@ The plan takes the place of the input list and runs when you press Start Process
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\model_details.py" line="182"/>
-        <location filename="uvr6\ui\help_topics.py" line="932"/>
+        <location filename="uvr6\ui\help_topics.py" line="960"/>
         <location filename="uvr6\ui\panels\separation.py" line="81"/>
         <source>Best For</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="935"/>
+        <location filename="uvr6\ui\help_topics.py" line="963"/>
         <source>Best For says what a model was trained to do. It has nothing to do with the architecture. A stem is one part of a song that a model pulls out, such as the vocals or the drums.
 - Vocals: the model aims for the cleanest possible vocal.
 - Instrumental: the model aims for the cleanest possible instrumental, with the vocals removed. Many models are good at both.
@@ -2412,7 +2432,7 @@ Note: The categories come from a list that ships with UVR, never from a file nam
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="933"/>
+        <location filename="uvr6\ui\help_topics.py" line="961"/>
         <source>Best For tells you what a model was made to produce: Vocals, Instrumental, Karaoke, Multi-Stem or Specialty. A model can be good for more than one of these.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2432,24 +2452,24 @@ Note: The categories come from a list that ships with UVR, never from a file nam
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="811"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="809"/>
         <source>Best for: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="861"/>
+        <location filename="uvr6\ui\panels\separation.py" line="854"/>
         <source>BigShifts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="367"/>
-        <location filename="uvr6\ui\help_topics.py" line="4321"/>
-        <location filename="uvr6\ui\panels\separation.py" line="638"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="366"/>
+        <location filename="uvr6\ui\help_topics.py" line="4386"/>
+        <location filename="uvr6\ui\panels\separation.py" line="633"/>
         <source>BigShifts Passes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="861"/>
+        <location filename="uvr6\ui\panels\separation.py" line="854"/>
         <source>BigShifts x{0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2459,7 +2479,7 @@ Note: The categories come from a list that ships with UVR, never from a file nam
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="875"/>
+        <location filename="uvr6\ui\help_topics.py" line="903"/>
         <source>Bit depth is how finely each sample of the audio is stored. More bits means more precision and larger files.
 - PCM_16: 16 bit, CD quality, the smallest files. The default.
 - PCM_24: 24 bit, the usual precision in a studio.
@@ -2470,14 +2490,14 @@ Please Note: A PCM file can't hold a peak above full scale, so that peak is clip
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1219"/>
-        <location filename="uvr6\ui\help_topics.py" line="2386"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="449"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1227"/>
+        <location filename="uvr6\ui\help_topics.py" line="2428"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="447"/>
         <source>Block Length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1318"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1310"/>
         <source>Both outputs are off, so there is nothing to write.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2490,12 +2510,12 @@ Please Note: A PCM file can't hold a peak above full scale, so that peak is clip
     <message>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="138"/>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="144"/>
-        <location filename="uvr6\ui\help_topics.py" line="507"/>
+        <location filename="uvr6\ui\help_topics.py" line="512"/>
         <source>Bring Over from UVR5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="603"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="604"/>
         <source>Bring Over from UVR5...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2510,7 +2530,7 @@ Please Note: A PCM file can't hold a peak above full scale, so that peak is clip
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="508"/>
+        <location filename="uvr6\ui\help_topics.py" line="513"/>
         <source>Brings your models, settings and saved settings over from UVR5. UVR5 is not changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2520,12 +2540,12 @@ Please Note: A PCM file can't hold a peak above full scale, so that peak is clip
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="757"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="752"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="151"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="150"/>
         <source>Built in. UVR already knows this model's settings.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2540,22 +2560,22 @@ Please Note: A PCM file can't hold a peak above full scale, so that peak is clip
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
         <source>C major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
         <source>C minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
         <source>C# major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
         <source>C# minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2636,12 +2656,12 @@ Please Note: A PCM file can't hold a peak above full scale, so that peak is clip
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3340"/>
+        <location filename="uvr6\ui\help_topics.py" line="3388"/>
         <source>CLIP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3343"/>
+        <location filename="uvr6\ui\help_topics.py" line="3391"/>
         <source>CLIP turns red when what you hear goes past full scale, the loudest level a normal audio file can hold.
 - It stays red, so you can check it before you export.
 - It resets when you change the mix (a volume, a pan, Mute, Solo, the master volume, the Limiter), when you switch tracks, or when you click it.
@@ -2661,12 +2681,12 @@ Note: Exporting a mix that clips will distort it, unless the Limiter is on or th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3827"/>
+        <location filename="uvr6\ui\help_topics.py" line="3874"/>
         <source>Can make the newer models run faster on many graphics cards. If your results come out completely silent, turn it off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="477"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="473"/>
         <location filename="uvr6\ui\dialogs\dual_batch.py" line="417"/>
         <location filename="uvr6\ui\dialogs\model_details.py" line="66"/>
         <source>Cancel</source>
@@ -2678,23 +2698,23 @@ Note: Exporting a mix that clips will distort it, unless the Limiter is on or th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="294"/>
+        <location filename="uvr6\audio\output.py" line="291"/>
         <source>Cancelled at {name}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4117"/>
-        <location filename="uvr6\ui\main_window.py" line="4143"/>
+        <location filename="uvr6\ui\main_window.py" line="4177"/>
+        <location filename="uvr6\ui\main_window.py" line="4203"/>
         <source>Cannot Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="550"/>
+        <location filename="uvr6\models\download.py" line="549"/>
         <source>Cannot create the folder {parent}: {error}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="681"/>
+        <location filename="uvr6\models\download.py" line="680"/>
         <source>Cannot write {part}: {error}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2710,14 +2730,14 @@ Note: Exporting a mix that clips will distort it, unless the Limiter is on or th
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="451"/>
-        <location filename="uvr6\ui\help_topics.py" line="3411"/>
-        <location filename="uvr6\ui\player\results_window.py" line="674"/>
+        <location filename="uvr6\ui\help_topics.py" line="3459"/>
+        <location filename="uvr6\ui\player\results_window.py" line="673"/>
         <source>Ceiling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1402"/>
-        <location filename="uvr6\ui\help_topics.py" line="1692"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1410"/>
+        <location filename="uvr6\ui\help_topics.py" line="1724"/>
         <source>Centre Focus</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2739,12 +2759,12 @@ Note: Exporting a mix that clips will distort it, unless the Limiter is on or th
     <message>
         <location filename="uvr6\settings\sections.py" line="91"/>
         <location filename="uvr6\settings\sections.py" line="184"/>
-        <location filename="uvr6\ui\help_topics.py" line="1517"/>
+        <location filename="uvr6\ui\help_topics.py" line="1548"/>
         <source>Change Pitch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1520"/>
+        <location filename="uvr6\ui\help_topics.py" line="1551"/>
         <source>Change Pitch transposes every input file by the Semitones value. A semitone is one key on a piano. Positive values go up, negative values go down.
 - Quality Faster (the default) or Finer: only the pitch moves. The length and the tempo stay the same. This needs the Rubber Band program.
 - Quality Resample: the pitch and the speed move together, like a tape played faster or slower. This needs no extra program.
@@ -2762,33 +2782,34 @@ The output file name ends in _pitch_shifted, and it's saved at 44.1 kHz.</source
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2296"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2307"/>
         <source>Changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2534"/>
+        <location filename="uvr6\ui\help_topics.py" line="2576"/>
         <source>Changes Track A so it plays in the key and tempo of Track B, or just one of the two. Analyze Both detects the keys and tempos first, and you can correct them before the run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="478"/>
+        <location filename="uvr6\ui\help_topics.py" line="483"/>
         <source>Changes the language of every open window at once. System default uses your computer's language when a translation for it exists.
 Note: Model names, file names and the technical names of settings are never translated.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4158"/>
+        <location filename="uvr6\ui\help_topics.py" line="4218"/>
         <source>Changes the way the second stem, usually the instrumental, is worked out. Try it when that stem has artifacts, the faint watery or ghostly sounds left where the vocals were. Off by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="114"/>
-        <location filename="uvr6\ui\help_topics.py" line="1067"/>
+        <location filename="uvr6\ui\help_topics.py" line="1094"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\help_topics.py" line="529"/>
         <location filename="uvr6/ui/strings.py" line="267"/>
         <source>Check for Updates</source>
         <translation type="unfinished"></translation>
@@ -2799,12 +2820,17 @@ Note: Model names, file names and the technical names of settings are never tran
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2184"/>
+        <location filename="uvr6\models\installer.py" line="2195"/>
         <source>Checking the model...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2296"/>
+        <location filename="uvr6\ui\help_topics.py" line="530"/>
+        <source>Checks online for a newer version of UVR.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="2338"/>
         <source>Checks whether one track runs very slightly faster than the other, as recordings made on different devices often do, and gently stretches Track B to keep up. It needs more than a minute of audio.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2814,13 +2840,13 @@ Note: Model names, file names and the technical names of settings are never tran
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1424"/>
+        <location filename="uvr6\ui\help_topics.py" line="1455"/>
         <source>Choose Audio Tool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="569"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="568"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="566"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="565"/>
         <source>Choose Config...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2835,13 +2861,13 @@ Note: Model names, file names and the technical names of settings are never tran
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="719"/>
+        <location filename="uvr6\ui\help_topics.py" line="747"/>
         <source>Choose Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="510"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="509"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="507"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="506"/>
         <source>Choose Model File...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2866,14 +2892,14 @@ Note: Model names, file names and the technical names of settings are never tran
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1245"/>
-        <location filename="uvr6\ui\help_topics.py" line="2769"/>
+        <location filename="uvr6\ui\help_topics.py" line="1272"/>
+        <location filename="uvr6\ui\help_topics.py" line="2811"/>
         <location filename="uvr6\ui\player\stem_picker.py" line="344"/>
         <source>Choose Stems</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2772"/>
+        <location filename="uvr6\ui\help_topics.py" line="2814"/>
         <source>Choose Stems lists the songs of your last separation, one line each.
 - The box beside a song selects its stems. The text at the end of the line says which ones are selected.
 - The arrow in front of a song shows its stems, each with its own box. Use it to pick only the vocals or only the drums of that song.
@@ -2889,12 +2915,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4451"/>
+        <location filename="uvr6\ui\help_topics.py" line="4517"/>
         <source>Choose a karaoke or backing vocal model here to split the separated vocals into lead vocals and backing vocals. Use it when you need the lead singer and the harmonies as separate files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1418"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1410"/>
         <source>Choose both tracks and press Analyze Both, or type the keys and tempos.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2910,7 +2936,7 @@ Select the secondary model associated with the stem you want to process with the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="450"/>
+        <location filename="uvr6\ui\help_topics.py" line="455"/>
         <source>Choose the font you like best. It changes the letters everywhere in UVR, including the UVR6 lettering on the banner, and leaves the theme's colors and the sizes alone.
 - Plus Jakarta Sans: the default.
 - Montserrat: the UVR5 look. Choosing UVR Classic picks it for you.
@@ -2923,7 +2949,7 @@ A new font shows at once in every open window, with no restart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1595"/>
+        <location filename="uvr6\ui\help_topics.py" line="1627"/>
         <source>Chooses how Change Pitch moves the pitch.
 - Faster: the default. Only the pitch moves, and the length and tempo stay the same. It's Rubber Band's quick engine, the one UVR has always used.
 - Finer: only the pitch moves, with Rubber Band's newer engine. It sounds smoother but takes several times longer. It needs Rubber Band 3.0 or newer.
@@ -2934,12 +2960,12 @@ Note: With Resample, the Rubber Band settings do nothing, so they are grayed out
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4186"/>
+        <location filename="uvr6\ui\help_topics.py" line="4251"/>
         <source>Chooses how the De-mudder makes the altered copy of the song that it runs the model on a second time. If you are unsure, keep the default, Combine Methods.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1550"/>
+        <location filename="uvr6\ui\help_topics.py" line="1581"/>
         <source>Chooses the Rubber Band engine. Time Stretch and AutoMashup each have their own.
 - Faster: the default for Time Stretch. The engine UVR has always used. It's quick and works well on most music.
 - Finer: the default for AutoMashup. The newer engine. It sounds smoother, most of all on big changes of speed or key, but it takes several times longer. It needs Rubber Band 3.0 or newer.
@@ -2948,7 +2974,7 @@ Note: Some Rubber Band settings only work with Faster. They do nothing while Fin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1578"/>
+        <location filename="uvr6\ui\help_topics.py" line="1610"/>
         <source>Chooses the engine for this tool. Time Stretch, Change Pitch and AutoMashup each have their own.
 - Rubber Band: the default. The engine UVR has always used.
 - Signalsmith: a newer engine. It often sounds cleaner on vocals, bass and full mixes, and it keeps the stereo picture. It's weaker on drum hits when the music gets faster.
@@ -2958,37 +2984,37 @@ Please Note: If Signalsmith can't be started on your computer, UVR uses Rubber B
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="266"/>
+        <location filename="uvr6\ui\help_topics.py" line="268"/>
         <source>Chooses the files for this Audio Tool. They are separate from Select Input, which is only for Separation and Ensemble.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="284"/>
+        <location filename="uvr6\ui\help_topics.py" line="286"/>
         <source>Chooses the folder your results are saved to. The dropdown at the right end of the row sets the file type: WAV, FLAC or MP3.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="720"/>
+        <location filename="uvr6\ui\help_topics.py" line="748"/>
         <source>Chooses the model that does the separation. Rest the mouse on a model to see what it's best for. Download More Models, at the bottom of the list, gets you more.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="253"/>
+        <location filename="uvr6\ui\help_topics.py" line="254"/>
         <source>Chooses the songs to process: one or more files, or a whole folder. You can also drop files on the row, or click the path to see and manage the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2109"/>
+        <location filename="uvr6\ui\help_topics.py" line="2151"/>
         <source>Chooses whether AudioSR works in short pieces or on the whole file at once. Chunked suits anything long. Whole file only suits clips of about 10 seconds or less.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1915"/>
+        <location filename="uvr6\ui\help_topics.py" line="1946"/>
         <source>Chooses whether MedleyVox works on the track in short overlapping pieces or on the whole track at once. Chunked, the default, suits most tracks and works on any length.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2624"/>
+        <location filename="uvr6\ui\help_topics.py" line="2666"/>
         <source>Chooses which Rubber Band engine does the pitch and tempo change.
 - Fine: the default. The newer engine, which sounds cleaner. It needs Rubber Band 3.0 or newer.
 - Standard: the older engine. Faster, but not as clean.
@@ -2996,27 +3022,27 @@ Note: If the installed Rubber Band is too old for Fine, the run uses Standard an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2457"/>
+        <location filename="uvr6\ui\help_topics.py" line="2499"/>
         <source>Chooses which files Align Inputs writes: the aligned Track B, the difference track (Track A minus Track B), or both. Open the menu to tick the ones you want.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1219"/>
+        <location filename="uvr6\ui\help_topics.py" line="1246"/>
         <source>Chooses which stems (separated parts of the song) are saved. A two stem model can save both stems or just one. A model with three or more stems offers All Stems or any single one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1246"/>
+        <location filename="uvr6\ui\help_topics.py" line="1273"/>
         <source>Chooses which stems a multi stem model saves: all of them, or just one. A stem is one separated part of the song, such as the drums.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1275"/>
+        <location filename="uvr6\ui\help_topics.py" line="1302"/>
         <source>Chooses which stems the ensemble makes, such as Vocals and Instrumental, or Drums and No Drums. 4 Stem Ensemble and Multi-stem Ensemble merge every stem the models have in common.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4495"/>
+        <location filename="uvr6\ui\help_topics.py" line="4561"/>
         <source>Chooses which vocals the reverb is taken out of: the main vocals, the lead vocals, the backing vocals, or all of them.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3026,29 +3052,29 @@ Note: If the installed Rubber Band is too old for Fine, the run uses Standard an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="725"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="721"/>
         <source>Chosen by hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2170"/>
+        <location filename="uvr6\ui\help_topics.py" line="2212"/>
         <source>Chunk Size (Apollo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="283"/>
+        <location filename="uvr6\constants.py" line="281"/>
         <source>Chunked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3985"/>
+        <location filename="uvr6\ui\help_topics.py" line="4045"/>
         <source>Cleans up the stretches of a song with no singing. Where a VR model hears almost nothing but music for a while, it sends that whole stretch to the instrumental. It can also cut quiet vocals, so use it only when instruments leak into the vocal track.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="759"/>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="171"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1100"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="754"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="169"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1099"/>
         <source>Clear</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3060,30 +3086,30 @@ Note: If the installed Rubber Band is too old for Fine, the run uses Standard an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4052"/>
-        <location filename="uvr6\ui\main_window.py" line="3706"/>
-        <location filename="uvr6\ui\main_window.py" line="3699"/>
+        <location filename="uvr6\ui\help_topics.py" line="4112"/>
+        <location filename="uvr6\ui\main_window.py" line="3767"/>
+        <location filename="uvr6\ui\main_window.py" line="3760"/>
         <source>Clear Auto-Set Cache</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2408"/>
+        <location filename="uvr6\ui\main_window.py" line="2383"/>
         <source>Clear Inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1606"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1612"/>
         <source>Clear Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3310"/>
+        <location filename="uvr6\ui\help_topics.py" line="3358"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="196"/>
         <source>Clear Loop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2591"/>
+        <location filename="uvr6\ui\main_window.py" line="2564"/>
         <source>Clear Path</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3093,20 +3119,20 @@ Note: If the installed Rubber Band is too old for Fine, the run uses Standard an
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="246"/>
         <location filename="uvr6\ui\panels\audio_tools.py" line="247"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="248"/>
         <source>Clear the batch plan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3715"/>
+        <location filename="uvr6\ui\main_window.py" line="3776"/>
         <source>Cleared {0} saved model setting(s) for {1}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1812"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1602"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1385"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1809"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1599"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1382"/>
         <source>Click Create Remix to hear your remix.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3116,7 +3142,7 @@ Note: If the installed Rubber Band is too old for Fine, the run uses Standard an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="841"/>
+        <location filename="uvr6\ui\help_topics.py" line="869"/>
         <source>Click the Advanced Controls bar, or press Ctrl+Shift+A, to open up to three settings for the chosen model or tool:
 - VR models: Window Size and Aggression Setting. Window Size sets how wide a slice of the song the model looks at in each step, and Aggression sets how strongly the vocals are pulled out.
 - MDX-Net models and the newer networks: Segment Size and Overlap. The song is processed in pieces, and these set how long each piece is and how much the pieces overlap.
@@ -3129,7 +3155,7 @@ Note: The window keeps its size. The console gets shorter first, and on a small 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3146"/>
+        <location filename="uvr6\ui\help_topics.py" line="3194"/>
         <source>Click the path of a Track A or Track B row to open that track's window. For Matchering and Phase Swapper, the two rows are the target and the reference.
 - Choose File picks another file. Open Location opens the file's folder.
 - The waveform, Set In, Set Out and Full Track work as they do in the Input Manager, so you can process only part of the track.
@@ -3141,69 +3167,69 @@ Note: Align Inputs reports the offset between the two ranges, and also where it 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="565"/>
-        <location filename="uvr6\ui\help_topics.py" line="357"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="567"/>
+        <location filename="uvr6\ui\help_topics.py" line="360"/>
         <source>Clip Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="282"/>
+        <location filename="uvr6\ui\player\results_window.py" line="281"/>
         <source>Clip indicator</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="283"/>
+        <location filename="uvr6\ui\player\results_window.py" line="282"/>
         <source>Clipping: peak {0:+.1f} dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1216"/>
-        <location filename="uvr6\ui\help_topics.py" line="2295"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="461"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1224"/>
+        <location filename="uvr6\ui\help_topics.py" line="2337"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="459"/>
         <source>Clock Drift Correction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1257"/>
+        <location filename="uvr6\audio\alignment.py" line="1256"/>
         <source>Clock drift refined: {ppm2:+.2f} ppm residual, {i2:+.2f} samples</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1262"/>
+        <location filename="uvr6\audio\alignment.py" line="1261"/>
         <source>Clock drift: track too short for an estimate, skipped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1259"/>
+        <location filename="uvr6\audio\alignment.py" line="1258"/>
         <source>Clock drift: {ppm:+.1f} ppm measured, below the {drift_min_ppm:g} ppm threshold, not applied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1248"/>
+        <location filename="uvr6\audio\alignment.py" line="1247"/>
         <source>Clock drift: {ppm:+.1f} ppm over {anchors} anchors, correcting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1283"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="632"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1281"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="629"/>
         <location filename="uvr6\ui\dialogs\model_details.py" line="219"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="230"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="228"/>
         <source>Close this window (the list is already in use)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="535"/>
+        <location filename="uvr6\ui\help_topics.py" line="552"/>
         <source>Closes UVR and opens it again. Your settings are saved first, so UVR comes back the way you left it.
 Please Note: UVR won't restart while it's processing, downloading a model or installing one. Wait for that to finish, or stop it, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="608"/>
-        <location filename="uvr6\ui\help_topics.py" line="534"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="613"/>
+        <location filename="uvr6\ui\help_topics.py" line="551"/>
         <source>Closes UVR and starts it again with the current settings.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3213,7 +3239,7 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="334"/>
+        <location filename="uvr6\constants.py" line="332"/>
         <source>Combine Methods</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3223,12 +3249,12 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4261"/>
+        <location filename="uvr6\ui\help_topics.py" line="4326"/>
         <source>Combine Stems (Demucs)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4211"/>
+        <location filename="uvr6\ui\help_topics.py" line="4276"/>
         <source>Combine Stems (MDX23C and Roformer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3238,7 +3264,7 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1090"/>
+        <location filename="uvr6\ui\help_topics.py" line="1117"/>
         <source>Community Models</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3263,19 +3289,19 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="99"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
         <source>Compound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1228"/>
-        <location filename="uvr6\ui\help_topics.py" line="2445"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="481"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1236"/>
+        <location filename="uvr6\ui\help_topics.py" line="2487"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="479"/>
         <source>Confidence Threshold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1376"/>
+        <location filename="uvr6\audio\alignment.py" line="1374"/>
         <source>Confidence {confidence:.0f}%, cancellation depth {cancellation_depth_db:.1f} dB</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3290,39 +3316,39 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="566"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="563"/>
         <source>Config</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="458"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="456"/>
         <source>Config (json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="404"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="447"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="469"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="402"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="445"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="467"/>
         <source>Config (yaml)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="838"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="834"/>
         <source>Config files (*.yaml *.yml);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="803"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="799"/>
         <source>Config found beside the model: {0} ({1}).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="852"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="848"/>
         <source>Config: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="406"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="404"/>
         <source>Configs live in models/MDX_Net_Models/model_data/mdx_c_configs. Drop a new yaml there and reopen this dialog to pick it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3347,23 +3373,23 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="72"/>
+        <location filename="uvr6\inference\performance.py" line="68"/>
         <source>Conservative Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="382"/>
-        <location filename="uvr6\ui\main_window.py" line="882"/>
+        <location filename="uvr6\ui\help_topics.py" line="385"/>
+        <location filename="uvr6\ui\main_window.py" line="877"/>
         <source>Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="699"/>
+        <location filename="uvr6\ui\help_topics.py" line="716"/>
         <source>Console Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1353"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1351"/>
         <source>Copied {0} link(s) to the clipboard.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3373,34 +3399,34 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1165"/>
+        <location filename="uvr6\ui\help_topics.py" line="1192"/>
         <source>Copies everything shown about the chosen model, its name, type, UID and settings file, in one go. Paste it into a report so others know exactly which model you used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1154"/>
+        <location filename="uvr6\ui\help_topics.py" line="1181"/>
         <source>Copies the chosen model's UID, the fingerprint UVR uses to recognize it. Include it when you report a problem with a model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1147"/>
+        <location filename="uvr6\ui\help_topics.py" line="1174"/>
         <source>Copies the chosen model's file name, so you can paste it into a message or a search.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3445"/>
+        <location filename="uvr6\ui\help_topics.py" line="3493"/>
         <source>Copies the song's tags (title, artist, album, cover art and so on) into every output file, and adds what each file is to its title. Turn it off if you want outputs without tags.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="547"/>
-        <location filename="uvr6\ui\widgets\common.py" line="1217"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="544"/>
+        <location filename="uvr6\ui\widgets\common.py" line="1205"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1164"/>
-        <location filename="uvr6\ui\widgets\common.py" line="1219"/>
+        <location filename="uvr6\ui\help_topics.py" line="1191"/>
+        <location filename="uvr6\ui\widgets\common.py" line="1207"/>
         <source>Copy All</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3410,7 +3436,7 @@ Please Note: UVR won't restart while it's processing, downloading a model or ins
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1167"/>
+        <location filename="uvr6\ui\help_topics.py" line="1194"/>
         <source>Copy All puts every line shown about the chosen model on the clipboard:
 - Model: the file name.
 - Type: the kind of model it is.
@@ -3420,39 +3446,39 @@ Paste it into a bug report or a message so others know exactly which model you u
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1279"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1277"/>
         <source>Copy Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1604"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1672"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1610"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1678"/>
         <source>Copy Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1146"/>
+        <location filename="uvr6\ui\help_topics.py" line="1173"/>
         <source>Copy Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1148"/>
+        <location filename="uvr6\ui\help_topics.py" line="1175"/>
         <source>Copy Name puts the chosen model's file name on the clipboard, exactly as it is in the models folder. Paste it wherever you need it, for example when you ask about a model or look it up online.
 Note: An alias doesn't change the file name, so this is always the name of the file itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2589"/>
+        <location filename="uvr6\ui\main_window.py" line="2562"/>
         <source>Copy Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1153"/>
+        <location filename="uvr6\ui\help_topics.py" line="1180"/>
         <source>Copy UID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1156"/>
+        <location filename="uvr6\ui\help_topics.py" line="1183"/>
         <source>Copy UID puts the chosen model's UID on the clipboard.
 - The UID is a fingerprint of the file's contents. Two files with the same UID are the same model, whatever they are called.
 - UVR uses it to find the model's settings.
@@ -3461,18 +3487,18 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1040"/>
+        <location filename="uvr6\ui\help_topics.py" line="1067"/>
         <source>Copy leaves your original file where it is. Move deletes the original, but only after the model is installed and has passed its check.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="540"/>
-        <location filename="uvr6\ui\help_topics.py" line="1039"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="537"/>
+        <location filename="uvr6\ui\help_topics.py" line="1066"/>
         <source>Copy or Move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1061"/>
+        <location filename="uvr6\ui\help_topics.py" line="1088"/>
         <source>Copy the address of the model's page from your browser and paste it here, or press Paste.
 - Links like huggingface.co/name/model, or a folder or file inside it, all work.
 - Datasets, Spaces and other websites aren't model pages, so UVR won't use them.
@@ -3480,7 +3506,7 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2142"/>
+        <location filename="uvr6\models\installer.py" line="2153"/>
         <source>Copying...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3505,8 +3531,8 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1674"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1582"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1679"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1587"/>
         <source>Could not export the mix: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3516,12 +3542,12 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="668"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="666"/>
         <source>Could not load the model list: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="814"/>
+        <location filename="uvr6\models\download.py" line="813"/>
         <source>Could not move {part} onto {dest}: {error}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3531,60 +3557,60 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1138"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1143"/>
         <source>Could not open the results: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1122"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1127"/>
         <source>Could not open: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="570"/>
+        <location filename="uvr6\models\download.py" line="569"/>
         <source>Could not reach {host}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\catalog.py" line="1282"/>
+        <location filename="uvr6\models\catalog.py" line="1277"/>
         <source>Could not read the manual download list {name}: {error}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="756"/>
+        <location filename="uvr6\models\download.py" line="755"/>
         <source>Could not read {part}: {error}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="990"/>
+        <location filename="uvr6\ui\player\results_window.py" line="988"/>
         <source>Could not save: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="727"/>
+        <location filename="uvr6\models\download.py" line="726"/>
         <source>Could not write {name}: the write returned nothing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="725"/>
+        <location filename="uvr6\models\download.py" line="724"/>
         <source>Could not write {name}: {error}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1211"/>
-        <location filename="uvr6\ui\help_topics.py" line="2479"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="430"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1219"/>
+        <location filename="uvr6\ui\help_topics.py" line="2521"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="428"/>
         <source>Create Difference Track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2929"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1119"/>
+        <location filename="uvr6\ui\help_topics.py" line="2973"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1118"/>
         <source>Create Remix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2931"/>
+        <location filename="uvr6\ui\help_topics.py" line="2975"/>
         <source>Create Remix makes the best remix AutoMashup can find with the songs and settings as they are now. It takes a moment, and Stop ends it.
 - The remix appears under Remix and starts playing by itself, and the line at the bottom of the window says so. Nothing is written to your output folder yet.
 - Changed a song, a Level or a setting? Click Create Remix again and you get a new version. The earlier ones are kept.
@@ -3592,12 +3618,12 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1887"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1884"/>
         <source>Creating another version...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1871"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1868"/>
         <source>Creating the remix...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3607,14 +3633,14 @@ Note: Demucs models have no UID, so Copy UID is not available for them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1390"/>
-        <location filename="uvr6\ui\help_topics.py" line="1622"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="293"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1398"/>
+        <location filename="uvr6\ui\help_topics.py" line="1654"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="292"/>
         <source>Crispness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1625"/>
+        <location filename="uvr6\ui\help_topics.py" line="1657"/>
         <source>Crispness is Rubber Band's own quick setting. Each level sets the window, the transients and the phase lamination together.
 - 0: the smoothest, for slow pads and strings.
 - 1: smooth, made for piano.
@@ -3627,7 +3653,7 @@ Each tool keeps its own, so a change here never touches another tool.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\pyrb.py" line="250"/>
+        <location filename="uvr6\audio\pyrb.py" line="248"/>
         <source>Crispness sets this option. Set Crispness to 5 to choose it here.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3690,17 +3716,17 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="74"/>
+        <location filename="uvr6\inference\performance.py" line="70"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="189"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="188"/>
         <source>Custom stem name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2118"/>
+        <location filename="uvr6\ui\help_topics.py" line="2160"/>
         <source>Cutoff (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3710,22 +3736,22 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
         <source>D major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
         <source>D minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
         <source>D# major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
         <source>D# minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3735,17 +3761,17 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2140"/>
+        <location filename="uvr6\ui\help_topics.py" line="2182"/>
         <source>DDIM Steps (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
         <source>Db major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
         <source>Db minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3755,19 +3781,19 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4169"/>
-        <location filename="uvr6\ui\player\results_window.py" line="345"/>
+        <location filename="uvr6\ui\help_topics.py" line="4229"/>
+        <location filename="uvr6\ui\player\results_window.py" line="344"/>
         <source>De-mudder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3314"/>
+        <location filename="uvr6\ui\help_topics.py" line="3362"/>
         <source>De-mudder Amount</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="900"/>
-        <location filename="uvr6\ui\help_topics.py" line="4185"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="910"/>
+        <location filename="uvr6\ui\help_topics.py" line="4250"/>
         <source>De-mudder Method</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3777,54 +3803,54 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1167"/>
-        <location filename="uvr6\ui\help_topics.py" line="4494"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1175"/>
+        <location filename="uvr6\ui\help_topics.py" line="4560"/>
         <source>De-reverb</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1166"/>
-        <location filename="uvr6\ui\help_topics.py" line="4480"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1174"/>
+        <location filename="uvr6\ui\help_topics.py" line="4546"/>
         <location filename="uvr6/ui/strings.py" line="153"/>
         <source>De-reverb Vocals</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\chain.py" line="240"/>
+        <location filename="uvr6\inference\chain.py" line="239"/>
         <source>De-reverb Vocals is on, but {stem} is not installed. No deverbed files will be saved. The model is available in the Download Center under VR Architecture.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3387"/>
+        <location filename="uvr6\ui\help_topics.py" line="3435"/>
         <source>Decides how Normalize Output treats the stems (the separated parts) of one song.
 - Linked: the default. Finds the loudest peak among all the stems of a song and gives every stem the same volume change. The stems keep their balance, and together they add up to the original song at the new volume. Pick this if you're unsure.
 - Per Stem: brings each stem to the Target separately. Quiet stems get louder, so the balance between the stems changes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3709"/>
+        <location filename="uvr6\ui\help_topics.py" line="3757"/>
         <source>Decides how much of the graphics card's memory UVR uses to go faster. Auto picks values for your card and suits most people. None of the profiles changes the sound.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1332"/>
+        <location filename="uvr6\ui\help_topics.py" line="1359"/>
         <source>Decides what happens when the files being merged aren't the same length. Pad to Longest fills the shorter ones out with silence. Trim to Shortest cuts every file down to the shortest one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1115"/>
+        <location filename="uvr6\ui\help_topics.py" line="1142"/>
         <source>Decides whether this model works on the Pre-process Model's instrumental while Activate Pre-process Model is on. Automatic is the default and the right choice for most models. Choose Always for an instrument model UVR does not recognize.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1282"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1274"/>
         <location filename="uvr6\ui\profile_locks.py" line="35"/>
-        <location filename="uvr6\constants.py" line="348"/>
+        <location filename="uvr6\constants.py" line="346"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2612"/>
+        <location filename="uvr6\ui\main_window.py" line="2585"/>
         <source>Default output path saved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3834,7 +3860,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="824"/>
+        <location filename="uvr6\ui\help_topics.py" line="852"/>
         <location filename="uvr6/ui/strings.py" line="150"/>
         <source>Delete User Saved Setting</source>
         <translation type="unfinished"></translation>
@@ -3842,7 +3868,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
     <message>
         <location filename="uvr6\settings\sections.py" line="68"/>
         <location filename="uvr6\settings\sections.py" line="177"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="970"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="980"/>
         <source>Demucs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3853,7 +3879,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="414"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="412"/>
         <source>Demucs models follow UVR's own rule: three stems or more use it, two stem models never do.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3863,29 +3889,29 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="796"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="807"/>
         <source>Demucs segment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="796"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="807"/>
         <source>Demucs split mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4264"/>
+        <location filename="uvr6\ui\help_topics.py" line="4329"/>
         <source>Demucs splits a song into several stems, the separate parts such as vocals, drums, bass and other. When you pick just one of them, UVR also writes a second file with everything except that stem. There are two ways to make it:
 - On: the default. The other stems Demucs made are added together.
 - Off: the chosen stem is taken out of the song.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4251"/>
+        <location filename="uvr6\ui\help_topics.py" line="4316"/>
         <source>Demucs works on the song in pieces, and this sets how much each piece overlaps the next. More overlap hides the joins better but takes longer. The default of 0.25 suits most music.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4228"/>
+        <location filename="uvr6\ui\help_topics.py" line="4293"/>
         <source>Demucs works through a song in pieces, called segments, rather than all at once.
 - Default: the length the model was made for.
 - A number: the length in seconds, from 1 to 200. A smaller number needs less memory.
@@ -3894,7 +3920,7 @@ If the graphics card runs out of memory, UVR offers to continue with a smaller s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4253"/>
+        <location filename="uvr6\ui\help_topics.py" line="4318"/>
         <source>Demucs works through a song in pieces, called segments. The pieces overlap so the joins between them cannot be heard. The value is the share of each segment that overlaps the next one, so 0.25 means a quarter.
 - 0.25: the default, and right for most music.
 - 0.5 to 0.99: smoother joins, but slower, and the improvement is small.
@@ -3907,23 +3933,23 @@ You can type any value from 0.001 to 0.999.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\chain.py" line="235"/>
+        <location filename="uvr6\inference\chain.py" line="234"/>
         <source>Denoise Model is selected, but {stem} is not installed. Using Standard denoise instead. The model is available in the Download Center under VR Architecture.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="933"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="943"/>
         <location filename="uvr6/ui/strings.py" line="152"/>
         <source>Denoise Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4129"/>
+        <location filename="uvr6\ui\help_topics.py" line="4189"/>
         <source>Denoise Output (MDX-Net)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1926"/>
+        <location filename="uvr6\ui\help_topics.py" line="1957"/>
         <source>Denoise Recording (Historical)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3949,38 +3975,38 @@ You can type any value from 0.001 to 0.999.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="596"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="594"/>
         <source>Detect Tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2077"/>
+        <location filename="uvr6\ui\help_topics.py" line="2119"/>
         <source>Detect Tempo (Audio to MIDI)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="125"/>
+        <location filename="uvr6\inference\job.py" line="128"/>
         <source>Detected Free Space: {free_gb} GB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1711"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1717"/>
         <source>Detected GPUs: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="277"/>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="278"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="275"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="276"/>
         <source>Detected with {0}% confidence.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="852"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="863"/>
         <source>Detecting compute devices...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2555"/>
+        <location filename="uvr6\ui\help_topics.py" line="2597"/>
         <source>Detects the key and the tempo of both tracks and fills them in. You can still change any value: pick another key, type a BPM, or use the half and double buttons.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4001,7 +4027,7 @@ You can type any value from 0.001 to 0.999.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1291"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1283"/>
         <source>Difference</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4011,7 +4037,7 @@ You can type any value from 0.001 to 0.999.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3776"/>
+        <location filename="uvr6\ui\help_topics.py" line="3823"/>
         <source>DirectML is a Windows feature that lets the models run on graphics cards that are not NVIDIA.
 - It can't do every operation the models need, so parts of some models run on the processor (CPU) instead. SCNet and Bandit models run entirely on the processor.
 - Inference Mode is always off under DirectML.
@@ -4026,50 +4052,55 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4154"/>
-        <location filename="uvr6\ui\main_window.py" line="4159"/>
+        <location filename="uvr6\ui\main_window.py" line="4214"/>
+        <location filename="uvr6\ui\main_window.py" line="4219"/>
         <source>Do you want to continue anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="473"/>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="212"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="51"/>
+        <source>Don't ask again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\tools\batch_ensemble.py" line="483"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="210"/>
         <location filename="uvr6\ui\widgets\track_range.py" line="585"/>
         <source>Done</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\recovery.py" line="413"/>
+        <location filename="uvr6\inference\recovery.py" line="411"/>
         <source>Done on the CPU.
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="430"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="427"/>
         <source>Double click a cell to choose the file for that song by hand, or to clear it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="422"/>
+        <location filename="uvr6\ui\player\results_window.py" line="421"/>
         <source>Double click for 100%.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="222"/>
         <location filename="uvr6\ui\dialogs\download_center.py" line="361"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="738"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="736"/>
         <source>Download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="62"/>
+        <location filename="uvr6\ui\accessibility.py" line="61"/>
         <location filename="uvr6\ui\dialogs\download_center.py" line="125"/>
-        <location filename="uvr6\ui\help_topics.py" line="3539"/>
+        <location filename="uvr6\ui\help_topics.py" line="3587"/>
         <source>Download Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3581"/>
+        <location filename="uvr6\ui\help_topics.py" line="3629"/>
         <source>Download Center Columns</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4079,13 +4110,13 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="470"/>
+        <location filename="uvr6\constants.py" line="468"/>
         <source>Download Complete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="468"/>
-        <location filename="uvr6\constants.py" line="468"/>
+        <location filename="uvr6\constants.py" line="466"/>
+        <location filename="uvr6\constants.py" line="466"/>
         <source>Download Failed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4100,8 +4131,8 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="469"/>
-        <location filename="uvr6\constants.py" line="469"/>
+        <location filename="uvr6\constants.py" line="467"/>
+        <location filename="uvr6\constants.py" line="467"/>
         <source>Download Stopped</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4112,39 +4143,39 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4758"/>
+        <location filename="uvr6\ui\main_window.py" line="4818"/>
         <location filename="uvr6/ui/strings.py" line="34"/>
         <source>Download in Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1137"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1135"/>
         <source>Download stopped. {0} can be resumed later.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1036"/>
         <location filename="uvr6\ui\dialogs\download_center.py" line="1038"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1040"/>
         <source>Download {0} Model(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="476"/>
+        <location filename="uvr6\constants.py" line="474"/>
         <source>Downloading Item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="475"/>
+        <location filename="uvr6\constants.py" line="473"/>
         <source>Downloading Item 1/1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="478"/>
+        <location filename="uvr6\constants.py" line="476"/>
         <source>Downloading Update...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1094"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1092"/>
         <source>Downloading {display_name}...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4159,22 +4190,22 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1079"/>
+        <location filename="uvr6\ui\help_topics.py" line="1106"/>
         <source>Downloads the model's files, checks each one and installs the model. Stop pauses the download, and the next try goes on from where it stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="297"/>
+        <location filename="uvr6\ui\help_topics.py" line="299"/>
         <source>Drag and Drop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="450"/>
+        <location filename="uvr6\ui\main_window.py" line="443"/>
         <source>Drag up to give the console more room. To make the console smaller, make the window shorter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="580"/>
+        <location filename="uvr6\ui\help_topics.py" line="597"/>
         <source>Draws the border of every box, button and field in a stronger color, so the edges of the controls are easy to see. The theme's other colors stay the same.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4189,7 +4220,7 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="298"/>
+        <location filename="uvr6\ui\help_topics.py" line="300"/>
         <source>Drop audio files or a folder anywhere on the main window to process them. Drop a folder on the Select Output row to save your results there.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4199,7 +4230,7 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2729"/>
+        <location filename="uvr6\ui\help_topics.py" line="2771"/>
         <source>Drop songs into the AutoMashup window or click Add Songs. Remove takes a song out of the list, Clear takes them all out.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4214,18 +4245,18 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1087"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1095"/>
         <location filename="uvr6\constants.py" line="222"/>
         <source>Drums/No Drums</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
         <source>E major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
         <source>E minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4236,16 +4267,16 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1225"/>
-        <location filename="uvr6\ui\help_topics.py" line="2418"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="474"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1233"/>
+        <location filename="uvr6\ui\help_topics.py" line="2460"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="472"/>
         <source>EQ Matching</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1226"/>
-        <location filename="uvr6\ui\help_topics.py" line="2433"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="477"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1234"/>
+        <location filename="uvr6\ui\help_topics.py" line="2475"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="475"/>
         <source>EQ Segment Length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4255,7 +4286,7 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2943"/>
+        <location filename="uvr6\ui\help_topics.py" line="2987"/>
         <source>Each Create Remix and each Try Another adds a version. The two arrows take you back and forth, so you can compare them and save the ones you like.
 - The line beside the arrows says which songs the version uses and whether it was saved.
 - The last few versions open right away. An older one is rendered again first, which takes a moment. It comes back exactly as it was.
@@ -4263,12 +4294,12 @@ The check box only appears in a version of UVR for Windows that includes DirectM
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="294"/>
+        <location filename="uvr6\constants.py" line="292"/>
         <source>Each channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1289"/>
+        <location filename="uvr6\ui\help_topics.py" line="1316"/>
         <source>Each model gives its own version of every stem, and the algorithm decides how those versions become one. Each algorithm comes in two forms. Spectrum compares the versions by their frequency content, and Waveform compares the raw audio samples directly.
 - Maximum: keeps the loudest version of each part of the sound. Fuller, but with more bleed, which is leftover sound from the other stem, such as traces of the music in the vocal.
 - Minimum: keeps the quietest version. Cleaner, but it can sound thin or muffled.
@@ -4280,13 +4311,13 @@ Note for UVR5 users: Max Spec, Min Spec and Average are now called Maximum Spect
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3501"/>
+        <location filename="uvr6\ui\help_topics.py" line="3549"/>
         <source>Each output file name includes the name of the model that made it, so the results of several models on one song sit side by side and you can tell them apart.
 Note: It doesn't apply to ensembles (several models combined into one result).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3035"/>
+        <location filename="uvr6\ui\help_topics.py" line="3082"/>
         <source>Each part is first matched in loudness to the main track at that moment, then set this much lower or higher. It applies to every remix track. To change one track only, use the Level on its row in the AutoMashup window.
 Note: Vocals are kept steady over the music on their own, so this matters most for the other kinds of track.</source>
         <translation type="unfinished"></translation>
@@ -4298,12 +4329,12 @@ Choose the model associated with the selected processing method here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="357"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="355"/>
         <source>Each source is a folder (or a set of files) with one version of many songs, such as one model's outputs. The songs are matched across the sources by name, then every song is merged by the plan: stage by stage, each with its own algorithm.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2919"/>
+        <location filename="uvr6\ui\help_topics.py" line="2963"/>
         <source>Each time you click it, AutoMashup picks among the other parts that fit almost as well, so you get a new version that follows the same rules. The earlier versions are kept, and the two arrows beside the version number take you back and forth between them.
 - A version that would come out the same as one you already have is skipped.
 - When AutoMashup says it found no other version, change Remix Amount or Remix Verses, or add other songs.
@@ -4311,24 +4342,24 @@ Choose the model associated with the selected processing method here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
         <source>Eb major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="91"/>
         <source>Eb minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1189"/>
-        <location filename="uvr6\ui\main_window.py" line="3100"/>
-        <location filename="uvr6\ui\main_window.py" line="3103"/>
+        <location filename="uvr6\ui\help_topics.py" line="1216"/>
+        <location filename="uvr6\ui\main_window.py" line="3074"/>
+        <location filename="uvr6\ui\main_window.py" line="3077"/>
         <source>Edit Model Config</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1193"/>
+        <location filename="uvr6\ui\help_topics.py" line="1220"/>
         <source>Edit Model Config, at the bottom of the model list, opens the Model Settings window for the chosen model. What you can change depends on the model's architecture:
 - VR model: the model param file and the primary stem, which is the main stem the model produces.
 - MDX-Net model: the N_FFT scale, the dimensions and the volume compensation.
@@ -4338,7 +4369,7 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1810"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1816"/>
         <source>Edit Model Config...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4353,7 +4384,7 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="228"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="226"/>
         <source>Empty the input list</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4383,7 +4414,7 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4461"/>
+        <location filename="uvr6\ui\help_topics.py" line="4527"/>
         <source>Enable Vocal Splitter</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4393,36 +4424,36 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="935"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1367"/>
-        <location filename="uvr6\ui\help_topics.py" line="1575"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="945"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1375"/>
+        <location filename="uvr6\ui\help_topics.py" line="1607"/>
         <source>Engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="78"/>
         <location filename="uvr6\settings\sections.py" line="178"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="988"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="998"/>
         <source>Ensemble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1285"/>
+        <location filename="uvr6\ui\help_topics.py" line="1312"/>
         <source>Ensemble Algorithm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1258"/>
+        <location filename="uvr6\ui\help_topics.py" line="1285"/>
         <source>Ensemble Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\pipeline.py" line="461"/>
+        <location filename="uvr6\inference\pipeline.py" line="467"/>
         <source>Ensemble Mode - {model_basename} - Model {current_model_num}/{count}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1259"/>
+        <location filename="uvr6\ui\help_topics.py" line="1286"/>
         <source>Ensemble Mode runs two or more models on the same song and merges their results, which usually sounds cleaner than any single model. Choose a stem pair, a way to merge and the models.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4432,39 +4463,39 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="209"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="213"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="208"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="212"/>
         <source>Ensemble Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1410"/>
+        <location filename="uvr6\ui\help_topics.py" line="1441"/>
         <source>Ensemble Options (Manual Ensemble)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="437"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="434"/>
         <source>Ensemble Plan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1399"/>
+        <location filename="uvr6\ui\help_topics.py" line="1430"/>
         <location filename="uvr6/ui/strings.py" line="163"/>
         <source>Ensemble Waveforms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="64"/>
+        <location filename="uvr6\ui\accessibility.py" line="63"/>
         <source>Ensemble workflow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3678"/>
+        <location filename="uvr6\ui\main_window.py" line="3739"/>
         <source>Ensemble: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1368"/>
+        <location filename="uvr6\ui\help_topics.py" line="1399"/>
         <source>Ensembles of Several Songs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4499,12 +4530,12 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="890"/>
+        <location filename="uvr6\ui\panels\separation.py" line="883"/>
         <source>Estimated inference passes: {0}x per file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2287"/>
+        <location filename="uvr6\ui\help_topics.py" line="2329"/>
         <source>Even after the overall shift, two tracks can drift apart and come back together during the song, for example after an edit or a tape transfer. Local Timing Correction measures the timing in short blocks and nudges each block of Track B into place.
 - Automatic: the default. Corrects a wander of up to 15 ms.
 - Manual Range: uses the Local Range you set, for timing that wanders more than that.
@@ -4512,7 +4543,7 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="268"/>
+        <location filename="uvr6\ui\help_topics.py" line="270"/>
         <source>Every Audio Tool that works on single files (Time Stretch, Change Pitch, Manual Ensemble, AutoMashup, Apollo Restore and the other model tools) takes its files from its own Select Audio row, under the tool's choices.
 - Click Select Audio to choose one or more files, or drop files or a folder onto the row or onto the window while the tool is chosen.
 - The single-file tools (Time Stretch, Change Pitch, Apollo Restore and the others) share one list, so you can send the same song through several tools without picking it again.
@@ -4523,7 +4554,7 @@ Note: A wrong value shows up as silence, noise or an error. The page you downloa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4022"/>
+        <location filename="uvr6\ui\help_topics.py" line="4082"/>
         <source>Every VR model was trained with a parameter file, which describes how the sound is split into frequency bands.
 - UVR picks the file by itself for the models it recognizes, and asks you for the others.
 - To change it later, select the model on the Installed Models page of the Settings Guide and press Edit Model Config...
@@ -4531,12 +4562,12 @@ Note: VR6 models don't use a parameter file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="591"/>
+        <location filename="uvr6\ui\help_topics.py" line="608"/>
         <source>Every main action has a key. Ctrl+Return starts, Ctrl+O chooses your songs, Ctrl+1 to Ctrl+3 switch the workflow and F1 explains the selected control. Ctrl+/ opens the full list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="917"/>
+        <location filename="uvr6\ui\help_topics.py" line="945"/>
         <source>Every model is built on one architecture, and UVR shows it beside the model's name. The architecture also decides which settings appear in the Advanced Controls, the drawer of extra options under the main controls.
 - VR: the oldest family. It works on the spectrogram, which is a picture of the sound's frequencies over time, and it's light on memory.
 - MDX-Net: the classic family of vocal and instrumental models.
@@ -4547,12 +4578,12 @@ Note: UVR reads the architecture from the model itself, never from its file name
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3540"/>
+        <location filename="uvr6\ui\help_topics.py" line="3588"/>
         <source>Every model published for UVR, in one table you can filter by model family and by what the model is for. Tick the models you want and press Download, and each one is saved directly into the right folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3872"/>
+        <location filename="uvr6\ui\help_topics.py" line="3926"/>
         <source>Every model runs on this computer's processor or graphics card. Nothing about your files is sent anywhere.
 UVR only uses the internet for these:
 - A short connection check when it starts.
@@ -4563,14 +4594,14 @@ Everything else works offline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3485"/>
+        <location filename="uvr6\ui\help_topics.py" line="3533"/>
         <source>Every output goes into the folder its input file came from.
 - The check box on the General page is labeled Save to Input Path. In the menu of the Select Output button it's called Use Input Folder.
 - If UVR can't write to that folder, it uses your output folder instead, and the console tells you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3025"/>
+        <location filename="uvr6\ui\help_topics.py" line="3072"/>
         <source>Every part of every remix track gets a score for how well it sits on the main track: harmony, how busy it is, loudness, and sound. Only parts at or above this score are placed.
 - Higher: fewer parts, but only the ones that fit really well.
 - Lower: more parts, and more risk of clashing.
@@ -4583,7 +4614,7 @@ On Automatic, AutoMashup starts at 0.5. When that would leave a song you added o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1573"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1570"/>
         <source>Every remix track is muted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4598,7 +4629,7 @@ On Automatic, AutoMashup starts at 0.5. When that would leave a song you added o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="758"/>
+        <location filename="uvr6\ui\help_topics.py" line="786"/>
         <source>Every row in the Choose Model list and the Ensemble list has a star at its left.
 - Click the star to add or remove a favorite. Clicking it doesn't choose the model.
 - A filled star marks a favorite.
@@ -4616,7 +4647,7 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3724"/>
+        <location filename="uvr6\ui\main_window.py" line="3785"/>
         <source>Every setting will go back to its default. Your input files and your output folder stay as they are.
 
 Are you sure you want to continue?</source>
@@ -4628,7 +4659,7 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3464"/>
+        <location filename="uvr6\ui\help_topics.py" line="3512"/>
         <source>Existing Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4638,7 +4669,7 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1537"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1542"/>
         <source>Export Mix</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4648,15 +4679,15 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="680"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1651"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1243"/>
+        <location filename="uvr6\ui\player\results_window.py" line="679"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1656"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1248"/>
         <source>Export Mix...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1678"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1591"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1683"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1596"/>
         <source>Export cancelled</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4666,8 +4697,8 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1614"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1630"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1619"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1635"/>
         <source>Exporting the mix...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4677,34 +4708,34 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
         <source>F major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
         <source>F minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
         <source>F# major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="92"/>
         <source>F# minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\common.py" line="1231"/>
+        <location filename="uvr6\ui\widgets\common.py" line="1219"/>
         <source>F1 opens the full explanation in the Help Guide.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="996"/>
-        <location filename="uvr6\ui\help_topics.py" line="1306"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="221"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1006"/>
+        <location filename="uvr6\ui\help_topics.py" line="1333"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="220"/>
         <source>FFT Size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4714,28 +4745,28 @@ Are you sure you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3882"/>
+        <location filename="uvr6\ui\help_topics.py" line="3936"/>
         <source>FFmpeg Is Missing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3883"/>
+        <location filename="uvr6\ui\help_topics.py" line="3937"/>
         <source>FFmpeg is a free tool UVR uses to open the less common file types and to save MP3s. If a file won't open, or an MP3 comes out as a WAV, FFmpeg is missing or UVR can't find it on the PATH, the list of folders your system searches for programs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="706"/>
+        <location filename="uvr6\audio\output.py" line="703"/>
         <source>FFmpeg is required for MP3 output and was not found: saved as WAV instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="437"/>
-        <location filename="uvr6\ui\help_topics.py" line="899"/>
+        <location filename="uvr6\ui\help_topics.py" line="927"/>
         <source>FLAC Compression Level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="902"/>
+        <location filename="uvr6\ui\help_topics.py" line="930"/>
         <source>FLAC is lossless at every level, which means the audio comes back exactly the same. Only the file size and the time it takes to save the file change.
 - 0: the fastest, with the largest files.
 - 5: the default, a good middle ground.
@@ -4744,7 +4775,7 @@ Note: It only applies when the output format is FLAC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3058"/>
+        <location filename="uvr6\ui\help_topics.py" line="3105"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="111"/>
         <source>Fade Length</source>
         <translation type="unfinished"></translation>
@@ -4755,17 +4786,17 @@ Note: It only applies when the output format is FLAC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="97"/>
         <source>Faster</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1593"/>
+        <location filename="uvr6\ui\help_topics.py" line="1625"/>
         <source>Faster and Finer keep the song's length the same, which UVR5 called Time Correction. Resample changes the pitch by changing the speed, so the length changes too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="756"/>
+        <location filename="uvr6\ui\help_topics.py" line="784"/>
         <location filename="uvr6\ui\panels\separation.py" line="82"/>
         <source>Favorites</source>
         <translation type="unfinished"></translation>
@@ -4777,8 +4808,8 @@ Note: It only applies when the output format is FLAC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="477"/>
-        <location filename="uvr6\constants.py" line="477"/>
+        <location filename="uvr6\constants.py" line="475"/>
+        <location filename="uvr6\constants.py" line="475"/>
         <source>File already exists!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4788,14 +4819,14 @@ Note: It only applies when the output format is FLAC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\pipeline.py" line="411"/>
-        <location filename="uvr6\inference\pipeline.py" line="457"/>
-        <location filename="uvr6\inference\pipeline.py" line="520"/>
+        <location filename="uvr6\inference\pipeline.py" line="417"/>
+        <location filename="uvr6\inference\pipeline.py" line="463"/>
+        <location filename="uvr6\inference\pipeline.py" line="526"/>
         <source>File {file_num}/{total} </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="660"/>
+        <location filename="uvr6\tools\runner.py" line="658"/>
         <source>File {number} "{name}"{new_line}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4815,29 +4846,29 @@ Note: It only applies when the output format is FLAC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4007"/>
+        <location filename="uvr6\ui\help_topics.py" line="4067"/>
         <source>Fills in the highest frequencies that some VR models leave out, using a copy of the band just below them. Try it when a result sounds dull or muffled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1262"/>
         <location filename="uvr6\ui\dialogs\download_center.py" line="1264"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1266"/>
         <source>Filter by name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="471"/>
-        <location filename="uvr6\ui\panels\separation.py" line="473"/>
+        <location filename="uvr6\ui\panels\separation.py" line="466"/>
+        <location filename="uvr6\ui\panels\separation.py" line="468"/>
         <source>Filter the model list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="739"/>
+        <location filename="uvr6\ui\help_topics.py" line="767"/>
         <source>Filtering the Model List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="923"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="940"/>
         <source>Filters the Guide to the entries whose title or text contains every word</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4849,19 +4880,19 @@ Note: It only applies when the output format is FLAC.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="88"/>
         <source>Fine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2985"/>
+        <location filename="uvr6\ui\help_topics.py" line="3029"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="717"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="1003"/>
         <source>Fine Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2988"/>
+        <location filename="uvr6\ui\help_topics.py" line="3032"/>
         <source>Fine Tuning is for when you want to turn the knobs yourself.
 - While it is open, each song's row also shows its kind of track, its key and its tempo. Each remix track also shows M, S and Level.
 - Every number starts on Automatic: AutoMashup picks the value from its analysis of your songs.
@@ -4876,19 +4907,19 @@ A change applies to the next remix you create. The versions you already made sta
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="97"/>
         <source>Finer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\pyrb.py" line="249"/>
+        <location filename="uvr6\audio\pyrb.py" line="247"/>
         <source>Finer doesn't use this option. It works with Faster only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="60"/>
-        <location filename="uvr6\ui\help_topics.py" line="3162"/>
-        <location filename="uvr6\ui\main_window.py" line="867"/>
+        <location filename="uvr6\ui\accessibility.py" line="59"/>
+        <location filename="uvr6\ui\help_topics.py" line="3210"/>
+        <location filename="uvr6\ui\main_window.py" line="862"/>
         <source>Finished Results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4904,27 +4935,27 @@ A change applies to the next remix you create. The versions you already made sta
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="528"/>
-        <location filename="uvr6\ui\help_topics.py" line="448"/>
+        <location filename="uvr6\ui\help_topics.py" line="453"/>
         <source>Font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4212"/>
+        <location filename="uvr6\ui\help_topics.py" line="4277"/>
         <source>For MDX23C and Roformer models that make several stems. When you pick one stem, this makes the second file by adding the model's other stems together, instead of taking the chosen stem out of the song. On by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="952"/>
+        <location filename="uvr6\ui\help_topics.py" line="980"/>
         <source>For a vocal or an instrumental, pick a model made for that job. For drums, bass and the rest, pick a Multi-Stem model. For the cleanest result, run an Ensemble, which combines two or three models.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4053"/>
+        <location filename="uvr6\ui\help_topics.py" line="4113"/>
         <source>Forgets the settings you gave for models UVR did not recognize, so UVR asks you again. Use it when a wrong answer left a model giving silence, noise or an error.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2634"/>
+        <location filename="uvr6\ui\help_topics.py" line="2676"/>
         <source>Formants are the resonances that give a voice or an instrument its character. A plain pitch shift moves them along with the pitch, and that's what makes a voice shifted up sound like a smaller person, or shifted down a larger one.
 - On: the formants stay where they are, so a shift of a few semitones still sounds natural.
 - Off: the default.
@@ -4932,7 +4963,7 @@ Note: It only matters when the pitch changes. It has no effect on a tempo change
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1612"/>
+        <location filename="uvr6\ui\help_topics.py" line="1644"/>
         <source>Formants are the resonances that give a voice or an instrument its character. A plain pitch shift moves them with the pitch. That's what makes a voice shifted up sound like a smaller person, and shifted down a larger one. Change Pitch and AutoMashup each have their own.
 - On: the formants stay where they are. Good for vocals.
 - Off: the default, the sound UVR has always made.
@@ -4945,13 +4976,13 @@ Note: It only matters when the pitch or key changes. In Change Pitch it does not
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="490"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="495"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="487"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="492"/>
         <source>From Hugging Face</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1047"/>
+        <location filename="uvr6\ui\help_topics.py" line="1074"/>
         <source>From Hugging Face or Manual</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4961,7 +4992,7 @@ Note: It only matters when the pitch or key changes. In Change Pitch it does not
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
         <source>Full</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4983,14 +5014,14 @@ Note: It only matters when the pitch or key changes. In Change Pitch it does not
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1735"/>
+        <location filename="uvr6\ui\help_topics.py" line="1766"/>
         <source>Full scale is the loudest level a digital file can hold. Matching the loudness of a finished track usually pushes some peaks past it, which would clip, meaning those peaks get cut off and distort. Matchering's limiter brings them back under full scale.
 - On: the default, and what earlier versions always did. The result is as loud as the reference and doesn't clip.
 - Off: the result keeps its full dynamics and isn't limited. Use this when you want to limit or master it yourself. Normalize Result then decides how loud it is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3436"/>
+        <location filename="uvr6\ui\help_topics.py" line="3484"/>
         <source>Full scale is the loudest level a normal audio file can hold. A separated stem can come out louder than that.
 - Float WAV (32 or 64 bit) and MP3: keep the peaks above full scale as they are.
 - PCM WAV and FLAC: can't hold them. The peaks are cut off (clipped), which can sound distorted.
@@ -4998,22 +5029,22 @@ When a file was clipped, the console names it and says by how much. To avoid cli
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
         <source>G major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
         <source>G minor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
         <source>G# major</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="94"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="93"/>
         <source>G# minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5028,18 +5059,18 @@ When a file was clipped, the console names it and says by how much. To avoid cli
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="334"/>
+        <location filename="uvr6\ui\help_topics.py" line="337"/>
         <location filename="uvr6/ui/strings.py" line="85"/>
         <source>GPU Conversion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3894"/>
+        <location filename="uvr6\ui\help_topics.py" line="3948"/>
         <source>GPU Conversion Is Grayed Out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3897"/>
+        <location filename="uvr6\ui\help_topics.py" line="3952"/>
         <source>GPU Conversion is grayed out when this copy of UVR found no graphics card it can use. UVR still works. It runs on the processor (CPU), which is slower.
 Each kind of graphics card needs the version of UVR made for it:
 - NVIDIA: the regular version of UVR. The RTX 50 series has its own installer. If you have the right version and it's still grayed out, update the card's driver and restart UVR.
@@ -5052,24 +5083,24 @@ The Device and Performance section of the General page shows what was detected.<
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="472"/>
-        <location filename="uvr6\ui\help_topics.py" line="3764"/>
+        <location filename="uvr6\ui\help_topics.py" line="3811"/>
         <location filename="uvr6/ui/strings.py" line="257"/>
         <source>GPU Device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3848"/>
+        <location filename="uvr6\ui\help_topics.py" line="3895"/>
         <source>GPU Out of Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="491"/>
-        <location filename="uvr6\ui\help_topics.py" line="3732"/>
+        <location filename="uvr6\ui\help_topics.py" line="3780"/>
         <source>GPU Safe Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3736"/>
+        <location filename="uvr6\ui\help_topics.py" line="3784"/>
         <source>GPU Safe Mode is for a computer whose screen goes black, freezes or restarts while UVR is working, and for a graphics card with little memory.
 What it does when it's on:
 - One piece at a time. The batch size, which is how many pieces of the song a model works on at once, is set to one, whatever the performance profile says.
@@ -5130,12 +5161,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3506"/>
+        <location filename="uvr6\ui\help_topics.py" line="3554"/>
         <source>Generate Model Folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="53"/>
+        <location filename="uvr6\ui\help_topics.py" line="52"/>
         <source>Getting Started</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5145,17 +5176,22 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\splash_window.py" line="68"/>
+        <source>Getting things ready</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="uvr6/ui/strings.py" line="354"/>
         <source>GiantAILab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="615"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="612"/>
         <source>Give the model your own name: letters, digits, spaces and hyphens, up to 25 characters (20 for Apollo models). The file keeps its name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1832"/>
+        <location filename="uvr6\ui\help_topics.py" line="1863"/>
         <source>Gives one file the phase of another, mostly in the higher frequencies, while keeping its own levels. Use it to repair a stem (one separated part, such as the vocals) that sounds hollow or no longer lines up with its original mix.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5165,38 +5201,38 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1206"/>
+        <location filename="uvr6\audio\alignment.py" line="1205"/>
         <source>Global offset: {offset}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1203"/>
+        <location filename="uvr6\audio\alignment.py" line="1202"/>
         <source>Global offset: {offset}, peak {prominence:.1f}x</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3733"/>
+        <location filename="uvr6\ui\help_topics.py" line="3781"/>
         <source>Goes easy on the graphics card: it works on one piece of the song at a time, never uses more memory than the card has free, and rests briefly between pieces. It's slower and the sound is the same. On Auto, UVR turns it on by itself after a run that did not finish.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2942"/>
+        <location filename="uvr6\ui\help_topics.py" line="2986"/>
         <source>Goes to the previous or the next version of the remix. The last 12 versions are kept until UVR closes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="600"/>
-        <location filename="uvr6\models\download.py" line="615"/>
+        <location filename="uvr6\models\download.py" line="599"/>
+        <location filename="uvr6\models\download.py" line="614"/>
         <source>Google Drive did not offer {name} for download (the file may be private, removed or over quota)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="607"/>
+        <location filename="uvr6\models\download.py" line="606"/>
         <source>Google Drive offered {name} from an address UVR does not accept ({why}).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="603"/>
+        <location filename="uvr6\models\download.py" line="602"/>
         <source>Google Drive offered {name} from an address that is not secure, so UVR did not download it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5206,17 +5242,17 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2150"/>
+        <location filename="uvr6\ui\help_topics.py" line="2192"/>
         <source>Guidance Scale (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2009"/>
+        <location filename="uvr6\ui\help_topics.py" line="2040"/>
         <source>Guidance Scale (UniverSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2012"/>
+        <location filename="uvr6\ui\help_topics.py" line="2043"/>
         <source>Guidance steers the generated sound toward your recording. It runs the model twice for each pass, so it doubles the time. You can set from 0 to 10.
 - 0: guidance off. The fastest.
 - 1.5: the default, and the setting the authors use. Keep it if you are unsure.
@@ -5224,7 +5260,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2153"/>
+        <location filename="uvr6\ui\help_topics.py" line="2195"/>
         <source>Guidance steers the generated sound toward your recording. It runs the model twice for each step and combines the two results using this value as the weight. You can set from 0 to 20.
 - 1: guidance off, so the model runs once per step. The fastest.
 - 3.5: the default, and the setting the authors use. Keep it if you are unsure.
@@ -5232,9 +5268,9 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="49"/>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="322"/>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="615"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="46"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="317"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="607"/>
         <source>Guide</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5244,12 +5280,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="477"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="475"/>
         <source>HISTORICAL DENOISER</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2586"/>
+        <location filename="uvr6\ui\help_topics.py" line="2628"/>
         <source>Half Time and Double Time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5259,7 +5295,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3433"/>
+        <location filename="uvr6\ui\help_topics.py" line="3481"/>
         <source>Headroom and Clipping</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5269,29 +5305,29 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="818"/>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="874"/>
-        <location filename="uvr6\ui\help_topics.py" line="409"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="836"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="891"/>
+        <location filename="uvr6\ui\help_topics.py" line="414"/>
         <source>Help Guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="419"/>
+        <location filename="uvr6\ui\help_topics.py" line="424"/>
         <source>Help Hints</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="54"/>
+        <location filename="uvr6\ui\accessibility.py" line="53"/>
         <source>Help for the focused control</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="932"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="949"/>
         <source>Help pages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="300"/>
+        <location filename="uvr6\ui\help_topics.py" line="302"/>
         <source>Here's what happens when you drop files in each place:
 - Anywhere on the main window: the dropped files or folders replace your current list of songs. In Audio Tools they go to the chosen tool's own Select Audio list instead.
 - Input Manager: the dropped files are added to the list.
@@ -5306,18 +5342,18 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="355"/>
+        <location filename="uvr6\constants.py" line="353"/>
         <source>High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1863"/>
+        <location filename="uvr6\ui\help_topics.py" line="1894"/>
         <source>High Cutoff (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="556"/>
-        <location filename="uvr6\ui\help_topics.py" line="579"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="558"/>
+        <location filename="uvr6\ui\help_topics.py" line="596"/>
         <source>High contrast outlines</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5327,144 +5363,144 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4006"/>
+        <location filename="uvr6\ui\help_topics.py" line="4066"/>
         <source>High-End Process (VR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="394"/>
+        <location filename="uvr6\ui\help_topics.py" line="397"/>
         <source>Holds every setting in UVR, organized on pages. It also has the logs of your runs, your installed models and the Download Center.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1411"/>
+        <location filename="uvr6\ui\help_topics.py" line="1442"/>
         <source>Holds the Manual Ensemble tool's one optional switch, Ensemble Waveforms. It merges your files by comparing their raw audio samples instead of their frequency content.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="312"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="310"/>
         <source>Hop Length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4030"/>
+        <location filename="uvr6\ui\help_topics.py" line="4090"/>
         <source>Hop Length (VR6)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="998"/>
-        <location filename="uvr6\ui\help_topics.py" line="1320"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="225"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1008"/>
+        <location filename="uvr6\ui\help_topics.py" line="1347"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="224"/>
         <source>Hop Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2129"/>
+        <location filename="uvr6\ui\help_topics.py" line="2171"/>
         <source>How AudioSR handles a stereo file. Each channel processes left and right separately. Mid and side processes what the two channels share and what differs between them, which keeps the stereo picture intact.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1548"/>
+        <location filename="uvr6\ui\help_topics.py" line="1579"/>
         <source>How Rubber Band changes the sound. Faster is quick, and the default for Time Stretch. Finer sounds cleaner but takes longer, and is the default for AutoMashup.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1648"/>
+        <location filename="uvr6\ui\help_topics.py" line="1680"/>
         <source>How Rubber Band finds the start of each note. Compound is the default. Works with Faster only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2310"/>
+        <location filename="uvr6\ui\help_topics.py" line="2352"/>
         <source>How Track B's volume is matched to Track A's. Automatic sets one volume for the whole track, Adaptive follows changes as the track plays, Manual uses a gain you set, and None leaves it alone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2346"/>
+        <location filename="uvr6\ui\help_topics.py" line="2388"/>
         <source>How UVR finds the overall time difference between the two tracks. Automatic tries two methods and keeps the clearer answer. Off assumes the tracks already start together.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2001"/>
+        <location filename="uvr6\ui\help_topics.py" line="2032"/>
         <source>How UniverSR moves from one step to the next while it builds the high frequencies. The default is Midpoint, Euler is faster but rougher, and RK4 is slower but more accurate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4064"/>
+        <location filename="uvr6\ui\help_topics.py" line="4124"/>
         <source>How big a piece of the song the model works on at a time, also known as the chunk size. Bigger can sound slightly better and needs more memory. Leave it on Default unless the graphics card runs out of memory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2270"/>
+        <location filename="uvr6\ui\help_topics.py" line="2312"/>
         <source>How carefully Track B is lined up with Track A. Quick fixes the overall timing, polarity and volume, Standard also follows timing that drifts, and Precise adds tone matching for the cleanest cancellation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2151"/>
+        <location filename="uvr6\ui\help_topics.py" line="2193"/>
         <source>How closely AudioSR follows your recording while it generates. The default is 3.5, and 1 turns guidance off. Higher values follow it harder and can sound harsh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1811"/>
+        <location filename="uvr6\ui\help_topics.py" line="1842"/>
         <source>How closely Matchering follows the small bumps and dips in the reference's tone. Standard is the default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2010"/>
+        <location filename="uvr6\ui\help_topics.py" line="2041"/>
         <source>How closely the new high frequencies follow your recording. The default is 1.5. Setting it to 0 turns guidance off and halves the time each step takes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3998"/>
+        <location filename="uvr6\ui\help_topics.py" line="4058"/>
         <source>How easily Post-Process decides a passage has no vocals. A lower value cleans more passages but risks cutting quiet vocals. A higher value is gentler. The default is 0.2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3015"/>
+        <location filename="uvr6\ui\help_topics.py" line="3062"/>
         <source>How far a remix track may be moved to fit the main track's key, in semitones. Automatic is the default: up to 2. Used with Match Key on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1321"/>
+        <location filename="uvr6\ui\help_topics.py" line="1348"/>
         <source>How far the Spectrum merge moves from one slice of sound to the next, as a share of the FFT Size. FFT / 2 is the usual value. Smaller steps take longer and rarely sound different.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3043"/>
+        <location filename="uvr6\ui\help_topics.py" line="3090"/>
         <source>How far the main track dips under a placed part, in dB. Automatic is the default: -3.5 dB, and less under a vocal. 0 dB means no dip.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1530"/>
+        <location filename="uvr6\ui\help_topics.py" line="1561"/>
         <source>How far to move the pitch, in semitones (one piano key each). Positive raises it, negative lowers it, and 12 is one octave.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2377"/>
+        <location filename="uvr6\ui\help_topics.py" line="2419"/>
         <source>How far, in milliseconds, each short piece of Track B may be nudged when Local Timing Correction is set to Manual Range. Raise it when the timing wanders a lot.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1822"/>
+        <location filename="uvr6\ui\help_topics.py" line="1853"/>
         <source>How fast Matchering's limiter lets the level come back up after a loud peak. Standard is the default. Only used while Use Limiter is on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1507"/>
+        <location filename="uvr6\ui\help_topics.py" line="1538"/>
         <source>How fast the track plays. 1.0 leaves it as it is, 0.75 plays it at three quarters speed and 2.0 twice as fast. The pitch stays the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3059"/>
+        <location filename="uvr6\ui\help_topics.py" line="3106"/>
         <source>How long a placed part takes to fade in and out, in bars. Automatic is the default: 1 bar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2699"/>
+        <location filename="uvr6\ui\help_topics.py" line="2741"/>
         <source>How long each placed part is, in bars. 8 bars suits most songs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2434"/>
+        <location filename="uvr6\ui\help_topics.py" line="2476"/>
         <source>How long each stretch of the track is when EQ Matching is Segmented. Shorter stretches follow tone changes more closely, longer ones give a steadier correction.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5474,132 +5510,132 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3034"/>
+        <location filename="uvr6\ui\help_topics.py" line="3081"/>
         <source>How loud the placed parts are against the main track, in dB. Automatic is the default: -2 dB.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2911"/>
+        <location filename="uvr6\ui\help_topics.py" line="2955"/>
         <source>How loud this remix track's parts are, from -12 dB to +6 dB. 0 dB is the level AutoMashup chooses. Double click for 0 dB.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3802"/>
+        <location filename="uvr6\ui\help_topics.py" line="3849"/>
         <source>How many chunks of the song the model works on at the same time. A higher number can be a little faster and uses more memory, and the sound never changes. The performance profile sets it unless you choose Custom.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4093"/>
+        <location filename="uvr6\ui\help_topics.py" line="4153"/>
         <source>How many overlapping chunks cover each part of the song. A higher number hides the joins between chunks better and takes longer. The default is 2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2708"/>
+        <location filename="uvr6\ui\help_topics.py" line="2750"/>
         <source>How many parts can play at once in a chorus or drop, each from a different song.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3787"/>
+        <location filename="uvr6\ui\help_topics.py" line="3834"/>
         <source>How many pieces of the song a VR model works on at the same time. A higher number can be a little faster and uses more memory, and the sound never changes. The performance profile sets it unless you choose Custom.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2171"/>
+        <location filename="uvr6\ui\help_topics.py" line="2213"/>
         <source>How many seconds of audio Apollo restores at a time. Larger chunks can sound smoother but use more memory, so lower it if you run out of memory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="358"/>
+        <location filename="uvr6\ui\help_topics.py" line="361"/>
         <source>How many seconds of each track Sample Mode processes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4226"/>
+        <location filename="uvr6\ui\help_topics.py" line="4291"/>
         <source>How many seconds of the song Demucs works on at a time. Smaller pieces use less graphics card memory. Leave it on Default unless the graphics card runs out of memory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4346"/>
+        <location filename="uvr6\ui\help_topics.py" line="4411"/>
         <source>How many seconds the song is moved for each BigShifts pass. The default of one second works well, and there is rarely a reason to change it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4322"/>
+        <location filename="uvr6\ui\help_topics.py" line="4387"/>
         <source>How many shifted runs BigShifts averages. Each pass is a full run of the model, so 3 passes take about three times as long as 1. The default is 3, and 1 is a plain run with no shift.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2141"/>
+        <location filename="uvr6\ui\help_topics.py" line="2183"/>
         <source>How many steps AudioSR takes to build the result. The default is 50. Doubling the steps roughly doubles the time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1989"/>
+        <location filename="uvr6\ui\help_topics.py" line="2020"/>
         <source>How many steps UniverSR takes to build the new high frequencies. The default is 4. More steps take longer and change the result only a little.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4334"/>
+        <location filename="uvr6\ui\help_topics.py" line="4399"/>
         <source>How many times the model will run on each file with your current TTA, Shift Averaging and BigShifts settings. A plain run is 1, so this is roughly how many times longer the separation will take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3003"/>
+        <location filename="uvr6\ui\help_topics.py" line="3050"/>
         <source>How much a remix track may be sped up or slowed down to match the main track, in percent. Automatic is the default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2681"/>
+        <location filename="uvr6\ui\help_topics.py" line="2723"/>
         <source>How much of the main track gets new parts. Light changes a few choruses, Full changes nearly all of them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1772"/>
+        <location filename="uvr6\ui\help_topics.py" line="1803"/>
         <source>How much of the reference's tone the target takes on, from 0 to 100%. 100% is the full match, the default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2184"/>
+        <location filename="uvr6\ui\help_topics.py" line="2226"/>
         <source>How much the chunks Apollo works on overlap each other. Higher values hide the joins between chunks better but take longer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4081"/>
+        <location filename="uvr6\ui\help_topics.py" line="4141"/>
         <source>How much the pieces of the song overlap when an original MDX-Net model joins them back together. A higher value hides the joins better and takes longer. Default suits most songs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2323"/>
+        <location filename="uvr6\ui\help_topics.py" line="2365"/>
         <source>How precisely Track B is moved when it needs to shift by less than one sample. Standard is quick, High is the usual choice, and Best is the slowest and most exact.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1623"/>
+        <location filename="uvr6\ui\help_topics.py" line="1655"/>
         <source>How sharp the attacks of notes stay. 5 is the default. Lower is smoother, 6 is the sharpest. Works with Faster only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3973"/>
+        <location filename="uvr6\ui\help_topics.py" line="4033"/>
         <source>How strongly a VR model pulls the vocals out of the song, from -100 to 100. Raise it when bits of vocals are left in the instrumental, and lower it when the instrumental loses parts of the music. The default is 5.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1286"/>
+        <location filename="uvr6\ui\help_topics.py" line="1313"/>
         <source>How the models' versions of a stem are merged. Maximum sounds fuller but lets more of the other parts through. Minimum sounds cleaner but thinner. Median drops a mistake only one model makes, and Average blends them all evenly.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3023"/>
+        <location filename="uvr6\ui\help_topics.py" line="3070"/>
         <source>How well a part has to fit before it is placed, from 0 to 1. Automatic is the default: 0.5, and lower only when your songs need it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3961"/>
+        <location filename="uvr6\ui\help_topics.py" line="4021"/>
         <source>How wide a slice of the song a VR model looks at in each step. 512 is the default and suits most songs. A smaller value takes longer, and some listeners prefer 320.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1467"/>
+        <location filename="uvr6\ui\help_topics.py" line="1498"/>
         <source>How your files are merged: keep the loudest parts (Maximum), the quietest (Minimum), the middle (Median), blend them evenly (Average) or add them together (Combine Inputs).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5644,7 +5680,15 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3849"/>
+        <location filename="uvr6\ui\help_topics.py" line="735"/>
+        <source>If UVR closes unexpectedly, it tells you the next time it opens and offers to save a report. The report is one zip file with UVR's logs, the same one Save Logs for Support makes.
+- Nothing is sent anywhere. The file is yours to send when you report the problem.
+- UVR only asks after a real crash. A power cut or a restart of your computer does not count.
+Please Note: The logs name the files and folders you processed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="3896"/>
         <source>If the graphics card runs out of memory during a separation, UVR finishes the job on the processor (CPU) by itself, which is slower. To stay on the card, close other programs that use it or choose the Conservative Memory profile.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5659,13 +5703,13 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3765"/>
+        <location filename="uvr6\ui\help_topics.py" line="3812"/>
         <source>If your computer has more than one graphics card, choose which one runs the models. If you are unsure, leave it on Default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1400"/>
-        <location filename="uvr6\ui\help_topics.py" line="1681"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1408"/>
+        <location filename="uvr6\ui\help_topics.py" line="1713"/>
         <source>Ignore Clipping</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5675,7 +5719,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3144"/>
+        <location filename="uvr6\ui\help_topics.py" line="3192"/>
         <source>In a tool that uses two files, each track has its own window with its file, its waveform and its processing range. When you process several pairs at once, each pair keeps its own ranges.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5690,14 +5734,14 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="364"/>
-        <location filename="uvr6\ui\help_topics.py" line="4272"/>
-        <location filename="uvr6\ui\panels\separation.py" line="588"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="363"/>
+        <location filename="uvr6\ui\help_topics.py" line="4337"/>
+        <location filename="uvr6\ui\panels\separation.py" line="583"/>
         <source>Inference Enhancements</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4276"/>
+        <location filename="uvr6\ui\help_topics.py" line="4341"/>
         <source>Inference Enhancements is the third control in a model's Advanced Controls on the main window. Clicking it opens a small panel with the options the chosen model supports. Each one runs the model more than once and averages the results, which evens out small mistakes.
 - TTA: runs the model on slightly altered copies of the song.
 - Shift Averaging, with BigShifts Passes or Shifts: runs the model on copies of the song moved in time.
@@ -5710,13 +5754,13 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3826"/>
+        <location filename="uvr6\ui\help_topics.py" line="3873"/>
         <location filename="uvr6/ui/strings.py" line="221"/>
         <source>Inference Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3829"/>
+        <location filename="uvr6\ui\help_topics.py" line="3876"/>
         <source>Inference Mode is a PyTorch feature that skips work the models don't need, which can make them faster.
 - It applies to MDX23C, Roformer, SCNet and Bandit models.
 - Some graphics cards, mostly older ones, produce silent output with it on. If that happens, turn it off. Nothing else changes.
@@ -5730,7 +5774,7 @@ Off by default. The switch is on the Roformer &amp; MDX23C page of the Settings 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1971"/>
+        <location filename="uvr6\ui\help_topics.py" line="2002"/>
         <source>Input Bandwidth (UniverSR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5746,8 +5790,8 @@ Off by default. The switch is on the Roformer &amp; MDX23C page of the Settings 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="59"/>
-        <location filename="uvr6\ui\help_topics.py" line="3098"/>
+        <location filename="uvr6\ui\accessibility.py" line="58"/>
+        <location filename="uvr6\ui\help_topics.py" line="3146"/>
         <source>Input Manager</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5767,25 +5811,25 @@ Off by default. The switch is on the Roformer &amp; MDX23C page of the Settings 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="232"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="230"/>
         <source>Inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="167"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="595"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="592"/>
         <source>Install</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="474"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="482"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="942"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="471"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="479"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="938"/>
         <source>Install Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="992"/>
+        <location filename="uvr6\ui\help_topics.py" line="1021"/>
         <source>Install Model is at the bottom of the model list and on the Installed Models page of the Settings Guide. It installs one model file at a time:
 1. UVR reads the file to find out what type of model it is. If the file could be more than one type, it asks you.
 2. Choose Copy, which leaves your original file where it is, or Move.
@@ -5802,7 +5846,7 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1050"/>
+        <location filename="uvr6\ui\help_topics.py" line="1077"/>
         <source>Install Model opens on From Hugging Face, because it's the easiest way.
 - From Hugging Face: paste the link of a model's Hugging Face page. If the model's developer put a uvr.json file on the page, UVR downloads the model, checks it and installs it. No downloads folder, no picking files.
 - Manual: the way it has always worked. Choose a model file you already have and UVR installs it.
@@ -5810,7 +5854,7 @@ Note: If you choose or drop a file, UVR switches to Manual for you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1808"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1814"/>
         <source>Install Model...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5820,17 +5864,17 @@ Note: If you choose or drop a file, UVR switches to Manual for you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1078"/>
+        <location filename="uvr6\ui\help_topics.py" line="1105"/>
         <source>Install and Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="944"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="940"/>
         <source>Install as "{0}"</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1081"/>
+        <location filename="uvr6\ui\help_topics.py" line="1108"/>
         <source>Install downloads exactly the files the page's uvr.json lists, nothing else.
 - Every file is checked against uvr.json. If one doesn't match, nothing is installed.
 - UVR then reads the model itself, the same way as the Manual tab, and loads it once to make sure it works. If anything fails, nothing is changed.
@@ -5839,48 +5883,48 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4763"/>
+        <location filename="uvr6\ui\main_window.py" line="4823"/>
         <source>Install in Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="361"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="738"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="736"/>
         <location filename="uvr6\ui\dialogs\model_details.py" line="204"/>
         <source>Installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="188"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="607"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="604"/>
         <source>Installed Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1772"/>
-        <location filename="uvr6\ui\help_topics.py" line="1132"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1778"/>
+        <location filename="uvr6\ui\help_topics.py" line="1159"/>
         <location filename="uvr6\ui\pages.py" line="10"/>
         <source>Installed Models</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1121"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1119"/>
         <source>Installed {name}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2255"/>
+        <location filename="uvr6\models\installer.py" line="2265"/>
         <source>Installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="431"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="966"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="962"/>
         <source>Installing and checking the model, please wait...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="990"/>
+        <location filename="uvr6\ui\help_topics.py" line="1019"/>
         <source>Installs a model file you downloaded yourself. UVR works out what kind of model it is, puts it in the right folder and loads it once to make sure it works.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5900,7 +5944,7 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2052"/>
+        <location filename="uvr6\ui\help_topics.py" line="2093"/>
         <source>Instruments (Audio to MIDI)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5916,14 +5960,14 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1220"/>
-        <location filename="uvr6\ui\help_topics.py" line="2322"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="452"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1228"/>
+        <location filename="uvr6\ui\help_topics.py" line="2364"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="450"/>
         <source>Interpolation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1234"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1242"/>
         <source>Intro Analysis</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5958,17 +6002,17 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1112"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1110"/>
         <source>Item {0}/{1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2962"/>
+        <location filename="uvr6\ui\help_topics.py" line="3006"/>
         <source>Jumps to the previous or the next place where a part was added, and plays it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="228"/>
+        <location filename="uvr6\ui\main_window.py" line="230"/>
         <source>Just a moment...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5983,12 +6027,12 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="408"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="406"/>
         <source>Karaoke model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="215"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="214"/>
         <source>Karaoke model (removes lead vocals, keeps backing)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6003,71 +6047,71 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3090"/>
+        <location filename="uvr6\ui\help_topics.py" line="3138"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="113"/>
         <source>Keep Phrases Together</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1251"/>
-        <location filename="uvr6\ui\help_topics.py" line="1800"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="669"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1259"/>
+        <location filename="uvr6\ui\help_topics.py" line="1831"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="665"/>
         <source>Keep Stereo Width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="546"/>
-        <location filename="uvr6\ui\help_topics.py" line="655"/>
+        <location filename="uvr6\ui\help_topics.py" line="672"/>
         <source>Keep UVR windows centered on the main window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="670"/>
+        <location filename="uvr6\ui\player\results_window.py" line="669"/>
         <source>Keep the mix under the ceiling, the way the stems are limited (the General page's limiter is for the stems Separation writes, this one is for the mix you hear and export)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1381"/>
+        <location filename="uvr6\ui\help_topics.py" line="1412"/>
         <source>Keeps each model's own result as well as the merged one, so you can compare the models or merge them differently later.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3397"/>
+        <location filename="uvr6\ui\help_topics.py" line="3445"/>
         <source>Keeps every output file under the Ceiling by turning the volume down only at the moments that would go over, so nothing clips. Turn it on when your stems come out distorted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="541"/>
+        <location filename="uvr6\ui\help_topics.py" line="558"/>
         <source>Keeps the Advanced Controls open under the main controls, so the most useful settings of the chosen model or tool are always in view.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1682"/>
+        <location filename="uvr6\ui\help_topics.py" line="1714"/>
         <source>Keeps the level of your file the same. On is the default. With it off, Rubber Band turns a loud file down if it would clip.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1693"/>
+        <location filename="uvr6\ui\help_topics.py" line="1725"/>
         <source>Keeps the sound in the middle of a stereo mix, like a lead vocal, clear and in focus. Off is the default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1666"/>
+        <location filename="uvr6\ui\help_topics.py" line="1698"/>
         <source>Keeps the tone clear by holding nearby frequencies together. On is the default. Works with Faster only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2632"/>
+        <location filename="uvr6\ui\help_topics.py" line="2674"/>
         <source>Keeps voices and instruments sounding natural when the pitch changes, so a shifted voice doesn't sound like a smaller or larger person.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1611"/>
+        <location filename="uvr6\ui\help_topics.py" line="1643"/>
         <source>Keeps voices sounding natural when the pitch moves, so a voice shifted up doesn't sound like a cartoon.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2566"/>
+        <location filename="uvr6\ui\help_topics.py" line="2608"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="132"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="193"/>
         <source>Key</source>
@@ -6076,7 +6120,7 @@ Note: If the model is already installed, even under another name, UVR tells you 
     <message>
         <location filename="uvr6\settings\sections.py" line="96"/>
         <location filename="uvr6\settings\sections.py" line="181"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1240"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1248"/>
         <source>Key &amp; Tempo Match</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6101,22 +6145,22 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1442"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1433"/>
         <source>Key &amp; Tempo Match: choose Track A and Track B first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1417"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1409"/>
         <source>Key &amp; Tempo Match: choose both tracks and press Analyze Both, or type the keys and tempos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1421"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1413"/>
         <source>Key &amp; Tempo Match: turn on Match Key, Match Tempo or both.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2872"/>
+        <location filename="uvr6\ui\help_topics.py" line="2914"/>
         <source>Key of a Song</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6138,9 +6182,9 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="67"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="557"/>
-        <location filename="uvr6\ui\help_topics.py" line="590"/>
+        <location filename="uvr6\ui\accessibility.py" line="66"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="559"/>
+        <location filename="uvr6\ui\help_topics.py" line="607"/>
         <source>Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6155,12 +6199,12 @@ Note: If the model is already installed, even under another name, UVR tells you 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2856"/>
+        <location filename="uvr6\ui\help_topics.py" line="2898"/>
         <source>Kind of Track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2859"/>
+        <location filename="uvr6\ui\help_topics.py" line="2901"/>
         <source>Knowing what a track is helps AutoMashup decide what goes where.
 - Vocals are placed in choruses first, and are kept at a steady level over the music instead of pushing the music down.
 - Bass takes over the low end, and the main track's own low end is cleared under it.
@@ -6192,12 +6236,12 @@ A stem from somewhere else, such as an acapella you downloaded, is a whole song 
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="539"/>
-        <location filename="uvr6\ui\help_topics.py" line="475"/>
+        <location filename="uvr6\ui\help_topics.py" line="480"/>
         <source>Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="1489"/>
+        <location filename="uvr6\ui\main_window.py" line="1471"/>
         <source>Language: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6217,8 +6261,8 @@ A stem from somewhere else, such as an acapella you downloaded, is a whole song 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2707"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="612"/>
+        <location filename="uvr6\ui\help_topics.py" line="2749"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="610"/>
         <source>Layers in Choruses</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6234,13 +6278,13 @@ A stem from somewhere else, such as an acapella you downloaded, is a whole song 
     </message>
     <message>
         <location filename="uvr6\audio\alignment.py" line="76"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1306"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1298"/>
         <source>Legacy (UVR5)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1230"/>
-        <location filename="uvr6\ui\help_topics.py" line="2506"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1238"/>
+        <location filename="uvr6\ui\help_topics.py" line="2548"/>
         <source>Legacy (UVR5) Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6251,7 +6295,7 @@ A stem from somewhere else, such as an acapella you downloaded, is a whole song 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2509"/>
+        <location filename="uvr6\ui\help_topics.py" line="2551"/>
         <source>Legacy (UVR5) runs the UVR5 alignment exactly as it was. It always writes the difference track.
 In the Advanced Controls:
 - Time Adjustment: how finely the timing is checked along the track. None turns it off. 1 uses the shortest window and 7 the longest. Shifts: Low, Medium and High try two, three or four window lengths in one run, which takes longer.
@@ -6266,56 +6310,56 @@ Note for UVR5 users: Settings saved by UVR5 load into the new alignment, not int
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1000"/>
-        <location filename="uvr6\ui\help_topics.py" line="1331"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="229"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1010"/>
+        <location filename="uvr6\ui\help_topics.py" line="1358"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="228"/>
         <source>Length Handling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3817"/>
+        <location filename="uvr6\ui\help_topics.py" line="3864"/>
         <source>Lets Demucs work through the song in pieces instead of all at once, which keeps memory use down. Leave it on unless your machine has plenty of memory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1732"/>
+        <location filename="uvr6\ui\help_topics.py" line="1763"/>
         <source>Lets Matchering finish the result with its limiter, which makes it as loud as the reference without clipping (distortion from peaks that are too loud). On by default. Turn it off if you prefer to do the final limiting yourself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3774"/>
+        <location filename="uvr6\ui\help_topics.py" line="3821"/>
         <source>Lets an AMD or Intel graphics card do the processing on Windows. It's experimental, so turn it off if a model gives silent or wrong output.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3517"/>
+        <location filename="uvr6\ui\help_topics.py" line="3565"/>
         <source>Lets you add any type of file to the input list, such as a video, and has FFmpeg try to read the audio from it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="675"/>
+        <location filename="uvr6\ui\help_topics.py" line="692"/>
         <source>Lets you hear the song while you drag across its waveform in a player. Off by default: the sound waits and plays from where you let go.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3115"/>
+        <location filename="uvr6\ui\help_topics.py" line="3163"/>
         <source>Lets you process only part of a track. Set In and Set Out mark the start and end on the waveform, and Full Track goes back to the whole song. Your original file is never changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="623"/>
+        <location filename="uvr6\ui\help_topics.py" line="640"/>
         <source>Lets you type UVR_CLI in any command window or script to separate songs without opening UVR, the same way you would run FFmpeg. Only command windows opened after the change will see it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2910"/>
+        <location filename="uvr6\ui\help_topics.py" line="2954"/>
         <source>Level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1223"/>
-        <location filename="uvr6\ui\help_topics.py" line="2309"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="468"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1231"/>
+        <location filename="uvr6\ui\help_topics.py" line="2351"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="466"/>
         <source>Level Matching</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6357,41 +6401,41 @@ Note for UVR5 users: Settings saved by UVR5 load into the new alignment, not int
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="380"/>
+        <location filename="uvr6\cli.py" line="417"/>
         <source>License (for example MIT) [Unknown]: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="838"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="836"/>
         <source>License: none declared by the publisher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="840"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="838"/>
         <source>License: not specified</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="836"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="834"/>
         <location filename="uvr6/ui/strings.py" line="408"/>
         <source>License: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
         <source>Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="450"/>
-        <location filename="uvr6\ui\help_topics.py" line="3396"/>
-        <location filename="uvr6\ui\player\results_window.py" line="669"/>
+        <location filename="uvr6\ui\help_topics.py" line="3444"/>
+        <location filename="uvr6\ui\player\results_window.py" line="668"/>
         <source>Limiter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1255"/>
-        <location filename="uvr6\ui\help_topics.py" line="1821"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1263"/>
+        <location filename="uvr6\ui\help_topics.py" line="1852"/>
         <source>Limiter Release</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6406,7 +6450,7 @@ Note for UVR5 users: Settings saved by UVR5 load into the new alignment, not int
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2055"/>
+        <location filename="uvr6\ui\help_topics.py" line="2096"/>
         <source>Limits the transcription to one kind of instrument. Everything else in the file is left out.
 - All Instruments: the default. The model decides what is playing.
 - Piano, Guitar, Bass, Drums or Vocals: only that kind is written. Choose this when you already know what the file holds, such as a piano recording or a bass stem. It stops the model from guessing a wrong instrument.
@@ -6414,12 +6458,12 @@ Note: With Stem-aware on, each stem is already limited to what it can hold, and 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2209"/>
+        <location filename="uvr6\ui\help_topics.py" line="2251"/>
         <source>Lines Track B up with Track A and saves the difference between them. With a song as Track A and its instrumental as Track B, the difference is the vocal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2367"/>
+        <location filename="uvr6\ui\help_topics.py" line="2409"/>
         <source>Lines the tracks up more finely than a single sample, the smallest unit of digital audio, which lets more of the shared sound cancel. On by default.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6429,12 +6473,12 @@ Note: With Stem-aware on, each stem is already limited to what it can hold, and 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\levels.py" line="94"/>
+        <location filename="uvr6\audio\levels.py" line="93"/>
         <source>Linked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3385"/>
+        <location filename="uvr6\ui\help_topics.py" line="3433"/>
         <source>Linked gives every stem of a song the same volume change, so their balance stays the same. Per Stem brings each stem to the Target on its own.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6454,42 +6498,42 @@ Note: With Stem-aware on, each stem is already limited to what it can hold, and 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1133"/>
+        <location filename="uvr6\ui\help_topics.py" line="1160"/>
         <source>Lists every model UVR has, with its file, type, UID and settings file. This is also where you set or remove a model's alias, its custom display name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3694"/>
+        <location filename="uvr6\ui\help_topics.py" line="3742"/>
         <source>Lists the download link of every model, so you can get a model with your web browser and install it by hand. Use it when the Download Center can't reach the server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1348"/>
+        <location filename="uvr6\ui\help_topics.py" line="1375"/>
         <source>Load an ensemble you saved earlier, save the current one, or untick all the models.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="386"/>
+        <location filename="uvr6\constants.py" line="384"/>
         <source>Load for Demucs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="387"/>
+        <location filename="uvr6\constants.py" line="385"/>
         <source>Load for Full Application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="385"/>
+        <location filename="uvr6\constants.py" line="383"/>
         <source>Load for MDX-Net</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="384"/>
+        <location filename="uvr6\constants.py" line="382"/>
         <source>Load for VR Arch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3914"/>
+        <location filename="uvr6\ui\main_window.py" line="3974"/>
         <source>Loaded settings "{0}".</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6517,7 +6561,7 @@ Note: With Stem-aware on, each stem is already limited to what it can hold, and 
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="207"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="635"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="633"/>
         <source>Loading the model list...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6532,26 +6576,26 @@ Note: With Stem-aware on, each stem is already limited to what it can hold, and 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1066"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1071"/>
         <source>Loading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1218"/>
-        <location filename="uvr6\ui\help_topics.py" line="2376"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="446"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1226"/>
+        <location filename="uvr6\ui\help_topics.py" line="2418"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="444"/>
         <source>Local Range</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1217"/>
-        <location filename="uvr6\ui\help_topics.py" line="2284"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="443"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1225"/>
+        <location filename="uvr6\ui\help_topics.py" line="2326"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="441"/>
         <source>Local Timing Correction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2389"/>
+        <location filename="uvr6\ui\help_topics.py" line="2431"/>
         <source>Local Timing Correction measures the timing in blocks of this length. You can set from 20 to 1000 ms. The default is 100.
 - Shorter: follows faster timing changes, but is easier to mislead on quiet or repetitive passages.
 - Longer: steadier.
@@ -6560,38 +6604,46 @@ Note: The Precise mode uses 80 ms.</source>
     </message>
     <message>
         <location filename="uvr6\audio\alignment.py" line="267"/>
-        <location filename="uvr6\audio\alignment.py" line="1301"/>
+        <location filename="uvr6\audio\alignment.py" line="1299"/>
         <source>Local timing: corrected up to {max_residual_ms:.2f} ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1304"/>
+        <location filename="uvr6\audio\alignment.py" line="1302"/>
         <source>Local timing: its correction matched Track A worse than none, not applied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1306"/>
+        <location filename="uvr6\audio\alignment.py" line="1304"/>
         <source>Local timing: no confident blocks, skipped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1279"/>
+        <location filename="uvr6\audio\alignment.py" line="1278"/>
         <source>Local timing: residual offsets negligible ({largest:.2f} samples), nothing to correct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="97"/>
         <source>Long</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4159"/>
+        <location filename="uvr6\ui\main_window.py" line="4219"/>
         <source>Long File Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="272"/>
         <source>Looking at what UVR5 has...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="531"/>
+        <source>Looks online for a newer version of UVR and tells you what it finds.
+- UVR also looks by itself each time it opens. When there is a newer version, a line in the console says so.
+- When there is one, UVR offers to open its download page. Nothing is downloaded or installed for you.
+Please Note: This needs an internet connection.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6620,7 +6672,7 @@ Note: The Precise mode uses 80 ms.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1890"/>
+        <location filename="uvr6\ui\help_topics.py" line="1921"/>
         <source>Lossy formats such as MP3 make files smaller by throwing part of the sound away, mostly the high frequencies. That can leave a dull or watery sound. An Apollo model rebuilds what was lost.
 1. Choose an Apollo model. You can get one from the Download Center, or add your own with Install Model.
 2. Select your input files and press Start Processing.
@@ -6631,44 +6683,44 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
         <source>Loudness and Tone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
         <source>Loudness only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="353"/>
+        <location filename="uvr6\constants.py" line="351"/>
         <source>Low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3049"/>
+        <location filename="uvr6\ui\help_topics.py" line="3096"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="107"/>
         <source>Low Cut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1852"/>
+        <location filename="uvr6\ui\help_topics.py" line="1883"/>
         <source>Low Cutoff (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4154"/>
+        <location filename="uvr6\ui\main_window.py" line="4214"/>
         <source>Low Storage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="129"/>
+        <location filename="uvr6\inference\job.py" line="132"/>
         <source>Low storage warning.
 {details}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2904"/>
+        <location filename="uvr6\ui\help_topics.py" line="2947"/>
         <source>M leaves this remix track out of the remix. S uses only the soloed remix tracks.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6684,19 +6736,19 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="795"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="806"/>
         <source>MDX segment size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="358"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="356"/>
         <source>MDX-NET</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="59"/>
         <location filename="uvr6\settings\sections.py" line="175"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="923"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="933"/>
         <source>MDX-Net</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6711,12 +6763,12 @@ What to know:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="794"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="805"/>
         <source>MDX23C and Roformer batch size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3805"/>
+        <location filename="uvr6\ui\help_topics.py" line="3852"/>
         <source>MDX23C, Roformer, SCNet and Bandit models cut the song into chunks, and the batch size is how many of those chunks go through the model together.
 - Larger: can be a little faster on an NVIDIA card, and needs more of the card's memory.
 - Default: one chunk at a time.
@@ -6726,7 +6778,7 @@ The box is on the Roformer &amp; MDX23C page of the Settings Guide.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4095"/>
+        <location filename="uvr6\ui\help_topics.py" line="4155"/>
         <source>MDX23C, Roformer, SCNet and Bandit models work on the song in chunks that overlap, so you can't hear where one ends and the next begins. Here the overlap is a count: how many chunks cover each part of the song.
 - 2: the default, and the fastest.
 - 4: a common balance of quality and time.
@@ -6740,12 +6792,12 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="452"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="450"/>
         <source>MEDLEYVOX</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="516"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="514"/>
         <source>MIDI</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6756,7 +6808,7 @@ You can choose from 2 to 100. The time grows with the number.</source>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="436"/>
-        <location filename="uvr6\ui\help_topics.py" line="888"/>
+        <location filename="uvr6\ui\help_topics.py" line="916"/>
         <location filename="uvr6/ui/strings.py" line="186"/>
         <source>MP3 Bitrate</source>
         <translation type="unfinished"></translation>
@@ -6772,18 +6824,18 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2848"/>
+        <location filename="uvr6\ui\help_topics.py" line="2890"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="436"/>
         <source>Main</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1211"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1216"/>
         <source>Main Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1274"/>
+        <location filename="uvr6\ui\help_topics.py" line="1301"/>
         <source>Main Stem Pair</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6794,7 +6846,7 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3042"/>
+        <location filename="uvr6\ui\help_topics.py" line="3089"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="106"/>
         <source>Main Track Dip</source>
         <translation type="unfinished"></translation>
@@ -6810,7 +6862,7 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3067"/>
+        <location filename="uvr6\ui\help_topics.py" line="3114"/>
         <source>Main drums by default. Two full songs played over each other means two drum kits at once, which can crowd a mashup. Main drums keeps one kit playing, and On and Off are there to play with.
 - Main drums: AutoMashup listens bar by bar for where the main song has its own drums. There the remix drums stay out, and where the main song has none (a quiet intro, a vocal break) the remix drums come in, with a short fade at each change. The songs are split first, the same way as under Off, so the first remix with a new song takes longer.
 - Off: each remix track that is a whole song is split once into vocals, drums, bass and other with the 4 stem model you have installed (htdemucs is the best choice). Its drums still set its beat and tempo, so it lands in the same places, but only its vocals, bass and other parts are added. The split is kept, so the same song is never split twice.
@@ -6820,13 +6872,13 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="774"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="765"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="583"/>
         <source>Main track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="926"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="913"/>
         <source>Main track: {main}. Adding {others}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6843,47 +6895,47 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4199"/>
+        <location filename="uvr6\ui\help_topics.py" line="4264"/>
         <source>Makes MDX23C and Roformer models work on the song in pieces of the size they were built for, instead of the size in the Segment Size box. Keep it on unless you are lowering memory use by hand.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2918"/>
+        <location filename="uvr6\ui\help_topics.py" line="2962"/>
         <source>Makes a different version of the remix with the same songs and settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="464"/>
+        <location filename="uvr6\ui\help_topics.py" line="469"/>
         <source>Makes all the text and controls larger or smaller. The change applies right away.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3421"/>
+        <location filename="uvr6\ui\help_topics.py" line="3469"/>
         <source>Makes the Limiter also catch the peaks that appear between samples when a file is played back, which plain limiting misses. Turn it on for files you'll stream or deliver. It takes longer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1495"/>
+        <location filename="uvr6\ui\help_topics.py" line="1526"/>
         <source>Makes the input files faster or slower without changing their pitch. A Rate of 2.0 plays twice as fast, 0.5 at half speed. It needs the Rubber Band program.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2930"/>
+        <location filename="uvr6\ui\help_topics.py" line="2974"/>
         <source>Makes the remix of your songs so you can listen to it here. Nothing is saved until you click Save Remix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="550"/>
+        <location filename="uvr6\ui\help_topics.py" line="567"/>
         <source>Makes the waves in the banner move gently while the UVR window is in front. Turn it off for a still banner.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2849"/>
+        <location filename="uvr6\ui\help_topics.py" line="2891"/>
         <source>Makes this song the main track, the one that is remixed. The other songs are the remix tracks.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2407"/>
+        <location filename="uvr6\ui\main_window.py" line="2382"/>
         <source>Manage Inputs...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6893,36 +6945,27 @@ You can choose from 2 to 100. The time grows with the number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="490"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="495"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="487"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="492"/>
         <source>Manual</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="234"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1251"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1261"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1249"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1259"/>
         <source>Manual Downloads</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3696"/>
-        <source>The Manual Downloads button is under the table of the Download Center. It lists every model with its links. Use it when the Download Center can't reach the server.
-1. Select a model and press Open Link, or press Copy Link and paste the link into a browser.
-2. Save the file anywhere you like.
-3. On the Installed Models page of the Settings Guide, press Install Model... and choose the file. UVR copies it into the right models folder.
-If you would rather copy the file yourself, Open Model Folder opens the models folder.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\help_topics.py" line="1451"/>
+        <location filename="uvr6\ui\help_topics.py" line="1482"/>
         <source>Manual Ensemble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1224"/>
-        <location filename="uvr6\ui\help_topics.py" line="2407"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="471"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1232"/>
+        <location filename="uvr6\ui\help_topics.py" line="2449"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="469"/>
         <source>Manual Gain</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6932,12 +6975,12 @@ If you would rather copy the file yourself, Open Model Folder opens the models f
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1269"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1267"/>
         <source>Manual downloads</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4009"/>
+        <location filename="uvr6\ui\help_topics.py" line="4069"/>
         <source>Many VR models stop short of the top of the hearing range, so their output has no highest frequencies and can sound dull.
 - High-End Process copies the band just under the point where the model stops, and mirrors it into the missing range.
 - The copy is never louder than the real highs of the song.
@@ -6952,44 +6995,44 @@ X-Minus benefits users without the computing resources to run the GUI or models 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3301"/>
+        <location filename="uvr6\ui\help_topics.py" line="3349"/>
         <source>Marks the end of the loop at the spot the song is at right now and turns Loop on. The song goes back to A and the part repeats.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3303"/>
+        <location filename="uvr6\ui\help_topics.py" line="3351"/>
         <source>Marks the end of the loop at the spot the song is at right now and turns Loop on. The song goes back to A and the part repeats. You can also press B while the Practice bar is open.
 - If A is not set yet, the loop starts at the beginning of the song.
 - B needs a spot of its own. Clicked at the spot of A, nothing is set: play to where the part ends first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3295"/>
+        <location filename="uvr6\ui\help_topics.py" line="3343"/>
         <source>Marks the start of the loop at the spot the song is at right now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3296"/>
+        <location filename="uvr6\ui\help_topics.py" line="3344"/>
         <source>Marks the start of the loop at the spot the song is at right now. You can also press A while the Practice bar is open. If B is already earlier, the two swap.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="621"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="619"/>
         <source>Mashup Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="637"/>
+        <location filename="uvr6\ui\player\results_window.py" line="636"/>
         <source>Master</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="642"/>
+        <location filename="uvr6\ui\player\results_window.py" line="641"/>
         <source>Master volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1706"/>
+        <location filename="uvr6\ui\help_topics.py" line="1738"/>
         <source>Masters your target track so it sounds like a reference track you like, with the same loudness, tone, peak level and stereo width.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6999,47 +7042,47 @@ X-Minus benefits users without the computing resources to run the GUI or models 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4142"/>
+        <location filename="uvr6\ui\help_topics.py" line="4202"/>
         <source>Match Frequency Cut-off (MDX-Net)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1241"/>
-        <location filename="uvr6\ui\help_topics.py" line="2598"/>
-        <location filename="uvr6\ui\help_topics.py" line="2718"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1249"/>
+        <location filename="uvr6\ui\help_topics.py" line="2640"/>
+        <location filename="uvr6\ui\help_topics.py" line="2760"/>
         <source>Match Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="528"/>
+        <location filename="uvr6\audio\key_tempo.py" line="561"/>
         <source>Match Key needs a key for both tracks: analyze them or pick the keys.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="411"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="409"/>
         <source>Match Key to Track B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1242"/>
-        <location filename="uvr6\ui\help_topics.py" line="2611"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1250"/>
+        <location filename="uvr6\ui\help_topics.py" line="2653"/>
         <source>Match Tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="530"/>
+        <location filename="uvr6\audio\key_tempo.py" line="563"/>
         <source>Match Tempo needs a tempo for both tracks: analyze them or type the BPM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="413"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="411"/>
         <source>Match Tempo to Track B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="98"/>
         <location filename="uvr6\settings\sections.py" line="180"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1247"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1255"/>
         <source>Matchering</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7049,7 +7092,7 @@ X-Minus benefits users without the computing resources to run the GUI or models 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1708"/>
+        <location filename="uvr6\ui\help_topics.py" line="1740"/>
         <source>Matchering makes one track sound like another. Use it to bring a rough mix closer to a finished track you like.
 1. Target Audio: choose the file you want to change.
 2. Reference Audio: choose the file whose sound you want.
@@ -7065,7 +7108,7 @@ Note: This tool needs the matchering Python package. The window tells you if it'
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1761"/>
+        <location filename="uvr6\ui\help_topics.py" line="1792"/>
         <source>Matchering normally copies two things from the reference, how loud it is and how it sounds (its tonal balance, meaning how much bass, mids and treble it has).
 - Loudness and Tone: the default, and what earlier versions always did.
 - Loudness only: the target is made as loud as the reference, but its tone and stereo width stay exactly as they were. Use this when you like your mix and just want it louder.
@@ -7074,7 +7117,7 @@ Note: Tone Match Amount and Keep Stereo Width do nothing in Loudness only, so th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1813"/>
+        <location filename="uvr6\ui\help_topics.py" line="1844"/>
         <source>Matchering smooths the reference's tonal balance before copying it, so it doesn't copy every tiny peak.
 - Smooth: a broader, gentler match. Safer when the reference is a very different song.
 - Standard: the default, and what earlier versions always did.
@@ -7087,31 +7130,31 @@ Note: Tone Match Amount and Keep Stereo Width do nothing in Loudness only, so th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1801"/>
+        <location filename="uvr6\ui\help_topics.py" line="1832"/>
         <source>Matches the tone but keeps the target's own stereo width. Off by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2419"/>
+        <location filename="uvr6\ui\help_topics.py" line="2461"/>
         <source>Matches the tone of Track B to Track A before they are compared. Use it when the two versions were mastered differently, because they won't cancel out fully until their tone matches.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1221"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1229"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="99"/>
         <source>Matching</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3014"/>
+        <location filename="uvr6\ui\help_topics.py" line="3061"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="101"/>
         <source>Max Key Shift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1214"/>
-        <location filename="uvr6\ui\help_topics.py" line="2356"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="440"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1222"/>
+        <location filename="uvr6\ui\help_topics.py" line="2398"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="438"/>
         <source>Max Offset</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7151,7 +7194,7 @@ Note: Tone Match Amount and Keep Stereo Width do nothing in Loudness only, so th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3002"/>
+        <location filename="uvr6\ui\help_topics.py" line="3049"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="100"/>
         <source>Max Tempo Change</source>
         <translation type="unfinished"></translation>
@@ -7167,7 +7210,7 @@ Note: Tone Match Amount and Keep Stereo Width do nothing in Loudness only, so th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="73"/>
+        <location filename="uvr6\inference\performance.py" line="69"/>
         <source>Maximum Throughput</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7198,7 +7241,7 @@ Note: Tone Match Amount and Keep Stereo Width do nothing in Loudness only, so th
     </message>
     <message>
         <location filename="uvr6\models\installer.py" line="1403"/>
-        <location filename="uvr6\constants.py" line="354"/>
+        <location filename="uvr6\constants.py" line="352"/>
         <source>Medium</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7209,7 +7252,7 @@ Note: Tone Match Amount and Keep Stereo Width do nothing in Loudness only, so th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1903"/>
+        <location filename="uvr6\ui\help_topics.py" line="1934"/>
         <source>MedleyVox pulls apart two voices that sing at the same time: duets, unisons and backing harmonies. It expects a vocal track with no music, so separate the vocals from the music first and give it that file.
 - The track is mixed down to mono and processed at 24 kHz, so neither voice will have any sound above 12 kHz.
 - Each voice is saved as a stereo file with the same sound in both channels.
@@ -7228,22 +7271,22 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1400"/>
+        <location filename="uvr6\ui\help_topics.py" line="1431"/>
         <source>Merges the models' versions by comparing the raw audio samples instead of their frequency content. It's faster, but it can add distortion, so leave it off unless the normal merge is too slow.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1452"/>
+        <location filename="uvr6\ui\help_topics.py" line="1483"/>
         <source>Merges two or more audio files you already have into one, using an ensemble algorithm. It works like the Ensemble workflow, but no model runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1481"/>
+        <location filename="uvr6\ui\help_topics.py" line="1512"/>
         <source>Merges whole folders of stems, song by song, following a plan you build in one or more stages. It runs when you press Start Processing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="294"/>
+        <location filename="uvr6\constants.py" line="292"/>
         <source>Mid and side</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7288,7 +7331,7 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3022"/>
+        <location filename="uvr6\ui\help_topics.py" line="3069"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="102"/>
         <source>Minimum Fit</source>
         <translation type="unfinished"></translation>
@@ -7309,7 +7352,7 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="470"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="466"/>
         <source>Missing files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7320,18 +7363,18 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1660"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1665"/>
         <source>Mix exported: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3186"/>
+        <location filename="uvr6\ui\help_topics.py" line="3234"/>
         <source>Mixing and Export Mix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="449"/>
-        <location filename="uvr6\ui\help_topics.py" line="3384"/>
+        <location filename="uvr6\ui\help_topics.py" line="3432"/>
         <source>Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7343,7 +7386,7 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1099"/>
+        <location filename="uvr6\ui\help_topics.py" line="1126"/>
         <source>Model Aliases</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7353,7 +7396,7 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1024"/>
+        <location filename="uvr6\ui\help_topics.py" line="1051"/>
         <source>Model Config</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7364,7 +7407,7 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="150"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="362"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="360"/>
         <source>Model Family</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7374,18 +7417,18 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1058"/>
+        <location filename="uvr6\ui\help_topics.py" line="1085"/>
         <source>Model Page Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="260"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="258"/>
         <location filename="uvr6/ui/strings.py" line="177"/>
         <source>Model Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4018"/>
+        <location filename="uvr6\ui\help_topics.py" line="4078"/>
         <source>Model Parameters (VR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7405,29 +7448,29 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="142"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="148"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="534"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="141"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="147"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="532"/>
         <source>Model Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3499"/>
+        <location filename="uvr6\ui\help_topics.py" line="3547"/>
         <location filename="uvr6/ui/strings.py" line="185"/>
         <source>Model Test Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="872"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="910"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="980"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="883"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="920"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="990"/>
         <source>Model Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="66"/>
         <location filename="uvr6\ui\dialogs\download_center.py" line="341"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="527"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="524"/>
         <source>Model Type</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7437,8 +7480,24 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="176"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="175"/>
         <source>Model UID: {uid}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1112"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="532"/>
+        <source>Model Weights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1108"/>
+        <source>Model Weights (Average Only)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1110"/>
+        <source>Model Weights (Locked While Processing)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7447,22 +7506,22 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="691"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="688"/>
         <source>Model files ({patterns});;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="660"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="658"/>
         <source>Model list loaded from the last refresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="658"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="656"/>
         <source>Model list refreshed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="375"/>
+        <location filename="uvr6\cli.py" line="412"/>
         <source>Model name [{default}]: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -7473,12 +7532,12 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="456"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="1009"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="1005"/>
         <source>Model successfully installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="175"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="174"/>
         <source>Model: {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7503,7 +7562,7 @@ Choose a MedleyVox model first. In the Download Center, use the Model Family fil
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3659"/>
+        <location filename="uvr6\ui\help_topics.py" line="3707"/>
         <source>Models are published under different terms. Some are open source, some forbid commercial use, and many state no license at all.
 - The License column of the Download Center shows the declared license as a tag, or a red N/A when none is on record.
 - Rest the mouse on a red N/A, or open View Details, to see whether the publisher declared no license or nothing is on record at all.
@@ -7517,22 +7576,22 @@ Please Note: UVR lists a model whatever its terms. Following those terms is betw
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1091"/>
+        <location filename="uvr6\ui\help_topics.py" line="1118"/>
         <source>Models from Hugging Face are made by the community. UVR checks that the files are safe to load and that they work, but not who made them or how good they are.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1196"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1194"/>
         <source>Models installed and model data refreshed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1205"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1203"/>
         <source>Models installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1194"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1192"/>
         <source>Models installed. The model data tables could not be refreshed (offline?).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7547,39 +7606,39 @@ Please Note: UVR lists a model whatever its terms. Following those terms is betw
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="849"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="843"/>
         <source>More Align Settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="807"/>
-        <location filename="uvr6\ui\panels\ensemble.py" line="387"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="802"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="755"/>
         <source>More Ensemble Settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="861"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="855"/>
         <source>More Key &amp; Tempo Settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="854"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="848"/>
         <source>More Matchering Settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="595"/>
-        <location filename="uvr6\ui\panels\separation.py" line="808"/>
+        <location filename="uvr6\ui\panels\separation.py" line="590"/>
+        <location filename="uvr6\ui\panels\separation.py" line="801"/>
         <source>More Model Settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="782"/>
+        <location filename="uvr6\ui\help_topics.py" line="810"/>
         <source>More Options for This Section</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="821"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="816"/>
         <source>More Rubber Band Settings...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7589,32 +7648,32 @@ Please Note: UVR lists a model whatever its terms. Following those terms is betw
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\base.py" line="1563"/>
+        <location filename="uvr6\ui\panels\base.py" line="1552"/>
         <source>More options for this section</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="783"/>
+        <location filename="uvr6\ui\help_topics.py" line="811"/>
         <source>More options for this section: open all of its settings in the Settings Guide, or reset just this part to its defaults.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="549"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="546"/>
         <source>Move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="179"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="177"/>
         <source>Move down (Ctrl+Down)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="178"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="176"/>
         <source>Move the file down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="174"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="172"/>
         <source>Move the file up</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7625,22 +7684,22 @@ Please Note: UVR lists a model whatever its terms. Following those terms is betw
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="395"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="392"/>
         <source>Move the selected source down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="393"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="390"/>
         <source>Move the selected source up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="175"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="173"/>
         <source>Move up (Ctrl+Up)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3267"/>
+        <location filename="uvr6\ui\help_topics.py" line="3315"/>
         <source>Moves every stem except the drums up or down by the same number of semitones. The speed stays the same.
 - Click the arrows, or press Up and Down while the Practice bar is open. 0 goes back to the original key right away.
 - The new key is prepared in the background. The song keeps playing and switches at the same spot when it is ready. The number beside the box and the line under the player say how far it is.
@@ -7651,12 +7710,12 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1518"/>
+        <location filename="uvr6\ui\help_topics.py" line="1549"/>
         <source>Moves the pitch of the input files up or down by a number of semitones (half steps). The speed stays the same unless Quality is set to Resample.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3265"/>
+        <location filename="uvr6\ui\help_topics.py" line="3313"/>
         <source>Moves the song up or down in semitones, from -12 to +12, without changing its speed. The song keeps playing in the old key while UVR prepares the new one, and the number beside the box counts up.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7677,18 +7736,18 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
     </message>
     <message>
         <location filename="uvr6\ui\player\automashup_window.py" line="449"/>
-        <location filename="uvr6\ui\player\results_window.py" line="320"/>
+        <location filename="uvr6\ui\player\results_window.py" line="319"/>
         <source>Mute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2903"/>
+        <location filename="uvr6\ui\help_topics.py" line="2946"/>
         <source>Mute and Solo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\player\automashup_window.py" line="606"/>
-        <location filename="uvr6\ui\player\results_window.py" line="456"/>
+        <location filename="uvr6\ui\player\results_window.py" line="455"/>
         <source>Mute {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7698,14 +7757,14 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="754"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="763"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="787"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="752"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="761"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="785"/>
         <source>N/A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="377"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="375"/>
         <source>N_FFT Scale</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7725,35 +7784,35 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3874"/>
-        <location filename="uvr6\ui\main_window.py" line="3928"/>
+        <location filename="uvr6\ui\main_window.py" line="3935"/>
+        <location filename="uvr6\ui\main_window.py" line="3988"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="740"/>
+        <location filename="uvr6\ui\help_topics.py" line="768"/>
         <source>Narrows the model list down by architecture, by what a model is best for, or to your favorites. The first choice in each part of the menu shows everything again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="369"/>
+        <location filename="uvr6\constants.py" line="367"/>
         <source>Native Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="795"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1282"/>
         <source>Needs two or more models.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="368"/>
+        <location filename="uvr6\constants.py" line="366"/>
         <source>Negative Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="66"/>
         <location filename="uvr6\ui\dialogs\download_center.py" line="341"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="519"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="517"/>
         <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7768,7 +7827,7 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="328"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="327"/>
         <source>Never</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7778,7 +7837,7 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="585"/>
+        <location filename="uvr6\ui\player\results_window.py" line="584"/>
         <source>Next track</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7833,7 +7892,7 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="472"/>
+        <location filename="uvr6\constants.py" line="470"/>
         <source>No Internet Connection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7879,12 +7938,12 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
     </message>
     <message>
         <location filename="uvr6\ui\player\engine.py" line="325"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1128"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1133"/>
         <source>No audio output device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="284"/>
+        <location filename="uvr6\ui\player\results_window.py" line="283"/>
         <source>No clipping</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7894,12 +7953,12 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1669"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1675"/>
         <source>No errors so far.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="467"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="463"/>
         <source>No inputs selected. Add files or a folder, or drop them here.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7914,34 +7973,34 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1845"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1851"/>
         <source>No models are installed yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="716"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="714"/>
         <source>No models match the filter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="35"/>
+        <location filename="uvr6\tools\automashup_results.py" line="36"/>
         <source>No new stems selected. AutoMashup already has your songs: open it as it is, or select more stems to add.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="279"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="293"/>
         <source>No notes were found in this file. The MIDI file is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="851"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1189"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1126"/>
+        <location filename="uvr6\ui\player\results_window.py" line="849"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1194"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1131"/>
         <source>No output files to play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1598"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1604"/>
         <source>No runs yet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7956,43 +8015,43 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1020"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1014"/>
         <source>No songs yet. Open AutoMashup to add them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="32"/>
+        <location filename="uvr6\tools\automashup_results.py" line="33"/>
         <source>No stems selected yet. Select the stems you want to remix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="104"/>
-        <location filename="uvr6\tools\runner.py" line="153"/>
-        <location filename="uvr6\tools\runner.py" line="188"/>
+        <location filename="uvr6\inference\job.py" line="107"/>
+        <location filename="uvr6\tools\runner.py" line="152"/>
+        <location filename="uvr6\tools\runner.py" line="187"/>
         <source>No valid input files were selected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="341"/>
-        <location filename="uvr6\constants.py" line="352"/>
+        <location filename="uvr6\constants.py" line="339"/>
+        <location filename="uvr6\constants.py" line="350"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1704"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1711"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1710"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1717"/>
         <source>None found (CPU only)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="126"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="125"/>
         <source>None of UVR's parameter sets fit it. This model needs a parameter file from its author.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="541"/>
-        <location filename="uvr6\ui\main_window.py" line="2205"/>
-        <location filename="uvr6\ui\main_window.py" line="2229"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="537"/>
+        <location filename="uvr6\ui\main_window.py" line="2183"/>
+        <location filename="uvr6\ui\main_window.py" line="2206"/>
         <source>None of the chosen files can be processed by UVR, so the input list was not changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8003,13 +8062,13 @@ Note: Vocals keep their natural tone. Up to 3 or 4 semitones either way usually 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3356"/>
+        <location filename="uvr6\ui\help_topics.py" line="3404"/>
         <location filename="uvr6/ui/strings.py" line="190"/>
         <source>Normalize Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3359"/>
+        <location filename="uvr6\ui\help_topics.py" line="3407"/>
         <source>Normalize Output moves the loudest peak (the single loudest moment) of every finished file to the Target level. Quiet results are raised and loud ones are lowered.
 - It works on the peak level only. It does not measure how loud the file sounds overall (LUFS).
 - Mode decides whether all the stems of a song share one volume change (Linked) or each gets its own (Per Stem).
@@ -8021,18 +8080,18 @@ Note for UVR5 users: The old Normalize Output only lowered files that went over 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1256"/>
-        <location filename="uvr6\ui\help_topics.py" line="1744"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1264"/>
+        <location filename="uvr6\ui\help_topics.py" line="1775"/>
         <source>Normalize Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\matchering_options.py" line="81"/>
+        <location filename="uvr6\tools\matchering_options.py" line="80"/>
         <source>Normalize Result is off in Tone only with the limiter off, so the loudness stays the target's</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1802"/>
+        <location filename="uvr6\ui\help_topics.py" line="1833"/>
         <source>Normally Matchering also copies how wide the reference sounds, by matching the sides of the mix to the reference's sides.
 - Off: the default. The stereo width moves toward the reference's.
 - On: the left and right channels get the same tone change, so the target stays exactly as wide as it was. Use this when the reference is much wider or narrower than your mix.
@@ -8040,7 +8099,7 @@ It does nothing in Loudness only, where the width is kept anyway.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="686"/>
+        <location filename="uvr6\ui\help_topics.py" line="703"/>
         <source>Normally the console shows the file, the model, loading, processing, any warning and how long the run took. Verbose Mode adds:
 - The batch sizes (how much audio is processed at once) that the performance profile chose, and for which device.
 - The order an ensemble ran its models in.
@@ -8050,14 +8109,14 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3519"/>
+        <location filename="uvr6\ui\help_topics.py" line="3567"/>
         <source>Normally the input list only takes audio files and the formats FFmpeg (a free program that reads many audio and video formats) is known to read.
 - On: any file can be added, and FFmpeg is asked to read it. FFmpeg must be installed.
 - A file that can't be read fails the run. When you process several files at once, it's skipped with a note in the console and the run goes on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="582"/>
+        <location filename="uvr6\ui\help_topics.py" line="599"/>
         <source>Normally the themes draw a quiet outline around each control, close to the color of the page. This option draws that outline in a stronger color, so every box, button and field has a clearly visible edge. It helps with low vision.
 - The focus frame and every other color stay the same.
 - Nothing moves or changes size.
@@ -8082,13 +8141,14 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="48"/>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="185"/>
         <source>Not Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="361"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="740"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="738"/>
         <source>Not available</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8108,7 +8168,7 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="723"/>
+        <location filename="uvr6\models\download.py" line="722"/>
         <source>Not enough disk space to save {name} in {parent}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8120,7 +8180,7 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="190"/>
+        <location filename="uvr6\tools\runner.py" line="189"/>
         <source>Not enough files to process. Manual Ensemble needs at least two files.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8130,7 +8190,7 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="127"/>
+        <location filename="uvr6\inference\job.py" line="130"/>
         <source>Not enough free storage to continue.
 {details}</source>
         <translation type="unfinished"></translation>
@@ -8149,17 +8209,17 @@ Note: The full detail of every run is always kept on the Process Log page of the
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="411"/>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="451"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="1001"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="997"/>
         <source>Not installed. {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2081"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2092"/>
         <source>Not saved yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="763"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="761"/>
         <source>Not specified</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8175,28 +8235,28 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\pipeline.py" line="403"/>
+        <location filename="uvr6\inference\pipeline.py" line="409"/>
         <source>Note: {note}
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="803"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="814"/>
         <source>Notes:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3750"/>
+        <location filename="uvr6\ui\main_window.py" line="3811"/>
         <source>Nothing else changes. Your input files, your output folder and your saved settings stay as they are.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3658"/>
+        <location filename="uvr6\ui\main_window.py" line="3719"/>
         <source>Nothing has finished yet, so there are no results to play.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="644"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="636"/>
         <source>Nothing in the guide matches "{0}"</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8217,56 +8277,56 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1369"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1366"/>
         <source>Nothing was added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1300"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1297"/>
         <source>Nothing was added. A folder can't be dropped here. Open it and drop its songs, or click Add Songs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1304"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1301"/>
         <source>Nothing was added. These aren't audio or video files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1302"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1299"/>
         <source>Nothing was added. These songs are already in the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1371"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1368"/>
         <source>Nothing was added. These stems are already in the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="452"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="1002"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="998"/>
         <source>Nothing was changed. The details are in the Error Log.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="419"/>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="428"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="909"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="905"/>
         <source>Nothing was copied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="710"/>
+        <location filename="uvr6\ui\help_topics.py" line="738"/>
         <location filename="uvr6/ui/strings.py" line="193"/>
         <source>Notification Chimes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2202"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2213"/>
         <source>Now: the main track alone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2206"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2217"/>
         <source>Now: {names}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8276,7 +8336,7 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2000"/>
+        <location filename="uvr6\ui\help_topics.py" line="2031"/>
         <source>ODE Method (UniverSR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8286,7 +8346,7 @@ Note: The full detail of every run is always kept on the Process Log page of the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1988"/>
+        <location filename="uvr6\ui\help_topics.py" line="2019"/>
         <source>ODE Steps (UniverSR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8310,16 +8370,21 @@ From there you can donate, pledge, or just obtain the code!
     </message>
     <message>
         <location filename="uvr6\tools\automashup_tool.py" line="80"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="99"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="120"/>
         <source>Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2693"/>
+        <location filename="uvr6\ui\help_topics.py" line="2735"/>
         <source>Off by default, so the verses stay as they are and the remix builds up in the choruses.
 Turn it on for a fuller remix, or when the main track has few clear choruses.
 Note: A vocal remix track always runs through the verses, in order, so its lyrics never jump around.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="551"/>
+        <source>Offer to save a report after a crash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8328,14 +8393,14 @@ Note: A vocal remix track always runs through the verses, in order, so its lyric
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="662"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="660"/>
         <source>Offline: showing the model list bundled with UVR.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1213"/>
-        <location filename="uvr6\ui\help_topics.py" line="2345"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="437"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1221"/>
+        <location filename="uvr6\ui\help_topics.py" line="2387"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="435"/>
         <source>Offset Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8366,33 +8431,33 @@ Note: A vocal remix track always runs through the verses, in order, so its lyric
     </message>
     <message>
         <location filename="uvr6\tools\automashup_tool.py" line="80"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="99"/>
-        <location filename="uvr6\ui\widgets\common.py" line="822"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
+        <location filename="uvr6\ui\widgets\common.py" line="814"/>
         <source>On</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2078"/>
+        <location filename="uvr6\ui\help_topics.py" line="2120"/>
         <source>On: UVR measures the tempo of the song and writes it into the MIDI file, so the bars in your DAW line up closer to the music. Off: the file says 120 BPM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2065"/>
+        <location filename="uvr6\ui\help_topics.py" line="2106"/>
         <source>On: UVR separates the song into stems first and transcribes each one by itself. The MIDI file is cleaner, and its tracks are named after the stems. It takes longer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2719"/>
+        <location filename="uvr6\ui\help_topics.py" line="2761"/>
         <source>On: every remix track is moved to the key that sounds best with the main track, by at most 2 semitones by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3065"/>
+        <location filename="uvr6\ui\help_topics.py" line="3112"/>
         <source>On: the remix tracks' drums are mixed in. Main drums: they play only where the main song has no drums of its own. Off: they only keep their beat in time and stay out of the remix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2692"/>
+        <location filename="uvr6\ui\help_topics.py" line="2734"/>
         <source>On: the verses of the main track can get new parts too, not just its choruses and drops.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8407,23 +8472,23 @@ Note: A vocal remix track always runs through the verses, in order, so its lyric
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1797"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1794"/>
         <source>One of these songs is no longer in the list. Click Suggest again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2850"/>
+        <location filename="uvr6\ui\help_topics.py" line="2892"/>
         <source>Only one song is the main track. It plays from start to finish, and the other songs are layered into it. The first song you add is the main track. Once your songs are analyzed, AutoMashup may pick one that suits better, and it tells you. Click Main on a song and your choice stays.
 The main track has no Mute, Solo or Level, because it is always played whole.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="122"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="121"/>
         <source>Only the "{param}" parameters fit it, so they are selected. You only need to choose the Primary Stem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="124"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="123"/>
         <source>Only the parameters that fit it are listed. "{param}" is the most common of them, so it is selected as a guess. If the model sounds wrong, change it here and try the next one.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8434,23 +8499,23 @@ The main track has no Mute, Solo or Level, because it is always played whole.</s
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="544"/>
-        <location filename="uvr6\ui\help_topics.py" line="540"/>
+        <location filename="uvr6\ui\help_topics.py" line="557"/>
         <source>Open Advanced Controls on the main window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="483"/>
+        <location filename="uvr6\ui\help_topics.py" line="488"/>
         <location filename="uvr6/ui/strings.py" line="194"/>
         <source>Open Application Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="299"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="294"/>
         <source>Open Download Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4417"/>
+        <location filename="uvr6\ui\main_window.py" line="4480"/>
         <source>Open Error Log</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8460,7 +8525,7 @@ The main track has no Mute, Solo or Level, because it is always played whole.</s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="601"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="602"/>
         <source>Open Help Guide</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8476,7 +8541,7 @@ Open the directory containing the selected input audio file(s).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1277"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1275"/>
         <source>Open Link</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8487,12 +8552,12 @@ Open the directory containing the selected input audio file(s).</source>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\dual_batch.py" line="329"/>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="182"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="180"/>
         <source>Open Location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1674"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1680"/>
         <source>Open Log Folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8503,21 +8568,21 @@ Open the directory containing the selected input audio file(s).</source>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="238"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1281"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1809"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1279"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1815"/>
         <source>Open Model Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="491"/>
+        <location filename="uvr6\ui\help_topics.py" line="496"/>
         <location filename="uvr6/ui/strings.py" line="198"/>
         <source>Open Models Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2588"/>
-        <location filename="uvr6\ui\player\results_window.py" line="725"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1243"/>
+        <location filename="uvr6\ui\main_window.py" line="2561"/>
+        <location filename="uvr6\ui\player\results_window.py" line="724"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1248"/>
         <source>Open Output Folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8533,12 +8598,12 @@ Open the selected output folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1176"/>
+        <location filename="uvr6\ui\help_topics.py" line="1203"/>
         <source>Open Settings File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1179"/>
+        <location filename="uvr6\ui\help_topics.py" line="1206"/>
         <source>Open Settings File opens the folder that holds the file named on the Settings File line.
 - Your settings for this model: the settings you gave the model, with Edit Model Config or when UVR asked you for them.
 - The config this model runs with: the .yaml file that describes the model, for the models that need one, such as Roformer and MDX23C models.
@@ -8547,8 +8612,8 @@ Note: To change a model's settings, use Edit Model Config rather than editing th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="594"/>
-        <location filename="uvr6\ui\help_topics.py" line="498"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="595"/>
+        <location filename="uvr6\ui\help_topics.py" line="503"/>
         <source>Open User Data Folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8563,17 +8628,17 @@ Note: To change a model's settings, use Edit Model Config rather than editing th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="287"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="282"/>
         <source>Open in Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="66"/>
+        <location filename="uvr6\ui\accessibility.py" line="65"/>
         <source>Open or close the Advanced Controls</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3542"/>
+        <location filename="uvr6\ui\help_topics.py" line="3590"/>
         <source>Open the Download Center from the Settings Guide, or with Download More Models at the bottom of a model list.
 1. Narrow the table with Model Family, Use Case or Search, the controls above the table.
 2. Click a row to tick it. You can tick as many models as you like.
@@ -8603,12 +8668,12 @@ Please Note:
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="547"/>
-        <location filename="uvr6\ui\help_topics.py" line="667"/>
+        <location filename="uvr6\ui\help_topics.py" line="684"/>
         <source>Open the Finished Results player when processing completes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3101"/>
+        <location filename="uvr6\ui\help_topics.py" line="3149"/>
         <source>Open the Input Manager by clicking the Select Input path, pressing Ctrl+I, or choosing Manage Inputs from the right click menu. This is the same list the main window processes.
 - Add Files and Add Folder add to the list. Files you drop on the window are added too.
 - Remove Selected (or the Delete key) and Clear take files off the list. The files themselves are not deleted from your computer.
@@ -8619,33 +8684,33 @@ The waveform of the selected track is shown underneath. There you can set its In
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="574"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="571"/>
         <source>Open the config's folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="515"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="512"/>
         <location filename="uvr6\ui\widgets\track_range.py" line="576"/>
         <source>Open the file's folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\common.py" line="952"/>
+        <location filename="uvr6\ui\widgets\common.py" line="944"/>
         <source>Open the folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="908"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="906"/>
         <source>Open the license the publisher declared for this model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="892"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="890"/>
         <source>Open the page this model was published on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="897"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="895"/>
         <source>Open the repository this model's files are kept in.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8655,72 +8720,72 @@ The waveform of the selected track is shown underneath. There you can set its In
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2001"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2012"/>
         <source>Opening the version...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4273"/>
+        <location filename="uvr6\ui\help_topics.py" line="4338"/>
         <source>Opens a small panel of options that run the model more than once and average the results: TTA, Shift Averaging and BigShifts. The result is often a little cleaner, but every extra run adds time. The button shows which options are on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3612"/>
+        <location filename="uvr6\ui\help_topics.py" line="3660"/>
         <source>Opens a window with everything the catalog records about the selected model: what it's best for, who made it, its license and its files. Use it to decide whether a model suits your job before you download it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="299"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="294"/>
         <source>Opens the Download Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="668"/>
+        <location filename="uvr6\ui\help_topics.py" line="685"/>
         <source>Opens the Finished Results player automatically when a run finishes, so you can listen to the stems right away.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="288"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="283"/>
         <source>Opens the Settings Guide on the page with this option</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2986"/>
+        <location filename="uvr6\ui\help_topics.py" line="3030"/>
         <source>Opens the deeper AutoMashup settings (Matching, Layering and Flow) and each song's own controls. Everything is set for you, so you can leave it closed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="485"/>
+        <location filename="uvr6\ui\help_topics.py" line="490"/>
         <source>Opens the folder UVR is installed in and runs from. You'll rarely need it, but it's the place to look when someone helping you asks about a file that came with UVR.
 Please Note: Your settings and your logs aren't kept here. Open User Data Folder, next to this button, takes you to them. Open Models Folder takes you straight to your models.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="592"/>
-        <location filename="uvr6\ui\help_topics.py" line="484"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="593"/>
+        <location filename="uvr6\ui\help_topics.py" line="489"/>
         <source>Opens the folder UVR runs from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1177"/>
+        <location filename="uvr6\ui\help_topics.py" line="1204"/>
         <source>Opens the folder that holds the file the chosen model runs with: your own settings for it, or its config. It is only available when the model has such a file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="593"/>
-        <location filename="uvr6\ui\help_topics.py" line="492"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="594"/>
+        <location filename="uvr6\ui\help_topics.py" line="497"/>
         <source>Opens the folder the models live in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="493"/>
+        <location filename="uvr6\ui\help_topics.py" line="498"/>
         <source>Opens the folder where UVR keeps your models. Each model type has a folder of its own inside it.
 - A model file you copy into the right folder shows up in the model list without a restart.
 - Install Model does the copying for you and checks the file first, so it's the safer way.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="500"/>
+        <location filename="uvr6\ui\help_topics.py" line="505"/>
         <source>Opens the folder with everything UVR saves for you: your settings, your saved settings and ensembles, your favorites and your logs.
 - Copy this folder somewhere safe to back up your setup.
 - When you report a problem, the logs in this folder help find the cause.
@@ -8728,43 +8793,43 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="595"/>
-        <location filename="uvr6\ui\help_topics.py" line="499"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="596"/>
+        <location filename="uvr6\ui\help_topics.py" line="504"/>
         <source>Opens the folder with your settings, presets, favorites and logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3657"/>
+        <location filename="uvr6\ui\help_topics.py" line="3705"/>
         <source>Opens the license the publisher declared for a model, so you know what you may do with it. A red N/A in the License column means no license is on record.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="839"/>
+        <location filename="uvr6\ui\help_topics.py" line="867"/>
         <source>Opens the most useful settings of the chosen model or tool, right under the main controls. The ... button on the bar opens the page with all of them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3218"/>
+        <location filename="uvr6\ui\help_topics.py" line="3266"/>
         <source>Opens the practice controls, for playing or singing along with your stems. You can change the key of the song and repeat a part of it. Close the bar and the stems play as they were saved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3644"/>
+        <location filename="uvr6\ui\help_topics.py" line="3692"/>
         <source>Opens the repository where a model's files are stored, in your browser. Right click a row in the Download Center to find it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1190"/>
+        <location filename="uvr6\ui\help_topics.py" line="1217"/>
         <source>Opens the settings UVR keeps for the chosen model, such as which stem it produces or which config file it uses. Known models are set up for you, so only change these if a model gives silence, noise or an error.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3633"/>
+        <location filename="uvr6\ui\help_topics.py" line="3681"/>
         <source>Opens the web page a model was published on, in your browser. Right click a row in the Download Center to find it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\references.py" line="28"/>
+        <location filename="uvr6\tools\references.py" line="26"/>
         <source>Original</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8774,18 +8839,18 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1086"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1094"/>
         <location filename="uvr6\constants.py" line="221"/>
         <source>Other/No Other</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="272"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="270"/>
         <source>Out Channels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="273"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="271"/>
         <source>Out Channels (LSTM layer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8795,36 +8860,36 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="577"/>
+        <location filename="uvr6\ui\player\results_window.py" line="576"/>
         <source>Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1253"/>
-        <location filename="uvr6\ui\help_topics.py" line="1782"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="667"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1261"/>
+        <location filename="uvr6\ui\help_topics.py" line="1813"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="663"/>
         <source>Output Ceiling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\matchering_options.py" line="80"/>
+        <location filename="uvr6\tools\matchering_options.py" line="79"/>
         <source>Output Ceiling is not used with Use Limiter and Normalize Result both off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2498"/>
+        <location filename="uvr6\ui\main_window.py" line="2471"/>
         <source>Output Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="114"/>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="433"/>
-        <location filename="uvr6\ui\help_topics.py" line="861"/>
+        <location filename="uvr6\ui\help_topics.py" line="889"/>
         <source>Output Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3906"/>
+        <location filename="uvr6\ui\help_topics.py" line="3966"/>
         <source>Output Is Silent or Noisy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8840,12 +8905,12 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="309"/>
+        <location filename="uvr6\ui\help_topics.py" line="311"/>
         <source>Output Path Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1218"/>
+        <location filename="uvr6\ui\help_topics.py" line="1245"/>
         <location filename="uvr6\ui\help_topics.py" line="61"/>
         <source>Output Stems</source>
         <translation type="unfinished"></translation>
@@ -8862,29 +8927,29 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="932"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="955"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="974"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="942"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="965"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="984"/>
         <source>Overlap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2183"/>
+        <location filename="uvr6\ui\help_topics.py" line="2225"/>
         <source>Overlap (Apollo)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4250"/>
+        <location filename="uvr6\ui\help_topics.py" line="4315"/>
         <source>Overlap (Demucs)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4080"/>
+        <location filename="uvr6\ui\help_topics.py" line="4140"/>
         <source>Overlap (MDX-Net)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4092"/>
+        <location filename="uvr6\ui\help_topics.py" line="4152"/>
         <source>Overlap (MDX23C, Roformer, SCNet, Bandit)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8900,8 +8965,8 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="40"/>
-        <location filename="uvr6\ui\panels\ensemble.py" line="42"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="44"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="46"/>
         <source>Pad to Longest</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8936,7 +9001,7 @@ Please Note: Close UVR before you change anything in this folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3033"/>
+        <location filename="uvr6\ui\help_topics.py" line="3080"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="105"/>
         <source>Part Level</source>
         <translation type="unfinished"></translation>
@@ -8980,7 +9045,7 @@ The Error Log has both errors. If this happens again, please report it and attac
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4333"/>
+        <location filename="uvr6\ui\help_topics.py" line="4398"/>
         <source>Passes per file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8990,7 +9055,7 @@ The Error Log has both errors. If this happens again, please report it and attac
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2590"/>
+        <location filename="uvr6\ui\main_window.py" line="2563"/>
         <source>Paste Path</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9005,13 +9070,13 @@ The Error Log has both errors. If this happens again, please report it and attac
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1059"/>
+        <location filename="uvr6\ui\help_topics.py" line="1086"/>
         <source>Paste the link of a model's page on huggingface.co. A link to the page, a folder or one of its files all work.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2255"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1688"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2266"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1693"/>
         <location filename="uvr6\ui\widgets\track_range.py" line="481"/>
         <source>Pause</source>
         <translation type="unfinished"></translation>
@@ -9022,12 +9087,12 @@ The Error Log has both errors. If this happens again, please report it and attac
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\levels.py" line="93"/>
+        <location filename="uvr6\audio\levels.py" line="92"/>
         <source>Per Stem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="99"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
         <source>Percussive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9038,13 +9103,13 @@ The Error Log has both errors. If this happens again, please report it and attac
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="487"/>
-        <location filename="uvr6\ui\help_topics.py" line="3708"/>
+        <location filename="uvr6\ui\help_topics.py" line="3756"/>
         <source>Performance Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1231"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="499"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1239"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="497"/>
         <source>Phase</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9054,35 +9119,35 @@ The Error Log has both errors. If this happens again, please report it and attac
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1397"/>
-        <location filename="uvr6\ui\help_topics.py" line="1665"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1405"/>
+        <location filename="uvr6\ui\help_topics.py" line="1697"/>
         <source>Phase Lamination</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="333"/>
+        <location filename="uvr6\constants.py" line="331"/>
         <source>Phase Remix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="332"/>
+        <location filename="uvr6\constants.py" line="330"/>
         <source>Phase Rotate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1232"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="502"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1240"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="500"/>
         <location filename="uvr6/ui/strings.py" line="199"/>
         <source>Phase Shifts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1831"/>
+        <location filename="uvr6\ui\help_topics.py" line="1862"/>
         <source>Phase Swapper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1877"/>
+        <location filename="uvr6\ui\help_topics.py" line="1908"/>
         <source>Phase Swapper and Matchering write their WAV files with WAV Type on the General page of the Settings Guide. It's the same setting the separations use. It only matters when the output format is WAV, and has no effect on FLAC or MP3.
 - PCM_16: 16 bit, CD quality, the smallest files. The default, and fine for most listening.
 - PCM_24: 24 bit, the usual precision in a studio. A good pick if you will keep editing the file.
@@ -9091,12 +9156,12 @@ The Error Log has both errors. If this happens again, please report it and attac
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\spec_utils.py" line="1524"/>
+        <location filename="uvr6\audio\spec_utils.py" line="1533"/>
         <source>Phase Swapper needs two files with audio in them. One of the two files is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1835"/>
+        <location filename="uvr6\ui\help_topics.py" line="1866"/>
         <source>Phase is the timing of the waves that make up a sound. When a stem's phase drifts away from the original mix, the stem can sound hollow, or leave leftover sound behind when you subtract it from the mix. The Phase Swapper keeps the volume of every frequency in your file and borrows the phase from a file you trust.
 1. Target Audio: choose the file you want to repair.
 2. Reference Audio: choose the file whose phase you trust, usually the original mix or a cleaner version.
@@ -9109,7 +9174,7 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1262"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1260"/>
         <source>Pick a model, open its link in your browser and save the file into the folder shown. Yaml configs go next to the models in the config folder.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9124,12 +9189,12 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1759"/>
+        <location filename="uvr6\ui\help_topics.py" line="1790"/>
         <source>Picks what Matchering copies from the reference: its loudness and its tone, only its loudness, or only its tone. Loudness and Tone is the default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1425"/>
+        <location filename="uvr6\ui\help_topics.py" line="1456"/>
         <source>Picks which audio tool to use: merge files, change speed or pitch, line up two versions of a song, match key and tempo, remix songs, master to a reference, fix phase, restore or upscale audio, split two voices, clean up an old recording, or write a song's notes to a MIDI file.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9159,14 +9224,14 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2255"/>
-        <location filename="uvr6\ui\player\results_window.py" line="1688"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2266"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1693"/>
         <location filename="uvr6\ui\widgets\track_range.py" line="481"/>
         <source>Play</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2951"/>
+        <location filename="uvr6\ui\help_topics.py" line="2995"/>
         <source>Play the Remix</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9177,7 +9242,7 @@ Please Note: If the two files have different sample rates, the reference is conv
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="548"/>
-        <location filename="uvr6\ui\help_topics.py" line="674"/>
+        <location filename="uvr6\ui\help_topics.py" line="691"/>
         <source>Play the sound while dragging across a waveform</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9187,7 +9252,7 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2963"/>
+        <location filename="uvr6\ui\help_topics.py" line="3007"/>
         <source>Playback starts one bar before the part, so you hear it come in over the main track. Use these two buttons to check every part of a version quickly, without listening to the whole song.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9207,17 +9272,17 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="712"/>
+        <location filename="uvr6\ui\help_topics.py" line="740"/>
         <source>Plays a short chime when a run completes, and a different one when it fails or is stopped. That way you can step away during a long batch of songs and still know when it is done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="711"/>
+        <location filename="uvr6\ui\help_topics.py" line="739"/>
         <source>Plays a sound when a run finishes, and a different one when it fails or is stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2952"/>
+        <location filename="uvr6\ui\help_topics.py" line="2996"/>
         <source>Plays the version on screen. Click the waveform to jump to any moment, or drag along it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9227,39 +9292,39 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="701"/>
+        <location filename="uvr6\audio\output.py" line="698"/>
         <source>Please Note: {what} clipped by {peak_db:.1f} dB ({holder}). The Limiter, Normalize Output or 32-bit Float WAV prevents this.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="274"/>
+        <location filename="uvr6\tools\runner.py" line="273"/>
         <source>Please choose a MIDI model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="246"/>
+        <location filename="uvr6\tools\runner.py" line="245"/>
         <source>Please choose a MedleyVox model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="252"/>
+        <location filename="uvr6\tools\runner.py" line="251"/>
         <source>Please choose a UniverSR model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3103"/>
+        <location filename="uvr6\ui\main_window.py" line="3077"/>
         <source>Please choose a VR, MDX-Net or Apollo model first. Demucs models have no settings to edit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="574"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="582"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="586"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="572"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="580"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="584"/>
         <source>Please choose a config file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="249"/>
+        <location filename="uvr6\tools\runner.py" line="248"/>
         <source>Please choose a denoiser model.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9274,40 +9339,40 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="727"/>
-        <location filename="uvr6\tools\runner.py" line="743"/>
-        <location filename="uvr6\tools\runner.py" line="759"/>
+        <location filename="uvr6\tools\runner.py" line="725"/>
+        <location filename="uvr6\tools\runner.py" line="741"/>
+        <location filename="uvr6\tools\runner.py" line="757"/>
         <source>Please choose a model!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="114"/>
+        <location filename="uvr6\inference\job.py" line="117"/>
         <source>Please choose a model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="237"/>
+        <location filename="uvr6\tools\runner.py" line="236"/>
         <source>Please choose an Apollo model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="264"/>
+        <location filename="uvr6\tools\runner.py" line="263"/>
         <source>Please choose an AudioSR model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="593"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="591"/>
         <source>Please enter a sample rate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="616"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="548"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="614"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="546"/>
         <source>Please enter a stem name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="1063"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="1059"/>
         <source>Please wait for the install to finish.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9317,14 +9382,14 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1222"/>
-        <location filename="uvr6\ui\help_topics.py" line="2396"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="465"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1230"/>
+        <location filename="uvr6\ui\help_topics.py" line="2438"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="463"/>
         <source>Polarity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1210"/>
+        <location filename="uvr6\audio\alignment.py" line="1209"/>
         <source>Polarity: Track B is inverted against Track A, flipping it</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9339,7 +9404,7 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="367"/>
+        <location filename="uvr6\constants.py" line="365"/>
         <source>Positive Phase</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9349,7 +9414,7 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3984"/>
+        <location filename="uvr6\ui\help_topics.py" line="4044"/>
         <source>Post-Process (VR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9359,12 +9424,12 @@ Please Note: If the two files have different sample rates, the reference is conv
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3997"/>
+        <location filename="uvr6\ui\help_topics.py" line="4057"/>
         <source>Post-Process Threshold (VR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3988"/>
+        <location filename="uvr6\ui\help_topics.py" line="4048"/>
         <source>Post-Process doesn't run another model. It edits the result in long passages that are almost entirely one stem (one separated part, such as the vocals or the instrumental).
 - Most VR models make the instrumental first. Where such a model finds no clear vocals for a while, the whole passage goes to the instrumental, and the vocal track is silent there.
 - This removes bleed, which is instrument sound leaking into the vocal track, between vocal phrases.
@@ -9372,18 +9437,18 @@ Please Note: It can also remove quiet vocals, breaths and reverb tails. Off by d
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3217"/>
+        <location filename="uvr6\ui\help_topics.py" line="3265"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="78"/>
         <source>Practice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3253"/>
+        <location filename="uvr6\ui\help_topics.py" line="3301"/>
         <source>Practice Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3281"/>
+        <location filename="uvr6\ui\help_topics.py" line="3329"/>
         <source>Practice Loop</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9393,7 +9458,7 @@ Please Note: It can also remove quiet vocals, breaths and reverb tails. Off by d
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3220"/>
+        <location filename="uvr6\ui\help_topics.py" line="3268"/>
         <source>Practice turns the Finished Results player into a play along tool. Click the Practice bar under the stems to open it. Close the bar and Practice is off: the stems play exactly as they were saved. Your key and your loop come back when you open it again.
 - Key: the key UVR found for the song, marked (detected). The detection is good but not perfect. If it is not right, pick the right key from the list. This only changes the names you see.
 - Transpose: moves the whole song up or down, one semitone at a time, from -12 to +12. The speed stays the same. The key beside it is the key you are now playing in.
@@ -9423,21 +9488,21 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="622"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1158"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1159"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="619"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1166"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1167"/>
         <source>Pre-process Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1114"/>
+        <location filename="uvr6\ui\help_topics.py" line="1141"/>
         <source>Pre-process Model for a Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="434"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="441"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="442"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="432"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="439"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="440"/>
         <source>Pre-process Model for this model: {choice}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9478,13 +9543,8 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="88"/>
         <source>Precise</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\splash_window.py" line="68"/>
-        <source>Getting things ready</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9495,20 +9555,20 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1244"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1388"/>
-        <location filename="uvr6\ui\help_topics.py" line="1610"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1252"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1396"/>
+        <location filename="uvr6\ui\help_topics.py" line="1642"/>
         <source>Preserve Formants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="440"/>
-        <location filename="uvr6\ui\help_topics.py" line="3444"/>
+        <location filename="uvr6\ui\help_topics.py" line="3492"/>
         <source>Preserve source metadata</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3166"/>
+        <location filename="uvr6\ui\help_topics.py" line="3214"/>
         <source>Press the Play button beside Start Processing, or Ctrl+R, to open the Finished Results player on the stems from your last run.
 - Each stem has its own waveform, with Mute, Solo, a pan and a volume.
 - All stems play together. Click or drag on any waveform to move them all to that spot.
@@ -9525,7 +9585,7 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2961"/>
+        <location filename="uvr6\ui\help_topics.py" line="3005"/>
         <source>Previous Part and Next Part</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9535,7 +9595,7 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="581"/>
+        <location filename="uvr6\ui\player\results_window.py" line="580"/>
         <source>Previous track</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9545,7 +9605,7 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="198"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="197"/>
         <location filename="uvr6/ui/strings.py" line="203"/>
         <source>Primary Stem</source>
         <translation type="unfinished"></translation>
@@ -9567,8 +9627,8 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4743"/>
-        <location filename="uvr6\ui\main_window.py" line="4753"/>
+        <location filename="uvr6\ui\main_window.py" line="4803"/>
+        <location filename="uvr6\ui\main_window.py" line="4813"/>
         <source>Process Running</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9596,37 +9656,37 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="347"/>
+        <location filename="uvr6\ui\help_topics.py" line="350"/>
         <source>Processes only a short clip of each track instead of the whole song. Use it to try a model or a setting quickly before the real run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2108"/>
+        <location filename="uvr6\ui\help_topics.py" line="2150"/>
         <source>Processing (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1914"/>
+        <location filename="uvr6\ui\help_topics.py" line="1945"/>
         <source>Processing (MedleyVox)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3114"/>
+        <location filename="uvr6\ui\help_topics.py" line="3162"/>
         <source>Processing Ranges</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4320"/>
+        <location filename="uvr6\ui\main_window.py" line="4383"/>
         <source>Processing complete: {0} file(s) written</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4322"/>
+        <location filename="uvr6\ui\main_window.py" line="4385"/>
         <source>Processing failed: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\spec_utils.py" line="1184"/>
+        <location filename="uvr6\audio\spec_utils.py" line="1194"/>
         <source>Processing files... 
 </source>
         <translation type="unfinished"></translation>
@@ -9639,22 +9699,22 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="911"/>
+        <location filename="uvr6\ui\main_window.py" line="905"/>
         <source>Processing progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4204"/>
+        <location filename="uvr6\ui\main_window.py" line="4264"/>
         <source>Processing started: {0} file(s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4318"/>
+        <location filename="uvr6\ui\main_window.py" line="4381"/>
         <source>Processing stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1569"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1566"/>
         <source>Processing...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9670,23 +9730,32 @@ Note: To have the player open by itself when a run finishes, turn on the switch 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="834"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="832"/>
         <source>Published by {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="496"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="494"/>
         <source>Published model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="606"/>
-        <location filename="uvr6\ui\help_topics.py" line="523"/>
+        <location filename="uvr6\ui\help_topics.py" line="536"/>
+        <source>Puts UVR's logs and its crash report in one zip file, so you can send it when you report a problem.
+- UVR asks where to save the file. It suggests your Desktop.
+- A short text file inside says which version of UVR made it and on what kind of computer.
+- Your settings are included, so the problem can be repeated. Your Windows user name is taken out of every path.
+Please Note: The logs name the files and folders you processed. Look inside the zip first if that matters to you.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="611"/>
+        <location filename="uvr6\ui\help_topics.py" line="540"/>
         <source>Puts every setting back to its default, after a confirmation. The input list and the output folder stay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="524"/>
+        <location filename="uvr6\ui\help_topics.py" line="541"/>
         <source>Puts every setting in UVR back to its default, the look of the window included (theme, language and text size).
 - UVR asks you to confirm first.
 - Your input files and your output folder stay as they are. Your saved settings, your saved ensembles and your models aren't touched.
@@ -9695,12 +9764,12 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="810"/>
+        <location filename="uvr6\ui\help_topics.py" line="838"/>
         <source>Puts only the settings on this page back to their defaults. The other pages stay the way you set them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="796"/>
+        <location filename="uvr6\ui\help_topics.py" line="824"/>
         <source>Puts only this part of UVR back to its default settings. Everything else stays the way you set it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9710,24 +9779,24 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1227"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1372"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1382"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1235"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1380"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1390"/>
         <source>Quality</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1592"/>
+        <location filename="uvr6\ui\help_topics.py" line="1624"/>
         <source>Quality (Change Pitch)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1547"/>
+        <location filename="uvr6\ui\help_topics.py" line="1578"/>
         <source>Quality (Faster or Finer)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="88"/>
         <source>Quick</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9737,7 +9806,7 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\references.py" line="27"/>
+        <location filename="uvr6\tools\references.py" line="25"/>
         <location filename="uvr6/ui/strings.py" line="91"/>
         <source>REFERENCE AUDIO</source>
         <translation type="unfinished"></translation>
@@ -9754,7 +9823,7 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1506"/>
+        <location filename="uvr6\ui\help_topics.py" line="1537"/>
         <source>Rate (Time Stretch)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9769,17 +9838,17 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="481"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="479"/>
         <source>Read from the weights: STFT {0} points, hop {1}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="305"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="303"/>
         <source>Read from the weights: {0} model, window {1}, capacity {2}/{3}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="718"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="715"/>
         <source>Reading the file...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9789,7 +9858,7 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1068"/>
+        <location filename="uvr6\ui\help_topics.py" line="1095"/>
         <source>Reads the page's uvr.json and shows you what the model is before anything is downloaded.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9804,19 +9873,19 @@ Please Note: To reset one part only, use the ... button on the Advanced Controls
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2721"/>
+        <location filename="uvr6\ui\help_topics.py" line="2763"/>
         <source>Recommended. AutoMashup finds the key of every song and moves each remix track by the smallest step that makes it fit the main track's key. When a plain change of speed already lands in a fitting key, it uses that instead, which sounds the most natural.
 Turn it off to keep every song in its own key. Only parts that already fit are placed then, so the remix may get fewer parts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="554"/>
-        <location filename="uvr6\ui\help_topics.py" line="557"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="556"/>
+        <location filename="uvr6\ui\help_topics.py" line="574"/>
         <source>Reduce motion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="560"/>
+        <location filename="uvr6\ui\help_topics.py" line="577"/>
         <source>Reduce motion turns off every animation, for anyone who finds motion distracting or uncomfortable.
 - The Advanced Controls open and close at once instead of sliding.
 - The banner shows a still picture.
@@ -9824,12 +9893,12 @@ Turn it off to keep every song in its own key. Only parts that already fit are p
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4130"/>
+        <location filename="uvr6\ui\help_topics.py" line="4190"/>
         <source>Reduces the faint noise some MDX-Net models leave in their output. Standard is the usual choice. Denoise Model adds a cleanup model and needs UVR-DeNoise-Lite installed. Both take longer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="632"/>
+        <location filename="uvr6\tools\runner.py" line="630"/>
         <source>Reference</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9840,7 +9909,7 @@ Turn it off to keep every song in its own key. Only parts that already fit are p
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="635"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="633"/>
         <source>Refreshing the model list...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9852,46 +9921,46 @@ Turn it off to keep every song in its own key. Only parts that already fit are p
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2680"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="603"/>
+        <location filename="uvr6\ui\help_topics.py" line="2722"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="601"/>
         <source>Remix Amount</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3064"/>
+        <location filename="uvr6\ui\help_topics.py" line="3111"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="108"/>
         <source>Remix Drums</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2691"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="605"/>
+        <location filename="uvr6\ui\help_topics.py" line="2733"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="603"/>
         <source>Remix Verses</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2739"/>
-        <location filename="uvr6\ui\player\results_window.py" line="710"/>
+        <location filename="uvr6\ui\help_topics.py" line="2781"/>
+        <location filename="uvr6\ui\player\results_window.py" line="709"/>
         <source>Remix in AutoMashup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2084"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2095"/>
         <source>Remix of {main}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2967"/>
+        <location filename="uvr6\ui\help_topics.py" line="3011"/>
         <source>Remix or Main Track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1107"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1106"/>
         <source>Remix progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="774"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="765"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="583"/>
         <source>Remix track</source>
         <translation type="unfinished"></translation>
@@ -9902,17 +9971,17 @@ Turn it off to keep every song in its own key. Only parts that already fit are p
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1164"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1163"/>
         <source>Remix waveform</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="1662"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="1649"/>
         <source>Remixed with {names}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2646"/>
+        <location filename="uvr6\ui\help_topics.py" line="2688"/>
         <source>Remixes one song with parts of other songs. The main track plays from start to finish, and parts of the other songs are matched to its key and tempo and layered into its choruses and drops.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9923,18 +9992,18 @@ Turn it off to keep every song in its own key. Only parts that already fit are p
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="239"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="238"/>
         <source>Remove Alias</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="831"/>
+        <location filename="uvr6\ui\help_topics.py" line="859"/>
         <location filename="uvr6/ui/strings.py" line="206"/>
         <source>Remove Saved Ensemble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="168"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="166"/>
         <source>Remove Selected</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9949,25 +10018,25 @@ Turn it off to keep every song in its own key. Only parts that already fit are p
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="655"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1103"/>
         <location filename="uvr6\ui\panels\separation.py" line="225"/>
         <source>Remove from Favorites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3707"/>
+        <location filename="uvr6\ui\main_window.py" line="3768"/>
         <source>Remove the saved settings of every {0} model you set up yourself?
 
 Those models will ask for their settings again the next time they are used. The model files, their configs and their aliases stay where they are. This cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="391"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="388"/>
         <source>Remove the selected source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="266"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="265"/>
         <source>Remove this stage</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9977,49 +10046,49 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="1009"/>
+        <location filename="uvr6\ui\panels\separation.py" line="1002"/>
         <source>Remove {0} from Favorites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3311"/>
+        <location filename="uvr6\ui\help_topics.py" line="3359"/>
         <source>Removes A and B and turns Loop off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="825"/>
+        <location filename="uvr6\ui\help_topics.py" line="853"/>
         <source>Removes a set of settings you saved. Choose it in the list, then click the button.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="832"/>
+        <location filename="uvr6\ui\help_topics.py" line="860"/>
         <source>Removes an ensemble you saved. Choose it in the list, then click the button.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1927"/>
+        <location filename="uvr6\ui\help_topics.py" line="1958"/>
         <source>Removes the hiss, crackle and rumble from an old recording, such as a transfer of a 78 rpm record. The results are saved as &lt;name&gt;_(Denoised) and &lt;name&gt;_(Noise).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1243"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1380"/>
-        <location filename="uvr6\ui\help_topics.py" line="2622"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1251"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1388"/>
+        <location filename="uvr6\ui\help_topics.py" line="2664"/>
         <source>Render Quality</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="862"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="856"/>
         <source>Rendering</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1999"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2010"/>
         <source>Rendering this version again...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3283"/>
+        <location filename="uvr6\ui\help_topics.py" line="3331"/>
         <source>Repeats a part of the song so you can practice it.
 - Set A and Set B mark the part. It is shaded on every waveform.
 - Loop on: the part repeats. Loop off: the song plays on, and the A and B lines stay so the part is not lost.
@@ -10030,7 +10099,7 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3282"/>
+        <location filename="uvr6\ui\help_topics.py" line="3330"/>
         <source>Repeats the part between A and B until you turn it off. With no A and B set, the whole song repeats.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10040,8 +10109,13 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="293"/>
+        <location filename="uvr6\audio\output.py" line="290"/>
         <source>Replaced {name}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="733"/>
+        <source>Report After a Crash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10050,12 +10124,17 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3948"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="32"/>
+        <source>Report a Problem...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="4008"/>
         <source>Report issues on the UVR GitHub page, which is linked under Resources. Include the error log, the model, the workflow and your operating system.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3950"/>
+        <location filename="uvr6\ui\help_topics.py" line="4010"/>
         <source>Report issues on the UVR GitHub page. The link is under Resources. Please include:
 - The Error Log, and the Process Log when a run was slow.
 - The model and the workflow you used.
@@ -10063,12 +10142,12 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3947"/>
+        <location filename="uvr6\ui\help_topics.py" line="4007"/>
         <source>Reporting an Issue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="97"/>
         <source>Resample</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10078,7 +10157,7 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="522"/>
+        <location filename="uvr6\ui\help_topics.py" line="539"/>
         <location filename="uvr6/ui/strings.py" line="208"/>
         <source>Reset All Settings to Default</source>
         <translation type="unfinished"></translation>
@@ -10089,7 +10168,7 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="649"/>
+        <location filename="uvr6\ui\player\results_window.py" line="648"/>
         <source>Reset Mix</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10099,8 +10178,8 @@ Those models will ask for their settings again the next time they are used. The 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3724"/>
-        <location filename="uvr6\ui\main_window.py" line="3721"/>
+        <location filename="uvr6\ui\main_window.py" line="3785"/>
+        <location filename="uvr6\ui\main_window.py" line="3782"/>
         <source>Reset Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10116,13 +10195,13 @@ Those models will ask for their settings again the next time they are used. The 
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="193"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="242"/>
-        <location filename="uvr6\ui\help_topics.py" line="809"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="241"/>
+        <location filename="uvr6\ui\help_topics.py" line="837"/>
         <source>Reset This Page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="811"/>
+        <location filename="uvr6\ui\help_topics.py" line="839"/>
         <source>Reset This Page is at the bottom of each page of the Settings Guide that has settings.
 - UVR asks you to confirm first and lists exactly what will be reset.
 - A few settings appear on more than one page, like TTA and Shift Averaging. The list tells you when one is shared, because it goes back to its default on every page.
@@ -10134,17 +10213,22 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="795"/>
+        <location filename="uvr6\ui\help_topics.py" line="823"/>
         <source>Reset This Part to Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3776"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="542"/>
+        <source>Reset Weights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="3837"/>
         <source>Reset the {0} Page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="382"/>
+        <location filename="uvr6\constants.py" line="380"/>
         <source>Reset to Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10159,7 +10243,7 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="533"/>
+        <location filename="uvr6\ui\help_topics.py" line="550"/>
         <location filename="uvr6/ui/strings.py" line="209"/>
         <source>Restart Application</source>
         <translation type="unfinished"></translation>
@@ -10175,7 +10259,7 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2586"/>
+        <location filename="uvr6\ui\main_window.py" line="2559"/>
         <source>Restore Default Output Path</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10185,22 +10269,22 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2195"/>
+        <location filename="uvr6\ui\help_topics.py" line="2237"/>
         <source>Restores the track a second time with left and right swapped, then averages the two results. It can sound a little cleaner, but it doubles the time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4420"/>
+        <location filename="uvr6\ui\main_window.py" line="4483"/>
         <source>Retry on CPU</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4169"/>
+        <location filename="uvr6\ui\main_window.py" line="4229"/>
         <source>Retrying on the CPU: {0} file(s), GPU Conversion off for this run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3635"/>
+        <location filename="uvr6\ui\help_topics.py" line="3683"/>
         <source>Right click a row in the Download Center, or press the Menu key, and choose View Source. The page the model was published on opens in your browser.
 - Use it to read the author's notes, look for newer versions and credit the author.
 - UVR shows you the address and asks before it opens the page. Cancel is the default answer, so nothing opens unless you choose Open.
@@ -10209,12 +10293,12 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="842"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="840"/>
         <source>Right click for the source page and the license</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="310"/>
+        <location filename="uvr6\ui\help_topics.py" line="312"/>
         <source>Right click the Select Output row for more choices: save next to each song, save or restore a default folder, open the folder, or copy and paste its path.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10226,7 +10310,7 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
     <message>
         <location filename="uvr6\settings\sections.py" line="62"/>
         <location filename="uvr6\settings\sections.py" line="176"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="951"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="961"/>
         <source>Roformer &amp; MDX23C</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10241,7 +10325,7 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="826"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="821"/>
         <source>Rubber Band</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10251,7 +10335,7 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\practice.py" line="270"/>
+        <location filename="uvr6\ui\player\practice.py" line="267"/>
         <source>Rubber Band did not finish the new key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10261,15 +10345,23 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="936"/>
-        <location filename="uvr6\ui\help_topics.py" line="3837"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="946"/>
+        <location filename="uvr6\ui\help_topics.py" line="3884"/>
         <source>Run ONNX models with ONNX Runtime</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="323"/>
+        <location filename="uvr6\ui\help_topics.py" line="325"/>
         <location filename="uvr6\ui\widgets\run_options.py" line="55"/>
         <source>Run Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="328"/>
+        <source>Run Options is the small button just to the right of Start Processing. Its two switches apply to every workflow.
+- GPU Conversion: runs the models on your graphics card, which is many times faster than the processor. It's grayed out when no supported card was found (the Performance entry has more).
+- Sample Mode: processes a short clip of each track instead of the whole song, so you can judge a model or a setting in seconds.
+Rest the mouse on the button to see what's on: CPU or GPU, and the clip length.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10303,52 +10395,52 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4238"/>
+        <location filename="uvr6\ui\help_topics.py" line="4303"/>
         <source>Runs Demucs several times, each time with the song moved slightly in time, and averages the results to even out small mistakes. Each shift is another full run, so keep the number low if you do not have a graphics card. The default is 2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2251"/>
+        <location filename="uvr6\ui\help_topics.py" line="2293"/>
         <source>Runs several pairs of files in one go. You fill two lists, the files pair up by their position in the lists, and each file can have its own range.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2507"/>
+        <location filename="uvr6\ui\help_topics.py" line="2549"/>
         <source>Runs the alignment from UVR5, with its own set of controls. Use it when you need to repeat a result you made in UVR5.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4426"/>
+        <location filename="uvr6\ui\help_topics.py" line="4492"/>
         <source>Runs the chosen Pre-process Model before the main model, so the main model works on an instrumental with the vocals already removed. Off by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="364"/>
+        <location filename="uvr6\ui\help_topics.py" line="367"/>
         <source>Runs the chosen workflow on every song in your input list and saves the results to the output folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4170"/>
+        <location filename="uvr6\ui\help_topics.py" line="4230"/>
         <source>Runs the model a second time to win back parts of the music it mistakenly placed in the vocals. Try it when an instrumental sounds muddy or hollow. It takes two to three times as long.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4291"/>
+        <location filename="uvr6\ui\help_topics.py" line="4356"/>
         <source>Runs the model on slightly altered copies of the song and averages the results, which often sounds a little cleaner. It takes two to three times as long, so it is best saved for a final pass.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4307"/>
+        <location filename="uvr6\ui\help_topics.py" line="4372"/>
         <source>Runs the model several times with the song moved in time and averages the results, which evens out small mistakes. Standard does this for Demucs models only, with their Shifts setting, and BigShifts works with most model types. If you are unsure, keep Standard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="335"/>
+        <location filename="uvr6\ui\help_topics.py" line="338"/>
         <source>Runs the models on your graphics card (GPU) instead of the processor, which is many times faster. Leave it on whenever it's available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3838"/>
+        <location filename="uvr6\ui\help_topics.py" line="3885"/>
         <source>Runs the original MDX-Net models in a different engine, ONNX Runtime, instead of PyTorch. Off is the default and is how UVR5 ran them. If a model fails to load or sounds wrong with it on, turn it off again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10411,19 +10503,19 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="127"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="560"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="561"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="562"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="563"/>
         <source>Sample Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\base.py" line="2008"/>
+        <location filename="uvr6\ui\panels\base.py" line="1996"/>
         <location filename="uvr6\ui\widgets\run_options.py" line="129"/>
         <source>Sample Mode ({0}s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="349"/>
+        <location filename="uvr6\ui\help_topics.py" line="352"/>
         <source>Sample Mode takes a clip from about a third of the way into each track, where the chorus often is, and processes only that. Use it to compare models or settings in seconds, then turn it off for the real run.
 - The switch is in Run Options beside Start Processing, and on the General page of the Settings Guide.
 - Clip Duration on the General page sets how long the clip is.
@@ -10431,24 +10523,24 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="317"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="486"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="315"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="484"/>
         <source>Sample Rate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1942"/>
+        <location filename="uvr6\ui\help_topics.py" line="1973"/>
         <source>Sample Rate (Historical Denoiser)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4041"/>
+        <location filename="uvr6\ui\help_topics.py" line="4101"/>
         <source>Sample Rate (VR6)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="916"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="942"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="910"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="936"/>
         <source>Sampling</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10458,13 +10550,13 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2470"/>
+        <location filename="uvr6\ui\help_topics.py" line="2512"/>
         <location filename="uvr6/ui/strings.py" line="211"/>
         <source>Save Aligned Track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1380"/>
+        <location filename="uvr6\ui\help_topics.py" line="1411"/>
         <location filename="uvr6/ui/strings.py" line="212"/>
         <source>Save All Outputs</source>
         <translation type="unfinished"></translation>
@@ -10475,60 +10567,71 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2585"/>
+        <location filename="uvr6\ui\main_window.py" line="2558"/>
         <source>Save Current Output Path as Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3874"/>
-        <location filename="uvr6\ui\main_window.py" line="3878"/>
-        <location filename="uvr6\ui\main_window.py" line="3881"/>
+        <location filename="uvr6\ui\main_window.py" line="3935"/>
+        <location filename="uvr6\ui\main_window.py" line="3939"/>
+        <location filename="uvr6\ui\main_window.py" line="3942"/>
         <source>Save Current Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="697"/>
+        <location filename="uvr6\ui\player\results_window.py" line="696"/>
         <source>Save De-mudder Blend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3928"/>
-        <location filename="uvr6\ui\main_window.py" line="3925"/>
-        <location filename="uvr6\ui\main_window.py" line="3932"/>
+        <location filename="uvr6\ui\main_window.py" line="3988"/>
+        <location filename="uvr6\ui\main_window.py" line="3985"/>
+        <location filename="uvr6\ui\main_window.py" line="3992"/>
         <source>Save Ensemble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1680"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1686"/>
         <source>Save Error Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1160"/>
-        <location filename="uvr6\ui\help_topics.py" line="4435"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1168"/>
+        <location filename="uvr6\ui\help_topics.py" line="4501"/>
         <location filename="uvr6/ui/strings.py" line="215"/>
         <source>Save Instrumental Mixture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1605"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1673"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1611"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1679"/>
         <source>Save Log...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1654"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="17"/>
+        <location filename="uvr6\ui\help_topics.py" line="534"/>
+        <source>Save Logs for Support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="608"/>
+        <source>Save Logs for Support...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1660"/>
         <source>Save Process Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2975"/>
+        <location filename="uvr6\ui\help_topics.py" line="3019"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="1024"/>
         <source>Save Remix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2977"/>
+        <location filename="uvr6\ui\help_topics.py" line="3021"/>
         <source>Save Remix runs in the main window like every Audio Tool, so you get the console, the Process Log and Stop, and your output settings apply (the format, Normalize Output and the limiter).
 - The file is the version on screen, exactly as you heard it before those output settings.
 - The first version is named _(AutoMashup), the others get a number, such as _(AutoMashup 2).
@@ -10537,30 +10640,35 @@ Start Processing in the main window saves the same remix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4471"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="47"/>
+        <source>Save Report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="4537"/>
         <location filename="uvr6/ui/strings.py" line="216"/>
         <source>Save Split Vocal Instrumentals</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3483"/>
+        <location filename="uvr6\ui\help_topics.py" line="3531"/>
         <location filename="uvr6/ui/strings.py" line="229"/>
         <source>Save to Input Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1006"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1015"/>
         <source>Saved Ensemble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1004"/>
-        <location filename="uvr6\ui\help_topics.py" line="1347"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1013"/>
+        <location filename="uvr6\ui\help_topics.py" line="1374"/>
         <source>Saved Ensembles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1349"/>
+        <location filename="uvr6\ui\help_topics.py" line="1376"/>
         <source>Saved Ensembles lists the ensembles you've saved. A saved ensemble remembers the stem pair, the algorithm and the ticked models.
 - Choose a name to load that ensemble.
 - Save Ensemble: saves the current setup under a name you give it.
@@ -10569,12 +10677,12 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="579"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="580"/>
         <source>Saved Setting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="577"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="578"/>
         <source>Saved Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10594,92 +10702,97 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2079"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2090"/>
         <source>Saved as {name}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="290"/>
+        <location filename="uvr6\audio\output.py" line="287"/>
         <source>Saved as {written_as}: {name} already exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="287"/>
+        <location filename="uvr6\audio\output.py" line="284"/>
         <source>Saved as {written_as}: {name} is an input of this run, so it was not replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3947"/>
+        <location filename="uvr6\ui\main_window.py" line="4008"/>
         <source>Saved ensemble "{0}".</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3700"/>
+        <location filename="uvr6\ui\main_window.py" line="3761"/>
         <source>Saved model settings cannot be cleared while UVR is processing. Please wait for the process to finish, or stop it, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3892"/>
+        <location filename="uvr6\ui\main_window.py" line="3952"/>
         <source>Saved settings "{0}".</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3017"/>
+        <location filename="uvr6\ui\main_window.py" line="2991"/>
         <source>Saved settings for {0}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="280"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="294"/>
         <source>Saved {name} ({count} notes).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="986"/>
+        <location filename="uvr6\ui\player\results_window.py" line="984"/>
         <source>Saved: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1647"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1644"/>
         <source>Saved: {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2335"/>
+        <location filename="uvr6\ui\help_topics.py" line="535"/>
+        <source>Saves UVR's logs and crash report as one zip file you can send when you report a problem. The logs name the files and folders you processed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="2377"/>
         <source>Saves nothing when the two tracks match poorly or an echo is detected, and tells you why, rather than saving a misleading file. When off, the files are saved with a warning.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1232"/>
+        <location filename="uvr6\ui\help_topics.py" line="1259"/>
         <source>Saves only this stem and skips the other file. Use it when you only need one of the two.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="698"/>
+        <location filename="uvr6\ui\player\results_window.py" line="697"/>
         <source>Saves the instrumental you are hearing, at the De-mudder amount you set, as a new file next to the saved one. The amount is in its name. Nothing is replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3507"/>
+        <location filename="uvr6\ui\help_topics.py" line="3555"/>
         <source>Saves the outputs in a folder named after the model, with a folder for each song inside it. Useful when you try several models on the same songs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3484"/>
+        <location filename="uvr6\ui\help_topics.py" line="3532"/>
         <source>Saves the outputs in the same folder as the input file, instead of in your output folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2976"/>
+        <location filename="uvr6\ui\help_topics.py" line="3020"/>
         <source>Saves the version you are hearing to your output folder, under the main track's name with _(AutoMashup).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="769"/>
+        <location filename="uvr6\ui\help_topics.py" line="797"/>
         <source>Saves your current settings under a name, or loads a set you saved before. This makes it easy to switch between setups you use often.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\spec_utils.py" line="1257"/>
+        <location filename="uvr6\audio\spec_utils.py" line="1267"/>
         <source>Saving inverted track... </source>
         <translation type="unfinished"></translation>
     </message>
@@ -10689,7 +10802,7 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1114"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1122"/>
         <source>Scale</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10705,18 +10818,18 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="922"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="939"/>
         <source>Search the guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4355"/>
+        <location filename="uvr6\ui\help_topics.py" line="4420"/>
         <location filename="uvr6/ui/strings.py" line="217"/>
         <source>Secondary Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4372"/>
+        <location filename="uvr6\ui\help_topics.py" line="4438"/>
         <source>Secondary Model Scale</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10753,8 +10866,8 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2698"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="609"/>
+        <location filename="uvr6\ui\help_topics.py" line="2740"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="607"/>
         <source>Section Length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10764,22 +10877,22 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2160"/>
+        <location filename="uvr6\ui\help_topics.py" line="2202"/>
         <source>Seed (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2019"/>
+        <location filename="uvr6\ui\help_topics.py" line="2050"/>
         <source>Seed (UniverSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="971"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="981"/>
         <source>Segment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4225"/>
+        <location filename="uvr6\ui\help_topics.py" line="4290"/>
         <source>Segment (Demucs)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10789,7 +10902,7 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4198"/>
+        <location filename="uvr6\ui\help_topics.py" line="4263"/>
         <source>Segment Default (MDX23C and Roformer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10799,7 +10912,7 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4063"/>
+        <location filename="uvr6\ui\help_topics.py" line="4123"/>
         <source>Segment Size (MDX-Net, MDX23C and Roformer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10824,28 +10937,28 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="265"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="640"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="638"/>
+        <location filename="uvr6\ui\help_topics.py" line="267"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="637"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="635"/>
         <source>Select Audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="769"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1834"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="764"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1825"/>
         <location filename="uvr6\ui\widgets\track_range.py" line="631"/>
         <source>Select Audio File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="638"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="634"/>
         <location filename="uvr6\ui\dialogs\dual_batch.py" line="440"/>
-        <location filename="uvr6\ui\main_window.py" line="2384"/>
+        <location filename="uvr6\ui\main_window.py" line="2361"/>
         <source>Select Audio Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="838"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="834"/>
         <source>Select Config File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10855,29 +10968,29 @@ Note for UVR5 users: Saved ensembles from UVR5 load without any changes. UVR5 ca
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2404"/>
+        <location filename="uvr6\ui\main_window.py" line="2379"/>
         <source>Select Files...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2405"/>
+        <location filename="uvr6\ui\main_window.py" line="2380"/>
         <source>Select Folder...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="57"/>
-        <location filename="uvr6\ui\help_topics.py" line="252"/>
+        <location filename="uvr6\ui\accessibility.py" line="56"/>
+        <location filename="uvr6\ui\help_topics.py" line="253"/>
         <location filename="uvr6/ui/strings.py" line="280"/>
         <source>Select Input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2390"/>
+        <location filename="uvr6\ui\main_window.py" line="2367"/>
         <source>Select Input Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="255"/>
+        <location filename="uvr6\ui\help_topics.py" line="256"/>
         <source>Select Input opens a file picker where you can choose one or more audio files. There are other ways to add songs too:
 - Drop files or a folder onto the row.
 - Right click the button for Select Files, Select Folder, Manage Inputs and Clear Inputs.
@@ -10891,7 +11004,7 @@ Please Note: WAV, FLAC, OGG, AIFF and MP3 files open directly. Other formats, su
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="692"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="689"/>
         <source>Select Model File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10912,19 +11025,19 @@ Please Note: WAV, FLAC, OGG, AIFF and MP3 files open directly. Other formats, su
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="58"/>
-        <location filename="uvr6\ui\help_topics.py" line="283"/>
+        <location filename="uvr6\ui\accessibility.py" line="57"/>
+        <location filename="uvr6\ui\help_topics.py" line="285"/>
         <location filename="uvr6/ui/strings.py" line="281"/>
         <source>Select Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2521"/>
+        <location filename="uvr6\ui\main_window.py" line="2494"/>
         <source>Select Output Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="286"/>
+        <location filename="uvr6\ui\help_topics.py" line="288"/>
         <source>Select Output opens a folder picker. You can also drop a folder on the row, or right click the row for more choices (the Output Path Menu entry explains them).
 The dropdown at the end of the row sets the file type of the results:
 - WAV: full quality and the largest files.
@@ -10935,12 +11048,12 @@ Note: A file that already exists is never overwritten without asking you first.<
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="768"/>
+        <location filename="uvr6\ui\help_topics.py" line="796"/>
         <source>Select Saved Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="771"/>
+        <location filename="uvr6\ui\help_topics.py" line="799"/>
         <source>Select Saved Settings lists the sets you saved, with Save Current Settings and Reset to Default at the bottom.
 - Save Current Settings: stores your settings under a name you choose.
 - Loading a set: applies its settings for the kind of model you have chosen (VR, MDX-Net or Demucs), plus the settings they all share. In the Ensemble workflow it applies everything.
@@ -10954,13 +11067,18 @@ Please Note: Your list of songs, the output folder and any processing ranges are
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="632"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="628"/>
         <source>Select a Folder of Stems</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="111"/>
+        <location filename="uvr6\inference\job.py" line="114"/>
         <source>Select at least two models for an ensemble.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\panels\ensemble.py" line="484"/>
+        <source>Select the models first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10974,7 +11092,7 @@ Please Note: Your list of songs, the output folder and any processing ranges are
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2770"/>
+        <location filename="uvr6\ui\help_topics.py" line="2812"/>
         <source>Select the stems you want to remix. The box beside a song selects its stems, and the arrow in front of it shows them one by one. The search box finds a song by its name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10984,7 +11102,7 @@ Please Note: Your list of songs, the output folder and any processing ranges are
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="816"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="827"/>
         <source>Selected GPU: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11000,27 +11118,27 @@ Please Note: Your list of songs, the output folder and any processing ranges are
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1048"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1046"/>
         <source>Selected for download:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2795"/>
+        <location filename="uvr6\ui\help_topics.py" line="2837"/>
         <source>Selects that stem in every song in the list. Click it again to take them out. Select None clears everything you selected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1529"/>
+        <location filename="uvr6\ui\help_topics.py" line="1560"/>
         <source>Semitones (Change Pitch)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2740"/>
+        <location filename="uvr6\ui\help_topics.py" line="2782"/>
         <source>Sends stems of this run to AutoMashup, the Audio Tool that remixes one song with parts of others. You choose which stems first. Nothing is separated again, and your files are not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1900"/>
+        <location filename="uvr6\ui\help_topics.py" line="1931"/>
         <source>Separate Voices (MedleyVox)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11030,7 +11148,7 @@ Please Note: Your list of songs, the output folder and any processing ranges are
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4310"/>
+        <location filename="uvr6\ui\help_topics.py" line="4375"/>
         <source>Separating the song again from a slightly later starting point gives the model another look at the music, and averaging those runs evens out small mistakes.
 - Off: no shift averaging. The Demucs Shifts setting is ignored as well.
 - Standard: the default. Demucs models use their own Shifts setting. All other models run once.
@@ -11054,39 +11172,39 @@ Note: BigShifts is available for MDX-Net, MDX23C, Roformer, SCNet, Bandit and De
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="205"/>
+        <location filename="uvr6\ui\main_window.py" line="208"/>
         <location filename="uvr6\ui\help_topics.py" line="56"/>
         <source>Separation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="238"/>
+        <location filename="uvr6\ui\help_topics.py" line="239"/>
         <source>Separation splits a song with one model. Ensemble runs several models and combines what they find. Audio Tools holds everything else, such as merging files, changing speed or pitch, aligning tracks and restoring audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="63"/>
+        <location filename="uvr6\ui\accessibility.py" line="62"/>
         <source>Separation workflow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="237"/>
+        <location filename="uvr6\ui\help_topics.py" line="238"/>
         <source>Separation, Ensemble and Audio Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3294"/>
+        <location filename="uvr6\ui\help_topics.py" line="3342"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="159"/>
         <source>Set A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="236"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="235"/>
         <source>Set Alias</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3300"/>
+        <location filename="uvr6\ui\help_topics.py" line="3348"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="161"/>
         <source>Set B</source>
         <translation type="unfinished"></translation>
@@ -11117,17 +11235,17 @@ Note: BigShifts is available for MDX-Net, MDX23C, Roformer, SCNet, Bandit and De
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2408"/>
+        <location filename="uvr6\ui\help_topics.py" line="2450"/>
         <source>Sets by hand how much louder or quieter Track B (the file being lined up) is made, in dB. It's only used when Level Matching is set to Manual.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="650"/>
+        <location filename="uvr6\ui\player\results_window.py" line="649"/>
         <source>Sets every stem back to 100% volume and center pan, turns Mute and Solo off, and sets the De-mudder back to 100%. The master volume and the limiter stay as they are set.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4348"/>
+        <location filename="uvr6\ui\help_topics.py" line="4413"/>
         <source>Sets how far BigShifts moves the song for each pass, from 0.05 to 30 seconds. The default is 1.0.
 - The second pass moves the song by one step, the third by two steps, and so on.
 - A pass that would land on the same position as an earlier one is skipped.
@@ -11135,12 +11253,12 @@ This matters only when Shift Averaging is set to BigShifts and BigShifts Passes 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="900"/>
+        <location filename="uvr6\ui\help_topics.py" line="928"/>
         <source>Sets how hard the FLAC encoder works to shrink the file. 0 is the fastest, 8 makes slightly smaller files, and the sound is identical at every level.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2682"/>
+        <location filename="uvr6\ui\help_topics.py" line="2724"/>
         <source>Sets how many of the main track's choruses and drops (and verses, with Remix Verses on) get a part from the other songs. The parts are spread over the whole song, so the last chorus is not left empty.
 - Light: about a third of them. The main track stays in front.
 - Medium: about two thirds. A good place to start.
@@ -11149,7 +11267,7 @@ A part is only placed where it fits well, so a remix can end up lighter than you
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4324"/>
+        <location filename="uvr6\ui\help_topics.py" line="4389"/>
         <source>Sets how many passes BigShifts makes and averages, from 1 to 20. The default is 3.
 - 1: a plain run, with no shift.
 - Each pass takes as long as a full run. With TTA also on, each pass runs once for every TTA copy.
@@ -11159,69 +11277,69 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3315"/>
+        <location filename="uvr6\ui\help_topics.py" line="3363"/>
         <source>Sets how much of the De-mudder you hear in the instrumental. 100% is the saved file, with the full De-mudder. 0% is the instrumental without it. In between, the two are blended.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4373"/>
+        <location filename="uvr6\ui\help_topics.py" line="4439"/>
         <source>Sets how much of the main model stays in the blend. At 0.9 the result is 90 percent main model and 10 percent secondary model, and at 0.5 the two are mixed evenly. Lower it the more you trust the secondary model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1875"/>
+        <location filename="uvr6\ui\help_topics.py" line="1906"/>
         <source>Sets the bit depth, meaning how precisely each sample is stored, of the WAV files this tool writes. It is the same setting as WAV Type on the General page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="427"/>
+        <location filename="uvr6\ui\help_topics.py" line="432"/>
         <source>Sets the colors of the window. There are six dark themes, each with a light theme to match, and a change shows in every window right away.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="862"/>
+        <location filename="uvr6\ui\help_topics.py" line="890"/>
         <source>Sets the file type of your results. WAV is full quality, FLAC is the same quality in smaller files, and MP3 makes the smallest files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="449"/>
+        <location filename="uvr6\ui\help_topics.py" line="454"/>
         <source>Sets the font of the window and the banner. The theme's colors stay as they are.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="476"/>
+        <location filename="uvr6\ui\help_topics.py" line="481"/>
         <source>Sets the language of the interface. System default uses your computer's language. The change applies right away.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="359"/>
+        <location filename="uvr6\ui\help_topics.py" line="362"/>
         <source>Sets the length of the Sample Mode clip, from 1 to 120 seconds. The default of 30 seconds is enough to judge a model on a chorus. A longer clip takes longer to process, in proportion to its length.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3357"/>
+        <location filename="uvr6\ui\help_topics.py" line="3405"/>
         <source>Sets the loudest point of every output file to the Target level, raising quiet results and lowering loud ones. Turn it on when your stems come out too quiet or too loud.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3672"/>
+        <location filename="uvr6\ui\help_topics.py" line="3720"/>
         <source>Sets the order of the Download Center's model table. You can sort by any column, or by use case.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="873"/>
+        <location filename="uvr6\ui\help_topics.py" line="901"/>
         <source>Sets the precision (bit depth) of WAV files. PCM_16 is CD quality and the smallest, PCM_24 is the studio standard, and 32-bit Float keeps everything the model made, even peaks louder than the maximum.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="889"/>
+        <location filename="uvr6\ui\help_topics.py" line="917"/>
         <source>Sets the quality of MP3 files. 320k sounds best. 128k makes small files that are still fine for most uses.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="309"/>
-        <location filename="uvr6\ui\main_window.py" line="3870"/>
-        <location filename="uvr6\ui\main_window.py" line="3909"/>
+        <location filename="uvr6\ui\main_window.py" line="3931"/>
+        <location filename="uvr6\ui\main_window.py" line="3969"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11246,27 +11364,27 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="178"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="180"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="177"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="179"/>
         <source>Settings File: {settings_file}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="61"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1974"/>
-        <location filename="uvr6\ui\help_topics.py" line="393"/>
+        <location filename="uvr6\ui\accessibility.py" line="60"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1981"/>
+        <location filename="uvr6\ui\help_topics.py" line="396"/>
         <source>Settings Guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3491"/>
+        <location filename="uvr6\ui\help_topics.py" line="3539"/>
         <location filename="uvr6/ui/strings.py" line="230"/>
         <source>Settings Test Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3721"/>
-        <location filename="uvr6\ui\main_window.py" line="3786"/>
+        <location filename="uvr6\ui\main_window.py" line="3782"/>
+        <location filename="uvr6\ui\main_window.py" line="3847"/>
         <location filename="uvr6/ui/strings.py" line="35"/>
         <source>Settings cannot be reset while UVR is processing. Please wait for the process to finish, or stop it, then try again.</source>
         <translation type="unfinished"></translation>
@@ -11282,7 +11400,7 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1998"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="2005"/>
         <source>Settings pages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11292,26 +11410,26 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="805"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="801"/>
         <source>Several yaml files beside the model could be its config. Choose the right one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="895"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="905"/>
         <source>Shared Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\settings\sections.py" line="72"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="366"/>
-        <location filename="uvr6\ui\help_topics.py" line="4306"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="365"/>
+        <location filename="uvr6\ui\help_topics.py" line="4371"/>
         <source>Shift Averaging</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="897"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="975"/>
-        <location filename="uvr6\ui\help_topics.py" line="4117"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="907"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="985"/>
+        <location filename="uvr6\ui\help_topics.py" line="4177"/>
         <source>Shift Conversion Pitch</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11321,25 +11439,25 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="368"/>
-        <location filename="uvr6\ui\help_topics.py" line="4345"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="367"/>
+        <location filename="uvr6\ui\help_topics.py" line="4410"/>
         <source>Shift Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="973"/>
-        <location filename="uvr6\ui\panels\separation.py" line="625"/>
-        <location filename="uvr6\ui\panels\separation.py" line="868"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="983"/>
+        <location filename="uvr6\ui\panels\separation.py" line="620"/>
+        <location filename="uvr6\ui\panels\separation.py" line="861"/>
         <source>Shifts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4237"/>
+        <location filename="uvr6\ui\help_topics.py" line="4302"/>
         <source>Shifts (Demucs)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4241"/>
+        <location filename="uvr6\ui\help_topics.py" line="4306"/>
         <source>Shifts is the averaging built into Demucs.
 - For each shift, the song is moved by a random amount of up to half a second, separated, and moved back. The results are averaged, which evens out small mistakes.
 - Each shift costs one full run of the model.
@@ -11348,70 +11466,70 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2599"/>
+        <location filename="uvr6\ui\help_topics.py" line="2641"/>
         <source>Shifts the pitch of Track A so its key note matches Track B's, by the smallest number of semitones up or down. A major song stays major, and a minor song stays minor.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4118"/>
+        <location filename="uvr6\ui\help_topics.py" line="4178"/>
         <source>Shifts the pitch of the song the model hears by this many semitones, then shifts the results back to the original pitch. A few semitones up can help very deep vocals, and a few down can help very high ones.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="868"/>
+        <location filename="uvr6\ui\panels\separation.py" line="861"/>
         <source>Shifts x{0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="345"/>
-        <location filename="uvr6\constants.py" line="349"/>
+        <location filename="uvr6\constants.py" line="343"/>
+        <location filename="uvr6\constants.py" line="347"/>
         <source>Shifts: High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="343"/>
-        <location filename="uvr6\constants.py" line="349"/>
+        <location filename="uvr6\constants.py" line="341"/>
+        <location filename="uvr6\constants.py" line="347"/>
         <source>Shifts: Low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="364"/>
+        <location filename="uvr6\constants.py" line="362"/>
         <source>Shifts: Maximum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="344"/>
-        <location filename="uvr6\constants.py" line="349"/>
+        <location filename="uvr6\constants.py" line="342"/>
+        <location filename="uvr6\constants.py" line="347"/>
         <source>Shifts: Medium</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="363"/>
+        <location filename="uvr6\constants.py" line="361"/>
         <source>Shifts: Very High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="359"/>
+        <location filename="uvr6\constants.py" line="357"/>
         <source>Shifts: Very Low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="97"/>
         <source>Short</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\common.py" line="1306"/>
+        <location filename="uvr6\ui\widgets\common.py" line="1294"/>
         <source>Shortcut: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="967"/>
+        <location filename="uvr6\ui\panels\separation.py" line="960"/>
         <source>Show Favorites Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="887"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="885"/>
         <source>Show everything the catalog records about this model.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11421,7 +11539,7 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="229"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="227"/>
         <source>Show the selected file in its folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11431,27 +11549,27 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="1095"/>
+        <location filename="uvr6\ui\panels\separation.py" line="1087"/>
         <source>Showing every model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="420"/>
+        <location filename="uvr6\ui\help_topics.py" line="425"/>
         <source>Shows a short explanation of a control when you rest the mouse on it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="383"/>
+        <location filename="uvr6\ui\help_topics.py" line="386"/>
         <source>Shows what the run is doing: the file, the model, what was saved and any notes. Right click it to copy the text or clear it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2820"/>
+        <location filename="uvr6\ui\help_topics.py" line="2862"/>
         <source>Shows which of your songs and stems go well together. Choose a suggestion and AutoMashup sets it up for you. It appears when there are three or more songs in the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\signalsmith.py" line="34"/>
+        <location filename="uvr6\audio\signalsmith.py" line="33"/>
         <source>Signalsmith could not be started on this computer. Rubber Band was used instead.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11466,13 +11584,13 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3907"/>
+        <location filename="uvr6\ui\help_topics.py" line="3967"/>
         <source>Silence from a newer model usually means your graphics card doesn't support Inference Mode, so turn it off. Hiss from an original MDX-Net model can be reduced with Denoise Output.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="139"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="522"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="520"/>
         <source>Size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11482,12 +11600,12 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\output.py" line="285"/>
+        <location filename="uvr6\audio\output.py" line="282"/>
         <source>Skipped {name}: a file with that name already exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="467"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="477"/>
         <source>Skipped, {label}: {reason}
 </source>
         <translation type="unfinished"></translation>
@@ -11503,7 +11621,7 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3082"/>
+        <location filename="uvr6\ui\help_topics.py" line="3130"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="112"/>
         <source>Smart Fades</source>
         <translation type="unfinished"></translation>
@@ -11514,40 +11632,40 @@ This applies only when Shift Averaging is set to BigShifts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1398"/>
-        <location filename="uvr6\ui\help_topics.py" line="1672"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1406"/>
+        <location filename="uvr6\ui\help_topics.py" line="1704"/>
         <source>Smoothing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1673"/>
+        <location filename="uvr6\ui\help_topics.py" line="1705"/>
         <source>Smooths the sound out a little more. Off is the default. Works with Faster only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="99"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="98"/>
         <source>Soft</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\player\automashup_window.py" line="450"/>
-        <location filename="uvr6\ui\player\results_window.py" line="321"/>
+        <location filename="uvr6\ui\player\results_window.py" line="320"/>
         <source>Solo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\player\automashup_window.py" line="607"/>
-        <location filename="uvr6\ui\player\results_window.py" line="457"/>
+        <location filename="uvr6\ui\player\results_window.py" line="456"/>
         <source>Solo {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="323"/>
+        <location filename="uvr6\ui\player\results_window.py" line="322"/>
         <source>Solo. Hold Alt or Ctrl and click to hear this stem alone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4215"/>
+        <location filename="uvr6\ui\help_topics.py" line="4280"/>
         <source>Some models split a song into several stems, the separate parts such as vocals, drums, bass and other. When you pick just one of them, UVR also writes a second file with everything except that stem. There are two ways to make it:
 - On: the default. The model's other stems are added together. Anything the model did not place in any stem is left out.
 - Off: the chosen stem is taken out of the song. Any mistake in the chosen stem shows up in the second file as well.</source>
@@ -11562,7 +11680,7 @@ Special thanks to ZFTurbo for all his work on MVSep!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1956"/>
+        <location filename="uvr6\ui\help_topics.py" line="1987"/>
         <source>Some recordings have no high end, because they were made that way or lost it later. UniverSR creates new high frequencies for them. It works on speech, music and sound effects whose real sound stops at 4, 6, 8 or 12 kHz.
 - Sound below the Input Bandwidth limit is kept. Everything above it is replaced with newly generated sound, so set the bandwidth to where the real sound in your file ends.
 - The track is mixed down to mono. The result is always a 48 kHz stereo file with the same sound in both channels.
@@ -11594,7 +11712,7 @@ UVR5 was not changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4172"/>
+        <location filename="uvr6\ui\help_topics.py" line="4232"/>
         <source>Sometimes a model puts parts of the music into the vocals, and the instrumental comes out muddy or hollow. The De-mudder runs the model again on an altered copy of the song (the De-mudder Method decides how that copy is made), then takes the vocals of that second run out of the song to make a new instrumental. The Vocals file stays the one from the first run.
 - It works with original MDX-Net models, and with MDX23C and Roformer models that make both Vocals and Instrumental.
 - It does nothing for VR Architecture and Demucs models, for vocal splitter models (the models that split vocals into lead and backing), or for MDX23C and Roformer models that make other stems.
@@ -11605,18 +11723,18 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="419"/>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="710"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="416"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="706"/>
         <source>Song</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="390"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="400"/>
         <source>Song {number}/{total} </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="412"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="409"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="969"/>
         <location filename="uvr6\ui\player\automashup_window.py" line="977"/>
         <source>Songs</source>
@@ -11624,7 +11742,7 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="160"/>
-        <location filename="uvr6\ui\help_topics.py" line="3671"/>
+        <location filename="uvr6\ui\help_topics.py" line="3719"/>
         <source>Sort By</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11634,8 +11752,8 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="372"/>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="370"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="369"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="367"/>
         <source>Sources</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11670,7 +11788,7 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4157"/>
+        <location filename="uvr6\ui\help_topics.py" line="4217"/>
         <location filename="uvr6/ui/strings.py" line="237"/>
         <source>Spectral Inversion</source>
         <translation type="unfinished"></translation>
@@ -11681,7 +11799,7 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="995"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1005"/>
         <source>Spectrogram Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11691,7 +11809,7 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2612"/>
+        <location filename="uvr6\ui\help_topics.py" line="2654"/>
         <source>Speeds up or slows down Track A until its tempo matches Track B's, without changing its pitch. Check both BPM values first, because one near double or half the other usually means a track was counted wrong.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11701,12 +11819,12 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3816"/>
+        <location filename="uvr6\ui\help_topics.py" line="3863"/>
         <source>Split Mode (Demucs)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4462"/>
+        <location filename="uvr6\ui\help_topics.py" line="4528"/>
         <source>Splits the separated vocals into lead vocals and backing vocals with the chosen Vocal Splitter Model, which gives you two more vocal files. It does not run in Ensemble Mode.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11717,7 +11835,7 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
     </message>
     <message>
         <location filename="uvr6\tools\batch_ensemble.py" line="210"/>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="304"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="302"/>
         <source>Stage {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11752,24 +11870,24 @@ Off by default. On the MDX-Net and Roformer &amp; MDX23C pages of the Settings G
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="88"/>
         <source>Standard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="757"/>
+        <location filename="uvr6\ui\help_topics.py" line="785"/>
         <source>Star the models you use most. They move to the top of the list, and you can show them on their own.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="55"/>
-        <location filename="uvr6\ui\help_topics.py" line="363"/>
+        <location filename="uvr6\ui\accessibility.py" line="54"/>
+        <location filename="uvr6\ui\help_topics.py" line="366"/>
         <location filename="uvr6/ui/strings.py" line="314"/>
         <source>Start Processing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="365"/>
+        <location filename="uvr6\ui\help_topics.py" line="368"/>
         <source>Start Processing runs the current workflow (Separation, Ensemble or the chosen Audio Tool) on every song in your input list. While it runs:
 - The button reads Please wait.
 - The console shows the file and model being worked on, the stems saved and any notes.
@@ -11778,7 +11896,7 @@ When it's done, the Play button on the same row opens the results. If Notificati
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="954"/>
+        <location filename="uvr6\ui\help_topics.py" line="982"/>
         <source>Start from what you want to end up with. The filter button beside the model list can show only the models made for one job, under its Best For heading.
 - The vocal of a song: a Vocals model. A Roformer or MDX-Net model is a good first choice.
 - A backing track without vocals: an Instrumental model.
@@ -11792,7 +11910,7 @@ Tips:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1597"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1594"/>
         <source>Start here: click Add Songs and choose two or more songs or stems.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11819,30 +11937,30 @@ Tips:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1231"/>
+        <location filename="uvr6\ui\help_topics.py" line="1258"/>
         <source>Stem Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\stem_aware_tool.py" line="20"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1357"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="594"/>
+        <location filename="uvr6\tools\stem_aware_tool.py" line="19"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1365"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="592"/>
         <source>Stem-aware</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2064"/>
+        <location filename="uvr6\ui\help_topics.py" line="2105"/>
         <source>Stem-aware (Audio to MIDI)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1358"/>
-        <location filename="uvr6\ui\help_topics.py" line="1563"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1366"/>
+        <location filename="uvr6\ui\help_topics.py" line="1594"/>
         <source>Stem-aware Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="47"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="51"/>
         <source>Stem-aware is not available for this run. Transcribing the whole song instead.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11852,22 +11970,22 @@ Tips:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\stem_aware_tool.py" line="23"/>
+        <location filename="uvr6\tools\stem_aware_tool.py" line="22"/>
         <source>Stem-aware needs a model that makes 4 or more stems, and none is installed. Download one in the Download Center, or choose Faster or Finer in Quality.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="44"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="48"/>
         <source>Stem-aware needs a model that makes 4 or more stems, and none is installed. Transcribing the whole song instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\stem_aware_tool.py" line="25"/>
+        <location filename="uvr6\tools\stem_aware_tool.py" line="24"/>
         <source>Stem-aware needs a model that makes 4 or more stems. Download one in the Download Center.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1566"/>
+        <location filename="uvr6\ui\help_topics.py" line="1597"/>
         <source>Stem-aware separates the song into vocals, bass, drums and the rest before it stretches or shifts it, so each part gets the Rubber Band settings that suit it. This is the model that does the separating. Audio to MIDI uses it too, when its Stem-aware is on.
 - Automatic: the default. UVR picks the best installed model that makes 4 or more stems.
 - A model you choose: any installed model that makes 4 or more stems.
@@ -11881,26 +11999,26 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="139"/>
-        <location filename="uvr6\ui\player\results_window.py" line="605"/>
-        <location filename="uvr6\ui\player\results_window.py" line="612"/>
+        <location filename="uvr6\ui\player\results_window.py" line="604"/>
+        <location filename="uvr6\ui\player\results_window.py" line="611"/>
         <source>Stems</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\widgets\numeric.py" line="166"/>
-        <location filename="uvr6\ui\widgets\numeric.py" line="621"/>
+        <location filename="uvr6\ui\widgets\numeric.py" line="620"/>
         <source>Steps of {step}: {value} will become {snapped}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2128"/>
+        <location filename="uvr6\ui\help_topics.py" line="2170"/>
         <source>Stereo (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="173"/>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="346"/>
-        <location filename="uvr6\ui\help_topics.py" line="374"/>
+        <location filename="uvr6\ui\help_topics.py" line="377"/>
         <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11910,8 +12028,8 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\accessibility.py" line="56"/>
-        <location filename="uvr6\ui\main_window.py" line="857"/>
+        <location filename="uvr6\ui\accessibility.py" line="55"/>
+        <location filename="uvr6\ui\main_window.py" line="852"/>
         <location filename="uvr6/ui/strings.py" line="41"/>
         <source>Stop Processing</source>
         <translation type="unfinished"></translation>
@@ -11922,8 +12040,8 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4744"/>
-        <location filename="uvr6\ui\main_window.py" line="4754"/>
+        <location filename="uvr6\ui\main_window.py" line="4804"/>
+        <location filename="uvr6\ui\main_window.py" line="4814"/>
         <source>Stop the current process before closing.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11938,7 +12056,7 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3870"/>
+        <location filename="uvr6\ui\main_window.py" line="3931"/>
         <source>Stop the process first.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11963,19 +12081,19 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1220"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1218"/>
         <location filename="uvr6\ui\dialogs\install_hf_page.py" line="479"/>
         <location filename="uvr6\ui\dialogs\uvr5_import.py" line="360"/>
         <source>Stopping...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="375"/>
+        <location filename="uvr6\ui\help_topics.py" line="378"/>
         <source>Stops the current run after asking you to confirm. Files that were already saved are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4151"/>
+        <location filename="uvr6\ui\main_window.py" line="4211"/>
         <source>Storage</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11985,9 +12103,9 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1229"/>
-        <location filename="uvr6\ui\help_topics.py" line="2334"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="484"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1237"/>
+        <location filename="uvr6\ui\help_topics.py" line="2376"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="482"/>
         <source>Strict Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11997,15 +12115,15 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1215"/>
-        <location filename="uvr6\ui\help_topics.py" line="2366"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="455"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1223"/>
+        <location filename="uvr6\ui\help_topics.py" line="2408"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="453"/>
         <source>Sub-sample Refinement</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2819"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1096"/>
+        <location filename="uvr6\ui\help_topics.py" line="2861"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1095"/>
         <source>Suggest</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12025,7 +12143,7 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3526"/>
+        <location filename="uvr6\ui\help_topics.py" line="3574"/>
         <source>Supported Input Formats</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12035,37 +12153,37 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="335"/>
+        <location filename="uvr6\constants.py" line="333"/>
         <source>Swap Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\banner.py" line="2069"/>
+        <location filename="uvr6\ui\widgets\banner.py" line="2036"/>
         <source>Switch to the dark theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\banner.py" line="2069"/>
+        <location filename="uvr6\ui\widgets\banner.py" line="2036"/>
         <source>Switch to the light theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2968"/>
+        <location filename="uvr6\ui\help_topics.py" line="3012"/>
         <source>Switches between the remix and the main track alone, at the same moment of the song.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="764"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="769"/>
         <source>System default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="818"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="829"/>
         <source>System: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\references.py" line="26"/>
+        <location filename="uvr6\tools\references.py" line="24"/>
         <location filename="uvr6/ui/strings.py" line="90"/>
         <source>TARGET AUDIO</source>
         <translation type="unfinished"></translation>
@@ -12077,13 +12195,13 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
     </message>
     <message>
         <location filename="uvr6\inference\augment.py" line="306"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="365"/>
-        <location filename="uvr6\ui\help_topics.py" line="4290"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="364"/>
+        <location filename="uvr6\ui\help_topics.py" line="4355"/>
         <source>TTA</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2194"/>
+        <location filename="uvr6\ui\help_topics.py" line="2236"/>
         <source>TTA (Apollo)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12093,7 +12211,7 @@ Please Note: The stems are only used inside the tool. No stem files are saved. A
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2197"/>
+        <location filename="uvr6\ui\help_topics.py" line="2239"/>
         <source>TTA (test time augmentation) runs the model a second time on a slightly changed copy of your audio and averages the two results.
 - On: a second pass with left and right swapped. A little cleaner, and twice as long. Only stereo files get the second pass.
 - Off: the default. One normal pass.
@@ -12106,7 +12224,7 @@ Note: This is the same TTA setting the separation models use, so changing it her
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4293"/>
+        <location filename="uvr6\ui\help_topics.py" line="4358"/>
         <source>TTA stands for test time augmentation. The model separates the song more than once, each time from a slightly different copy, and the results are averaged so that small mistakes even out.
 - The model runs on the song itself, on a copy with the left and right channels swapped, and on a copy with the polarity flipped, meaning the sound wave is turned upside down. Each result is turned back before the averaging.
 - VR models do this their own way, with one extra run offset by half a window. Apollo models use the channel swap only.
@@ -12115,7 +12233,7 @@ Off by default. Passes per file, in the Inference Enhancements panel, shows how 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="227"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="225"/>
         <source>Take the selected files out of the inputs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12125,14 +12243,14 @@ Off by default. Passes per file, in the Inference Enhancements panel, shows how 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4481"/>
+        <location filename="uvr6\ui\help_topics.py" line="4547"/>
         <source>Takes the reverb and echo out of the separated vocals with the UVR-DeEcho-DeReverb model, which must be installed. Use it when you want a drier vocal. It does not run in Ensemble Mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="632"/>
+        <location filename="uvr6\tools\runner.py" line="630"/>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="447"/>
-        <location filename="uvr6\ui\help_topics.py" line="3374"/>
+        <location filename="uvr6\ui\help_topics.py" line="3422"/>
         <source>Target</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12142,17 +12260,17 @@ Off by default. Passes per file, in the Inference Enhancements panel, shows how 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2119"/>
+        <location filename="uvr6\ui\help_topics.py" line="2161"/>
         <source>Tells AudioSR where the real sound in your recording ends. Auto finds it for you. Set a frequency yourself if hiss or noise above the real sound misleads Auto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2857"/>
+        <location filename="uvr6\ui\help_topics.py" line="2899"/>
         <source>Tells AutoMashup what this song is: a full mix, an instrumental, vocals, drums, bass or something else. Auto knows the stems UVR made. Any other file is treated as a whole song.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1972"/>
+        <location filename="uvr6\ui\help_topics.py" line="2003"/>
         <source>Tells UniverSR where the real sound in your recording ends. The choices are sample rates, and the real sound ends at half of each, so 8, 12, 16 and 24 kHz mean 4, 6, 8 and 12 kHz. Auto works it out from the file, so you can usually leave it alone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12162,7 +12280,7 @@ Off by default. Passes per file, in the Inference Enhancements panel, shows how 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2589"/>
+        <location filename="uvr6\ui\help_topics.py" line="2631"/>
         <source>Tempo detection is often off by a factor of two. A song at 80 BPM can be counted as 160, and the reverse also happens. Only a listener can tell which is right.
 - ½ halves the BPM.
 - ×2 doubles it.
@@ -12170,7 +12288,7 @@ Note: When Track A would have to be sped up by about half or more, or slowed dow
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2886"/>
+        <location filename="uvr6\ui\help_topics.py" line="2928"/>
         <source>Tempo of a Song</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12180,7 +12298,7 @@ Note: When Track A would have to be sped up by about half or more, or slowed dow
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="269"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="283"/>
         <source>Tempo written into the file: {bpm} BPM.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12192,12 +12310,12 @@ Note: When Track A would have to be sped up by about half or more, or slowed dow
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="511"/>
-        <location filename="uvr6\ui\help_topics.py" line="463"/>
+        <location filename="uvr6\ui\help_topics.py" line="468"/>
         <source>Text Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="465"/>
+        <location filename="uvr6\ui\help_topics.py" line="470"/>
         <source>Text Size scales the whole window: text, controls, spacing and icons.
 - Compact: nine tenths of the normal size, for a small screen.
 - Normal: the size UVR was designed for. The default.
@@ -12208,7 +12326,7 @@ Note: The window never grows past the edges of your screen. On a small screen, t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1578"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1584"/>
         <source>Text files (*.txt)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12228,7 +12346,7 @@ Note: The window never grows past the edges of your screen. On a small screen, t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2402"/>
+        <location filename="uvr6\models\installer.py" line="2412"/>
         <source>That is already the model's alias.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12238,7 +12356,7 @@ Note: The window never grows past the edges of your screen. On a small screen, t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1700"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1691"/>
         <source>That isn't an audio or video file, so the row was not changed. To add a folder of files, use Batch Pairs.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12262,17 +12380,17 @@ Note: The window never grows past the edges of your screen. On a small screen, t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="146"/>
+        <location filename="uvr6\ui\main_window.py" line="149"/>
         <source>That name is already a command in this menu. Please choose another name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2365"/>
+        <location filename="uvr6\models\installer.py" line="2375"/>
         <source>That name is reserved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="797"/>
+        <location filename="uvr6\ui\help_topics.py" line="825"/>
         <source>The ... button on the Advanced Controls bar holds it, for example Reset Matchering to Defaults. It resets only the settings of the model type or tool you have chosen.
 - UVR asks you to confirm first and lists exactly what will be reset.
 - A few settings are shared, like TTA and Shift Averaging. The list tells you when one is shared, because it goes back to its default everywhere it's used.
@@ -12287,7 +12405,7 @@ Please Note: To put every setting in UVR back to its default, use Reset All Sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2459"/>
+        <location filename="uvr6\ui\help_topics.py" line="2501"/>
         <source>The Align Outputs menu holds two switches:
 - Save Aligned Track: writes Track B after it has been lined up and matched to Track A, named &lt;Track B&gt;_(Aligned). Off by default.
 - Create Difference Track: writes what is left when the aligned Track B is subtracted from Track A, named &lt;Track A&gt;_(Inverted). With a song and its instrumental, this is the vocal. On by default.
@@ -12298,32 +12416,32 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2489"/>
+        <location filename="uvr6\ui\help_topics.py" line="2531"/>
         <source>The Alignment Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="241"/>
+        <location filename="uvr6\tools\runner.py" line="240"/>
         <source>The Apollo chunk size and overlap must be whole numbers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="243"/>
+        <location filename="uvr6\tools\runner.py" line="242"/>
         <source>The Apollo chunk size must be at least 1 and the overlap at least 0.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="269"/>
+        <location filename="uvr6\tools\runner.py" line="268"/>
         <source>The AudioSR DDIM steps and seed must be whole numbers and the guidance scale a number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="271"/>
+        <location filename="uvr6\tools\runner.py" line="270"/>
         <source>The AudioSR DDIM steps must be at least 1, the seed and the guidance scale at least 0.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2132"/>
+        <location filename="uvr6\ui\help_topics.py" line="2174"/>
         <source>The AudioSR model can only work on one channel at a time, so a stereo file has to be split first.
 - Each channel: the default. Left and right are processed separately, with the same seed.
 - Mid and side: the sound both channels share (mid) and the difference between them (side) are processed, then turned back into left and right. This keeps the balance and the width of the recording when both channels carry mostly the same sound.
@@ -12331,7 +12449,7 @@ Note: A mono file isn't affected by this setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2731"/>
+        <location filename="uvr6\ui\help_topics.py" line="2773"/>
         <source>The AutoMashup window holds the songs of your remix, one row each over its waveform.
 - Drop files anywhere on the window, or click Add Songs.
 - Each song is analyzed as it arrives. Its row then shows its key and tempo (BPM, beats per minute).
@@ -12340,12 +12458,12 @@ Note: A mono file isn't affected by this setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\recovery.py" line="452"/>
+        <location filename="uvr6\inference\recovery.py" line="450"/>
         <source>The CPU</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4188"/>
+        <location filename="uvr6\ui\help_topics.py" line="4253"/>
         <source>The De-mudder runs the model a second time on an altered copy of the song. This setting decides how that copy is made.
 - Phase Rotate: the instrumental from the first run is added back to the song with its left and right channels swapped and its phase turned, meaning its sound wave is shifted.
 - Phase Remix: the copy is the first run's vocals minus the first run's instrumental.
@@ -12364,7 +12482,7 @@ No method is best for every song, so try them and listen.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1413"/>
+        <location filename="uvr6\ui\help_topics.py" line="1444"/>
         <source>The Ensemble Options menu of the Manual Ensemble tool holds one switch, Ensemble Waveforms.
 - On: the Spectrum algorithms work on the raw samples instead. Faster and lighter on memory, but less precise where the files disagree.
 - Off: the default. Leave it off unless the normal merge is too slow.
@@ -12372,12 +12490,12 @@ Note: This is the same setting as Ensemble Waveforms on the Ensemble page, so ch
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1671"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1677"/>
         <source>The Error Log is always in English, so the developer can read it when you send it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3189"/>
+        <location filename="uvr6\ui\help_topics.py" line="3237"/>
         <source>The Finished Results player is a small mixer.
 - Volume, Mute and Solo: set how much of each stem you hear. Double click a volume slider to set it back to 100%.
 - Pan: moves a stem between left and right. Double click it to center it.
@@ -12395,9 +12513,9 @@ Note: The volumes, pans, mutes and solos of each track are kept until UVR closes
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\recovery.py" line="452"/>
-        <location filename="uvr6\inference\recovery.py" line="451"/>
-        <location filename="uvr6\inference\recovery.py" line="452"/>
+        <location filename="uvr6\inference\recovery.py" line="450"/>
+        <location filename="uvr6\inference\recovery.py" line="449"/>
+        <location filename="uvr6\inference\recovery.py" line="450"/>
         <source>The GPU</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12407,7 +12525,7 @@ Note: The volumes, pans, mutes and solos of each track are kept until UVR closes
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1929"/>
+        <location filename="uvr6\ui\help_topics.py" line="1960"/>
         <source>The Historical Denoiser was trained on classical music from the gramophone era. It works best on transfers of old records, not on modern recordings.
 - The track is mixed down to mono and processed at the model's sample rate. The published model works at 22.05 kHz, so its result has no sound above 11 kHz.
 - The Denoised file is your cleaned recording, saved at the input's sample rate, with the same sound in every channel.
@@ -12416,7 +12534,7 @@ Choose a denoiser model first. In the Download Center, use the Model Family filt
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1135"/>
+        <location filename="uvr6\ui\help_topics.py" line="1162"/>
         <source>The Installed Models page of the Settings Guide lists every model in the models folders. Choose a model to:
 - See its file name, its type, its UID and the settings file UVR keeps for it, and copy any of them.
 - Set, change or remove its alias, the display name you give it.
@@ -12427,7 +12545,7 @@ Note: The UID is a fingerprint of the file's contents. It's how UVR recognizes a
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3399"/>
+        <location filename="uvr6\ui\help_topics.py" line="3447"/>
         <source>The Limiter keeps every saved file under the Ceiling level, so nothing clips (gets cut off and distorts).
 - It turns the volume down only where the sound would go past the Ceiling, and only by as much as needed, on both channels together.
 - It never raises the volume. A file that stays under the Ceiling isn't changed.
@@ -12443,12 +12561,21 @@ Note: With Normalize Output and the Limiter both off, UVR doesn't change the lev
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\help_topics.py" line="3744"/>
+        <source>The Manual Downloads button is under the table of the Download Center. It lists every model with its links. Use it when the Download Center can't reach the server.
+1. Select a model and press Open Link, or press Copy Link and paste the link into a browser.
+2. Save the file anywhere you like.
+3. On the Installed Models page of the Settings Guide, press Install Model... and choose the file. UVR copies it into the right models folder.
+If you would rather copy the file yourself, Open Model Folder opens the models folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="uvr6\ui\panels\audio_tools.py" line="80"/>
         <source>The Matchering library is not installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1826"/>
+        <location filename="uvr6\models\installer.py" line="1825"/>
         <source>The MedleyVox config describes a network UVR does not run (only conv_tasnet_stft with mixture consistency).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12458,22 +12585,22 @@ Note: With Normalize Output and the Limiter both off, UVR doesn't change the lev
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3163"/>
+        <location filename="uvr6\ui\help_topics.py" line="3211"/>
         <source>The Play button beside Start Processing opens the stems (the separated parts, such as vocals and instrumental) from your last run in a player. Each stem has its own waveform, with mute, solo, pan and volume.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="433"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="431"/>
         <source>The Pre-process Model choice could not be saved: {error}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="416"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="414"/>
         <source>The Pre-process Model does not apply to this kind of model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4402"/>
+        <location filename="uvr6\ui\help_topics.py" line="4468"/>
         <source>The Pre-process Model is a VR or MDX-Net vocal model that runs before the main model. It helps when traces of the vocals leak into the instrument stems, which is called vocal bleed.
 1. The Pre-process Model separates the song into vocals and instrumental.
 2. The main model runs on that instrumental, so less of the vocals gets into its instrument stems.
@@ -12486,7 +12613,7 @@ Each VR and MDX-Net model also has its own choice, Automatic, Always or Never, o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1118"/>
+        <location filename="uvr6\ui\help_topics.py" line="1145"/>
         <source>The Pre-process Model removes the vocals first, so an instrument model or a multi-stem model works on a cleaner instrumental. This choice belongs to one model and is kept like its alias. You can set it while installing a model, on the Installed Models page of the Settings Guide, or in the Model Settings window.
 - Automatic: the default. UVR decides from the model's stems. Instrument models, such as guitar, bass, drums or piano models, and multi-stem models use it. Vocal models never do.
 - Always: the model uses it even when UVR does not recognize its stem, for example an instrument with an unusual name. A vocal, karaoke or backing vocal model still never uses it, because it would get a song with the vocals already removed.
@@ -12495,17 +12622,17 @@ Nothing happens unless Activate Pre-process Model is on and a Pre-process Model 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3918"/>
+        <location filename="uvr6\ui\help_topics.py" line="3978"/>
         <source>The Process Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1600"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1606"/>
         <source>The Process Log is always in English, so the developer can read it when you send it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3921"/>
+        <location filename="uvr6\ui\help_topics.py" line="3981"/>
         <source>The Process Log page of the Settings Guide records your recent runs.
 - For each run it shows when it started, the input, the model, the device, the values of the performance profile, how long every step took, anything UVR changed by itself to keep the run going, and how the run ended.
 - Copy Log puts the log on the clipboard. Save Log... writes it to a text file. Clear Log empties it.
@@ -12515,20 +12642,12 @@ When a run was slow or failed, attach the Process Log to your bug report togethe
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\pyrb.py" line="248"/>
+        <location filename="uvr6\audio\pyrb.py" line="246"/>
         <source>The Rubber Band installed on this computer is too old for this option.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="326"/>
-        <source>Run Options is the small button just to the right of Start Processing. Its two switches apply to every workflow.
-- GPU Conversion: runs the models on your graphics card, which is many times faster than the processor. It's grayed out when no supported card was found (the Performance entry has more).
-- Sample Mode: processes a short clip of each track instead of the whole song, so you can judge a model or a setting in seconds.
-Rest the mouse on the button to see what's on: CPU or GPU, and the clip length.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\help_topics.py" line="4376"/>
+        <location filename="uvr6\ui\help_topics.py" line="4442"/>
         <source>The Scale, beside each secondary model, is the main model's share of the blend, from 0 to 1. The secondary model makes up the rest.
 - 0.9: mostly the main model, with a tenth of the secondary.
 - 0.5: an even mix of the two.
@@ -12537,7 +12656,7 @@ The defaults are 0.9 for Vocals/Instrumental, 0.7 for Other, and 0.5 for Bass an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1323"/>
+        <location filename="uvr6\ui\help_topics.py" line="1350"/>
         <source>The Spectrum algorithms compare sound in short overlapping slices called frames. Hop Size is the step from one frame to the next, as a fraction of the FFT Size.
 - FFT / 2: the default, and the value UVR5 used. Leave it here if unsure.
 - FFT / 4 and FFT / 8: the frames overlap more, which takes longer. Worth a try when a merge sounds smeared on fast material.
@@ -12545,7 +12664,7 @@ Note: The Waveform algorithms don't use it, and it's disabled while Ensemble Wav
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1310"/>
+        <location filename="uvr6\ui\help_topics.py" line="1337"/>
         <source>The Spectrum algorithms compare the models' versions in short slices of sound called frames. FFT Size is the length of one frame in samples, from 256 to 16384.
 - Larger: tells close pitches apart better, but follows quick changes in timing less closely.
 - Smaller: the opposite, sharper timing and coarser pitch.
@@ -12555,43 +12674,43 @@ Note: The Waveform algorithms don't use it, and it's disabled while Ensemble Wav
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="261"/>
+        <location filename="uvr6\tools\runner.py" line="260"/>
         <source>The UniverSR ODE method must be euler, midpoint or rk4.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="257"/>
+        <location filename="uvr6\tools\runner.py" line="256"/>
         <source>The UniverSR ODE steps and seed must be whole numbers and the guidance scale a number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="259"/>
+        <location filename="uvr6\tools\runner.py" line="258"/>
         <source>The UniverSR ODE steps must be at least 1, the seed and the guidance scale at least 0.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2409"/>
-        <location filename="uvr6\models\installer.py" line="2425"/>
+        <location filename="uvr6\models\installer.py" line="2419"/>
+        <location filename="uvr6\models\installer.py" line="2435"/>
         <source>The alias could not be saved: {error}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2429"/>
+        <location filename="uvr6\models\installer.py" line="2439"/>
         <source>The alias was removed. The model is shown as "{new_display}" again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1477"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1468"/>
         <source>The analysis failed: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="914"/>
+        <location filename="uvr6\ui\help_topics.py" line="942"/>
         <source>The architecture is the kind of neural network a model is built on: VR, MDX-Net, MDX23C, the Roformers, SCNet, Bandit, Demucs or Apollo. Each one separates audio in its own way and comes with its own settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="891"/>
+        <location filename="uvr6\ui\help_topics.py" line="919"/>
         <source>The bitrate is how much data each second of the MP3 gets. It goes from 32k to 320k, and the default is 320k. A higher bitrate sounds better and takes more space.
 Please Note:
 - It only applies when the output format is MP3.
@@ -12600,7 +12719,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2797"/>
+        <location filename="uvr6\ui\help_topics.py" line="2839"/>
         <source>The buttons over the list select one kind of stem in every song at once. There is one for each kind of stem the run made, such as All Vocals or All Drums.
 - Click All Vocals to select the vocals of every song. The button lights up. Click it again to take them out.
 - With a search typed in, the buttons only select in the songs that are listed.
@@ -12630,7 +12749,7 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1686"/>
+        <location filename="uvr6\models\installer.py" line="1685"/>
         <source>The checkpoint holds nothing UVR recognizes as a model.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12657,7 +12776,7 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2272"/>
+        <location filename="uvr6\ui\help_topics.py" line="2314"/>
         <source>The cleaner the line up, the more of the shared sound cancels out, and the cleaner your difference track will be.
 - Standard: the default, and right for most pairs. Finds the overall time difference, corrects clock drift (one track running very slightly faster) and wandering timing, and matches polarity and volume.
 - Precise: everything in Standard, plus EQ Matching, the most exact Interpolation and shorter timing blocks. Use it when the two tracks were mastered differently.
@@ -12667,22 +12786,22 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3582"/>
+        <location filename="uvr6\ui\help_topics.py" line="3630"/>
         <source>The columns of the Download Center's model table. Click any column's header to sort by that column, and click it again to reverse the order.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2081"/>
+        <location filename="uvr6\models\installer.py" line="2093"/>
         <source>The config "{name}" is already in UVR's folder and identical.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2086"/>
+        <location filename="uvr6\models\installer.py" line="2098"/>
         <source>The config "{name}" is imported into UVR's folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1812"/>
+        <location filename="uvr6\models\installer.py" line="1811"/>
         <source>The config could not be read ({error}).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12692,17 +12811,17 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1804"/>
+        <location filename="uvr6\models\installer.py" line="1803"/>
         <source>The config file was not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1849"/>
+        <location filename="uvr6\models\installer.py" line="1848"/>
         <source>The config has no audio section.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1841"/>
+        <location filename="uvr6\models\installer.py" line="1840"/>
         <source>The config has no model section.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12712,7 +12831,7 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1859"/>
+        <location filename="uvr6\models\installer.py" line="1858"/>
         <source>The config is for a Roformer model, not {kind}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12722,7 +12841,7 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1855"/>
+        <location filename="uvr6\models\installer.py" line="1854"/>
         <source>The config is for another Roformer, not {kind}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12732,42 +12851,42 @@ Note: On a run of 20 songs, All Vocals selects 20 stems. That works, but 2 to 8 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1824"/>
+        <location filename="uvr6\models\installer.py" line="1823"/>
         <source>The config is not a MedleyVox json (no args.architecture).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1814"/>
+        <location filename="uvr6\models\installer.py" line="1813"/>
         <source>The config is not a yaml mapping.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1861"/>
+        <location filename="uvr6\models\installer.py" line="1860"/>
         <source>The config is not a {kind} config (no {config_marker}).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1852"/>
+        <location filename="uvr6\models\installer.py" line="1851"/>
         <source>The config names no stems (it has no training.instruments).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1846"/>
+        <location filename="uvr6\models\installer.py" line="1845"/>
         <source>The config's model section is not an Apollo one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="580"/>
+        <location filename="uvr6\models\download.py" line="579"/>
         <source>The connection to {host} was interrupted while downloading {name} (tried {tries} times): {detail}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="700"/>
+        <location filename="uvr6\ui\help_topics.py" line="717"/>
         <source>The console fills whatever height the window has left. Make the window taller or shorter to change its size.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2492"/>
+        <location filename="uvr6\ui\help_topics.py" line="2534"/>
         <source>The console prints this report after each pair of tracks:
 - Offset: how far Track B was moved to line up with Track A, in milliseconds and in samples.
 - Confidence: how much of Track A the aligned Track B accounts for. Higher means a better match.
@@ -12782,7 +12901,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="702"/>
+        <location filename="uvr6\ui\help_topics.py" line="719"/>
         <source>The console under Start Processing fills the space the window has left under the controls.
 - To make the console smaller, drag the bottom edge of the window up.
 - To make it larger, make the window taller.
@@ -12791,24 +12910,24 @@ Note: When the controls have no room left to give, dragging the grip doesn't cha
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="385"/>
+        <location filename="uvr6\ui\help_topics.py" line="388"/>
         <source>The console under the buttons reports on the run: the file and the model being worked on, the stems saved, the alignment report, the detected key and tempo, and notes such as a file that clipped (got too loud and was cut off at the top) or was renamed. Messages always appear here, so the window never shifts while a job runs.
 - Right click to copy the selected text, copy everything or clear the console.
 - Verbose Mode on the General page of the Settings Guide adds technical details and timings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2211"/>
+        <location filename="uvr6\ui\main_window.py" line="2188"/>
         <source>The current process keeps the files it started with. The new list is for the next one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="517"/>
+        <location filename="uvr6\inference\performance.py" line="511"/>
         <source>The device ran out of memory. The run can go on with {change}, which changes where the song is cut into pieces and so the result, a little. Continue with {change}? (No stops the run. The Conservative Memory profile in Settings &gt; General sets smaller pieces for every run.)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2482"/>
+        <location filename="uvr6\ui\help_topics.py" line="2524"/>
         <source>The difference track is Track A minus the aligned and matched Track B. Everything the two tracks share cancels out, and what remains is what only Track A has. On by default.
 - With a full song as Track A and its instrumental as Track B, the difference is the vocal, plus anything else the instrumental doesn't have.
 - The file is named &lt;Track A&gt;_(Inverted), the name UVR has always used for it.</source>
@@ -12837,7 +12956,7 @@ Please do the following:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="974"/>
+        <location filename="uvr6\ui\help_topics.py" line="1002"/>
         <source>The easiest way to add a model is the Download Center or Install Model. Both put every file in the right place for you. If you prefer to place files by hand, each family has its own folder inside the models folder:
 - VR models: VR_Models.
 - MDX-Net models and the newer networks (MDX23C, Roformer, SCNet, Bandit): MDX_Net_Models. Their yaml config files go in its model_data/mdx_c_configs folder.
@@ -12849,26 +12968,26 @@ Note: To bring your models over from UVR5, use Bring Over from UVR5 on the Gener
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1576"/>
+        <location filename="uvr6\ui\help_topics.py" line="1608"/>
         <source>The engine that stretches and shifts the sound. Rubber Band is the default. Signalsmith is a newer one you can switch to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\tools\batch_ensemble.py" line="178"/>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="814"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="809"/>
         <source>The ensemble plan needs at least one stage.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="107"/>
-        <location filename="uvr6\tools\runner.py" line="194"/>
-        <location filename="uvr6\ui\main_window.py" line="2573"/>
+        <location filename="uvr6\inference\job.py" line="110"/>
+        <location filename="uvr6\tools\runner.py" line="193"/>
+        <location filename="uvr6\ui\main_window.py" line="2546"/>
         <source>The export folder does not exist. Please choose an output folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="109"/>
-        <location filename="uvr6\tools\runner.py" line="196"/>
+        <location filename="uvr6\inference\job.py" line="112"/>
+        <location filename="uvr6\tools\runner.py" line="195"/>
         <source>The export folder is not writable.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12883,18 +13002,18 @@ Note: To bring your models over from UVR5, use Bring Over from UVR5 on the Gener
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1646"/>
-        <location filename="uvr6\models\installer.py" line="1982"/>
+        <location filename="uvr6\models\installer.py" line="1645"/>
+        <location filename="uvr6\models\installer.py" line="1994"/>
         <source>The file could not be read.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="819"/>
+        <location filename="uvr6\inference\checkpoint.py" line="818"/>
         <source>The file does not start with a safetensors header.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="889"/>
+        <location filename="uvr6\inference\checkpoint.py" line="888"/>
         <source>The file ends inside a tensor: it is incomplete or damaged.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12929,7 +13048,7 @@ Note: To bring your models over from UVR5, use Bring Over from UVR5 on the Gener
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="816"/>
+        <location filename="uvr6\inference\checkpoint.py" line="815"/>
         <source>The file is too short to be a safetensors file.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12945,7 +13064,7 @@ Note: To bring your models over from UVR5, use Bring Over from UVR5 on the Gener
     </message>
     <message>
         <location filename="uvr6\models\installer.py" line="1631"/>
-        <location filename="uvr6\models\installer.py" line="2103"/>
+        <location filename="uvr6\models\installer.py" line="2115"/>
         <source>The file was not found.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12955,8 +13074,8 @@ Note: To bring your models over from UVR5, use Bring Over from UVR5 on the Gener
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="370"/>
-        <location filename="uvr6\cli.py" line="373"/>
+        <location filename="uvr6\cli.py" line="407"/>
+        <location filename="uvr6\cli.py" line="410"/>
         <location filename="uvr6\models\card_builder.py" line="31"/>
         <source>The file {name} wasn't found.</source>
         <translation type="unfinished"></translation>
@@ -12972,12 +13091,12 @@ Note: To bring your models over from UVR5, use Bring Over from UVR5 on the Gener
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2729"/>
+        <location filename="uvr6\ui\main_window.py" line="2703"/>
         <source>The files of this run are no longer in the output folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="742"/>
+        <location filename="uvr6\ui\help_topics.py" line="770"/>
         <source>The filter button beside Choose Model opens a menu in three parts:
 - Architecture (the kind of network a model is): All Architectures, VR, MDX, Demucs, SCNet, Bandit or Roformer.
 - Best For (what a model was made to separate): All Purposes, Vocals, Instrumental, Karaoke, Multi-Stem or Specialty.
@@ -12995,17 +13114,17 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="51"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="55"/>
         <source>The graphics card ran out of memory. Audio to MIDI is using the CPU for this file, which is slower.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1783"/>
+        <location filename="uvr6\ui\help_topics.py" line="1814"/>
         <source>The highest level the result is allowed to reach. The result never peaks above this. -1.0 dB is the default, so the file still doesn't clip after it's turned into an MP3 or uploaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="326"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="324"/>
         <source>The hop length must be a whole number between 1 and the window ({0}).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13016,12 +13135,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2873"/>
+        <location filename="uvr6\ui\help_topics.py" line="2915"/>
         <source>The key AutoMashup uses for this song. Automatic is the key the analysis found. Choose another when you know the song's key better.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3256"/>
+        <location filename="uvr6\ui\help_topics.py" line="3304"/>
         <source>The key UVR found for the song is marked (detected). UVR listens to the whole song, or to its stems without the drums when the song itself is no longer on your computer.
 - If it is not right, pick the right key from the list. Transpose then names the new key from yours.
 - Picking a key never changes the sound. Only Transpose does.
@@ -13029,17 +13148,17 @@ Note: The detection can mix up a key with its relative key (A minor and C major 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3254"/>
+        <location filename="uvr6\ui\help_topics.py" line="3302"/>
         <source>The key UVR found for this song. If it is not right, pick the right one here. This only changes the key names you see, not the sound.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2567"/>
+        <location filename="uvr6\ui\help_topics.py" line="2609"/>
         <source>The key of the track, either detected or chosen by you. Leave it on Unknown and the run will detect it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2568"/>
+        <location filename="uvr6\ui\help_topics.py" line="2610"/>
         <source>The key of the track, such as C major or A minor. It has two parts: the tonic (the key note, such as C) and the mode (major or minor). If the detected key is wrong, pick the right one from the list.
 - A pitch shift moves the tonic but keeps the mode. Major stays major, and minor stays minor.
 - Unknown: with Match Key on, the run detects the key itself, and stops with a message if it can't.
@@ -13052,43 +13171,43 @@ Note: The detection can mix up a key with its relative key (A minor and C major 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1014"/>
+        <location filename="uvr6\ui\help_topics.py" line="1041"/>
         <source>The kind of model UVR thinks the file is. When the file makes it clear, UVR sets it for you. When it could be more than one kind, you choose.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2357"/>
+        <location filename="uvr6\ui\help_topics.py" line="2399"/>
         <source>The largest time difference, in seconds, that UVR searches for between the two tracks. Keep it small when the tracks nearly line up already, and raise it when one has a long extra intro.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1670"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1668"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1676"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1674"/>
         <source>The last error, what UVR knew and tried, and the settings in use. The same text is in last_error.txt.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3662"/>
+        <location filename="uvr6\ui\main_window.py" line="3723"/>
         <source>The last run did not save any files, so there is nothing to play yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1640"/>
+        <location filename="uvr6\ui\help_topics.py" line="1672"/>
         <source>The length of the piece of sound Rubber Band works on at a time. Standard is the default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2387"/>
+        <location filename="uvr6\ui\help_topics.py" line="2429"/>
         <source>The length of the short pieces Local Timing Correction measures. Shorter blocks follow faster changes, and longer blocks are steadier and harder to fool. The default is 100 ms.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3375"/>
+        <location filename="uvr6\ui\help_topics.py" line="3423"/>
         <source>The level Normalize Output sets the loudest point of each file to. 0.0 is as loud as a file can be, and -1.0 leaves a little safety room, which is wise for MP3s.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3414"/>
+        <location filename="uvr6\ui\help_topics.py" line="3462"/>
         <source>The level the Limiter keeps every file under, in dB below full scale (the loudest level a file can hold).
 - The range is -20.0 to 0.0. The default is 0.0.
 - -1.0 is common for files you'll share or convert, because it leaves room for encoders and players.</source>
@@ -13110,24 +13229,24 @@ Note: The detection can mix up a key with its relative key (A minor and C major 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="384"/>
+        <location filename="uvr6\cli.py" line="421"/>
         <source>The link {link} can't go in a card: {reason}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3099"/>
+        <location filename="uvr6\ui\help_topics.py" line="3147"/>
         <source>The list of files UVR will process, in the order they will run, with the length of each. Add, remove and reorder files here, and choose which part of each track to process.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="833"/>
+        <location filename="uvr6\ui\help_topics.py" line="861"/>
         <source>The list shows every ensemble you saved with Save Ensemble.
 - Choose one and click Remove Saved Ensemble. UVR asks you to confirm first.
 - Only the saved ensemble is removed. Your models are not touched.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1360"/>
+        <location filename="uvr6\ui\help_topics.py" line="1387"/>
         <source>The list shows every installed model that can make the chosen stem pair, with its architecture (the kind of network it is) beside it.
 - Click a row to tick or untick it.
 - Click the star to make the model a favorite. Clicking the star doesn't tick the row.
@@ -13138,34 +13257,34 @@ Note: Weights only count with the Average algorithms. The others ignore them.</s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="826"/>
+        <location filename="uvr6\ui\help_topics.py" line="854"/>
         <source>The list shows every set you saved with Save Current Settings.
 - Choose one and click Delete User Saved Setting. UVR asks you to confirm first.
 - Only the saved set is removed. Your current settings stay as they are.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3412"/>
+        <location filename="uvr6\ui\help_topics.py" line="3460"/>
         <source>The loudest the Limiter lets your files get, in dB. 0.0 is the most a file can hold, and -1.0 is the usual safe choice.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="677"/>
+        <location filename="uvr6\ui\player\results_window.py" line="676"/>
         <source>The loudest the limited mix gets, in dB below full scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="222"/>
+        <location filename="uvr6\tools\runner.py" line="221"/>
         <source>The low cutoff must be at least 0 Hz and the high cutoff above the low one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3050"/>
+        <location filename="uvr6\ui\help_topics.py" line="3097"/>
         <source>The low frequencies taken out of a placed part, so the main track keeps its bass and kick. Automatic is the default: 160 Hz, set by the kind of track.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2446"/>
+        <location filename="uvr6\ui\help_topics.py" line="2488"/>
         <source>The lowest match score, in percent, that Align Inputs will trust. A result below it is flagged as a poor match, which usually means the two files are not the same recording.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13302,44 +13421,44 @@ Note: Weights only count with the Average algorithms. The others ignore them.</s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2399"/>
-        <location filename="uvr6\models\installer.py" line="2417"/>
+        <location filename="uvr6\models\installer.py" line="2409"/>
+        <location filename="uvr6\models\installer.py" line="2427"/>
         <source>The model is missing or unavailable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2223"/>
+        <location filename="uvr6\models\installer.py" line="2234"/>
         <source>The model loaded but UVR does not list it from that folder, so it was not installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2058"/>
+        <location filename="uvr6\models\installer.py" line="2070"/>
         <source>The model names "{sig}" ({file}), which is not beside it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="807"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="803"/>
         <source>The model needs its config "{0}", which UVR does not have. Choose the yaml file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1929"/>
-        <location filename="uvr6\models\installer.py" line="2008"/>
+        <location filename="uvr6\models\installer.py" line="1928"/>
+        <location filename="uvr6\models\installer.py" line="2020"/>
         <source>The model needs its config "{wanted}", which UVR does not have.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2009"/>
+        <location filename="uvr6\models\installer.py" line="2021"/>
         <source>The model needs its yaml config.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1931"/>
+        <location filename="uvr6\models\installer.py" line="1930"/>
         <source>The model needs its yaml config. Choose it beside the model, or use the Choose Config button.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3761"/>
+        <location filename="uvr6\ui\main_window.py" line="3822"/>
         <source>The model or tool you picked and your other tools stay as they are.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13357,7 +13476,7 @@ If this error persists, please report it on the UVR GitHub page (linked under Re
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2143"/>
+        <location filename="uvr6\ui\help_topics.py" line="2185"/>
         <source>The model starts from random noise and refines it into sound over this many steps. You can set from 1 to 500.
 - 50: the default, and good for most material. Keep it if you are unsure.
 - Fewer: faster, but the result is rougher.
@@ -13365,7 +13484,7 @@ If this error persists, please report it on the UVR GitHub page (linked under Re
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1991"/>
+        <location filename="uvr6\ui\help_topics.py" line="2022"/>
         <source>The model starts from random noise and shapes it into sound over a number of equal steps. You can set from 1 to 64.
 - 4: the default, and the setting the authors use. Keep it if you are unsure.
 - Fewer: faster, but the result can sound rough.
@@ -13374,7 +13493,7 @@ Note: The time also depends on the ODE Method and the Guidance Scale. With guida
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2022"/>
+        <location filename="uvr6\ui\help_topics.py" line="2053"/>
         <source>The model starts from random noise, so two different seeds give two slightly different results for the same recording. You can set from 0 to 999999. The default is 0.
 - Keep the same seed to get exactly the same result again.
 - Change it when you want another version to compare.
@@ -13382,7 +13501,7 @@ Please Note: A result only repeats exactly on the same device. Your processor an
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3584"/>
+        <location filename="uvr6\ui\help_topics.py" line="3632"/>
         <source>The model table has six columns. Click a column's header once to sort from A to Z, and again for Z to A. Status sorts the models you can download first, then the installed ones, then the ones that can't be downloaded. An arrow in the header shows which way it is sorted.
 - Model: the name of the model. Every model you don't have yet has a tick box in front of it.
 - Network: the architecture the model is built on, such as VR, MDX-Net, BS-Roformer or Demucs v4, shown as a gray tag.
@@ -13399,17 +13518,17 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1564"/>
+        <location filename="uvr6\ui\help_topics.py" line="1595"/>
         <source>The model that separates the song for Stem-aware in Time Stretch, Change Pitch, AutoMashup and Audio to MIDI. Automatic picks the best one you have installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="397"/>
+        <location filename="uvr6\cli.py" line="434"/>
         <source>The model was added to the uvr.json that was already there.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4083"/>
+        <location filename="uvr6\ui\help_topics.py" line="4143"/>
         <source>The model works on the song in segments, and the segments overlap so you can't hear where one ends and the next begins. The value is the share of a segment that overlaps the next one.
 - Default: a small fixed overlap, and the fastest.
 - 0.25 to 0.75: smoother joins. Each step up takes longer.
@@ -13419,8 +13538,8 @@ Note: The newer models (MDX23C, Roformer, SCNet and Bandit) have an Overlap sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1999"/>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="932"/>
+        <location filename="uvr6\models\installer.py" line="2011"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="928"/>
         <source>The model's settings were not set, so it was not installed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13430,22 +13549,22 @@ Note: The newer models (MDX23C, Roformer, SCNet and Bandit) have an Overlap sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3775"/>
+        <location filename="uvr6\ui\main_window.py" line="3836"/>
         <source>The models chosen on this page will be cleared.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1359"/>
+        <location filename="uvr6\ui\help_topics.py" line="1386"/>
         <source>The models that can make the stem pair you chose. Tick two or more to combine them in the ensemble.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="523"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="521"/>
         <source>The network is read from the weights, so there is nothing to set here. What gets written to the MIDI file is chosen in the Audio to MIDI tool.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="497"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="495"/>
         <source>The network is read from the weights. The DDIM steps, the guidance scale, the seed, the cutoff and the stereo handling are the Upscale Audio tool's own controls.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13505,7 +13624,7 @@ Note: The newer models (MDX23C, Roformer, SCNet and Bandit) have an Overlap sett
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1028"/>
+        <location filename="uvr6\ui\help_topics.py" line="1055"/>
         <source>The newer networks and Apollo can't load without their yaml config file. It normally comes in the same download as the model.
 - UVR looks in the model file's own folder first. It uses a yaml with the same name as the model, or the only yaml there that fits the chosen model type.
 - When more than one could fit, you choose.
@@ -13514,7 +13633,7 @@ Note: The config is copied into UVR's config folder along with the model. If the
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4336"/>
+        <location filename="uvr6\ui\help_topics.py" line="4401"/>
         <source>The number comes from multiplying three things:
 - The TTA copies: 1 with TTA off, up to 3 with it on.
 - The BigShifts passes.
@@ -13524,7 +13643,7 @@ Note: The number is an estimate. The console reports how many runs each file act
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3841"/>
+        <location filename="uvr6\ui\help_topics.py" line="3888"/>
         <source>The original MDX-Net models come as ONNX files, and UVR can run them in one of two engines.
 - Off: the default. The model is converted to PyTorch and runs there, as in UVR5.
 - On: the model runs in ONNX Runtime. Whether that is faster depends on your computer.
@@ -13532,22 +13651,22 @@ Please Note: ONNX Runtime is only used when the Segment Size is the model's own,
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="1013"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="1009"/>
         <source>The original could not be removed, so it is still in its folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="1009"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="1005"/>
         <source>The original was moved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1814"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1811"/>
         <source>The other songs are left out, not removed. Mute, under Fine Tuning, brings one back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\job.py" line="175"/>
+        <location filename="uvr6\inference\job.py" line="178"/>
         <source>The output files for {name} would have a path of about {length} characters, and Windows allows 260. They may fail to save at the end of the run. Choose a shorter output folder or shorten the file name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13562,7 +13681,7 @@ Please Note: ONNX Runtime is only used when the Segment Size is the model's own,
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1277"/>
+        <location filename="uvr6\ui\help_topics.py" line="1304"/>
         <source>The pair you choose decides which models are offered in Available Models and which files are saved.
 - Vocals/Instrumental, Other/No Other, Drums/No Drums and Bass/No Bass: you get the named stem, and the rest of the song without it.
 - 4 Stem Ensemble: uses the four stem models and merges their drums, bass, other and vocals.
@@ -13576,7 +13695,7 @@ The model list only shows models that can make the pair you chose.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3377"/>
+        <location filename="uvr6\ui\help_topics.py" line="3425"/>
         <source>The peak level Normalize Output brings every file to, in dBFS. That's decibels below full scale, the loudest level a file can hold, so 0.0 is the maximum and lower numbers are quieter.
 - The range is -60.0 to 0.0. The default is 0.0.
 - 0.0: as loud as the file can be.
@@ -13589,22 +13708,22 @@ The model list only shows models that can make the pair you chose.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="220"/>
+        <location filename="uvr6\tools\runner.py" line="219"/>
         <source>The phase cutoffs must be whole numbers of hertz.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="212"/>
+        <location filename="uvr6\tools\runner.py" line="211"/>
         <source>The pitch shift must be a number of semitones.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="214"/>
+        <location filename="uvr6\tools\runner.py" line="213"/>
         <source>The pitch shift must be between {SEMITONE_MIN:g} and {SEMITONE_MAX:g} semitones.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3187"/>
+        <location filename="uvr6\ui\help_topics.py" line="3235"/>
         <source>The player works as a small mixer. Balance, pan, mute and solo the stems, keep the mix from getting too loud with the Limiter, and save what you hear as a new file with Export Mix.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13615,12 +13734,12 @@ The model list only shows models that can make the pair you chose.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2623"/>
+        <location filename="uvr6\ui\help_topics.py" line="2665"/>
         <source>The quality of the pitch and tempo change. Fine sounds cleaner and is the default. Standard is faster.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="412"/>
+        <location filename="uvr6\ui\help_topics.py" line="417"/>
         <source>The question mark button, or F1, opens the Help Guide.
 - The sidebar lists the sections by task.
 - The search box finds every entry whose title, text or keywords contain the words you type.
@@ -13649,38 +13768,38 @@ The model list only shows models that can make the pair you chose.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="822"/>
+        <location filename="uvr6\inference\checkpoint.py" line="821"/>
         <source>The safetensors header is cut short: the file is incomplete or damaged.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="828"/>
-        <location filename="uvr6\inference\checkpoint.py" line="826"/>
+        <location filename="uvr6\inference\checkpoint.py" line="827"/>
+        <location filename="uvr6\inference\checkpoint.py" line="825"/>
         <source>The safetensors header is not readable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4042"/>
+        <location filename="uvr6\ui\help_topics.py" line="4102"/>
         <source>The sample rate a vocal-remover v6 model was trained at, which is how many times per second the audio is measured. 44100 is the default. Only change it if the model's download page names another rate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="329"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="327"/>
         <source>The sample rate must be a whole number of hertz (44100 is the usual value).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1943"/>
+        <location filename="uvr6\ui\help_topics.py" line="1974"/>
         <source>The sample rate the denoiser model was trained at, either 22050 or 44100. UVR suggests the right one for your model, and a wrong one ruins the result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3909"/>
+        <location filename="uvr6\ui\main_window.py" line="3969"/>
         <source>The saved settings "{0}" are no longer there. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3902"/>
+        <location filename="uvr6\ui\main_window.py" line="3962"/>
         <source>The saved settings "{0}" could not be loaded. Its file is damaged or was not written by UVR. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13712,7 +13831,7 @@ Please make sure the folder still exists, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="241"/>
+        <location filename="uvr6\ui\help_topics.py" line="242"/>
         <source>The selector under the banner switches between three workflows:
 - Separation: runs one model on your songs. Every installed model is in the Choose Model list, with its architecture (the kind of network the model is built on) shown beside it.
 - Ensemble: runs several models on the same song and merges their results. It takes longer, but it usually sounds cleaner than any single model.
@@ -13739,17 +13858,17 @@ To fix this, choose Edit Model Config at the bottom of the model list, set Model
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4019"/>
+        <location filename="uvr6\ui\help_topics.py" line="4079"/>
         <source>The settings file a VR model needs in order to run. It describes the frequency bands the model was trained on. Pick the one the model's download page names, because a wrong one gives noise, silence or an error.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1307"/>
+        <location filename="uvr6\ui\help_topics.py" line="1334"/>
         <source>The size of the slices of sound the Spectrum algorithms compare when merging. Larger tells pitches apart better, smaller follows timing better. 2048 is the usual value, and it rarely makes an audible difference.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="785"/>
+        <location filename="uvr6\ui\help_topics.py" line="813"/>
         <source>The small ... button on the Advanced Controls bar, next to the name of the model type or tool, opens a short menu:
 - More Settings: opens the Settings Guide on the page with every setting of the chosen model type or tool, for example More Matchering Settings.
 - Reset to Defaults: puts only this part back to its default settings, for example Reset Matchering to Defaults. UVR asks you to confirm first.
@@ -13757,27 +13876,27 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2161"/>
+        <location filename="uvr6\ui\help_topics.py" line="2203"/>
         <source>The starting number for the random noise AudioSR builds the result from. The same seed, file and settings give the same result every time, so change it when you want a different take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2020"/>
+        <location filename="uvr6\ui\help_topics.py" line="2051"/>
         <source>The starting number for the random noise UniverSR builds the high frequencies from. The same seed, file and settings give the same result every time, so change it when you want a different take.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4031"/>
+        <location filename="uvr6\ui\help_topics.py" line="4091"/>
         <source>The step between the frames a vocal-remover v6 model looks at, a value the model file does not store. Half the window is the default and is right for most models. Only change it if the model's download page tells you to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1720"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1717"/>
         <source>The suggestions are ready. Click Suggest to see them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2253"/>
+        <location filename="uvr6\ui\help_topics.py" line="2295"/>
         <source>The tall stack button at the right of the two file rows opens the Batch Dual Processing window. It has two lists, one for each file row of the tool.
 - Files pair up by position: the first file in each list runs together, then the second, and so on. A file without a partner in the other list is skipped.
 - Use Add Files, or drop files onto a list, to fill it. The arrow buttons move the selected file to the other list.
@@ -13798,17 +13917,17 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2887"/>
+        <location filename="uvr6\ui\help_topics.py" line="2929"/>
         <source>The tempo AutoMashup uses for this song, in BPM (beats per minute). Automatic is the tempo the analysis found. Set your own when you know it better.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2576"/>
+        <location filename="uvr6\ui\help_topics.py" line="2618"/>
         <source>The tempo of the track in BPM (beats per minute), either detected or typed by you. Leave it on Unknown and the run will detect it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2578"/>
+        <location filename="uvr6\ui\help_topics.py" line="2620"/>
         <source>The tempo of the track in beats per minute.
 - The range is 0 to 400, and decimals are allowed.
 - The ½ and ×2 buttons beside it halve or double the value.
@@ -13817,13 +13936,13 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\banner.py" line="2068"/>
-        <location filename="uvr6\ui\widgets\banner.py" line="2073"/>
+        <location filename="uvr6\ui\widgets\banner.py" line="2035"/>
+        <location filename="uvr6\ui\widgets\banner.py" line="2040"/>
         <source>The theme can be changed when processing is done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2003"/>
+        <location filename="uvr6\ui\help_topics.py" line="2034"/>
         <source>The three methods trade speed for accuracy.
 - Euler: the simplest. It takes about half the time of Midpoint.
 - Midpoint: the default, and the setting the authors use. Keep it if you are unsure.
@@ -13831,17 +13950,17 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="202"/>
+        <location filename="uvr6\tools\runner.py" line="201"/>
         <source>The time stretch rate must be a number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="206"/>
+        <location filename="uvr6\tools\runner.py" line="205"/>
         <source>The time stretch rate must be between {RATE_MIN:g} and {RATE_MAX:g}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="204"/>
+        <location filename="uvr6\tools\runner.py" line="203"/>
         <source>The time stretch rate must be greater than 0.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13851,17 +13970,17 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="412"/>
+        <location filename="uvr6\audio\key_tempo.py" line="445"/>
         <source>The track is too short to analyze (less than two seconds).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1215"/>
+        <location filename="uvr6\audio\alignment.py" line="1214"/>
         <source>The tracks match poorly at that offset ({match:.0f}%), skipping the drift and local timing stages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2231"/>
+        <location filename="uvr6\ui\help_topics.py" line="2273"/>
         <source>The two files the tool works on. Click a file's path to see its waveform and choose which part of it to process. Batch Pairs lets you queue several pairs for one run.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13871,7 +13990,7 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1016"/>
+        <location filename="uvr6\ui\help_topics.py" line="1043"/>
         <source>The type decides which folder the model goes to, how it's loaded and which settings UVR asks you for. Several kinds of model use the same file extensions, so UVR looks inside the file to tell them apart.
 - An .onnx file is always an MDX-Net model.
 - A .pth, .ckpt or .bin file is examined, and the type is set from what it contains.
@@ -13879,7 +13998,7 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1069"/>
+        <location filename="uvr6\ui\help_topics.py" line="1096"/>
         <source>The uvr.json file is a small file the model's developer puts next to the model. It tells UVR which files to download and how the model is built. UVR reads only that file, checks every line of it, and shows you the model's name, type, author, license and download size.
 - If the page holds several models, choose the one you want.
 - If the page has no uvr.json yet, UVR tells you. Download the model in your browser and use the Manual tab.
@@ -13887,12 +14006,12 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="959"/>
+        <location filename="uvr6\ui\player\results_window.py" line="957"/>
         <source>The version without the De-mudder is no longer available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2953"/>
+        <location filename="uvr6\ui\help_topics.py" line="2997"/>
         <source>The waveform under Remix is the whole remix. The shaded parts are where something from another song was added. The same parts are shaded on each song's own waveform, so you can see where they came from.
 - Play and Pause: the button, or the Space bar.
 - Stop goes back to the start.
@@ -13901,7 +14020,7 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="552"/>
+        <location filename="uvr6\ui\help_topics.py" line="569"/>
         <source>The waves in the banner move in a loop while the window is in front and nothing is running. The motion slows down while a job runs and stops when the computer is busy, so it never slows down the window or your run. Turned off, the banner shows one still picture.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13946,7 +14065,7 @@ You can reach it with the keyboard too. Press Tab until it's highlighted, then E
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="396"/>
+        <location filename="uvr6\ui\help_topics.py" line="399"/>
         <source>The wrench button, or Ctrl+, (Control and the comma key), opens the Settings Guide. Its pages hold every setting:
 - General: the output format and levels, the device and the performance profile, and the look of the window (text size, theme, language).
 - VR Architecture, MDX-Net, Roformer &amp; MDX23C and Demucs: the settings of each model family.
@@ -13964,7 +14083,7 @@ The Advanced Controls on the main window hold the most useful settings of each w
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1025"/>
+        <location filename="uvr6\ui\help_topics.py" line="1052"/>
         <source>The yaml config file is a small text file that describes how an MDX23C, Roformer, SCNet, Bandit or Apollo model is built. UVR finds it next to the model when it can, or asks you to choose it, and copies it in with the model.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13974,12 +14093,12 @@ The Advanced Controls on the main window hold the most useful settings of each w
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3805"/>
+        <location filename="uvr6\ui\main_window.py" line="3866"/>
         <source>The {0} settings are back to their defaults.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3760"/>
+        <location filename="uvr6\ui\main_window.py" line="3821"/>
         <source>The {0} settings will go back to their defaults:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13989,23 +14108,23 @@ The Advanced Controls on the main window hold the most useful settings of each w
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2587"/>
+        <location filename="uvr6\ui\help_topics.py" line="2629"/>
         <source>The ½ and ×2 buttons halve or double the BPM. Use them when the analysis counted a track at half or double its real tempo, which happens often.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="519"/>
-        <location filename="uvr6\ui\help_topics.py" line="426"/>
+        <location filename="uvr6\ui\help_topics.py" line="431"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\banner.py" line="2072"/>
+        <location filename="uvr6\ui\widgets\banner.py" line="2039"/>
         <source>Theme switch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="699"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="704"/>
         <source>Theme, Font, Text Size and Language can be changed when processing is done.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14015,12 +14134,7 @@ The Advanced Controls on the main window hold the most useful settings of each w
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1401"/>
-        <source>There are no results to add yet. Run a separation first, then click Add from Results again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\help_topics.py" line="1428"/>
+        <location filename="uvr6\ui\help_topics.py" line="1459"/>
         <source>There are fourteen tools, and each one shows its own controls:
 - Manual Ensemble: merges files you already have, using an ensemble algorithm.
 - Time Stretch: changes the speed without changing the pitch.
@@ -14040,7 +14154,12 @@ Note: Align Inputs, Key &amp; Tempo Match, Matchering and Phase Swapper work on 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="429"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1398"/>
+        <source>There are no results to add yet. Run a separation first, then click Add from Results again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="434"/>
         <source>There are twelve themes to choose from on the General page: six dark ones, each with a light theme to match. The sun and moon switch on the banner flips between a theme and its match, for example from UVR Violet to UVR Lavender and back.
 - UVR Dark: the default.
 - UVR Classic: UVR5's grays, fonts and capital headings.
@@ -14072,7 +14191,7 @@ Please free up some space, or choose an output folder on another drive, then try
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1469"/>
+        <location filename="uvr6\ui\help_topics.py" line="1500"/>
         <source>These are the same algorithms as the Ensemble workflow, applied to files you choose. Each comes in a Spectrum form, which compares frequency content, and a Waveform form, which compares the raw samples.
 - Maximum: keeps the loudest version of each part. Fuller, but with more bleed, which is leftover sound from other parts of the song.
 - Minimum: keeps the quietest version. Cleaner, but it can sound thin. Minimum Spectrum is the default.
@@ -14082,22 +14201,22 @@ Please free up some space, or choose an output folder on another drive, then try
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3790"/>
+        <location filename="uvr6\ui\main_window.py" line="3851"/>
         <source>These settings are already at their defaults. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="949"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="959"/>
         <source>These settings are for BS-Roformer, Mel-Band Roformer, MDX23C, SCNet and Bandit models. MDX-Net models have their own page, MDX-Net.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="920"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="930"/>
         <source>These settings are for MDX-Net models, such as UVR-MDX-NET Inst HQ 5. BS-Roformer, Mel-Band Roformer, MDX23C, SCNet and Bandit models have their own page, Roformer &amp; MDX23C.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="883"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="893"/>
         <source>These settings are shared by MDX-Net and Roformer &amp; MDX23C models. Changing one here changes it on both pages.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14107,22 +14226,22 @@ Please free up some space, or choose an output folder on another drive, then try
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1433"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1440"/>
         <source>These settings go back to their defaults:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3777"/>
+        <location filename="uvr6\ui\main_window.py" line="3838"/>
         <source>These settings on the {0} page of the Settings Guide will go back to their defaults:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="127"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="125"/>
         <source>These songs do not fit each other closely, so AutoMashup placed the parts that fit best. Songs in a closer key and tempo sound better.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1383"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1380"/>
         <source>They are all from one song. Add another song, then click Create Remix.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14179,7 +14298,7 @@ Please do the following:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="410"/>
+        <location filename="uvr6\ui\help_topics.py" line="415"/>
         <source>This guide explains every control and task, and has a search box. Press F1 on any control to open the guide at its explanation.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14189,34 +14308,34 @@ Please do the following:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="677"/>
+        <location filename="uvr6\ui\help_topics.py" line="694"/>
         <source>This is for the Finished Results player, the AutoMashup window and the input player.
 - Off (the default): while you drag, the playhead follows your mouse and the sound pauses. It plays again from the spot where you let go.
 - On: the sound follows your mouse as you drag, in short steps.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2379"/>
+        <location filename="uvr6\ui\help_topics.py" line="2421"/>
         <source>This is how far Local Timing Correction searches for each block. You can set from 1 to 100 ms. The default is 15.
 - It only applies when Local Timing Correction is set to Manual Range. Automatic always uses 15 ms.
 - A range larger than the real wander makes false matches more likely on repetitive music, so keep it no bigger than you need.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2359"/>
+        <location filename="uvr6\ui\help_topics.py" line="2401"/>
         <source>This is how far, in seconds, the search looks in either direction. You can set from 0.1 to 600. The default is 30.
 - A larger value doesn't make the search take longer.
 - It does make false matches more likely on repetitive music, so if you know roughly how far apart the tracks are, keep it close to that.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="543"/>
+        <location filename="uvr6\ui\help_topics.py" line="560"/>
         <source>This is the same setting as the Advanced Controls bar on the main window. When it's open, the most useful settings of the chosen model or tool sit right under the main controls.
 Note: On a small screen, the Advanced Controls scroll inside their space instead of making the window bigger.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4000"/>
+        <location filename="uvr6\ui\help_topics.py" line="4060"/>
         <source>This is the threshold Post-Process uses, from 0.0 to 0.99. The default is 0.2.
 - Lower, such as 0.1: more passages count as free of vocals, so more is cleaned.
 - Higher, such as 0.3: fewer passages count, so the result stays closer to what the model made.
@@ -14224,7 +14343,7 @@ It only matters when Post-Process is on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1866"/>
+        <location filename="uvr6\ui\help_topics.py" line="1897"/>
         <source>This is where the phase swap is at full strength, measured in Hz.
 - It can be set from 0 to 24000. The default is 5000.
 - Above it, the target takes most of the reference's phase.
@@ -14233,7 +14352,7 @@ Please Note: It must be higher than the Low Cutoff, or the Phase Swapper won't r
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1855"/>
+        <location filename="uvr6\ui\help_topics.py" line="1886"/>
         <source>This is where the phase swap starts to fade in, measured in Hz.
 - It can be set from 0 to 24000. The default is 500.
 - Below it, the target keeps most of its own phase.
@@ -14242,12 +14361,12 @@ If you are unsure, leave it at 500.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="809"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="805"/>
         <source>This kind of model comes with a yaml config. Choose it so UVR can build the network.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1802"/>
+        <location filename="uvr6\models\installer.py" line="1801"/>
         <source>This kind of model has no config.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14257,7 +14376,7 @@ If you are unsure, leave it at 500.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1785"/>
+        <location filename="uvr6\ui\help_topics.py" line="1816"/>
         <source>This leaves a little headroom under full scale, the loudest level a digital file can hold.
 - -1.0 dB: the default. Most results end up as an MP3 or AAC, or on a streaming site, and that conversion can push the peaks up a little. One dB of room keeps them from clipping, and it costs about 1 dB of loudness.
 - -0.5, -0.3 and -0.1 dB: less headroom and a little louder. Fine for a WAV or FLAC that stays as it is.
@@ -14273,7 +14392,7 @@ Note: It's grayed out when Use Limiter and Normalize Result are both off, becaus
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="277"/>
+        <location filename="uvr6\ui\player\results_window.py" line="276"/>
         <source>This mix went over full scale: peak {0:+.1f} dB. It will distort unless you turn it down or turn the limiter on. Click to reset.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14295,12 +14414,12 @@ Please turn off GPU Conversion in Run Options and try again. UVR will then use t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="127"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="126"/>
         <source>This model file does not say which parameters it needs. "{param}" is the most common set, so it is selected as a guess. If the model sounds wrong, change it here and try another one, or ask the model's author.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2419"/>
+        <location filename="uvr6\models\installer.py" line="2429"/>
         <source>This model has no alias.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14360,7 +14479,7 @@ Please turn off GPU Conversion in Run Options and try again. UVR will then use t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1747"/>
+        <location filename="uvr6\ui\help_topics.py" line="1778"/>
         <source>This only applies while Use Limiter is off.
 - On: the default. The whole result is turned down until its loudest peak is just under full scale, so nothing clips (gets cut off and distorts). It will be quieter than the reference.
 - Off: the result is saved exactly as matched, as loud as the reference, with peaks that can go past full scale.
@@ -14384,7 +14503,7 @@ Note: With What to Match on Tone only and the limiter off, Normalize Result stay
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1868"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1865"/>
         <source>This remix is already made. Try Another makes a different version.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14406,17 +14525,17 @@ appear if it is not recognized by the application.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1996"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2007"/>
         <source>This version can be heard again when processing is done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\matchering_options.py" line="74"/>
+        <location filename="uvr6\tools\matchering_options.py" line="73"/>
         <source>This version of Matchering is not the one UVR was built with, so the options on the Matchering settings can't be used with it. Please reinstall UVR. To run it anyway, set What to Match back to Loudness and Tone, Tone Match Amount to 100% and turn Keep Stereo Width off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\device.py" line="184"/>
+        <location filename="uvr6\inference\device.py" line="183"/>
         <source>This version of UVR cannot use the {0} graphics card, so this run uses the CPU. UVR has a second installer for NVIDIA cards that supports it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14433,7 +14552,7 @@ Are you sure you want to stop?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4438"/>
+        <location filename="uvr6\ui\help_topics.py" line="4504"/>
         <source>This works when the Pre-process Model is on and you chose a single stem of a multi-stem model, or the main model is an instrument model. Besides the usual files, UVR writes the instrumental mixture: the music without the vocals and without that stem.
 - For a multi-stem model with Combine Stems on, it is the model's other stems added together, leaving out Vocals.
 - For a multi-stem model with Combine Stems off, and for every instrument model, it is the Pre-process Model's instrumental with the stem taken out.
@@ -14454,7 +14573,7 @@ It is not saved in a 4 Stem Ensemble or when you chose All Stems.</source>
     <message>
         <location filename="uvr6\settings\sections.py" line="90"/>
         <location filename="uvr6\settings\sections.py" line="183"/>
-        <location filename="uvr6\ui\help_topics.py" line="1494"/>
+        <location filename="uvr6\ui\help_topics.py" line="1525"/>
         <source>Time Stretch</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14469,7 +14588,7 @@ It is not saved in a 4 Stem Ensemble or when you chose All Stems.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1497"/>
+        <location filename="uvr6\ui\help_topics.py" line="1528"/>
         <source>Time Stretch speeds up or slows down every input file by the Rate you set, and keeps the pitch where it is.
 - 1.0: leaves the track unchanged.
 - 2.0: twice as fast, and half as long.
@@ -14479,22 +14598,22 @@ Note: This tool needs the Rubber Band command line program. The window tells you
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1233"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1241"/>
         <source>Time Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="573"/>
+        <location filename="uvr6\models\download.py" line="572"/>
         <source>Timed out while downloading {name} from {host} (tried {tries} times)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1212"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1220"/>
         <source>Timing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\base.py" line="1985"/>
+        <location filename="uvr6\ui\panels\base.py" line="1973"/>
         <source>To save one stem only, choose that stem in Output Stems.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14505,25 +14624,25 @@ Note: This tool needs the Rubber Band command line program. The window tells you
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1249"/>
-        <location filename="uvr6\ui\help_topics.py" line="1771"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="663"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1257"/>
+        <location filename="uvr6\ui\help_topics.py" line="1802"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="659"/>
         <source>Tone Match Amount</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1252"/>
-        <location filename="uvr6\ui\help_topics.py" line="1810"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1260"/>
+        <location filename="uvr6\ui\help_topics.py" line="1841"/>
         <source>Tone Match Detail</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="90"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="89"/>
         <source>Tone only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2233"/>
+        <location filename="uvr6\ui\help_topics.py" line="2275"/>
         <source>Tools that work on two files show two file rows in place of the usual input list. Align Inputs and Key &amp; Tempo Match call them Track A and Track B. Matchering and Phase Swapper call them Target Audio and Reference Audio.
 - The button on a row picks a file. You can also drop a file onto the row.
 - Drop two files between the rows and the first goes to the top row, the second to the bottom one. Both rows light up to show it. Drop several files onto one row and they all go into that row's batch list.
@@ -14534,24 +14653,24 @@ Note: This tool needs the Rubber Band command line program. The window tells you
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1708"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1714"/>
         <source>Torch Version: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="576"/>
+        <location filename="uvr6\ui\player\results_window.py" line="575"/>
         <source>Track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\tools\key_tempo_tool.py" line="162"/>
-        <location filename="uvr6\tools\references.py" line="24"/>
-        <location filename="uvr6\tools\runner.py" line="632"/>
+        <location filename="uvr6\tools\references.py" line="22"/>
+        <location filename="uvr6\tools\runner.py" line="630"/>
         <source>Track A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2230"/>
+        <location filename="uvr6\ui\help_topics.py" line="2272"/>
         <source>Track A and Track B</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14566,17 +14685,17 @@ Note: This tool needs the Rubber Band command line program. The window tells you
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="552"/>
+        <location filename="uvr6\audio\key_tempo.py" line="585"/>
         <source>Track A would play {ratio:.2f}x {word}. If the tracks share a feel, one of them was counted in half or double time: use the half and double buttons beside the BPM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1467"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1458"/>
         <source>Track A: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1424"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1416"/>
         <source>Track A: {0}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14587,13 +14706,13 @@ Note: This tool needs the Rubber Band command line program. The window tells you
     </message>
     <message>
         <location filename="uvr6\tools\key_tempo_tool.py" line="164"/>
-        <location filename="uvr6\tools\references.py" line="25"/>
-        <location filename="uvr6\tools\runner.py" line="632"/>
+        <location filename="uvr6\tools\references.py" line="23"/>
+        <location filename="uvr6\tools\runner.py" line="630"/>
         <source>Track B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2312"/>
+        <location filename="uvr6\ui\help_topics.py" line="2354"/>
         <source>Track B has to be at the same volume as Track A, or the shared sound won't cancel fully.
 - Automatic: the default. One volume adjustment per channel for the whole track. Right for two versions of the same master.
 - Adaptive: follows the volume as the track plays. Use it for versions with different fades or different compression.
@@ -14618,17 +14737,17 @@ The report in the console says how much gain was applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1164"/>
+        <location filename="uvr6\audio\alignment.py" line="1163"/>
         <source>Track B is {sr_b} Hz, resampling it to Track A's {sr} Hz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1193"/>
+        <location filename="uvr6\audio\alignment.py" line="1192"/>
         <source>Track B looks {looks} against Track A, the polarity setting is {polarity} and was kept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1468"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1459"/>
         <source>Track B: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14638,34 +14757,34 @@ The report in the console says how much gain was applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3143"/>
+        <location filename="uvr6\ui\help_topics.py" line="3191"/>
         <source>Track Windows and Pair Ranges</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1221"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1226"/>
         <source>Track {0} of {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="252"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="266"/>
         <source>Transcribing the {stem} stem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1393"/>
-        <location filename="uvr6\ui\help_topics.py" line="1647"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1401"/>
+        <location filename="uvr6\ui\help_topics.py" line="1679"/>
         <source>Transient Detector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1395"/>
-        <location filename="uvr6\ui\help_topics.py" line="1656"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1403"/>
+        <location filename="uvr6\ui\help_topics.py" line="1688"/>
         <source>Transients</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3264"/>
+        <location filename="uvr6\ui\help_topics.py" line="3312"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="137"/>
         <location filename="uvr6\ui\player\practice_bar.py" line="194"/>
         <source>Transpose</source>
@@ -14677,13 +14796,13 @@ The report in the console says how much gain was applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="41"/>
-        <location filename="uvr6\ui\panels\ensemble.py" line="42"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="45"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="46"/>
         <source>Trim to Shortest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4143"/>
+        <location filename="uvr6\ui\help_topics.py" line="4203"/>
         <source>Trims the very top frequencies of the song to the model's range before the second stem is made, so both stems end at the same frequency. On by default. Turn it off only if you want the second stem to keep the song's full top end.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14693,8 +14812,8 @@ The report in the console says how much gain was applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2917"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1115"/>
+        <location filename="uvr6\ui\help_topics.py" line="2961"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1114"/>
         <source>Try Another</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14714,13 +14833,13 @@ The report in the console says how much gain was applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1422"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="988"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1414"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="982"/>
         <source>Turn on Match Key, Match Tempo or both.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1774"/>
+        <location filename="uvr6\ui\help_topics.py" line="1805"/>
         <source>Turn this down when the full tone match is too much, for example when the reference is much brighter or darker than your mix.
 - 100%: the full match, the default, and what earlier versions always did.
 - 50%: the target moves about halfway toward the reference's tone.
@@ -14729,34 +14848,34 @@ The loudness is still matched at every amount, unless What to Match is Tone only
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="558"/>
+        <location filename="uvr6\ui\help_topics.py" line="575"/>
         <source>Turns off all movement in the window. The Advanced Controls open at once instead of sliding, and the banner stands still.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4389"/>
+        <location filename="uvr6\ui\help_topics.py" line="4455"/>
         <source>Turns on the secondary models chosen in this group, so they run along with the main model and are blended into its result. Off by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3341"/>
+        <location filename="uvr6\ui\help_topics.py" line="3389"/>
         <source>Turns red when what you hear gets louder than an audio file can hold, and stays red. Exported like that, the mix would distort. Turn the mix down or turn the Limiter on, then click CLIP to reset it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="280"/>
+        <location filename="uvr6\ui\player\results_window.py" line="279"/>
         <source>Turns red when what you hear goes over full scale, and stays red until the mix changes or you click it. With the limiter on it stays off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3052"/>
+        <location filename="uvr6\ui\help_topics.py" line="3099"/>
         <source>Two bass lines or two kicks at once sound muddy. Everything below this frequency is taken out of a placed part, and the main track's own low end stays clean.
 - A Bass track works the other way around: it keeps its low end and the main track's is taken out under it.
 - A Drums track keeps its kick, with a much lower cut.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3509"/>
+        <location filename="uvr6\ui\help_topics.py" line="3557"/>
         <source>Two folders are made inside the output folder, so the results of different models stay apart:
 - The first is named after the model.
 - The second, inside it, is named after the song.
@@ -14765,7 +14884,7 @@ Note: It doesn't apply to ensembles (several models combined into one result).</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2298"/>
+        <location filename="uvr6\ui\help_topics.py" line="2340"/>
         <source>Two recordings made on different devices run at very slightly different speeds. They can start together and still be audibly apart a few minutes later. Clock Drift Correction measures that difference and stretches Track B to follow Track A, so the end of the song cancels as cleanly as the start.
 - On: the default.
 - Off: Track B's speed is left alone.
@@ -14776,17 +14895,17 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="324"/>
+        <location filename="uvr6\ui\help_topics.py" line="326"/>
         <source>Two switches that apply to every run. GPU Conversion uses your graphics card, which is much faster. Sample Mode processes only a short clip of each track so you can test quickly.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\checkpoint.py" line="869"/>
+        <location filename="uvr6\inference\checkpoint.py" line="868"/>
         <source>Two tensors of the file lie over the same bytes: it is damaged or was made to mislead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1048"/>
+        <location filename="uvr6\ui\help_topics.py" line="1075"/>
         <source>Two ways to install a model. From Hugging Face: paste the link of the model's page and UVR does the rest. Manual: install a model file you already downloaded.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14797,17 +14916,17 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2358"/>
+        <location filename="uvr6\models\installer.py" line="2368"/>
         <source>Type an alias first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="175"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="174"/>
         <source>Type: {kind}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="463"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="461"/>
         <source>UNIVERSR</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14819,6 +14938,11 @@ Please Note:
     <message>
         <location filename="uvr6/ui/strings.py" line="247"/>
         <source>UVR 'Buy Me a Coffee' Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="43"/>
+        <source>UVR Closed Unexpectedly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14837,7 +14961,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3869"/>
+        <location filename="uvr6\ui\help_topics.py" line="3923"/>
         <source>UVR Runs Entirely on Your Computer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14872,12 +14996,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="748"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="744"/>
         <source>UVR cannot install this file. {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2498"/>
+        <location filename="uvr6\ui\main_window.py" line="2471"/>
         <source>UVR cannot save files to that folder. It may no longer exist, it may be read-only, or you may not have permission to write there.
 
 Please choose another folder.</source>
@@ -14896,7 +15020,14 @@ Please make sure the file still exists and is an audio file, then try again.</so
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="625"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="44"/>
+        <source>UVR closed unexpectedly the last time it was open.
+
+Would you like to save a report? You can send it when you report the problem, and it helps get it fixed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="642"/>
         <source>UVR comes with a command line version, UVR_CLI.exe. It sits next to UVR.exe in the folder UVR is installed in, and it separates songs without opening the window, so you can use it in your own scripts or on a server.
 With this option ticked, UVR adds its folder to your PATH. The PATH is the list of folders Windows looks in when you type the name of a program, so you can type UVR_CLI from anywhere instead of the full path to the file.
 - It only changes your own Windows account, and it doesn't need administrator rights.
@@ -14905,6 +15036,11 @@ With this option ticked, UVR adds its folder to your PATH. The PATH is the list 
 - Unticking it takes UVR's folder off your PATH. Nothing else on your PATH is changed.
 Note: UVR's folder also holds its own copies of FFmpeg, FFprobe and Rubber Band. UVR's folder goes at the end of your PATH, so if you already have your own FFmpeg installed, Windows still finds yours first.
 The command line guide (COMMAND_LINE.md) lists every command with examples. Type UVR_CLI --help for a short summary.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="3380"/>
+        <source>UVR could not check for updates. Please check your internet connection and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14957,8 +15093,8 @@ If the error persists, please reinstall UVR or report the issue.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3108"/>
-        <location filename="uvr6\ui\main_window.py" line="4049"/>
+        <location filename="uvr6\ui\main_window.py" line="3082"/>
+        <location filename="uvr6\ui\main_window.py" line="4110"/>
         <source>UVR could not find {0} in the models folder. It may have been moved, renamed or deleted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15006,9 +15142,9 @@ Please check each of these, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1587"/>
-        <location filename="uvr6\ui\main_window.py" line="3889"/>
-        <location filename="uvr6\ui\main_window.py" line="3942"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1593"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="25"/>
+        <location filename="uvr6\ui\main_window.py" line="3949"/>
         <source>UVR could not save {0}.
 
 {1}
@@ -15017,12 +15153,12 @@ Please choose another location and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1701"/>
+        <location filename="uvr6\models\installer.py" line="1700"/>
         <source>UVR could not tell what this checkpoint is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="762"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="758"/>
         <source>UVR could not tell what this checkpoint is. {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15042,12 +15178,12 @@ Please choose another location and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="804"/>
+        <location filename="uvr6\models\download.py" line="803"/>
         <source>UVR did not accept the network pack {name}: {reason}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="546"/>
+        <location filename="uvr6\models\download.py" line="545"/>
         <source>UVR did not download {name} ({why}).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15063,12 +15199,12 @@ Please do the following:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1996"/>
+        <location filename="uvr6\models\installer.py" line="2008"/>
         <source>UVR does not know this model's settings and nothing supplied them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3895"/>
+        <location filename="uvr6\ui\help_topics.py" line="3949"/>
         <source>UVR found no graphics card it can use, so it runs on the processor (CPU), which is slower. Each kind of card needs the version of UVR made for it: NVIDIA, AMD Radeon, or DirectML for older AMD cards and Intel cards.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15093,7 +15229,7 @@ Please do the following:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="972"/>
+        <location filename="uvr6\ui\help_topics.py" line="1000"/>
         <source>UVR keeps all its models in one models folder, with a subfolder for each model family. Open Model Folder, at the bottom of the model list, opens it for you.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15109,24 +15245,24 @@ Please do the following:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3465"/>
+        <location filename="uvr6\ui\help_topics.py" line="3513"/>
         <source>UVR never replaces a file without asking. When an output file already exists, you choose Replace, Keep Both, Skip or Cancel, and the answer can apply to the rest of the run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1093"/>
+        <location filename="uvr6\ui\help_topics.py" line="1120"/>
         <source>UVR never runs code from a model page, and every file is checked before it's installed. What UVR can't check is who made a model, whether its license lets you use it the way you want, or how it sounds.
 - Install models from developers you know or that the community recommends.
 - The author and license shown come from the model's page, as its developer wrote them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="120"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="119"/>
         <source>UVR read the model file: this is a VR 5.1 model with Out Channels {nout} and {nout_lstm}, so those are filled in.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1206"/>
+        <location filename="uvr6\ui\help_topics.py" line="1233"/>
         <source>UVR recognizes a model by a fingerprint (hash) of its file. If a model isn't in UVR's built-in tables, it's unrecognized, and UVR needs you to tell it how the model is set up.
 - UVR asks for the model's settings once and remembers your answer.
 - A wrong answer shows up as silence, noise or an "invalid dimensions" error.
@@ -15163,12 +15299,12 @@ You can get more information on it via the link provided.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="681"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="686"/>
         <source>UVR was taken off your PATH. New command windows won't find UVR_CLI anymore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="674"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="679"/>
         <source>UVR was unable to change your PATH.
 
 {0}
@@ -15190,17 +15326,17 @@ Are you sure you want to restart?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="643"/>
+        <location filename="uvr6\ui\help_topics.py" line="660"/>
         <source>UVR works with a screen reader and from the keyboard alone. Every control has a name and an explanation, runs are announced, and you can adjust the text size, contrast and motion.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1667"/>
+        <location filename="uvr6\models\installer.py" line="1666"/>
         <source>UVR's model tables know this model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="656"/>
+        <location filename="uvr6\ui\help_topics.py" line="673"/>
         <source>UVR's other windows open centered over the main window and move along with it. If you move or resize one, it stays that way until you close it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15225,7 +15361,7 @@ Are you sure you want to restart?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="509"/>
+        <location filename="uvr6\ui\help_topics.py" line="514"/>
         <source>UVR6 installs in its own folder, beside UVR5, so your UVR5 models and settings are not in it at first. Bring Over from UVR5 brings them in.
 - UVR asks once, the first time it opens on a computer with UVR5. You can open it again here at any time.
 - UVR finds UVR5 by itself. If it is somewhere else, click Change... and choose the folder UVR5 is installed in.
@@ -15236,18 +15372,25 @@ Please Note: Nothing in UVR5 is changed, moved or deleted, and nothing already i
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="678"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="683"/>
         <source>UVR_CLI now works in any new command window. Windows that are already open need to be closed and opened again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="613"/>
+        <location filename="uvr6\ui\main_window.py" line="609"/>
         <source>Ultimate Vocal Remover</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6/ui/strings.py" line="375"/>
         <source>Ultimate Vocal Remover (Official GitHub)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\main_window.py" line="3367"/>
+        <source>Ultimate Vocal Remover {version} is available!
+
+Would you like to open the download page?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15262,7 +15405,7 @@ Please Note: Nothing in UVR5 is changed, moved or deleted, and nothing already i
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1975"/>
+        <location filename="uvr6\ui\help_topics.py" line="2006"/>
         <source>UniverSR keeps the sound below half of this rate and generates everything above it.
 - Auto (file rate): the recommended choice. If your file's sample rate is 8, 12, 16 or 24 kHz, that rate is used. For any other file, such as a 44.1 kHz WAV, UVR measures where the sound in the file really ends and picks the matching value. The console tells you which one it picked. If the file already has sound above 12 kHz, it picks 24 kHz, keeps everything under 12 kHz and rebuilds the rest.
 - 8 kHz: for sound that ends at 4 kHz, such as a telephone recording.
@@ -15273,9 +15416,9 @@ Note: Choose by where the sound really ends, not by the file's sample rate. An o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="35"/>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="98"/>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="184"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="34"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="97"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="183"/>
         <source>Unknown</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15285,7 +15428,7 @@ Note: Choose by where the sound really ends, not by the file's sample rate. An o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="745"/>
+        <location filename="uvr6\models\download.py" line="744"/>
         <source>Unknown checksum algorithm {algorithm} for {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15295,17 +15438,17 @@ Note: Choose by where the sound really ends, not by the file's sample rate. An o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1203"/>
+        <location filename="uvr6\ui\help_topics.py" line="1230"/>
         <source>Unrecognized Models</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="809"/>
+        <location filename="uvr6\ui\player\results_window.py" line="808"/>
         <source>Untitled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="471"/>
+        <location filename="uvr6\constants.py" line="469"/>
         <source>Update Download Complete</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15320,12 +15463,12 @@ Note: Choose by where the sound really ends, not by the file's sample rate. An o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2090"/>
+        <location filename="uvr6\ui\help_topics.py" line="2132"/>
         <source>Upscale Audio (AudioSR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1953"/>
+        <location filename="uvr6\ui\help_topics.py" line="1984"/>
         <source>Upscale Audio (UniverSR)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15336,7 +15479,7 @@ Note: Choose by where the sound really ends, not by the file's sample rate. An o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3773"/>
+        <location filename="uvr6\ui\help_topics.py" line="3820"/>
         <location filename="uvr6/ui/strings.py" line="191"/>
         <source>Use DirectML</source>
         <translation type="unfinished"></translation>
@@ -15347,34 +15490,34 @@ Note: Choose by where the sound really ends, not by the file's sample rate. An o
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2584"/>
+        <location filename="uvr6\ui\main_window.py" line="2557"/>
         <source>Use Input Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2190"/>
+        <location filename="uvr6\ui\main_window.py" line="2168"/>
         <source>Use Input Folder: each output goes beside its input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1254"/>
-        <location filename="uvr6\ui\help_topics.py" line="1731"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="671"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1262"/>
+        <location filename="uvr6\ui\help_topics.py" line="1762"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="667"/>
         <source>Use Limiter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="476"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="472"/>
         <source>Use This Plan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="353"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="352"/>
         <source>Use for This Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2536"/>
+        <location filename="uvr6\ui\help_topics.py" line="2578"/>
         <source>Use it to make two songs fit together, for a mashup or a mix. Track A is the one that gets changed. Track B stays as it is.
 1. Track A: choose the track to change.
 2. Track B: choose the track to match.
@@ -15391,7 +15534,7 @@ Note: This tool needs the Rubber Band program installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2969"/>
+        <location filename="uvr6\ui\help_topics.py" line="3013"/>
         <source>Use it while the song plays to hear exactly what AutoMashup added.
 - Remix: the main track with the parts layered in.
 - Main Track: your main track as it is, without anything added.
@@ -15409,22 +15552,22 @@ Nothing stops or starts over when you switch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1901"/>
+        <location filename="uvr6\ui\help_topics.py" line="1932"/>
         <source>Uses a MedleyVox model to split two singers out of one vocal recording, such as a duet or a lead with a harmony. The results are saved as &lt;name&gt;_(Voice 1) and &lt;name&gt;_(Voice 2).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1954"/>
+        <location filename="uvr6\ui\help_topics.py" line="1985"/>
         <source>Uses a UniverSR model to rebuild the high frequencies missing from a recording, such as an old or low quality file. The result is saved at 48 kHz as &lt;name&gt;_(Upscaled).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1888"/>
+        <location filename="uvr6\ui\help_topics.py" line="1919"/>
         <source>Uses an Apollo model to repair audio damaged by lossy compression, such as a low bitrate MP3. The result is saved under the input's name with _restored added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2091"/>
+        <location filename="uvr6\ui\help_topics.py" line="2133"/>
         <source>Uses an AudioSR model to rebuild the high frequencies missing from any recording, however much of its high end is gone. It is slow. The result is saved at 48 kHz as &lt;name&gt;_(Upscaled).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15449,12 +15592,12 @@ Nothing stops or starts over when you switch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="231"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="230"/>
         <source>VR ARCHITECTURE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="231"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="230"/>
         <source>VR ARCHITECTURE v6</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15466,7 +15609,7 @@ Nothing stops or starts over when you switch.</source>
     <message>
         <location filename="uvr6\settings\sections.py" line="56"/>
         <location filename="uvr6\settings\sections.py" line="174"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="862"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="873"/>
         <source>VR Architecture</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15478,12 +15621,12 @@ Nothing stops or starts over when you switch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="794"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="805"/>
         <source>VR batch size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="466"/>
+        <location filename="uvr6\inference\performance.py" line="460"/>
         <source>VR batch size {batch_size}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15494,7 +15637,7 @@ Nothing stops or starts over when you switch.</source>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="549"/>
-        <location filename="uvr6\ui\help_topics.py" line="683"/>
+        <location filename="uvr6\ui\help_topics.py" line="700"/>
         <source>Verbose Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15504,40 +15647,40 @@ Nothing stops or starts over when you switch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1970"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1981"/>
         <source>Version {0} is playing. Save Remix writes it to your output folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1974"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1985"/>
         <source>Version {0} is ready. Click Play to hear it. Save Remix writes it to your output folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1191"/>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2076"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1190"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2087"/>
         <source>Version {0} of {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2941"/>
+        <location filename="uvr6\ui\help_topics.py" line="2985"/>
         <source>Versions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="356"/>
+        <location filename="uvr6\constants.py" line="354"/>
         <source>Very High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\download_center.py" line="181"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="886"/>
-        <location filename="uvr6\ui\help_topics.py" line="3611"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="884"/>
+        <location filename="uvr6\ui\help_topics.py" line="3659"/>
         <source>View Details</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3615"/>
+        <location filename="uvr6\ui\help_topics.py" line="3663"/>
         <source>View Details opens a window about one model in the Download Center. You can open it three ways:
 - Click a row, then press the View Details button.
 - Move to a row with the arrow keys and press Enter.
@@ -15554,33 +15697,33 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="901"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="899"/>
         <location filename="uvr6\ui\dialogs\model_details.py" line="216"/>
-        <location filename="uvr6\ui\help_topics.py" line="3656"/>
+        <location filename="uvr6\ui\help_topics.py" line="3704"/>
         <source>View License</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="903"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="901"/>
         <source>View License (none declared)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="905"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="903"/>
         <source>View License (not specified)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="895"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="893"/>
         <location filename="uvr6\ui\dialogs\model_details.py" line="213"/>
-        <location filename="uvr6\ui\help_topics.py" line="3643"/>
+        <location filename="uvr6\ui\help_topics.py" line="3691"/>
         <source>View Model Repository</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="890"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="888"/>
         <location filename="uvr6\ui\dialogs\model_details.py" line="210"/>
-        <location filename="uvr6\ui\help_topics.py" line="3632"/>
+        <location filename="uvr6\ui\help_topics.py" line="3680"/>
         <source>View Source</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15600,13 +15743,13 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1162"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1170"/>
         <source>Vocal Splitter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1163"/>
-        <location filename="uvr6\ui\help_topics.py" line="4450"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1171"/>
+        <location filename="uvr6\ui\help_topics.py" line="4516"/>
         <source>Vocal Splitter Model</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15631,30 +15774,30 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1086"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1094"/>
         <location filename="uvr6\constants.py" line="219"/>
         <source>Vocals/Instrumental</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="325"/>
+        <location filename="uvr6\ui\player\results_window.py" line="324"/>
         <source>Volume (double click for 100%)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1235"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1243"/>
         <source>Volume Adjustment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="380"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="926"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="378"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="936"/>
         <location filename="uvr6/ui/strings.py" line="253"/>
         <source>Volume Compensation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4104"/>
+        <location filename="uvr6\ui\help_topics.py" line="4164"/>
         <source>Volume Compensation (MDX-Net)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15665,18 +15808,18 @@ Please Note:
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\settings_dialog.py" line="434"/>
-        <location filename="uvr6\ui\help_topics.py" line="872"/>
+        <location filename="uvr6\ui\help_topics.py" line="900"/>
         <location filename="uvr6/ui/strings.py" line="256"/>
         <source>WAV Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1874"/>
+        <location filename="uvr6\ui\help_topics.py" line="1905"/>
         <source>WAV Type (Audio Tools)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3527"/>
+        <location filename="uvr6\ui\help_topics.py" line="3575"/>
         <source>WAV, FLAC, OGG, AIFF and MP3 are read directly. Every other format FFmpeg can read, such as M4A or a video file, needs FFmpeg installed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15692,7 +15835,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1379"/>
+        <location filename="uvr6\audio\alignment.py" line="1377"/>
         <location filename="uvr6\audio\alignment.py" line="284"/>
         <source>Warning: {warning}</source>
         <translation type="unfinished"></translation>
@@ -15713,8 +15856,13 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1282"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1274"/>
         <source>Waveforms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1226"/>
+        <source>Weight {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15723,8 +15871,8 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1599"/>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1597"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1605"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1603"/>
         <source>What each run did: the model, the device, the timings and any fallback. Kept while UVR is open.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15734,14 +15882,14 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1248"/>
-        <location filename="uvr6\ui\help_topics.py" line="1758"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="660"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1256"/>
+        <location filename="uvr6\ui\help_topics.py" line="1789"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="656"/>
         <source>What to Match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2410"/>
+        <location filename="uvr6\ui\help_topics.py" line="2452"/>
         <source>When Level Matching is set to Manual, UVR doesn't measure the volume difference between the two tracks. It applies this gain to Track B instead.
 - The range is -60 to +60 dB. Negative values make Track B quieter, positive values make it louder.
 - The default is 0, which leaves the volume as it is.
@@ -15749,29 +15897,29 @@ Use it when you already know how much the two versions differ in level. If you d
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4055"/>
+        <location filename="uvr6\ui\help_topics.py" line="4115"/>
         <source>When UVR doesn't recognize a model, it asks you once for the model's settings and remembers your answer.
 - Clear Auto-Set Cache forgets those answers. Each of those models asks again the next time you use it.
 - The button is on the VR Architecture, MDX-Net and Roformer &amp; MDX23C pages. The VR Architecture button clears the VR answers. The buttons on the MDX-Net and Roformer &amp; MDX23C pages do the same thing and clear the answers for both of those model families.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1204"/>
+        <location filename="uvr6\ui\help_topics.py" line="1231"/>
         <source>When UVR doesn't recognize a model, it asks you once for the model's settings and remembers your answer. Clear Auto-Set Cache forgets those answers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1745"/>
+        <location filename="uvr6\ui\help_topics.py" line="1776"/>
         <source>When Use Limiter is off, this turns the whole result down so its loudest peak sits just under full scale, the loudest level a file can hold. On by default. It does nothing while the limiter is on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="670"/>
+        <location filename="uvr6\ui\help_topics.py" line="687"/>
         <source>When a run finishes and has saved files, the Finished Results window opens with the stems loaded and ready to play. With this off, the Play button on the Start Processing row opens it whenever you want it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3467"/>
+        <location filename="uvr6\ui\help_topics.py" line="3515"/>
         <source>When an output would be saved over a file that already exists, UVR asks what to do.
 - Replace: the new file takes the old one's place, but only once it's complete. A failed or stopped run leaves the old file as it was.
 - Keep Both: the default. The new file gets a number, as in Song_(Vocals)_2.wav.
@@ -15786,7 +15934,7 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1334"/>
+        <location filename="uvr6\ui\help_topics.py" line="1361"/>
         <source>When models separate the same song, their versions of a stem are always the same length. So this mainly matters for Manual Ensemble, where you pick the files yourself.
 - Pad to Longest: the default. Shorter files are extended with silence, and the result is as long as the longest file.
 - Trim to Shortest: every file is cut to the length of the shortest one, so nothing is ever merged with silence.
@@ -15798,7 +15946,7 @@ Note: With Pad to Longest, what you hear after a shorter file has ended depends 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3851"/>
+        <location filename="uvr6\ui\help_topics.py" line="3899"/>
         <source>When the graphics card runs out of memory in the middle of a model, a separation or an ensemble doesn't end in an error. UVR works through these steps on its own:
 - It lowers the batch size (how many pieces of the song the model works on at once) and runs the model again. The result is the same.
 - If that isn't enough, it asks before it lowers the segment size (the length of each piece) or changes how Demucs splits the song, because that changes the result a little. Answering No stops the run.
@@ -15814,14 +15962,19 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1393"/>
+        <location filename="uvr6\ui\help_topics.py" line="729"/>
+        <source>When this is on, UVR asks you to confirm before it stops a run, so a slip of the mouse doesn't end a long batch. Turn it off if you stop runs on purpose and don't want the extra click.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\help_topics.py" line="1424"/>
         <source>When this is on, the name of the saved ensemble you loaded is added to each output file name, with spaces written as underscores.
 - If no saved ensemble is loaded, the word Ensembled is added instead.
 - Off by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1371"/>
+        <location filename="uvr6\ui\help_topics.py" line="1402"/>
         <source>When you give an ensemble more than one song, it runs model by model, so each model is loaded only once for the whole set of songs. That's faster than loading every model again for every song.
 - Each model's stems are kept on disk until it's time to merge them.
 - Before starting, UVR estimates how much space those files will need and compares it with the free space on the drive. If they wouldn't fit with room to spare, it runs song by song instead.
@@ -15830,12 +15983,12 @@ With Verbose Mode on, the console shows which order was used and why.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4262"/>
+        <location filename="uvr6\ui\help_topics.py" line="4327"/>
         <source>When you pick one Demucs stem, this makes the second file by adding the other stems together, instead of taking the chosen stem out of the song. On by default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3317"/>
+        <location filename="uvr6\ui\help_topics.py" line="3365"/>
         <source>When you run a separation with the De-mudder on, UVR also keeps the instrumental as the model made it before the De-mudder. In the Finished Results player, the Instrumental gets a De-mudder slider under its volume slider, so you can choose how much of the De-mudder you want.
 - 100%: the instrumental with the full De-mudder. This is the file UVR saved, and the slider starts here.
 - 0%: the instrumental without the De-mudder, exactly as the model made it.
@@ -15850,49 +16003,49 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="971"/>
+        <location filename="uvr6\ui\help_topics.py" line="999"/>
         <source>Where Models Live</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3934"/>
+        <location filename="uvr6\ui\help_topics.py" line="3994"/>
         <source>Where the Error Log Is</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2397"/>
+        <location filename="uvr6\ui\help_topics.py" line="2439"/>
         <source>Whether Track B is flipped upside down before it is matched to Track A. Automatic flips it only when that cancels better.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1657"/>
+        <location filename="uvr6\ui\help_topics.py" line="1689"/>
         <source>Whether the attacks of notes are kept sharp. On is the default. Works with Faster only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1801"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1807"/>
         <source>Whether this model works on the Pre-process Model's instrumental while Activate Pre-process Model is on. Automatic lets UVR decide from the model's stems.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="951"/>
+        <location filename="uvr6\ui\help_topics.py" line="979"/>
         <source>Which Model Should I Use?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2053"/>
+        <location filename="uvr6\ui\help_topics.py" line="2094"/>
         <source>Which instruments the MIDI file may hold. All Instruments lets the model write whatever it hears, which is the right choice for most songs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="376"/>
+        <location filename="uvr6\ui\help_topics.py" line="379"/>
         <source>While a job runs, a square Stop button takes the place of Run Options. It asks you to confirm, then stops the run.
 - Everything saved so far is kept.
 - A file is never left half written. Each result is put in place only once it's complete.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\constants.py" line="283"/>
+        <location filename="uvr6\constants.py" line="281"/>
         <source>Whole file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15908,8 +16061,8 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1392"/>
-        <location filename="uvr6\ui\help_topics.py" line="1639"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1400"/>
+        <location filename="uvr6\ui\help_topics.py" line="1671"/>
         <source>Window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15919,12 +16072,12 @@ Please Note:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3960"/>
+        <location filename="uvr6\ui\help_topics.py" line="4020"/>
         <source>Window Size (VR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1695"/>
+        <location filename="uvr6\ui\help_topics.py" line="1727"/>
         <source>With Centre Focus on, Rubber Band treats the two channels of a stereo file as a pair. The middle of the mix stays sharper, at a small cost to each side on its own. It also keeps the result sounding right in mono.
 - Off: the default.
 - On: a clearer centre.
@@ -15932,7 +16085,7 @@ Note: Only Key &amp; Tempo Match and AutoMashup use it. Time Stretch and Change 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2436"/>
+        <location filename="uvr6\ui\help_topics.py" line="2478"/>
         <source>With EQ Matching set to Segmented, the track is split into stretches of this length, and each one gets its own tone correction.
 - The range is 2 to 300 seconds. The default is 30.
 - Shorter: follows changes in tone more closely.
@@ -15942,13 +16095,13 @@ Note: It has no effect when EQ Matching is Off or Global.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="421"/>
+        <location filename="uvr6\ui\help_topics.py" line="426"/>
         <source>With Enable Help Hints ticked on the General page, resting the mouse on a control shows what it does in a sentence or two. This guide has the longer explanation of the same control.
 Note: Turning Help Hints off only removes those pop up explanations. The Help Guide is always there.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1402"/>
+        <location filename="uvr6\ui\help_topics.py" line="1433"/>
         <source>With Ensemble Waveforms on, every Spectrum algorithm is swapped for its Waveform form, which works on the raw audio samples directly.
 - Faster, and it uses less memory.
 - Less precise: it can add distortion where the models disagree.
@@ -15957,7 +16110,7 @@ Off by default. The Manual Ensemble tool shows the same setting in its Ensemble 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="337"/>
+        <location filename="uvr6\ui\help_topics.py" line="340"/>
         <source>With GPU Conversion on, the models run on your graphics card. Depending on the version of UVR you installed, that's NVIDIA (CUDA), AMD (ROCm, or DirectML on Windows) or Apple Silicon (MPS).
 - No supported card found: the switch is grayed out and the run uses the processor (CPU) instead, which is many times slower.
 - More than one card: GPU Device, in the Device and Performance section of the General page, chooses which one is used.
@@ -15965,7 +16118,7 @@ Note: This only changes how long a run takes. The result is meant to sound the s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2601"/>
+        <location filename="uvr6\ui\help_topics.py" line="2643"/>
         <source>With Match Key on, Track A is shifted by the fewest semitones (half steps, the distance between neighboring keys on a piano) that bring its tonic, the key note, to Track B's. That's at most five up or six down. On by default. The main window calls it Match Key to Track B.
 - A pitch shift can't turn major into minor. A major track shifted to the tonic of A minor becomes A major, and the console tells you.
 - When one track is major and the other minor, the console also names Track B's relative key (the major or minor key that shares its notes), in case that's the match you want.
@@ -15973,14 +16126,14 @@ Note: This only changes how long a run takes. The result is meant to sound the s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2615"/>
+        <location filename="uvr6\ui\help_topics.py" line="2657"/>
         <source>With Match Tempo on, Track A is made faster or slower until its BPM equals Track B's. The pitch stays the same. On by default. The main window calls it Match Tempo to Track B.
 - A large change can alter the feel of a performance.
 - When one BPM is near double or half the other, check them before the run, and fix the wrong one with the ½ and ×2 buttons.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3447"/>
+        <location filename="uvr6\ui\help_topics.py" line="3495"/>
         <source>With Preserve source metadata on, every output carries the tags (the song information your music player shows) of the file it was made from.
 - Copied: title, artist, album, album artist, genre, date, track and disc numbers, composer and cover art.
 - The title says what the file is. "Song Name" becomes "Song Name (Vocals)" for a stem. Tool outputs and exported mixes are marked the same way.
@@ -15993,7 +16146,7 @@ Note: When a tag can't be written, the file is still complete, and the console t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1674"/>
+        <location filename="uvr6\ui\help_topics.py" line="1706"/>
         <source>With Smoothing on, Rubber Band blends each piece of sound into the next a bit more. It can take the edge off a harsh stretch, but it can also blur the attacks.
 - Off: the default.
 - On: smoother, a little softer.
@@ -16006,12 +16159,12 @@ Note: Finer doesn't use this setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="1369"/>
+        <location filename="uvr6\ui\help_topics.py" line="1400"/>
         <source>With several songs, the ensemble works model by model: every song goes through the first model, then every song through the next. That way each model only has to load once.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="4474"/>
+        <location filename="uvr6\ui\help_topics.py" line="4540"/>
         <source>With the vocal splitter on, this writes two more files:
 - Instrumental (With Lead Vocals): the song without the backing vocals.
 - Instrumental (With Backing Vocals): the song without the lead vocals. This is the usual karaoke track.
@@ -16019,7 +16172,7 @@ It needs a Vocal Splitter Model chosen and Enable Vocal Split Mode turned on.</s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="569"/>
+        <location filename="uvr6\ui\help_topics.py" line="586"/>
         <source>With this on, UVR tells your screen reader about things that happen away from the control you're on:
 - A run started, and on how many files.
 - A quarter, half and three quarters of the job are done.
@@ -16030,7 +16183,7 @@ Note: With this off, the screen reader still reads the progress bar's value when
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="658"/>
+        <location filename="uvr6\ui\help_topics.py" line="675"/>
         <source>With this on, the Settings Guide, the Help Guide, the Finished Results, the Input Manager and the dialogs open centered over the main window. They follow it when you drag it, and they always stay on a screen.
 - If you move or resize one of them, it keeps its place next to the main window and its size for as long as it's open.
 - When you close it and open it again, it's back in the center at its usual size.
@@ -16038,33 +16191,33 @@ Note: With this off, the screen reader still reads the progress bar's value when
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="681"/>
+        <location filename="uvr6\ui\player\results_window.py" line="680"/>
         <source>Write the mix as you hear it (every gain, pan, mute, solo, the master and the limiter) to a new file. The stems are never changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2473"/>
+        <location filename="uvr6\ui\help_topics.py" line="2515"/>
         <source>Writes Track B after alignment, moved into time with Track A and matched to it, named &lt;Track B&gt;_(Aligned). Off by default.
 Note: If this and Create Difference Track are both off, there is nothing to write, and the tool tells you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2031"/>
+        <location filename="uvr6\ui\help_topics.py" line="2062"/>
         <source>Writes the notes of a song or a stem as a MIDI file, &lt;name&gt;_(MIDI).mid, that you can open in a DAW or a notation program. The model is not in the Download Center, and the Help Guide says how to get it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="2480"/>
+        <location filename="uvr6\ui\help_topics.py" line="2522"/>
         <source>Writes what is left when the aligned Track B is subtracted from Track A, as &lt;Track A&gt;_(Inverted). With a full song as Track A and its instrumental as Track B, what's left is the vocal.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1319"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1311"/>
         <source>Writes {0}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="343"/>
+        <location filename="uvr6\cli.py" line="380"/>
         <source>Written:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16089,7 +16242,7 @@ Note: If this and Create Difference Track are both off, there is nothing to writ
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="593"/>
+        <location filename="uvr6\ui\help_topics.py" line="610"/>
         <source>You can work the whole window from the keyboard. On macOS, use the Command key in place of Ctrl.
 Moving around:
 - Tab and Shift+Tab: move to the next or the previous control.
@@ -16118,14 +16271,19 @@ The Help Hints of the main controls name their shortcuts too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="519"/>
-        <location filename="uvr6\ui\main_window.py" line="2201"/>
-        <location filename="uvr6\ui\main_window.py" line="2247"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="515"/>
+        <location filename="uvr6\ui\main_window.py" line="2179"/>
+        <location filename="uvr6\ui\main_window.py" line="2224"/>
         <source>You cannot remove inputs during an active process.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="788"/>
+        <location filename="uvr6\ui\main_window.py" line="3365"/>
+        <source>You have the latest version of UVR!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="799"/>
         <source>Your Advanced Controls are used as they are.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16140,7 +16298,7 @@ The Help Hints of the main controls name their shortcuts too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="3870"/>
+        <location filename="uvr6\ui\help_topics.py" line="3924"/>
         <source>Your audio never leaves this computer. UVR only goes online to fetch models, model information and the bulletin.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16178,7 +16336,7 @@ If the error persists, this computer may not have enough memory for this model, 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="53"/>
+        <location filename="uvr6\ui\help_topics.py" line="52"/>
         <source>Your first separation, and what each part of the main window does. Rest the mouse on any control to see its Help Hint, a short explanation of what it does. You can turn Help Hints off on the General page of the Settings Guide, which the wrench button opens.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16216,37 +16374,44 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="291"/>
+        <location filename="uvr6\ui\player\results_window.py" line="290"/>
         <source>Your input, to compare with the result. It starts muted. Hold Alt or Ctrl and click S to hear it alone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="376"/>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="27"/>
+        <source>Your logs are saved! Send this file when you report a problem:
+
+{0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="uvr6\cli.py" line="413"/>
         <source>Your name or Hugging Face user name: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3772"/>
+        <location filename="uvr6\ui\main_window.py" line="3833"/>
         <source>Your output format goes back to WAV. The theme, language, text size, accessibility options and Use Input Folder stay as they are.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="792"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="803"/>
         <source>Your own batch sizes are used ({0}).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1793"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1799"/>
         <source>Your own name for the model, shown wherever UVR lists it. The file keeps its name, and everything that refers to the model follows the new name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="232"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="231"/>
         <source>Your own name for this model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\help_topics.py" line="567"/>
+        <location filename="uvr6\ui\help_topics.py" line="584"/>
         <source>Your screen reader tells you when a run starts, reaches each quarter, finishes, stops or fails, and reads the Settings Guide's status messages. When off, it still reads the progress bar.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16261,6 +16426,11 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="uvr6\ui\dialogs\support_report.py" line="19"/>
+        <source>Zip files (*.zip)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="uvr6/ui/strings.py" line="12"/>
         <source>_pitch_shifted</source>
         <translation type="unfinished"></translation>
@@ -16271,7 +16441,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1886"/>
+        <location filename="uvr6\models\installer.py" line="1885"/>
         <source>a compatible yaml beside it</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16281,14 +16451,14 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="395"/>
+        <location filename="uvr6\models\download.py" line="394"/>
         <source>a download from the internet may not be sent to this computer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\models\installer.py" line="1641"/>
-        <location filename="uvr6\models\installer.py" line="1674"/>
-        <location filename="uvr6\models\installer.py" line="1684"/>
+        <location filename="uvr6\models\installer.py" line="1673"/>
+        <location filename="uvr6\models\installer.py" line="1683"/>
         <source>a file without an extension</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16313,7 +16483,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="932"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="919"/>
         <source>and {count} more</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16334,27 +16504,27 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="929"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="916"/>
         <source>bass from {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="479"/>
+        <location filename="uvr6\inference\performance.py" line="473"/>
         <source>batch size {mdx_batch_size}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="140"/>
+        <location filename="uvr6\inference\performance.py" line="135"/>
         <source>batching on Apple Silicon is not measured yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="141"/>
+        <location filename="uvr6\inference\performance.py" line="136"/>
         <source>batching on DirectML is not measured</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="142"/>
+        <location filename="uvr6\inference\performance.py" line="137"/>
         <source>batching on this backend is not measured</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16380,7 +16550,7 @@ If it happens again, please include the files in UVR's log folder with your repo
     </message>
     <message>
         <location filename="uvr6\models\installer.py" line="731"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="304"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="302"/>
         <source>complex</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16390,7 +16560,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="399"/>
+        <location filename="uvr6\models\download.py" line="398"/>
         <source>downloads from {host} are not accepted</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16400,7 +16570,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="928"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="915"/>
         <source>drums from {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16421,8 +16591,8 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="517"/>
-        <location filename="uvr6\audio\key_tempo.py" line="554"/>
+        <location filename="uvr6\audio\key_tempo.py" line="550"/>
+        <location filename="uvr6\audio\key_tempo.py" line="587"/>
         <source>faster</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16447,7 +16617,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1370"/>
+        <location filename="uvr6\audio\alignment.py" line="1368"/>
         <source>hard echo suspected ({echo_level:.2f} at {echo_lag:+.1f} ms): the timing correction may have missed, try a wider local range or another mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16507,12 +16677,12 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1194"/>
+        <location filename="uvr6\audio\alignment.py" line="1193"/>
         <source>in phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1194"/>
+        <location filename="uvr6\audio\alignment.py" line="1193"/>
         <source>inverted</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16523,7 +16693,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="392"/>
+        <location filename="uvr6\models\download.py" line="391"/>
         <source>it is not a web address</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16533,12 +16703,12 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="272"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="270"/>
         <source>key {0}%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="194"/>
+        <location filename="uvr6\cli.py" line="198"/>
         <source>known</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16560,12 +16730,12 @@ If it happens again, please include the files in UVR's log folder with your repo
     </message>
     <message>
         <location filename="uvr6\models\installer.py" line="731"/>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="304"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="302"/>
         <source>magnitude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="514"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="505"/>
         <source>major</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16575,7 +16745,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="514"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="505"/>
         <source>minor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16585,7 +16755,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="795"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="806"/>
         <source>model default segment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16595,37 +16765,37 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1886"/>
+        <location filename="uvr6\models\installer.py" line="1885"/>
         <source>named like the model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\cli.py" line="194"/>
+        <location filename="uvr6\cli.py" line="198"/>
         <source>needs setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="394"/>
+        <location filename="uvr6\audio\key_tempo.py" line="427"/>
         <source>no analysis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="500"/>
+        <location filename="uvr6\audio\key_tempo.py" line="533"/>
         <source>no pitch shift (the tonic of {key_from} already matches {key_to})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="498"/>
+        <location filename="uvr6\audio\key_tempo.py" line="531"/>
         <source>no pitch shift ({key_from} already matches {key_to})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="423"/>
+        <location filename="uvr6\models\download.py" line="422"/>
         <source>no scheme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="540"/>
+        <location filename="uvr6\audio\key_tempo.py" line="573"/>
         <source>no shift reaches it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16635,42 +16805,42 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\practice.py" line="329"/>
+        <location filename="uvr6\ui\player\practice.py" line="326"/>
         <source>not enough free space in the temporary folder ({0} MB needed, {1} MB free)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\practice.py" line="262"/>
+        <location filename="uvr6\ui\player\practice.py" line="259"/>
         <source>not enough memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="815"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="826"/>
         <source>not in use, processing on the CPU</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="520"/>
+        <location filename="uvr6\audio\key_tempo.py" line="553"/>
         <source>nothing to change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="801"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="812"/>
         <source>off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="801"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="812"/>
         <source>on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="929"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="916"/>
         <source>other parts from {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="931"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="918"/>
         <source>parts of {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16680,7 +16850,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="390"/>
+        <location filename="uvr6\models\download.py" line="389"/>
         <source>plain http is not secure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16695,19 +16865,19 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1363"/>
+        <location filename="uvr6\audio\alignment.py" line="1361"/>
         <source>poor match: confidence {confidence:.0f}% is under the {min_confidence:.0f}% threshold, the tracks may not be the same recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="487"/>
-        <location filename="uvr6\inference\performance.py" line="494"/>
+        <location filename="uvr6\inference\performance.py" line="481"/>
+        <location filename="uvr6\inference\performance.py" line="488"/>
         <source>segment size {mdx_segment_size}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="505"/>
-        <location filename="uvr6\inference\performance.py" line="512"/>
+        <location filename="uvr6\inference\performance.py" line="499"/>
+        <location filename="uvr6\inference\performance.py" line="506"/>
         <source>segment {segment} seconds</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16722,8 +16892,8 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="517"/>
-        <location filename="uvr6\audio\key_tempo.py" line="554"/>
+        <location filename="uvr6\audio\key_tempo.py" line="550"/>
+        <location filename="uvr6\audio\key_tempo.py" line="587"/>
         <source>slower</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16733,58 +16903,58 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="473"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="469"/>
         <source>so far</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="501"/>
+        <location filename="uvr6\inference\performance.py" line="495"/>
         <source>split mode on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="515"/>
+        <location filename="uvr6\audio\key_tempo.py" line="548"/>
         <source>tempo unchanged ({tempo_from:g} BPM)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\widgets\track_analysis.py" line="274"/>
+        <location filename="uvr6\ui\widgets\track_analysis.py" line="272"/>
         <source>tempo {0}%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="363"/>
-        <location filename="uvr6\models\download.py" line="383"/>
+        <location filename="uvr6\models\download.py" line="362"/>
+        <location filename="uvr6\models\download.py" line="382"/>
         <source>the address cannot be read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="388"/>
+        <location filename="uvr6\models\download.py" line="387"/>
         <source>the address carries a user name or password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="359"/>
+        <location filename="uvr6\models\download.py" line="358"/>
         <source>the address holds a backslash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="397"/>
+        <location filename="uvr6\models\download.py" line="396"/>
         <source>the address uses an unusual port</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="367"/>
+        <location filename="uvr6\models\download.py" line="366"/>
         <source>the address's host is not plain letters and digits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1314"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1306"/>
         <source>the aligned Track B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1316"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1308"/>
         <source>the difference track</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16799,32 +16969,32 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="55"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="59"/>
         <source>the graphics card could not run the model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="53"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="57"/>
         <source>the graphics card gave different results than the CPU</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="54"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="58"/>
         <source>the graphics card gave results that are not numbers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="930"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="917"/>
         <source>the instrumental of {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1374"/>
+        <location filename="uvr6\audio\alignment.py" line="1372"/>
         <source>the matched track still correlates negatively with Track A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1582"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1587"/>
         <source>the mix cannot be written over one of its own stems</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16834,14 +17004,14 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\practice.py" line="281"/>
-        <location filename="uvr6\ui\player\practice.py" line="285"/>
-        <location filename="uvr6\ui\player\practice.py" line="265"/>
+        <location filename="uvr6\ui\player\practice.py" line="278"/>
+        <location filename="uvr6\ui\player\practice.py" line="282"/>
+        <location filename="uvr6\ui\player\practice.py" line="262"/>
         <source>the new key could not be written to the temporary folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="1890"/>
+        <location filename="uvr6\models\installer.py" line="1889"/>
         <source>the one compatible yaml beside it</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16856,7 +17026,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\alignment.py" line="1367"/>
+        <location filename="uvr6\audio\alignment.py" line="1365"/>
         <source>the tracks do match around the offset but fall out of time along the track: a mode with drift correction and local timing (Standard, Precise) should help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16868,7 +17038,7 @@ If it happens again, please include the files in UVR's log folder with your repo
     </message>
     <message>
         <location filename="uvr6\ui\player\export.py" line="210"/>
-        <location filename="uvr6\ui\player\practice.py" line="253"/>
+        <location filename="uvr6\ui\player\practice.py" line="250"/>
         <source>this stem file is missing or cannot be read: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16883,7 +17053,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="928"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="915"/>
         <source>vocals from {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16898,17 +17068,17 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="467"/>
+        <location filename="uvr6\ui\player\results_window.py" line="466"/>
         <source>{0} (silent)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1040"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1038"/>
         <source>{0} ({1} not shown by the filter)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="753"/>
+        <location filename="uvr6\ui\panels\ensemble.py" line="1237"/>
         <source>{0} ({1} selected)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16918,29 +17088,29 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="461"/>
+        <location filename="uvr6\ui\player\results_window.py" line="460"/>
         <source>{0} De-mudder amount</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="818"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="829"/>
         <source>{0} GB RAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="812"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="823"/>
         <source>{0} GB VRAM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="812"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="823"/>
         <source>{0} GB unified memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\base.py" line="2016"/>
-        <location filename="uvr6\ui\panels\base.py" line="2018"/>
-        <location filename="uvr6\ui\panels\base.py" line="2019"/>
+        <location filename="uvr6\ui\panels\base.py" line="2004"/>
+        <location filename="uvr6\ui\panels\base.py" line="2006"/>
+        <location filename="uvr6\ui\panels\base.py" line="2007"/>
         <source>{0} Only</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16956,17 +17126,17 @@ If it happens again, please include the files in UVR's log folder with your repo
     </message>
     <message>
         <location filename="uvr6\ui\dialogs\dual_batch.py" line="552"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1737"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1728"/>
         <source>{0} dropped file(s) were left out. They aren't audio or video files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="1576"/>
+        <location filename="uvr6\ui\player\results_window.py" line="1581"/>
         <source>{0} export is not available here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="471"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="467"/>
         <source>{0} file(s)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16976,25 +17146,25 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1160"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1158"/>
         <source>{0} file(s) installed in {1}. Refreshing model data...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="698"/>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="697"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="694"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="693"/>
         <source>{0} files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2182"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1878"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1232"/>
+        <location filename="uvr6\ui\main_window.py" line="2160"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1869"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1224"/>
         <source>{0} files selected  ({1}, ...)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="4166"/>
+        <location filename="uvr6\ui\main_window.py" line="4226"/>
         <source>{0} input file(s) no longer exist and were removed from the list: {1}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17009,7 +17179,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1110"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1108"/>
         <source>{0} left</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17019,7 +17189,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\help_window.py" line="642"/>
+        <location filename="uvr6\ui\dialogs\help_window.py" line="634"/>
         <source>{0} matching entries for "{1}"</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17029,12 +17199,12 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1846"/>
+        <location filename="uvr6\ui\dialogs\settings_dialog.py" line="1852"/>
         <source>{0} models installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="270"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="269"/>
         <source>{0} models keep their own names.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17054,23 +17224,23 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1882"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1873"/>
         <source>{0} pairs queued</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="459"/>
+        <location filename="uvr6\ui\player\results_window.py" line="458"/>
         <source>{0} pan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\separation.py" line="894"/>
+        <location filename="uvr6\ui\panels\separation.py" line="887"/>
         <location filename="uvr6\ui\widgets\enhancements.py" line="230"/>
         <source>{0} passes per file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="2929"/>
+        <location filename="uvr6\ui\main_window.py" line="2903"/>
         <source>{0} percent done</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17085,17 +17255,17 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\main_window.py" line="3896"/>
+        <location filename="uvr6\ui\main_window.py" line="3956"/>
         <source>{0} settings reset to default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="871"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="865"/>
         <source>{0} song(s) ready, {1} will be skipped for missing files:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="873"/>
+        <location filename="uvr6\ui\dialogs\batch_ensemble.py" line="867"/>
         <source>{0} song(s) ready.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17111,20 +17281,20 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\results_window.py" line="458"/>
+        <location filename="uvr6\ui\player\results_window.py" line="457"/>
         <source>{0} volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="uvr6\ui\player\automashup_window.py" line="610"/>
-        <location filename="uvr6\ui\player\results_window.py" line="460"/>
+        <location filename="uvr6\ui\player\results_window.py" line="459"/>
         <source>{0} waveform</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\input_manager.py" line="475"/>
-        <location filename="uvr6\ui\main_window.py" line="2184"/>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1884"/>
+        <location filename="uvr6\ui\dialogs\input_manager.py" line="471"/>
+        <location filename="uvr6\ui\main_window.py" line="2162"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1875"/>
         <source>{0} with a range</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17134,22 +17304,22 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="756"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="752"/>
         <source>{0}: {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1093"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1091"/>
         <source>{0}Downloading {1}...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\runner.py" line="652"/>
+        <location filename="uvr6\tools\runner.py" line="650"/>
         <source>{base_text}{track} range: {start} to {end} of "{name}"{new_line}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="392"/>
+        <location filename="uvr6\audio\key_tempo.py" line="425"/>
         <source>{bpm:.1f} BPM (tempo {confidence:.0f}%)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17164,12 +17334,12 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\inference\performance.py" line="672"/>
+        <location filename="uvr6\inference\performance.py" line="666"/>
         <source>{change} for {model_basename}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1378"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1375"/>
         <source>{count} already in the list.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17179,58 +17349,58 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="846"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="834"/>
         <source>{count} parts placed in the main track.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2088"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2099"/>
         <source>{count} parts: {names}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="45"/>
+        <location filename="uvr6\tools\automashup_results.py" line="46"/>
         <source>{count} selected, {total} with the songs already in AutoMashup (2 to 8 works best)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="46"/>
+        <location filename="uvr6\tools\automashup_results.py" line="47"/>
         <source>{count} selected, {total} with the songs already in AutoMashup (2 to 8 works best, more takes longer)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="475"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="485"/>
         <source>{count} song(s) skipped for missing files.
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1376"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1373"/>
         <source>{count} stems added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1363"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1360"/>
         <source>{count} stems are no longer where UVR saved them, so they were left out. Run the separation again to make them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="39"/>
+        <location filename="uvr6\tools\automashup_results.py" line="40"/>
         <source>{count} stems of one song selected. A remix needs a second song: select it here or add it in AutoMashup.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="43"/>
+        <location filename="uvr6\tools\automashup_results.py" line="44"/>
         <source>{count} stems selected (2 to 8 works best)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_results.py" line="44"/>
+        <location filename="uvr6\tools\automashup_results.py" line="45"/>
         <source>{count} stems selected (2 to 8 works best, more takes longer)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\batch_ensemble.py" line="477"/>
+        <location filename="uvr6\tools\batch_ensemble.py" line="487"/>
         <source>{failed} song(s) skipped because they could not be merged.
 </source>
         <translation type="unfinished"></translation>
@@ -17246,27 +17416,27 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="634"/>
+        <location filename="uvr6\models\download.py" line="633"/>
         <source>{host} answered with HTTP {code} ({reason}) while downloading {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="576"/>
+        <location filename="uvr6\models\download.py" line="575"/>
         <source>{host} answered with {detail} while downloading {name} (tried {tries} times)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="421"/>
+        <location filename="uvr6\models\download.py" line="420"/>
         <source>{host} sent the download to an address that is not secure ({new_host}, {scheme}), so UVR did not follow it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="416"/>
+        <location filename="uvr6\models\download.py" line="415"/>
         <source>{host} sent the download to {new_host}, which UVR does not accept ({why}), so UVR did not follow it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="544"/>
+        <location filename="uvr6\audio\key_tempo.py" line="577"/>
         <source>{key_from} and {key_to} differ in mode. A pitch shift moves the tonic and keeps the mode (Track A stays {mode_a}). Its relative {rel_mode} key, {relative}, shares Track B's notes: {reach}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17276,7 +17446,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="506"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="497"/>
         <source>{key}, {bpm:.1f} BPM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17291,7 +17461,7 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\installer.py" line="2361"/>
+        <location filename="uvr6\models\installer.py" line="2371"/>
         <source>{label} models keep their own names.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17306,74 +17476,74 @@ If it happens again, please include the files in UVR's log folder with your repo
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\model_config.py" line="149"/>
+        <location filename="uvr6\ui\dialogs\model_config.py" line="148"/>
         <source>{name}
 Hash: {model_hash}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="390"/>
+        <location filename="uvr6\audio\key_tempo.py" line="423"/>
         <source>{name} (key {confidence:.0f}%)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="149"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="148"/>
         <source>{name} (the config this model runs with)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="147"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="146"/>
         <source>{name} (your settings for this model)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\install_model.py" line="144"/>
+        <location filename="uvr6\ui\dialogs\install_model.py" line="143"/>
         <source>{name} (your settings for this model), with {config}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="761"/>
+        <location filename="uvr6\models\download.py" line="760"/>
         <source>{name} failed verification: {algorithm} checksum {actual} does not match the expected {expected_hex}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="534"/>
+        <location filename="uvr6\models\download.py" line="533"/>
         <source>{name} has an unexpected size: expected {expected_size} bytes, the server offers {total} bytes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="737"/>
+        <location filename="uvr6\models\download.py" line="736"/>
         <source>{name} has an unexpected size: expected {expected} bytes, got {size} bytes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="542"/>
+        <location filename="uvr6\models\download.py" line="541"/>
         <source>{name} has no web address to download from.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="933"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="920"/>
         <source>{name} is far from the main track in tempo, so it may sound loose.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="707"/>
+        <location filename="uvr6\models\download.py" line="706"/>
         <source>{name} is larger than UVR accepts for it (more than {limit} bytes).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="529"/>
+        <location filename="uvr6\models\download.py" line="528"/>
         <source>{name} is larger than UVR accepts for it ({total} bytes, at most {limit}).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\audio_to_midi.py" line="145"/>
-        <location filename="uvr6\tools\runner.py" line="351"/>
+        <location filename="uvr6\tools\audio_to_midi.py" line="150"/>
+        <location filename="uvr6\tools\runner.py" line="350"/>
         <source>{name} is not a valid model.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="123"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="121"/>
         <source>{name} is not close to the main track's tempo ({bpm:.0f} against {main:.0f} BPM), so AutoMashup stretched it further than usual to make this remix. Songs closer in tempo sound better.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17383,7 +17553,7 @@ Hash: {model_hash}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="934"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="921"/>
         <source>{name} suits best as the main track, so AutoMashup chose it. Click Main on another song to change that.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17398,28 +17568,28 @@ Hash: {model_hash}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\models\download.py" line="631"/>
+        <location filename="uvr6\models\download.py" line="630"/>
         <source>{name} was not found in the model repository</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1024"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1018"/>
         <source>{name}, with 1 remix track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1022"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1016"/>
         <source>{name}, with no remix tracks yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\panels\audio_tools.py" line="1026"/>
+        <location filename="uvr6\ui\panels\audio_tools.py" line="1020"/>
         <source>{name}, with {count} remix tracks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1124"/>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1141"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1122"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1139"/>
         <source>{name}: {message}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17444,27 +17614,27 @@ Hash: {model_hash}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="775"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="766"/>
         <source>{role}: {name} ({values})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="508"/>
+        <location filename="uvr6\audio\key_tempo.py" line="541"/>
         <source>{sign}{semitones} semitones (tonic {tonic_from} to {tonic_to}, the track stays {mode})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="505"/>
+        <location filename="uvr6\audio\key_tempo.py" line="538"/>
         <source>{sign}{semitones} semitones ({key_from} to {key_to})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="541"/>
+        <location filename="uvr6\audio\key_tempo.py" line="574"/>
         <source>{sign}{to_relative} semitones reach it (set the key by hand).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="1782"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="1779"/>
         <source>{songs} ({fit})</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17479,22 +17649,22 @@ Hash: {model_hash}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\player\automashup_window.py" line="2207"/>
+        <location filename="uvr6\ui\player\automashup_window.py" line="2218"/>
         <source>{start} to {end}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\tools\automashup_tool.py" line="1044"/>
+        <location filename="uvr6\tools\automashup_tool.py" line="1031"/>
         <source>{start} to {end}: {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1138"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1136"/>
         <source>{status}: {name}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1142"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1140"/>
         <source>{status}: {name}. {message}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17505,18 +17675,18 @@ Hash: {model_hash}</source>
     </message>
     <message>
         <location filename="uvr6\models\installer.py" line="1641"/>
-        <location filename="uvr6\models\installer.py" line="1674"/>
-        <location filename="uvr6\models\installer.py" line="1684"/>
+        <location filename="uvr6\models\installer.py" line="1673"/>
+        <location filename="uvr6\models\installer.py" line="1683"/>
         <source>{suffix} is not a model file UVR can install.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\audio\key_tempo.py" line="518"/>
+        <location filename="uvr6\audio\key_tempo.py" line="551"/>
         <source>{tempo_from:g} to {tempo_to:g} BPM ({ratio:.2f}x {word})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="uvr6\ui\dialogs\download_center.py" line="1002"/>
+        <location filename="uvr6\ui\dialogs\download_center.py" line="1000"/>
         <source>{text}   (installed)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17553,36 +17723,6 @@ Hash: {model_hash}</source>
 • Application functionality for older or budget Mac systems is not guaranteed.
 
 </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="1"/>
-        <source>Weight {0}</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="1"/>
-        <source>Model Weights</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="1"/>
-        <source>Model Weights (Average Only)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="1"/>
-        <source>Select the models first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="1"/>
-        <source>Reset Weights</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="uvr6\ui\panels\ensemble.py" line="1"/>
-        <source>Model Weights (Locked While Processing)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -485,12 +485,20 @@ BULLETIN_CHECK = "https://raw.githubusercontent.com/TRvlvr/application_data/main
 DEMUCS_MODEL_NAME_DATA_LINK = "https://raw.githubusercontent.com/TRvlvr/application_data/main/demucs_model_data/model_name_mapper.json"
 MDX_MODEL_NAME_DATA_LINK = "https://raw.githubusercontent.com/TRvlvr/application_data/main/mdx_model_data/model_name_mapper.json"
 
+# ---------------------------------------------------------------- UVR6's own notices
+# The update notice and the bulletin of UVR6. UVR5 reads neither, and UVR6 never reads UVR5's
+# update notice, so each application is told about its own updates only (uvr6/update_check.py).
+UVR6_DATA_LINK = "https://raw.githubusercontent.com/Anjok07/uvr6_application_data/main/"
+UPDATE_NOTICE_LINK = UVR6_DATA_LINK + "update_notice.json"
+UVR6_BULLETIN_LINK = UVR6_DATA_LINK + "bulletin.txt"
+
 # ---------------------------------------------------------------- download repos (UVR5 values)
 NORMAL_REPO = "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/"
 UPDATE_REPO = "https://github.com/TRvlvr/model_repo/releases/download/uvr_update_patches/"
 
 # ---------------------------------------------------------------- project links (UVR5 values)
 UVR_GITHUB_LINK = "https://github.com/Anjok07/ultimatevocalremovergui"
+UVR_RELEASES_LINK = UVR_GITHUB_LINK + "/releases/latest"
 ISSUE_LINK = "https://github.com/Anjok07/ultimatevocalremovergui/issues/new"
 DONATE_LINK_BMAC = "https://www.buymeacoffee.com/uvr5"
 DONATE_LINK_PATREON = "https://www.patreon.com/uvr"

@@ -1,4 +1,4 @@
-VERSION = "v6.0.0"
+VERSION = "v6.0.1"
 __version__ = VERSION
 
 # UVR5 compared these patch strings against the online catalog to offer

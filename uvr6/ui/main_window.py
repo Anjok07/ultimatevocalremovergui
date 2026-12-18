@@ -91,7 +91,7 @@ def audio_filter() -> str:
 # The window preferences of the Settings Guide's General page that Reset All Settings to Default
 # puts back with every other setting (UVR5 reset its whole General page)
 RESET_WINDOW_KEYS = ("ui_theme", "ui_font", "ui_scale", "ui_language", "gpu_safe_mode", "is_show_advanced_main", "is_animate_banner",
-                     "is_keep_windows_centered", "is_open_results_player", "is_audible_scrub", "is_show_timings", "is_reduce_motion",
+                     "is_keep_windows_centered", "is_open_results_player", "is_audible_scrub", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_reduce_motion",
                      "is_screen_reader_announcements", "is_high_contrast_outlines")
 
 
@@ -600,6 +600,9 @@ class MainWindow(QMainWindow):
         self.results_window = None
         self.automashup_window = None
         self._bulletin = ""
+        self._update_notice = None      # the newer UVR the update notice offers, once it was read
+        self._update_announced = False  # the console said so (once a session)
+        self._update_asking = False     # Check for Updates is waiting for its answer
         self._device_info = None
         self.ctx.is_processing = lambda: self.is_busy()     # a remix being made counts (an alias, the look lock)
 
@@ -657,6 +660,8 @@ class MainWindow(QMainWindow):
         win_frame.install()      # Windows title bars in the theme's colours
         from uvr6.ui import round_popups
         round_popups.install()   # menus and help hints with round corners
+        from uvr6.ui import row_repaint
+        row_repaint.install()    # no line left between the rows of a list when its light moves on
         from uvr6.ui import state_fade
 
         # no fade takes a picture while a run is on (a fade must never make the
@@ -3299,17 +3304,22 @@ class MainWindow(QMainWindow):
 
             tls.install()
 
-            bulletin = ""
+            from uvr6 import update_check
+
+            bulletin = update_check.fetch_bulletin()
+            if not bulletin:
+                log.info("bulletin unavailable")
+            update = None
             try:
-                with urllib.request.urlopen(c.BULLETIN_CHECK, timeout=10) as response:
-                    bulletin = response.read().decode("utf-8", errors="replace").replace("~", "•")
-            except Exception as e:
-                log.info("bulletin unavailable: %s", e)
+                update = update_check.check()
+            except update_check.UpdateCheckError as e:
+                log.info("update check: %s", e)
             tables = refresh_model_tables(paths, metadata) if auto_update else {"ok": False, "updated": {}, "errors": {}}
-            return {"bulletin": bulletin, "tables": tables}
+            return {"bulletin": bulletin, "tables": tables, "update": update}
 
         def done(result):
             self._bulletin = result["bulletin"]
+            self._update_found(result.get("update"), announce=True)
             if self.help_window is not None:
                 self.help_window.set_bulletin(self._bulletin)
             if result["tables"].get("updated"):
@@ -3320,8 +3330,99 @@ class MainWindow(QMainWindow):
 
         self._run_background(work, done)
 
+    # ------------------------------------------------------------------ application updates
+    def _update_found(self, notice, announce: bool = False) -> None:
+        """What the update notice offers. A newer UVR is said on the console once a session, with
+        Verbose Mode on or off (UVR5 wrote the same line at every start)."""
+        self._update_notice = notice
+        if notice is None or not announce or self._update_announced:
+            return
+        self._update_announced = True
+        from uvr6.inference import messages
+
+        self.console_note(messages.NEW_UPDATE_FOUND_TEXT(notice.version).strip("\n"))
+
+    def check_for_updates(self) -> None:
+        """Check for Updates on the General page: the notice is read now and the answer comes in a
+        box. An update opens its download page in the browser, on the user's yes."""
+        if self._update_asking:
+            return
+        self._update_asking = True
+
+        def over():
+            dialog = self.settings_dialog
+            return dialog if dialog is not None and dialog.isVisible() else self
+
+        def work():
+            from uvr6 import update_check
+
+            return update_check.check()
+
+        def done(notice):
+            self._update_asking = False
+            self._update_found(notice)
+            if notice is None:
+                QMessageBox.information(over(), tr(S.CHECK_FOR_UPDATES_TEXT), tr("You have the latest version of UVR!"))
+                return
+            text = tr("Ultimate Vocal Remover {version} is available!\n\nWould you like to open the download page?").format(
+                version=notice.version)
+            if notice.message:
+                text = notice.message + "\n\n" + text
+            answer = QMessageBox.question(over(), tr(S.UPDATE_FOUND_TEXT), text, QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
+            if answer == QMessageBox.Yes:
+                from PySide6.QtGui import QDesktopServices
+
+                QDesktopServices.openUrl(QUrl(notice.page))
+
+        def fail(_message):
+            self._update_asking = False
+            QMessageBox.warning(over(), tr(S.CHECK_FOR_UPDATES_TEXT),
+                                tr("UVR could not check for updates. Please check your internet connection and try again."))
+
+        self._run_background(work, done, fail)
+
     # ------------------------------------------------------------------ Bring Over from UVR5
     UVR5_ASK_AFTER_MS = 1500     # after the first paint and the device probe's start, once the window has settled
+
+    CRASH_ASK_AFTER_MS = 4000    # well after the window is up and the UVR5 question had its turn
+    CRASH_ASK_AGAIN_MS = 20000   # the window was busy: asked a little later, a few times at most
+    CRASH_ASK_TRIES = 4
+
+    def offer_crash_report_soon(self, crash: str | None) -> None:
+        """The application's start after a crash: once the window has settled, UVR says that it closed
+        unexpectedly and offers to save a report. ``crash`` is the line of the crash log that names the
+        crash (uvr6/crash_notice.py), None when the last session ended properly: nothing happens then."""
+        if not crash or not bool(getattr(self.settings, "is_offer_crash_report", True)):
+            return
+        log.info("the last session ended in a crash: %s", crash)
+        self._crash_tries = 0
+        QTimer.singleShot(self.CRASH_ASK_AFTER_MS, self._offer_crash_report)
+
+    def _offer_crash_report(self) -> None:
+        from PySide6.QtWidgets import QApplication
+
+        from uvr6.ui.dialogs import support_report
+
+        try:
+            if not self.isVisible() or not bool(getattr(self.settings, "is_offer_crash_report", True)):
+                return
+            busy = (self.is_processing() or QApplication.activeModalWidget() is not None
+                    or QApplication.activePopupWidget() is not None or self.uvr5_import_window is not None)
+            if busy:
+                # never over a run, a menu or another question
+                self._crash_tries += 1
+                if self._crash_tries < self.CRASH_ASK_TRIES:
+                    QTimer.singleShot(self.CRASH_ASK_AGAIN_MS, self._offer_crash_report)
+                return
+            box, never = support_report.crash_question(self)
+            box.exec()
+            if never.isChecked():
+                self.settings.is_offer_crash_report = False
+            if box.clickedButton() is box.save_button:
+                support_report.save_logs(self, self.ctx.paths.logs_dir, offer_page=True,
+                                         settings_file=self.ctx.paths.settings_file)
+        except Exception as e:  # noqa: BLE001 (an offer, never an error of its own)
+            log.warning("the crash report offer was skipped: %s", e)
 
     def offer_uvr5_import_soon(self) -> None:
         """The application's start: once per user data folder, on a computer
@@ -3425,6 +3526,7 @@ class MainWindow(QMainWindow):
         self.settings_dialog.reset_page_requested.connect(self._reset_page)
         self.settings_dialog.restart_requested.connect(self._restart)
         self.settings_dialog.uvr5_import_requested.connect(lambda: self.open_uvr5_import())
+        self.settings_dialog.update_check_requested.connect(self.check_for_updates)
         self.settings_dialog.help_requested.connect(lambda: self.open_help())
         self.settings_dialog.shortcuts_requested.connect(lambda: self.open_help(topic="keyboard_shortcuts"))
         self.settings_dialog.clear_cache_requested.connect(self._clear_model_cache)
@@ -4230,7 +4332,11 @@ class MainWindow(QMainWindow):
             return
         title, text = S.STOP_PROCESS_CONFIRM if isinstance(S.STOP_PROCESS_CONFIRM, tuple) else ("Confirmation", "Stop the current process?")
         worker = self.worker
-        answer = QMessageBox.question(self, tr(title), tr(text), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+        # the question is a choice (Settings, General): a user who stops runs on purpose turns it off
+        if bool(getattr(self.settings, "is_confirm_stop", True)):
+            answer = QMessageBox.question(self, tr(title), tr(text), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+        else:
+            answer = QMessageBox.Yes
         # the run may have ended while the question was open (or a Retry on CPU started another):
         # the answer stops only the run it was asked about, and only while it still runs
         if answer == QMessageBox.Yes and worker is not None and self.worker is worker:

@@ -275,6 +275,10 @@ def main(argv: list[str] | None = None) -> int:
         # offline, a read only place): a plain message, never a raw error
         stages.close()
         return _say_no_user_data_folder(args.user_data_dir, error)
+    # before the crash log is opened: did the last session end in a crash (uvr6/crash_notice.py)
+    from uvr6 import crash_notice
+
+    last_crash = crash_notice.begin_session(paths)
     _configure_logging(args.debug, paths)
     # the AMD build: integrated graphics beside a real Radeon card are hidden before torch loads
     from uvr6.inference import amd_setup
@@ -349,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
     # asked once on a computer with UVR5: bring its models and settings over.
     # Only the real application asks, never a window a test builds
     window.offer_uvr5_import_soon()
+    # and, at the start after a crash, the offer to save a report of it
+    window.offer_crash_report_soon(last_crash)
     if stages.durations():
         log.info("the steps of this start: %s", stages.describe())
     # at close: the logo as this theme shows it and the times of the steps above, for the next splash
@@ -367,6 +373,7 @@ def main(argv: list[str] | None = None) -> int:
         window._background.append(probe)
 
     code = app.exec()
+    crash_notice.end_session()      # closed properly: the next start has nothing to ask
     # a worker the closed window detached (the DSP warm up of a window closed seconds after it
     # opened) finishes before the interpreter tears the modules down
     from uvr6.ui.workers import wait_for_background

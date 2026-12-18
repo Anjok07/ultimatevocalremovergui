@@ -425,6 +425,7 @@ class GeneralPage(_Page):
     help_requested = Signal()
     shortcuts_requested = Signal()      # the Keyboard Shortcuts entry of the Help Guide
     uvr5_import_requested = Signal()    # Bring Over from UVR5
+    update_check_requested = Signal()   # Check for Updates
 
     def __init__(self, ctx: UIContext, parent=None):
         super().__init__(ctx, PAGE_GENERAL, parent)
@@ -546,6 +547,8 @@ class GeneralPage(_Page):
         self.check(ui, "Open the Finished Results player when processing completes", "is_open_results_player")
         self.check(ui, "Play the sound while dragging across a waveform", "is_audible_scrub")
         self.check(ui, "Verbose Mode", "is_show_timings")
+        self.check(ui, "Ask before stopping a process", "is_confirm_stop")
+        self.check(ui, "Offer to save a report after a crash", "is_offer_crash_report")
 
         # Accessibility: Reduce motion, the screen reader announcements, the stronger outlines,
         # and the list of the keyboard shortcuts
@@ -600,13 +603,17 @@ class GeneralPage(_Page):
         # UVR6 installs beside UVR5: its models, settings and saved settings come over here
         self.uvr5_import_button = self.action(tr_noop("Bring Over from UVR5..."), self.uvr5_import_requested.emit,
                                               topic="uvr5_import")
+        self.update_button = self.action(S.CHECK_FOR_UPDATES_TEXT, self.update_check_requested.emit,
+                                         topic="check_for_updates")
+        self.logs_button = self.action(tr_noop("Save Logs for Support..."), self._save_support_logs,
+                                       topic="save_support_logs")
         self.reset_button = self.action(S.RESET_ALL_SETTINGS_TO_DEFAULT_TEXT, self.reset_requested.emit, role="danger",
                                         hint=tr_noop("Puts every setting back to its default, after a confirmation. The input list and the output folder stay."))
         self.restart_button = self.action(S.RESTART_APPLICATION_TEXT, self.restart_requested.emit,
                                           hint=tr_noop("Closes UVR and starts it again with the current settings."))
         self.ctx.hints.help_topic(self.reset_button, "reset_all_settings")
         self.ctx.hints.help_topic(self.restart_button, "restart_application")
-        for btn in (self.help_button, self.uvr5_import_button, self.reset_button, self.restart_button):
+        for btn in (self.help_button, self.update_button, self.logs_button, self.uvr5_import_button, self.reset_button, self.restart_button):
             actions.addRow(self.wide(btn))
         actions.addRow(hint_label(S.RUNS_LOCALLY_TEXT))
         self.finish()
@@ -767,6 +774,13 @@ class GeneralPage(_Page):
 
     def _on_language(self, index: int) -> None:
         self.ctx.binder.set_value("ui_language", self._language_codes[index])
+
+    def _save_support_logs(self) -> None:
+        """Save Logs for Support: every log and the crash report in one zip file, where the user says."""
+        from uvr6.ui.dialogs import support_report
+
+        self.ctx.save_settings()        # the report shows the settings as they are now
+        support_report.save_logs(self, self.ctx.paths.logs_dir, settings_file=self.ctx.paths.settings_file)
 
     def refresh_profile_status(self) -> None:
         """What the chosen profile does on this device, in a line under the combo."""
@@ -1954,6 +1968,7 @@ class SettingsDialog(QDialog):
     help_requested = Signal()
     shortcuts_requested = Signal()        # relayed from the General page (Keyboard Shortcuts)
     uvr5_import_requested = Signal()      # relayed from the General page (Bring Over from UVR5)
+    update_check_requested = Signal()     # relayed from the General page (Check for Updates)
     clear_cache_requested = Signal(str)
     install_requested = Signal(str)       # relayed from the Installed Models page (the arch to favour, "" for none)
     edit_requested = Signal(str, str)     # relayed from the Installed Models page (arch, model_name)
@@ -2077,6 +2092,7 @@ class SettingsDialog(QDialog):
             page.help_requested.connect(self.help_requested.emit)
             page.shortcuts_requested.connect(self.shortcuts_requested.emit)
             page.uvr5_import_requested.connect(self.uvr5_import_requested.emit)
+            page.update_check_requested.connect(self.update_check_requested.emit)
             if self._pending_devices is not None:
                 page.set_devices(*self._pending_devices)
         elif attr in ("vr", "mdx", "roformer"):

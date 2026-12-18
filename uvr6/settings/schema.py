@@ -227,6 +227,9 @@ DEFAULT_DATA: dict[str, Any] = {
     "is_audible_scrub": False,       # the sound follows a drag across a waveform (off: silent until the release)
     "is_animate_banner": True,       # the wave banner moves (off: one still frame)
     "default_export_path": "",       # "Save Current Output Path as Default" / "Restore Default Output Path"
+    "is_confirm_stop": True,         # Stop asks "Are you sure?" first (Settings, General). On by default: a
+                                     # slip of the mouse must not end a long run
+    "is_offer_crash_report": True,   # at the start after a crash UVR offers to save a report (Settings, General)
     "is_show_timings": False,        # "Verbose Mode" (Settings, General): the profile's choices, the
                                      # schedule, the stage timings and the finishing details (the Process Log has
                                      # them always). Off by default: the console is for the user
@@ -675,7 +678,7 @@ SESSION_ONLY_KEYS = (
     "fileTwoEntry_Full",
     # UVR6 window preferences live with the user, not in a preset.
     "ui_scale", "ui_theme", "ui_font", "ui_language", "is_show_advanced_main", "is_open_results_player", "is_audible_scrub", "is_animate_banner",
-    "default_export_path", "is_show_timings", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
+    "default_export_path", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
     "dual_ranges", "is_benchmark_mode", "is_screen_reader_announcements", "is_high_contrast_outlines",
     "gpu_safe_mode",
     # AutoMashup's songs and its variation belong to the session, not to a preset
@@ -684,7 +687,7 @@ SESSION_ONLY_KEYS = (
     "ensemble_model_weights",
 )
 UI_KEYS = ("ui_scale", "ui_theme", "ui_font", "ui_language", "is_show_advanced_main", "is_open_results_player", "is_audible_scrub", "is_animate_banner",
-           "default_export_path", "is_show_timings", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
+           "default_export_path", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
            "dual_ranges", "is_benchmark_mode", "is_screen_reader_announcements", "is_high_contrast_outlines",
            "gpu_safe_mode")
 

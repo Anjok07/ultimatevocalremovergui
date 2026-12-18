@@ -526,6 +526,16 @@ _t("uvr5_import", "Bring Over from UVR5",
    "press Stop at any time. It never leaves half a file behind.",
    page=PAGE_GENERAL, keywords=("uvr5", "import", "transfer", "migrate", "models", "move", "old version", "copy"))
 
+_t("check_for_updates", "Check for Updates",
+   "Checks online for a newer version of UVR.",
+   "Looks online for a newer version of UVR and tells you what it finds.\n- UVR also looks by itself each time it opens. When there is a newer version, a line in the console says so.\n- When there is one, UVR offers to open its download page. Nothing is downloaded or installed for you.\nPlease Note: This needs an internet connection.",
+   page=PAGE_GENERAL, keywords=("update", "new version", "upgrade", "latest", "patch"))
+
+_t("save_support_logs", "Save Logs for Support",
+   "Saves UVR's logs and crash report as one zip file you can send when you report a problem. The logs name the files and folders you processed.",
+   "Puts UVR's logs and its crash report in one zip file, so you can send it when you report a problem.\n- UVR asks where to save the file. It suggests your Desktop.\n- A short text file inside says which version of UVR made it and on what kind of computer.\n- Your settings are included, so the problem can be repeated. Your Windows user name is taken out of every path.\nPlease Note: The logs name the files and folders you processed. Look inside the zip first if that matters to you.",
+   page=PAGE_GENERAL, keywords=("logs", "crash", "report", "support", "bug", "zip", "problem"))
+
 _t("reset_all_settings", "Reset All Settings to Default",
    "Puts every setting back to its default, after a confirmation. The input list and the output folder stay.",
    "Puts every setting in UVR back to its default, the look of the window included (theme, language and text "
@@ -713,6 +723,17 @@ _t("console_grip", "Console Size",
    "room, and the controls scroll in the space that's left. Drag it back down to give the room back.\n"
    "Note: When the controls have no room left to give, dragging the grip doesn't change anything.",
    keywords=("console", "resize", "grip", "log", "height"))
+
+_t("is_confirm_stop", "Ask Before Stopping",
+   "Asks you to confirm before a running process is stopped.",
+   "When this is on, UVR asks you to confirm before it stops a run, so a slip of the mouse doesn't end a long "
+   "batch. Turn it off if you stop runs on purpose and don't want the extra click.",
+   page=PAGE_GENERAL, keywords=("stop", "confirm", "cancel", "ask", "dialog"))
+
+_t("is_offer_crash_report", "Report After a Crash",
+   "After a crash, UVR offers to save a report the next time it opens.",
+   "If UVR closes unexpectedly, it tells you the next time it opens and offers to save a report. The report is one zip file with UVR's logs, the same one Save Logs for Support makes.\n- Nothing is sent anywhere. The file is yours to send when you report the problem.\n- UVR only asks after a real crash. A power cut or a restart of your computer does not count.\nPlease Note: The logs name the files and folders you processed.",
+   page=PAGE_GENERAL, keywords=("crash", "report", "closed", "unexpectedly", "logs", "bug"))
 
 _t("is_task_complete", "Notification Chimes",
    "Plays a sound when a run finishes, and a different one when it fails or is stopped.",

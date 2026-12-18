@@ -123,7 +123,7 @@ SECTIONS: dict[str, Section] = {
         "device_set", "is_gpu_conversion", "is_use_directml", "performance_profile", "gpu_safe_mode")),
     "interface": Section(tr_noop("Interface"), (
         "is_animate_banner", "is_keep_windows_centered", "is_open_results_player", "is_audible_scrub",
-        "is_show_timings")),
+        "is_show_timings", "is_confirm_stop", "is_offer_crash_report")),
     "sample_mode": Section(tr_noop("Sample Mode"), ("model_sample_mode", "model_sample_mode_duration")),
 }
 

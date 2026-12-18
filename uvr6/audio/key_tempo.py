@@ -172,6 +172,41 @@ def key_from_chroma(chroma: np.ndarray, profile: str = DEFAULT_KEY_PROFILE) -> K
                        runner_up=(second % 12, MODES[second // 12]), scores=scores)
 
 
+def plain_istft(spectrum: np.ndarray, hop: int, length: int) -> np.ndarray:
+    """The inverse short time Fourier transform of a mono spectrum (Hann window, centred frames),
+    sample for sample what librosa.istft returns for the same input. librosa adds the frames up in
+    two functions that numba compiles on the user's computer, and on some computers the second
+    call of a session ended the application there with an access violation. The same sums in numpy
+    need no compiled step and cost a few hundredths of a second for a whole song."""
+    import librosa
+    import scipy.fft
+
+    n_fft = 2 * (spectrum.shape[-2] - 1)
+    half = n_fft // 2
+    n_frames = min(spectrum.shape[-1], int(np.ceil((length + 2 * half) / hop)))
+    dtype = librosa.util.dtype_c2r(spectrum.dtype)
+    window = librosa.util.pad_center(librosa.filters.get_window("hann", n_fft, fftbins=True), size=n_fft)
+    total = n_fft + hop * (n_frames - 1)
+    signal = np.zeros(total, dtype=dtype)
+    block = max(1, int(librosa.util.MAX_MEM_BLOCK // (spectrum.shape[-2] * spectrum.itemsize)))
+    for first in range(0, n_frames, block):
+        frames = window[:, np.newaxis] * scipy.fft.irfft(spectrum[:, first:min(first + block, n_frames)], n=n_fft, axis=-2)
+        for column in range(frames.shape[-1]):
+            start = (first + column) * hop
+            signal[start:start + n_fft] += frames[:, column]
+    weight = np.zeros(total, dtype=dtype)
+    window_squared = window ** 2
+    for frame in range(n_frames):
+        weight[frame * hop:frame * hop + n_fft] += window_squared
+    out = np.zeros(length, dtype=dtype)
+    kept = signal[half:half + length]
+    out[:len(kept)] = kept
+    weight = librosa.util.fix_length(weight[half:], size=length)
+    audible = weight > librosa.util.tiny(weight)
+    out[audible] /= weight[audible]
+    return out
+
+
 def chroma_of(y: np.ndarray, sr: int, cancel=None) -> np.ndarray | None:
     """The summed constant-Q chroma of a mono track: the 12 pitch classes, loudness weighted,
     from the harmonic part of the signal (percussion carries no key). None for silence."""
@@ -192,7 +227,7 @@ def chroma_of(y: np.ndarray, sr: int, cancel=None) -> np.ndarray | None:
     spectrum = librosa.stft(y, n_fft=HPSS_FFT, hop_length=HPSS_FFT // 4)
     harmonic_spectrum, _ = librosa.decompose.hpss(spectrum, margin=3.0)
     del spectrum
-    harmonic = librosa.istft(harmonic_spectrum, hop_length=HPSS_FFT // 4, length=len(y))
+    harmonic = plain_istft(harmonic_spectrum, HPSS_FFT // 4, len(y))
     del harmonic_spectrum
     if cancel:
         cancel()

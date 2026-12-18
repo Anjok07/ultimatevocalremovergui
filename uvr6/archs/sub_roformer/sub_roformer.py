@@ -1695,6 +1695,11 @@ class SBRoformer(nn.Module):
         # conditional move below is skipped and the lines are the reference's
         device = audio.device
         on_cpu = cpu_for(device, "fft", "stft", "istft", "complex")
+        if device.type == "mps":
+            # UVR6 on a Mac: torch 2.11 on Apple's MPS has no inverse STFT with a complex result
+            # (it stops with "unfold_backward_float2"), and this network's synthesis asks for one.
+            # So its spectral work goes the CPU way the network already has for such devices.
+            on_cpu = True
         self._spectral_on_cpu = on_cpu
         global_spec = None
         subbands = None

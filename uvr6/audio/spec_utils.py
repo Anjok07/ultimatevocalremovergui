@@ -44,10 +44,8 @@ HIGH_P = "Shifts: High",
 VHIGH_P = "Shifts: Very High"
 MAXIMUM_P = "Shifts: Maximum"
 
-DEMUD_ADJUST_CLIP = 'Adjust Clips'
 DEMUD_PHASE_ROTATE = 'Phase Rotate'
 DEMUD_PHASE_INVERT = 'Phase Remix'
-DEMUD_PHASE_SWAP = 'Swap Phase'
 
 progress_value = 0
 last_update_time = 0
@@ -1490,21 +1488,26 @@ def load_audio(audio_file):
 def rerun_mp3(audio_file):
     return int(_get_duration(audio_file))
 
-def frequency_blend_phases(phase1, phase2, freq_bins, low_cutoff=500, high_cutoff=5000):
-    """Blend two phase arrays with different weights depending on frequency."""
+def frequency_blend_phases(phase1, phase2, freq_bins, low_cutoff=500, high_cutoff=5000, scale_factor=0.8):
+    """Blend two phase arrays with different weights depending on frequency.
+
+    ``scale_factor`` is how much of phase2 is added on the way up, on top of the 0.1 every frequency
+    gets: 0.1 + scale_factor above the high cutoff. 0.8 is UVR5's blend, bit for bit (0.9 there). Above
+    0.9 the blend goes past phase2, which the community's phase fixers do on purpose."""
+    scale_factor = float(scale_factor)      # a plain float: a numpy one would change the arrays' precision
     blended_phase = np.zeros_like(phase1)
     for i, freq in enumerate(freq_bins):
         if freq < low_cutoff:
             blend_factor = 0.1  # Mostly keep original phase for low frequencies
         elif freq > high_cutoff:
-            blend_factor = 0.9  # Strongly blend with new phase for high frequencies
+            blend_factor = 0.1 + scale_factor  # Strongly blend with new phase for high frequencies (0.9 at 0.8)
         else:
-            blend_factor = 0.1 + 0.8 * ((freq - low_cutoff) / (high_cutoff - low_cutoff))
+            blend_factor = 0.1 + scale_factor * ((freq - low_cutoff) / (high_cutoff - low_cutoff))
         blended_phase[i, :] = (1 - blend_factor) * phase1[i, :] + blend_factor * phase2[i, :]
     return blended_phase
 
 def transfer_magnitude_phase(source_file, target_file, transfer_magnitude=False, transfer_phase=True, low_cutoff=500, high_cutoff=5000,
-                             cancel=None):
+                             cancel=None, scale_factor=0.8):
     """UVR5's Phase Swapper: the target's magnitudes with the source's phase blended in (or the
     source's magnitudes with the target's phase). One channel at a time, with nothing
     built that the chosen transfer never reads, to bound the memory. The operations
@@ -1557,7 +1560,8 @@ def transfer_magnitude_phase(source_file, target_file, transfer_magnitude=False,
             modified = np.abs(source_stft) * np.exp(1j * np.angle(modified))
         if transfer_phase:
             # the per bin blend of UVR5 (its mixed precision is part of the result: see frequency_blend_phases)
-            blended = frequency_blend_phases(np.angle(target_stft), np.angle(source_stft), freqs, low_cutoff, high_cutoff)
+            blended = frequency_blend_phases(np.angle(target_stft), np.angle(source_stft), freqs, low_cutoff, high_cutoff,
+                                             scale_factor)
             del source_stft
             modified = np.abs(modified) * np.exp(1j * blended)
             del blended
@@ -1630,39 +1634,6 @@ def demud_processor(mix: np.ndarray,
         phased_result = stems_invert(mix, inst, is_swap)
         
     return phased_result.T if is_swap else phased_result
-
-
-def swap_phase_stereo(org_voc: np.ndarray, demud_voc: np.ndarray, n_fft=2048, hop_length=512, win_length=None):
-    def get_mag_and_phase(channel_data):
-        # Using center=True can help with alignment
-        stft = librosa.stft(channel_data, n_fft=n_fft, hop_length=hop_length, win_length=win_length, center=True)
-        magnitude = np.abs(stft)
-        phase = np.angle(stft)
-        return magnitude, phase
-
-
-    # Extract magnitude and phase for each channel
-    mag_org_voc_l, phase_org_voc_l = get_mag_and_phase(org_voc[:, 0])
-    mag_org_voc_r, phase_org_voc_r = get_mag_and_phase(org_voc[:, 1])
-    mag_demud_voc_l, phase_demud_voc_l = get_mag_and_phase(demud_voc[:, 0])
-    mag_demud_voc_r, phase_demud_voc_r = get_mag_and_phase(demud_voc[:, 1])
-
-    # Swap phase and recombine
-    swapped_phase_l = mag_org_voc_l * np.exp(1j * phase_demud_voc_l)
-    swapped_phase_r = mag_org_voc_r * np.exp(1j * phase_demud_voc_r)
-
-    # Inverse STFT with centering
-    org_voc_swapped_phase_l = librosa.istft(swapped_phase_l, n_fft=n_fft, hop_length=hop_length, win_length=win_length, center=True)
-    org_voc_swapped_phase_r = librosa.istft(swapped_phase_r, n_fft=n_fft, hop_length=hop_length, win_length=win_length, center=True)
-
-    # Fix the length to match the original
-    org_voc_swapped_phase_l = librosa.util.fix_length(org_voc_swapped_phase_l, len(org_voc[:, 0]))
-    org_voc_swapped_phase_r = librosa.util.fix_length(org_voc_swapped_phase_r, len(org_voc[:, 1]))
-
-    # Combine the channels
-    swapped_stereo = np.stack([org_voc_swapped_phase_l, org_voc_swapped_phase_r], axis=1)
-
-    return swapped_stereo
 
 
 def transfer_phase_only(source_audio, target_audio):

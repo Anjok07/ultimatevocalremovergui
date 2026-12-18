@@ -60,6 +60,7 @@ uvr6 = [
     "archs/vr_network/modelparams/*.json",
     "data/*.json",
     "data/mdx_c_configs/*.yaml",
+    "data/apollo_configs/*.yaml",
 ]
 
 # The screenshot baselines are test data, not package data: they stay in tests/.

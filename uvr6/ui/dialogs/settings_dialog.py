@@ -24,9 +24,12 @@ page title is the sidebar's name for the page.
 """
 from __future__ import annotations
 
+import sys
+
 from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
-    QCheckBox, QDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLayout, QListWidget, QPlainTextEdit,
+    QCheckBox, QDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLayout, QListWidget, QMenu, QPlainTextEdit,
     QPushButton, QScrollArea, QSizePolicy, QSpacerItem, QStackedWidget, QVBoxLayout, QWidget,
 )
 
@@ -91,13 +94,14 @@ from uvr6 import constants as c
 from uvr6.audio import levels as L
 from uvr6.audio import output as O
 from uvr6.platform import open_path
-from uvr6.ui import i18n, theme
+from uvr6.ui import edge_fade, i18n, theme
 from uvr6.ui import strings as S
 from uvr6.ui.context import UIContext
-from uvr6.ui.i18n import SYSTEM_LANGUAGE, available_languages, tr, tr_noop
+from uvr6.ui.i18n import SYSTEM_LANGUAGE, tr, tr_noop
 from uvr6.ui.widgets.common import (
     CheckRow, OptionCombo, SectionLabel, group_heading, hint_label, section_label, set_flag, title_label,
 )
+from uvr6.ui.widgets.menu_button import SummaryButton
 from uvr6.ui.widgets.numeric import NumberCombo, SliderSpin, number_box
 
 # Page keys stay English (the help window and the error texts refer to them), the sidebar shows tr(key).
@@ -152,6 +156,7 @@ class _Page(QWidget):
         self.layout_.addWidget(self.title)
         self.scroll.setWidget(self.body)
         outer.addWidget(self.scroll)
+        self.edge_fade = edge_fade.attach(self.scroll)     # a page taller than the window ends softly
         self.form: QFormLayout | None = None     # made by the first section (a page without sections has none)
         self.forms: list[QFormLayout] = []
         self.headings: list[SectionLabel] = []
@@ -246,6 +251,7 @@ class _Page(QWidget):
             # Donate in the other corner of the same row: a standard button, as quiet as Reset This
             # Page, with a see-through heart beside the word (UVR5's donate heart)
             self.donate_button = self.action(DONATE_TEXT, open_donation_page, hint=DONATE_HINT)
+            self.ctx.hints.help_topic(self.donate_button, "donate")     # F1, the button keeps its own hint
             self.donate_button.setObjectName("donate_button")
             self._dress_donate()
             row = QWidget()
@@ -260,12 +266,16 @@ class _Page(QWidget):
         self.layout_.addStretch(1)
 
     def _dress_donate(self) -> None:
-        """The heart beside Donate, in the theme's icon colours at the current size (again on every restyle)."""
+        """The heart beside Donate, in the theme's icon colours at the current size (again on every restyle),
+        level with the word: its middle on the middle of the word's capitals (icons.label_drop)."""
         from uvr6.ui import icons
 
         if self.donate_button is not None:
-            self.donate_button.setIcon(icons.themed_icon(DONATE_ICON))
             self.donate_button.setIconSize(icons.icon_size())
+            self.donate_button.setIcon(icons.themed_icon(DONATE_ICON))
+            drop = icons.label_drop(self.donate_button)
+            if drop:
+                self.donate_button.setIcon(icons.themed_icon(DONATE_ICON, drop=drop))
 
     def heading_texts(self) -> list[str]:
         """The group headings of the page, in order."""
@@ -380,11 +390,14 @@ class _Page(QWidget):
         return [key for key in locks if key in profile_plan(self.ctx)[1].values]
 
     def _augmentation_section(self) -> QFormLayout:
-        """TTA and shift averaging, the same keys for every architecture."""
+        """TTA, Process Left and Right Separately and shift averaging, the same keys for every
+        architecture that has them (the MDX-Net, Roformer & MDX23C and Demucs pages: the VR page has
+        TTA and Process Left and Right Separately in its own section)."""
         from uvr6.inference import augment as AUG
 
         a = self.section("Inference Enhancements")
         self.check(a, "TTA", "is_tta")
+        self.check(a, "Process Left and Right Separately", "is_split_channels")
         self.combo(a, "Shift Averaging", "shift_averaging", list(AUG.SHIFT_MODES))
         self.spin(a, "BigShifts Passes", "bigshifts_passes", 1, AUG.MAX_BIGSHIFTS_PASSES)
         self.spin(a, "Shift Step", "bigshifts_step", 0.05, 30.0, 0.25, decimals=2, suffix=" s")
@@ -566,24 +579,36 @@ class GeneralPage(_Page):
         self.ctx.hints.topic(lbl, "ui_font")
         self.ctx.hints.topic(self.font_combo, "ui_font")
         self.language_combo = OptionCombo()
-        self._language_codes = [SYSTEM_LANGUAGE] + list(available_languages())
+        # a language someone else made is installed and removed under the list (uvr6/ui/dialogs/install_language.py)
+        self.language_button = SummaryButton()
+        self.language_button.set_title("More Languages")
+        self.language_button.line_up_with_lists()
+        self.language_menu = QMenu(self.language_button)
+        self.install_language_action = self.language_menu.addAction("", self._install_language)
+        self.remove_language_actions = []           # one for each installed pack
+        self.language_template_action = self.language_menu.addAction("", self._save_language_template)
+        self.language_button.setMenu(self.language_menu)
         i18n.bind(self.language_combo, self._retranslate_languages)
-        current = ctx.settings.ui_language if ctx.settings.ui_language in self._language_codes else SYSTEM_LANGUAGE
-        self.language_combo.setCurrentIndex(self._language_codes.index(current))
         self.language_combo.currentIndexChanged.connect(self._on_language)
         lbl = self.row_label("Language")
         lbl.setBuddy(self.language_combo)
         ui.addRow(lbl, self.cap(self.language_combo))
         self.ctx.hints.topic(lbl, "ui_language")
         self.ctx.hints.topic(self.language_combo, "ui_language")
+        ui.addRow("", self.cap(self.language_button))
+        self.ctx.hints.topic(self.language_button, "ui_language")
+        self.combo(ui, "Stop Button Icon", "stop_icon", [tr_noop("Circle"), tr_noop("Square")])
         self.check(ui, "Open Advanced Controls on the main window", "is_show_advanced_main")
         self.check(ui, "Animate the banner", "is_animate_banner")
+        self.check(ui, "Show progress on the startup screen", "is_splash_progress")
         self.check(ui, "Keep UVR windows centered on the main window", "is_keep_windows_centered")
         self.check(ui, "Open the Finished Results player when processing completes", "is_open_results_player")
         self.check(ui, "Play the sound while dragging across a waveform", "is_audible_scrub")
         self.check(ui, "Verbose Mode", "is_show_timings")
         self.check(ui, "Ask before stopping a process", "is_confirm_stop")
         self.check(ui, "Offer to save a report after a crash", "is_offer_crash_report")
+        # the anonymous daily count (uvr6/daily_count.py), every platform: the last of these check boxes
+        self.daily_count_check = self.check(ui, "Count this copy", "is_daily_count")
 
         # Accessibility: Reduce motion, the screen reader announcements, the stronger outlines,
         # and the list of the keyboard shortcuts
@@ -638,8 +663,12 @@ class GeneralPage(_Page):
         # UVR6 installs beside UVR5: its models, settings and saved settings come over here
         self.uvr5_import_button = self.action(tr_noop("Bring Over from UVR5..."), self.uvr5_import_requested.emit,
                                               topic="uvr5_import")
-        self.update_button = self.action(S.CHECK_FOR_UPDATES_TEXT, self.update_check_requested.emit,
-                                         topic="check_for_updates")
+        # Check for Updates reads Restart to Update while an update waits for UVR's close (show_update_ready)
+        from uvr6 import app_update
+
+        self._update_ready = app_update.pending_at_close() is not None
+        self.update_button = self.action("", self.update_check_requested.emit, topic="check_for_updates")
+        i18n.bind(self.update_button, self._update_button_text)
         self.logs_button = self.action(tr_noop("Save Logs for Support..."), self._save_support_logs,
                                        topic="save_support_logs")
         self.reset_button = self.action(S.RESET_ALL_SETTINGS_TO_DEFAULT_TEXT, self.reset_requested.emit, role="danger",
@@ -648,10 +677,28 @@ class GeneralPage(_Page):
                                           hint=tr_noop("Closes UVR and starts it again with the current settings."))
         self.ctx.hints.help_topic(self.reset_button, "reset_all_settings")
         self.ctx.hints.help_topic(self.restart_button, "restart_application")
+        self.auto_update_check = None
         for btn in (self.help_button, self.update_button, self.logs_button, self.uvr5_import_button, self.reset_button, self.restart_button):
             actions.addRow(self.wide(btn))
+            if btn is self.update_button:
+                if sys.platform == "win32":
+                    # Update UVR Automatically, right under Check for Updates: Windows only, where the update
+                    # notice carries the patch of each build. A click is the user's answer: the question at
+                    # start is not asked any more
+                    self.auto_update_check = self.check(actions, "Update UVR automatically", "is_auto_update_app")
+                    self.auto_update_check.clicked.connect(
+                        lambda: self.ctx.binder.set_value("is_auto_update_asked", True))
         actions.addRow(hint_label(S.RUNS_LOCALLY_TEXT))
         self.finish()
+
+    def _update_button_text(self) -> None:
+        self.update_button.setText(tr(S.RESTART_TO_UPDATE_TEXT if self._update_ready else S.CHECK_FOR_UPDATES_TEXT))
+
+    def show_update_ready(self, ready: bool) -> None:
+        """An update waits for UVR's close (Restart to Update), or not (Check for Updates)."""
+        if bool(ready) != self._update_ready:
+            self._update_ready = bool(ready)
+            self._update_button_text()
 
     CLI_PATH_TEXT = tr_noop("Add UVR to the command line (PATH)")
 
@@ -737,7 +784,7 @@ class GeneralPage(_Page):
         """Text Size, Theme, Font, Language and High contrast outlines are off while a job runs, and say why
         (main_window.LOOK_KEYS: no theme change during a separation)."""
         tip = tr("Theme, Font, Text Size and Language can be changed when processing is done.") if locked else ""
-        for name in ("scale_combo", "theme_combo", "font_combo", "language_combo", "outlines_check"):
+        for name in ("scale_combo", "theme_combo", "font_combo", "language_combo", "language_button", "outlines_check"):
             widget = getattr(self, name, None)
             if widget is None:
                 continue
@@ -761,13 +808,12 @@ class GeneralPage(_Page):
         except (TypeError, ValueError):
             scale_index = self.scale_combo.currentIndex()
         name = s.ui_theme if s.ui_theme in theme.THEMES else theme.DEFAULT_THEME
-        language = s.ui_language if s.ui_language in self._language_codes else SYSTEM_LANGUAGE
         for combo, apply in ((self.scale_combo, lambda: self.scale_combo.setCurrentIndex(scale_index)),
                              (self.theme_combo, lambda: self.theme_combo.setCurrentText(name)),
                              (self.font_combo, lambda: self.font_combo.setCurrentText(
                                  theme.shown_font(name, str(s.ui_font or "")))),
                              (self.language_combo,
-                              lambda: self.language_combo.setCurrentIndex(self._language_codes.index(language)))):
+                              lambda: self.language_combo.setCurrentIndex(self._language_index()))):
             combo.blockSignals(True)
             try:
                 apply()
@@ -798,17 +844,71 @@ class GeneralPage(_Page):
         self.scale_combo.blockSignals(False)
 
     def _retranslate_languages(self) -> None:
-        current = max(0, self.language_combo.currentIndex())
+        """The Language list and the menu under it: again after a language change, and when a pack came or went."""
+        names = i18n.language_choices()
+        self._language_codes = [SYSTEM_LANGUAGE] + list(names)
         self.language_combo.blockSignals(True)
         self.language_combo.clear()
         self.language_combo.addItem(tr("System default"))
-        for _code, name in available_languages().items():
-            self.language_combo.addItem(name)   # native language names, never translated
-        self.language_combo.setCurrentIndex(current)
+        self.language_combo.addItems(list(names.values()))      # native language names, never translated
+        self.language_combo.setCurrentIndex(self._language_index())
         self.language_combo.blockSignals(False)
+        self._fill_language_menu()
+
+    def _language_index(self) -> int:
+        """The row of the Language list for the setting. A language pack that is gone means English."""
+        chosen = str(self.ctx.settings.ui_language)
+        if chosen not in self._language_codes:
+            chosen = i18n.DEFAULT_LANGUAGE if chosen.startswith(i18n.PACK_PREFIX) else SYSTEM_LANGUAGE
+        return self._language_codes.index(chosen)
 
     def _on_language(self, index: int) -> None:
         self.ctx.binder.set_value("ui_language", self._language_codes[index])
+
+    def _fill_language_menu(self) -> None:
+        from uvr6.ui import language_packs
+        from uvr6.ui.dialogs import install_language as L
+
+        self.install_language_action.setText(tr(L.INSTALL))
+        self.language_template_action.setText(tr(L.TEMPLATE))
+        for action in self.remove_language_actions:
+            self.language_menu.removeAction(action)
+            action.deleteLater()        # this may run inside its own click
+        self.remove_language_actions = []
+        for code in language_packs.installed():
+            action = QAction(tr(L.REMOVE).format(language_packs.language_name(code)), self.language_menu)
+            action.triggered.connect(lambda _on=False, c=code: self._remove_language(c))
+            self.language_menu.insertAction(self.language_template_action, action)
+            self.remove_language_actions.append(action)
+
+    def _install_language(self) -> None:
+        from uvr6.ui.dialogs import install_language as L
+
+        found = L.install(self)
+        if found is None:
+            return
+        setting, pack = found
+        self._retranslate_languages()
+        if setting == self.ctx.settings.ui_language:
+            self.ctx.binder.changed.emit("ui_language", setting)        # the language in use was replaced: shown now
+        elif L.ask_to_switch(self, pack):
+            self.ctx.binder.set_value("ui_language", setting)
+
+    def _remove_language(self, code: str) -> None:
+        from uvr6.ui import language_packs
+        from uvr6.ui.dialogs import install_language as L
+
+        if not L.ask_to_remove(self, code):
+            return
+        if self.ctx.settings.ui_language == language_packs.setting_of(code):
+            self.ctx.binder.set_value("ui_language", i18n.DEFAULT_LANGUAGE)
+        L.remove(self, code)
+        self._retranslate_languages()
+
+    def _save_language_template(self) -> None:
+        from uvr6.ui.dialogs import install_language
+
+        install_language.save_template(self)
 
     def _save_support_logs(self) -> None:
         """Save Logs for Support: every log and the crash report in one zip file, where the user says."""
@@ -913,6 +1013,7 @@ class VRPage(_Page):
         self.lock_to_profile(f, "batch_size", self.batch)
         self.spin(f, S.POST_PROCESS_THRESHOLD_TEXT, "post_process_threshold", 0.0, 0.99, 0.05, decimals=2)
         self.check(f, S.ENABLE_TTA_TEXT, "is_tta")
+        self.check(f, "Process Left and Right Separately", "is_split_channels")
         self.check(f, S.POST_PROCESS_TEXT, "is_post_process")
         self.check(f, S.HIGHEND_PROCESS_TEXT, "is_high_end_process")
         tools = self.section("Model Tools")
@@ -1267,6 +1368,7 @@ class AlignPage(_Page):
         self.spin(m, "Manual Gain", "align_manual_gain_db", -60.0, 60.0, 0.5, decimals=2, suffix=" dB")
         self.combo(m, "EQ Matching", "align_eq_match", list(al.EQ_MODES))
         self.spin(m, "EQ Segment Length", "align_eq_segment_s", 2.0, 300.0, 1.0, decimals=1, suffix=" s")
+        self.combo(m, "EQ Method", "align_eq_fit", list(al.EQ_FITS))
         q = self.section("Quality")
         self.spin(q, "Confidence Threshold", "align_min_confidence", 0.0, 100.0, 5.0, decimals=0, suffix=" %")
         self.check(q, "Strict Mode", "align_strict")
@@ -1850,10 +1952,19 @@ class InstalledModelsPage(_Page):
         self.folder_button = self.action(tr_noop("Open Model Folder"), self._open_folder, topic="where_models_live")
         self.edit_button = self.action(tr_noop("Edit Model Config..."), self._edit, topic="edit_model_config")
         self.button_row(t, (self.install_button, self.folder_button, self.edit_button))
+        # the Delete Models tab: its rows follow the details' rows in the same form, and the switch on
+        # the title row shows one set or the other
+        from uvr6.ui.dialogs import delete_models as DM
+
+        self._details_rows = self.form.rowCount()
+        self.delete_tab = DM.DeleteModelsTab(self)
+        self.tabs = DM.add_tabs(self)
+        self.tabs.changed.connect(self._tab_changed)
         self.finish()
         ctx.signals.models_changed.connect(self.refresh)
         ctx.signals.metadata_changed.connect(self._on_metadata_changed)
         self.refresh()
+        self._show_tab(DM.TAB_DETAILS)
 
     # --- the list ------------------------------------------------------------------------------------
     def refresh(self) -> None:
@@ -1880,6 +1991,47 @@ class InstalledModelsPage(_Page):
         self.picker.setEnabled(bool(self._entries))
         self._show_count()
         self._show_current()
+        tab = getattr(self, "delete_tab", None)
+        if tab is not None:
+            tab.refresh()
+
+    # --- the tabs ------------------------------------------------------------------------------------
+    def rescale(self) -> None:
+        super().rescale()
+        tab = getattr(self, "delete_tab", None)
+        if tab is not None:
+            tab.rescale()
+
+    def current_tab(self) -> str:
+        return self.tabs.current() or "details"
+
+    def show_tab(self, key: str) -> None:
+        """Details or Delete Models, as a click on the switch."""
+        self.tabs.set_current(key)
+
+    def _tab_changed(self, key: str) -> None:
+        from uvr6.ui import page_fade
+
+        page_fade.crossfade(self.scroll.viewport(), lambda: self._show_tab(key))
+
+    def _show_tab(self, key: str) -> None:
+        """Shows the rows of one tab and hides the other's. The break row before the Delete Models
+        heading belongs to neither, so each tab starts right under the title row."""
+        from uvr6.ui.dialogs import delete_models as DM
+
+        deleting = key == DM.TAB_DELETE
+        delete_rows = set(self.delete_tab.rows())
+        for row in range(self.form.rowCount()):
+            if row < self._details_rows:
+                visible = not deleting
+            elif row in delete_rows:
+                visible = deleting
+            else:
+                visible = row >= self.delete_tab.last_row      # whatever finish() added keeps showing
+            self.form.setRowVisible(row, visible)
+        self.scroll.verticalScrollBar().setValue(0)
+        if deleting:
+            self.delete_tab.show()           # a refresh that came while the tab was hidden fills the list now
 
     def _show_count(self) -> None:
         n = len(self._entries)
@@ -1895,6 +2047,7 @@ class InstalledModelsPage(_Page):
     def select(self, arch: str, model_name: str) -> bool:
         index = next((i for i, (_l, m) in enumerate(self._entries) if (m.arch, m.model_name) == (arch, model_name)), -1)
         if index >= 0:
+            self.show_tab("details")         # Manage Models opens the chosen model's details
             self.picker.setCurrentIndex(index)
         return index >= 0
 
@@ -2076,6 +2229,9 @@ class SettingsDialog(QDialog):
             self._placeholders[attr] = holder
         self.nav.currentRowChanged.connect(self._on_page)
         self.nav.setCurrentRow(0)                    # builds the General page, the one every open shows first
+        self._warm_timer = QTimer(self)
+        self._warm_timer.setSingleShot(True)
+        self._warm_timer.timeout.connect(self._warm_next)
         theme.notifier.changed.connect(self.rescale)
         self.rescale()
         no_auto_defaults(self)
@@ -2083,7 +2239,44 @@ class SettingsDialog(QDialog):
 
         QApplication.instance().focusChanged.connect(self._note_focus)
 
-    # --- the pages, built on first use ----------------------------------------------------------
+    # --- the pages, built on first use, and made ready while the guide sits open ------------------
+    WARM_FIRST_MS = 350         # after the guide is on the screen, before the first page is made ready
+    WARM_EVERY_MS = 90          # one page at a time, with room in between for anything the user does
+    WARM_BUSY_MS = 1500         # a run has the machine: asked again this much later
+    # The Download Center is left out: building it imports the installer, which reads the model catalog,
+    # and the guide asks for that itself when it is ready (open_settings).
+    WARM_SKIP = ("downloads",)
+
+    def start_warming(self) -> None:
+        """Make the pages that are not built yet, one at a time, while the guide sits open. A page built
+        here costs nothing at its click. Without it, the first click of a heavy page builds the whole page
+        on the drawing thread and the window stands still for it: up to 0.3 s on an Intel Mac, which reads
+        as a stutter. Macs only for v6.0.3, so Windows stays as it was tested."""
+        if not c.IS_MACOS or not self.isVisible():
+            return
+        self._warm_timer.start(self.WARM_FIRST_MS)
+
+    def _warm_next(self) -> None:
+        """One page, then the timer again: the guide answers the user between two of them."""
+        if not self.isVisible():
+            return                                  # it is closed: the next show asks again
+        busy = getattr(self.ctx, "is_processing", None)
+        if callable(busy) and busy():
+            self._warm_timer.start(self.WARM_BUSY_MS)
+            return
+        for attr, _name in PAGE_ATTRS:
+            if attr in self.WARM_SKIP or attr in self._pages:
+                continue
+            try:
+                self._page(attr)
+            except Exception:  # noqa: BLE001 (its click builds it the old way, and says so there)
+                import logging
+
+                logging.getLogger(__name__).exception("the Settings Guide page %s could not be made ready", attr)
+                self.WARM_SKIP = self.WARM_SKIP + (attr,)
+            self._warm_timer.start(self.WARM_EVERY_MS)
+            return
+
     def __getattr__(self, name: str):
         # only called when normal lookup fails: a page attribute that is not built yet
         if name in _PAGE_INDEX and "_pages" in self.__dict__:
@@ -2191,6 +2384,7 @@ class SettingsDialog(QDialog):
             except Exception:  # noqa: BLE001 (that page stays as it is)
                 logging.getLogger(__name__).exception("the Settings Guide page %s could not be let go", attr)
         if gone:
+            self.start_warming()        # the pages let go are made ready again while the guide sits open
             if current is not None and self.stack.currentWidget() is not current:
                 self.stack.setCurrentWidget(current)
             try:        # a list of a page the pointer rested on: its remembered row goes with it
@@ -2415,6 +2609,7 @@ class SettingsDialog(QDialog):
         super().showEvent(event)
         self._focus_page()
         QTimer.singleShot(0, self._fit_page_minimum)
+        self.start_warming()
 
     def show_page(self, name: str) -> None:
         name = page_key(name)

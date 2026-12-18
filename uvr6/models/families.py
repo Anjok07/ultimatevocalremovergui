@@ -46,7 +46,9 @@ BS_ROFORMER = "BS-Roformer"
 MEL_ROFORMER = "Mel-Band Roformer"
 ROFORMER = "Roformer"            # a Roformer whose variant the config does not reveal
 SUBROFORMER = "SubRoformer"          # a community variant's family (uvr6.archs.variants.sub_roformer)
+SPATIALFORMER = "SpatialFormer"      # gilliaan's Band-Split SpatialFormer (uvr6.archs.variants.phantomsplit)
 DBS_BSRNN = "DBS-BSRNN"              # Dynamic Band Splitting on a BSRNN separator
+DEFORMER = "DeFormer"                # Meta's twelve stem latent separator (uvr6.archs.variants.deformer)
 SCNET = "SCNet"
 BANDIT = "Bandit"
 BANDIT_V2 = "Bandit v2"
@@ -125,6 +127,7 @@ _GROUP_OF = {
     MEL_ROFORMER: GROUP_ROFORMER,
     ROFORMER: GROUP_ROFORMER,
     SUBROFORMER: GROUP_ROFORMER,
+    SPATIALFORMER: GROUP_ROFORMER,
     SCNET: GROUP_SCNET,
     BANDIT: GROUP_BANDIT,
     BANDIT_V2: GROUP_BANDIT,
@@ -172,10 +175,11 @@ BUILTIN_KIND_FAMILIES = {
     "BS-Roformer (PoPE)": "BS-Roformer",
     "DBS BS-Roformer": "BS-Roformer",
     "DBS-BSRNN": "DBS-BSRNN",
+    "DeFormer": DEFORMER,
     "DBS Mel-Band Roformer": "Mel-Band Roformer",
     "HTDemucs (MSST)": "Demucs v4",
     "Mel-Band Roformer (Official)": "Mel-Band Roformer",
-    "BS-Roformer PhantomSplit": "BS-Roformer PhantomSplit",
+    "BS-Roformer PhantomSplit": SPATIALFORMER,
     "SCNet (masked)": "SCNet",
     "SCNet Roformer": "SCNet",
     "SubRoformer": "SubRoformer",
@@ -270,8 +274,12 @@ def family_from_label(label: str, arch: str = "") -> ModelFamily:
         return family(VR, c.VR_ARCH_TYPE)
     if low == SUBROFORMER.lower():
         return family(SUBROFORMER, c.MDX_ARCH_TYPE)
+    if "spatialformer" in low or "phantomsplit" in low:
+        return family(SPATIALFORMER, c.MDX_ARCH_TYPE)
     if low.startswith(DBS_BSRNN.lower()):
         return family(DBS_BSRNN, c.MDX_ARCH_TYPE)
+    if low.startswith(DEFORMER.lower()):
+        return family(DEFORMER, c.MDX_ARCH_TYPE)
     if "mel" in low and "roformer" in low:
         return family(MEL_ROFORMER, c.MDX_ARCH_TYPE)
     if "bs" in low and "roformer" in low:
@@ -304,8 +312,12 @@ def family_from_label(label: str, arch: str = "") -> ModelFamily:
 
 
 # The order the families are listed in when they stand side by side (the Download Center filter).
-FAMILY_ORDER = (VR, MDX_NET, MDX23C, BS_ROFORMER, MEL_ROFORMER, ROFORMER, SUBROFORMER, SCNET, BANDIT, BANDIT_V2, DBS_BSRNN, DEMUCS,
-                APOLLO, MEDLEYVOX, UNIVERSR, HISTORICAL_DENOISER, AUDIOSR, MUSCRIPTOR)
+FAMILY_ORDER = (VR, MDX_NET, MDX23C, BS_ROFORMER, MEL_ROFORMER, ROFORMER, SUBROFORMER, SPATIALFORMER, SCNET, BANDIT, BANDIT_V2,
+                DBS_BSRNN, DEFORMER, DEMUCS, APOLLO, MEDLEYVOX, UNIVERSR, HISTORICAL_DENOISER, AUDIOSR, MUSCRIPTOR)
+
+
+# the networks the older models are built on: Recommended in the Download Center lists them last
+CLASSIC_FAMILIES = (VR, MDX_NET, DEMUCS)
 
 
 def family_group_name(fam: ModelFamily) -> str:
@@ -350,6 +362,8 @@ def catalog_family(entry, metadata=None) -> ModelFamily:
         except Exception:
             pass
     text = " ".join(names).lower().replace("_", " ").replace("-", " ")
+    if "spatialformer" in text:
+        return family(SPATIALFORMER, c.MDX_ARCH_TYPE)
     if "mel" in text:
         return family(MEL_ROFORMER, c.MDX_ARCH_TYPE)
     if "bs roformer" in text or "bs_roformer" in text or " bs " in f" {text} " or "bsroformer" in text or text.startswith("bs"):
@@ -510,7 +524,7 @@ class FamilyResolver:
 __all__ = [
     "ModelFamily", "FamilyResolver", "resolve_family", "mdx_family", "family_from_label", "demucs_family",
     "roformer_variant", "shown_name", "name_sort_key", "catalog_family", "catalog_use_cases", "family_group_name", "FAMILY_ORDER", "FILTER_GROUPS", "SEPARATION_ARCHS",
-    "VR", "MDX_NET", "MDX23C", "BS_ROFORMER", "MEL_ROFORMER", "ROFORMER", "SCNET", "BANDIT", "BANDIT_V2", "DEMUCS",
+    "VR", "MDX_NET", "MDX23C", "BS_ROFORMER", "MEL_ROFORMER", "ROFORMER", "SCNET", "BANDIT", "BANDIT_V2", "DEFORMER", "DEMUCS",
     "APOLLO", "MEDLEYVOX", "UNIVERSR", "AUDIOSR", "HISTORICAL_DENOISER", "MUSCRIPTOR", "MIDI_NETWORK_KEY", "MIDI_NETWORK_FAMILIES", "UNKNOWN", "GROUP_ALL", "GROUP_VR", "GROUP_MDX", "GROUP_DEMUCS", "GROUP_SCNET", "GROUP_BANDIT",
     "GROUP_ROFORMER",
 ]

@@ -1,7 +1,7 @@
 {
   "schema": "uvr6-model-catalog",
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "models": [
     {
       "id": "vr.1-hp-uvr",
@@ -1101,7 +1101,40 @@
           }
         ]
       },
-      "name": "MDX23C Model: DrumSep 6stem | (by aufr33 & jarredou)"
+      "name": "MDX23C Model: DrumSep 6stem | (by aufr33 & jarredou)",
+      "recommended": 11
+    },
+    {
+      "id": "mdx.mdx23c-drumsep-5stem-aufr33-jarredou",
+      "name": "MDX23C Model: DrumSep 5stem | (by aufr33 & jarredou)",
+      "network": "MDX23C",
+      "model_type": "Multi-Stem",
+      "categories": [
+        "full_band"
+      ],
+      "author": "aufr33 & jarredou",
+      "source_url": "https://huggingface.co/noblebarkrr/mvsepless_resources",
+      "license": {
+        "name": "Non-commercial",
+        "url": ""
+      },
+      "description": {
+        "short": "Splits a drum track into kick, snare, toms, hi-hat and cymbals. Give it drums only, not a full song.",
+        "best_for": "A drum stem from another model."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "mdx23c_drumsep_5stem_aufr33_jarredou.ckpt",
+            "url": "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/426e5313ae90bec5840bbe9930217dee1235e36b/mdx23c/mdx23c_drumsep_5stem_aufr33_jarredou.ckpt",
+            "kind": "model",
+            "sha256": "1f8e636fb674b88a52c8399fde9a4ebe2b72b065ca07eed4e03ab1c9f0bfb2e0",
+            "size": 437648758
+          }
+        ]
+      },
+      "recommended": 10
     },
     {
       "id": "mdx.model-mdx23c-ep-271-l1-freq-72-2383",
@@ -1126,7 +1159,8 @@
         "name": "GPL-3.0",
         "url": "https://www.gnu.org/licenses/gpl-3.0.html"
       },
-      "model_type": "Karaoke"
+      "model_type": "Karaoke",
+      "recommended": 8
     },
     {
       "id": "mdx.dereverb-room-anvuew-sdr-13-7432",
@@ -1141,7 +1175,8 @@
         "name": "GPL-3.0",
         "url": "https://www.gnu.org/licenses/gpl-3.0.html"
       },
-      "model_type": "Dereverb"
+      "model_type": "Dereverb",
+      "recommended": 13
     },
     {
       "id": "mdx.gilliaan-bsroformer-drums-v1",
@@ -1189,6 +1224,39 @@
       "model_type": "Specialty"
     },
     {
+      "id": "mdx.becruily-deux",
+      "name": "Roformer Model: Mel-Band Roformer Deux | (by becruily)",
+      "network": "Mel-Band Roformer",
+      "model_type": "Vocals / Instrumental",
+      "categories": [
+        "vocal",
+        "instrumental"
+      ],
+      "author": "becruily",
+      "source_url": "https://huggingface.co/becruily/mel-band-roformer-deux",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Gives you the vocals and the instrumental in one pass, and both are among the best you can get.",
+        "best_for": "Full songs, when you want both stems."
+      },
+      "download": {
+        "arch": "MDX-Net",
+        "files": [
+          {
+            "name": "becruily_deux.ckpt",
+            "url": "https://huggingface.co/becruily/mel-band-roformer-deux/resolve/aec2fffff2ee03d7c0cbde2593276b3172a64757/becruily_deux.ckpt",
+            "kind": "model",
+            "sha256": "10255c02295bf3e3865d4ee50ff752d7b19b124ed5fd93b147babc4333eda3aa",
+            "size": 435006815
+          }
+        ]
+      },
+      "recommended": 1
+    },
+    {
       "id": "mdx.voc-fv7",
       "match": {
         "arch": "MDX-Net",
@@ -1201,7 +1269,8 @@
         "name": "",
         "url": ""
       },
-      "model_type": "Vocals"
+      "model_type": "Vocals",
+      "recommended": 7
     },
     {
       "id": "mdx.inst-gaboxflowersv10",
@@ -1230,7 +1299,8 @@
       "model_type": "Instrumental",
       "categories": [
         "instrumental"
-      ]
+      ],
+      "recommended": 6
     },
     {
       "id": "mdx.small-karaoke-gaboxaufr",
@@ -1260,7 +1330,8 @@
         "name": "",
         "url": ""
       },
-      "model_type": "Vocals"
+      "model_type": "Vocals",
+      "recommended": 4
     },
     {
       "id": "mdx.bs-karaoke-3stem-giantailab",
@@ -1275,7 +1346,8 @@
         "name": "CC BY-NC 4.0",
         "url": "https://creativecommons.org/licenses/by-nc/4.0/"
       },
-      "model_type": "Karaoke"
+      "model_type": "Karaoke",
+      "recommended": 9
     },
     {
       "id": "mdx.bs-hyperace",
@@ -1290,7 +1362,8 @@
         "name": "",
         "url": ""
       },
-      "model_type": "Instrumental"
+      "model_type": "Instrumental",
+      "recommended": 5
     },
     {
       "id": "mdx.bs-roformer-inst-hyperacev2",
@@ -1322,7 +1395,8 @@
       "model_type": "Instrumental",
       "categories": [
         "instrumental"
-      ]
+      ],
+      "recommended": 3
     },
     {
       "id": "mdx.bs-roformer-voc-hyperacev2",
@@ -1337,7 +1411,8 @@
         "name": "",
         "url": ""
       },
-      "model_type": "Vocals"
+      "model_type": "Vocals",
+      "recommended": 2
     },
     {
       "id": "mdx.bs-large-v2-inst",
@@ -1703,16 +1778,17 @@
       "id": "mdx.bs-roformer-phantomsplit-centerwide-v4",
       "match": {
         "arch": "MDX-Net",
-        "name": "Roformer Model: BS-Roformer PhantomSplit CenterWide v4 | (by gilliaan)"
+        "name": "Roformer Model: SpatialFormer CenterWide v4 (PhantomSplit) | (by gilliaan)"
       },
-      "network": "BS-Roformer",
+      "network": "SpatialFormer",
       "author": "gilliaan (model and network, from PhantomSplit: https://github.com/gilliaangilliaan/PhantomSplit)",
       "source_url": "https://huggingface.co/gilliaan/CenterWide-Models",
       "license": {
         "name": "CC BY-NC-SA 4.0",
         "url": "https://huggingface.co/gilliaan/CenterWide-Models/blob/main/LICENSE"
       },
-      "model_type": "Specialty"
+      "model_type": "Specialty",
+      "recommended": 14
     },
     {
       "id": "demucs.f7e0c4bc-ba3fe64a",
@@ -2004,6 +2080,131 @@
       ]
     },
     {
+      "id": "apollo.apollo-model-uni",
+      "name": "Apollo Model: Apollo Universal | (by Lew)",
+      "network": "Apollo",
+      "model_type": "Restoration",
+      "categories": [
+        "restore"
+      ],
+      "author": "Lew (Apollo by JusperLee)",
+      "source_url": "https://github.com/deton24/Lew-s-vocal-enhancer-for-Apollo-by-JusperLee",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "description": {
+        "short": "Brings back the high end that MP3 and other lossy files lose. Works on full songs and on single stems.",
+        "best_for": "Any lossy file, and stems that sound dull after a separation."
+      },
+      "download": {
+        "arch": "Apollo",
+        "files": [
+          {
+            "name": "apollo_model_uni.ckpt",
+            "url": "https://github.com/deton24/Lew-s-vocal-enhancer-for-Apollo-by-JusperLee/releases/download/uni/apollo_model_uni.ckpt",
+            "kind": "model",
+            "sha256": "11433256eca90143d32f1108d156ac756fd0201fbc69e5f736def4062fb52186",
+            "size": 146867952
+          }
+        ]
+      },
+      "recommended": 15
+    },
+    {
+      "id": "apollo.apollo-model-v2",
+      "name": "Apollo Model: Apollo Vocal Enhancer v2 | (by Lew)",
+      "network": "Apollo",
+      "model_type": "Restoration",
+      "categories": [
+        "restore"
+      ],
+      "author": "Lew (Apollo by JusperLee)",
+      "source_url": "https://github.com/deton24/Lew-s-vocal-enhancer-for-Apollo-by-JusperLee",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "description": {
+        "short": "Brings detail back to separated vocals. It's the smallest and fastest Apollo model.",
+        "best_for": "Vocals that came out of a separation."
+      },
+      "download": {
+        "arch": "Apollo",
+        "files": [
+          {
+            "name": "apollo_model_v2.ckpt",
+            "url": "https://github.com/deton24/Lew-s-vocal-enhancer-for-Apollo-by-JusperLee/releases/download/2.0/apollo_model_v2.ckpt",
+            "kind": "model",
+            "sha256": "d9255c2f43b467840260dc4c0f99f26bcdb0a7c3523d7b5165d13322ca955b41",
+            "size": 38159792
+          }
+        ]
+      }
+    },
+    {
+      "id": "apollo.apollo-model",
+      "name": "Apollo Model: Apollo Vocal Enhancer v1 | (by Lew)",
+      "network": "Apollo",
+      "model_type": "Restoration",
+      "categories": [
+        "restore"
+      ],
+      "author": "Lew (Apollo by JusperLee)",
+      "source_url": "https://github.com/deton24/Lew-s-vocal-enhancer-for-Apollo-by-JusperLee",
+      "license": {
+        "name": "",
+        "url": ""
+      },
+      "description": {
+        "short": "Lew's first vocal enhancer. Version 2 is newer.",
+        "best_for": "Vocals that came out of a separation."
+      },
+      "download": {
+        "arch": "Apollo",
+        "files": [
+          {
+            "name": "apollo_model.ckpt",
+            "url": "https://github.com/deton24/Lew-s-vocal-enhancer-for-Apollo-by-JusperLee/releases/download/1.0/apollo_model.ckpt",
+            "kind": "model",
+            "sha256": "61b93332da9cde13925b2726b0b31167b05bc20030271b19a583ccf76d69354b",
+            "size": 66532080
+          }
+        ]
+      }
+    },
+    {
+      "id": "apollo.apollo-jusperlee",
+      "name": "Apollo Model: Apollo MP3 Restoration | (by JusperLee)",
+      "network": "Apollo",
+      "model_type": "Restoration",
+      "categories": [
+        "restore"
+      ],
+      "author": "Kai Li (JusperLee)",
+      "source_url": "https://huggingface.co/JusperLee/Apollo",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "description": {
+        "short": "The original Apollo model. It repairs songs saved as low quality MP3.",
+        "best_for": "Full songs in low quality MP3."
+      },
+      "download": {
+        "arch": "Apollo",
+        "files": [
+          {
+            "name": "apollo_mp3_restoration.bin",
+            "url": "https://huggingface.co/JusperLee/Apollo/resolve/c68bd80fdd9c0d93d2f4a833cb154624f660a561/pytorch_model.bin",
+            "kind": "model",
+            "sha256": "99d9af7f1ff20e63c393035513a655392818d66b4d7fc23d658175c1f15e8d76",
+            "size": 66541845
+          }
+        ]
+      }
+    },
+    {
       "id": "medleyvox.vocals-238",
       "match": {
         "arch": "MedleyVox",
@@ -2248,6 +2449,41 @@
       "install": {
         "hash": "2ddf7b78082c785a0311dce558cb1cca",
         "config": "dereverb_bs_roformer_anvuew_sdr_22.5050.yaml"
+      },
+      "recommended": 12
+    },
+    {
+      "id": "midi.muscriptor-small",
+      "name": "MuScriptor Model: MuScriptor Small",
+      "network": "MuScriptor",
+      "model_type": "MIDI",
+      "author": "Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Defossez (Kyutai, Mirelo AI, IRCAM)",
+      "maintainer": {
+        "repository": "MuScriptor/muscriptor-small",
+        "url": "https://huggingface.co/MuScriptor/muscriptor-small"
+      },
+      "source_url": "https://github.com/muscriptor/muscriptor",
+      "model_url": "https://huggingface.co/MuScriptor/muscriptor-small",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Writes the notes of a song or a stem as a MIDI file. The small size of the Audio to MIDI tool's model, the practical choice on a computer with only a processor.",
+        "details": "MuScriptor listens to a recording and writes down what is played: which notes, when they start and stop, and on which instrument. Piano, guitar, bass, drums, voice and many more can come out, each on a track of its own. UVR runs it in the Audio to MIDI tool.",
+        "limitations": [
+          "Every note has the same loudness. The model doesn't hear how hard a note is played.",
+          "A drum hit is written as a very short note.",
+          "For non-commercial use only, and only on music you have the rights to. Both are conditions of its makers."
+        ],
+        "technical": "The small model, one safetensors file of 392.8 MB. 103 million parameters in 14 layers. Its makers suggest it when your computer has only a processor. The code is MIT licensed. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MIDI",
+        "page": "https://huggingface.co/MuScriptor/muscriptor-small",
+        "file": "model.safetensors",
+        "size": 411888600,
+        "installs_as": "MuScriptor_Small.safetensors"
       }
     },
     {
@@ -2274,7 +2510,7 @@
           "A drum hit is written as a very short note.",
           "For non-commercial use only, and only on music you have the rights to. Both are conditions of its makers."
         ],
-        "technical": "The medium model, one safetensors file of 1.1 GB. The code is MIT licensed. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+        "technical": "The medium model, one safetensors file of 1.1 GB. 307 million parameters in 24 layers. Its makers suggest it for most uses. The code is MIT licensed. The weights are CC BY-NC 4.0, with conditions of use from its makers."
       },
       "gated": {
         "arch": "MIDI",
@@ -2282,6 +2518,180 @@
         "file": "model.safetensors",
         "size": 1228144472,
         "installs_as": "MuScriptor_Medium.safetensors"
+      }
+    },
+    {
+      "id": "midi.muscriptor-large",
+      "name": "MuScriptor Model: MuScriptor Large",
+      "network": "MuScriptor",
+      "model_type": "MIDI",
+      "author": "Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Defossez (Kyutai, Mirelo AI, IRCAM)",
+      "maintainer": {
+        "repository": "MuScriptor/muscriptor-large",
+        "url": "https://huggingface.co/MuScriptor/muscriptor-large"
+      },
+      "source_url": "https://github.com/muscriptor/muscriptor",
+      "model_url": "https://huggingface.co/MuScriptor/muscriptor-large",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Writes the notes of a song or a stem as a MIDI file. The large size of the Audio to MIDI tool's model. It needs a graphics card with plenty of memory, and it's slow on the processor.",
+        "details": "MuScriptor listens to a recording and writes down what is played: which notes, when they start and stop, and on which instrument. Piano, guitar, bass, drums, voice and many more can come out, each on a track of its own. UVR runs it in the Audio to MIDI tool.",
+        "limitations": [
+          "Every note has the same loudness. The model doesn't hear how hard a note is played.",
+          "A drum hit is written as a very short note.",
+          "For non-commercial use only, and only on music you have the rights to. Both are conditions of its makers."
+        ],
+        "technical": "The large model, one safetensors file of 5.1 GB. 1.4 billion parameters in 48 layers. It really wants a graphics card with plenty of memory. On the processor alone it's slow. The code is MIT licensed. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MIDI",
+        "page": "https://huggingface.co/MuScriptor/muscriptor-large",
+        "file": "model.safetensors",
+        "size": 5465642136,
+        "installs_as": "MuScriptor_Large.safetensors"
+      }
+    },
+    {
+      "id": "mdx.deformer-s",
+      "name": "DeFormer Model: DeFormer S",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "author": "Or Tal, Yossi Adi (Meta)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Splits a song into 12 stems. The smallest and fastest of the four DeFormer models.",
+        "details": "DeFormer splits a song into 12 stems at once: Drums, Bass, Vocals, Piano, Acoustic Guitar, Electric Guitar, Wind, Pitched Percussion, Keys, Sitar, SFX and Strings. Choose All Stems to save every one, or pick a single stem to get it with everything else as its second file.",
+        "limitations": [
+          "Pitched Percussion and SFX are its weakest stems.",
+          "It works best on an NVIDIA RTX card with at least 8 GB of memory. On the processor, one song can take hours.",
+          "For non-commercial use only. That's a condition of its makers."
+        ],
+        "technical": "The small model, one file of 175.6 MB. 46 million parameters, 6 layers in the middle of the network. UVR's DeFormer code is its own. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MDX-Net",
+        "page": "https://huggingface.co/facebook/DeFormer",
+        "file": "deformer_s.pt",
+        "size": 184163829,
+        "sha256": "b29e871046261030f0d8a589d7d5f6db57b5779897cd9c0c4ede0c9f18dd2718",
+        "installs_as": "deformer_s.ckpt"
+      }
+    },
+    {
+      "id": "mdx.deformer-m",
+      "name": "DeFormer Model: DeFormer M",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "author": "Or Tal, Yossi Adi (Meta)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Splits a song into 12 stems. The best of the four DeFormer models in Meta's own tests, and the slowest.",
+        "details": "DeFormer splits a song into 12 stems at once: Drums, Bass, Vocals, Piano, Acoustic Guitar, Electric Guitar, Wind, Pitched Percussion, Keys, Sitar, SFX and Strings. Choose All Stems to save every one, or pick a single stem to get it with everything else as its second file.",
+        "limitations": [
+          "Pitched Percussion and SFX are its weakest stems.",
+          "It works best on an NVIDIA RTX card with at least 12 GB of memory. On the processor, one song can take hours.",
+          "For non-commercial use only. That's a condition of its makers."
+        ],
+        "technical": "The medium model, one file of 581.8 MB. 152 million parameters, 12 layers in the middle of the network. UVR's DeFormer code is its own. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MDX-Net",
+        "page": "https://huggingface.co/facebook/DeFormer",
+        "file": "deformer_m.pt",
+        "size": 610106807,
+        "sha256": "71e7349625f591af13ecfb2a6dee3411f80609be7066bb278826ef0952d6f7ae",
+        "installs_as": "deformer_m.ckpt"
+      }
+    },
+    {
+      "id": "mdx.deformer-paper",
+      "name": "DeFormer Model: DeFormer Paper",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "author": "Or Tal, Yossi Adi (Meta)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Splits a song into 12 stems. The original model from Meta's DeFormer paper.",
+        "details": "DeFormer splits a song into 12 stems at once: Drums, Bass, Vocals, Piano, Acoustic Guitar, Electric Guitar, Wind, Pitched Percussion, Keys, Sitar, SFX and Strings. Choose All Stems to save every one, or pick a single stem to get it with everything else as its second file.",
+        "limitations": [
+          "Pitched Percussion and SFX are its weakest stems.",
+          "It works best on an NVIDIA RTX card with at least 8 GB of memory. On the processor, one song can take hours.",
+          "For non-commercial use only. That's a condition of its makers."
+        ],
+        "technical": "The model of the paper, one file of 594.4 MB. 156 million parameters, 6 layers in the middle of the network. UVR's DeFormer code is its own. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MDX-Net",
+        "page": "https://huggingface.co/facebook/DeFormer",
+        "file": "deformer_paper.pt",
+        "size": 623316505,
+        "sha256": "817259d48fdd71925e966dde29cfc5a0f018b7733fe054d60080de37d0ad8b81",
+        "installs_as": "deformer_paper.ckpt"
+      }
+    },
+    {
+      "id": "mdx.deformer-paper-adv",
+      "name": "DeFormer Model: DeFormer Paper Adv",
+      "network": "DeFormer",
+      "model_type": "Multi-Stem",
+      "author": "Or Tal, Yossi Adi (Meta)",
+      "maintainer": {
+        "repository": "facebook/DeFormer",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "source_url": "https://github.com/facebookresearch/DeFormer",
+      "model_url": "https://huggingface.co/facebook/DeFormer",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "description": {
+        "short": "Splits a song into 12 stems. The model from Meta's DeFormer paper with more training, which scored a little better in their tests.",
+        "details": "DeFormer splits a song into 12 stems at once: Drums, Bass, Vocals, Piano, Acoustic Guitar, Electric Guitar, Wind, Pitched Percussion, Keys, Sitar, SFX and Strings. Choose All Stems to save every one, or pick a single stem to get it with everything else as its second file.",
+        "limitations": [
+          "Pitched Percussion and SFX are its weakest stems.",
+          "It works best on an NVIDIA RTX card with at least 8 GB of memory. On the processor, one song can take hours.",
+          "For non-commercial use only. That's a condition of its makers."
+        ],
+        "technical": "The paper's model after adversarial fine-tuning, one file of 594.4 MB. 156 million parameters, 6 layers in the middle of the network. UVR's DeFormer code is its own. The weights are CC BY-NC 4.0, with conditions of use from its makers."
+      },
+      "gated": {
+        "arch": "MDX-Net",
+        "page": "https://huggingface.co/facebook/DeFormer",
+        "file": "deformer_paper_adv.pt",
+        "size": 623319872,
+        "sha256": "5e7c18ff9bf9c1b5e515fb752f804f79cd1b717744fa0323ab06a58f7609ae98",
+        "installs_as": "deformer_paper_adv.ckpt"
       }
     }
   ]

@@ -29,6 +29,8 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
+from uvr6.archs.device_ops import mps_to_cpu
+
 
 class PoPE(nn.Module):
     """One set of polar embeddings, shared by every attention layer of one axis (time or frequency)."""
@@ -72,6 +74,13 @@ def pope_attention(q: Tensor, k: Tensor, v: Tensor, pos_emb: tuple[Tensor, Tenso
     plain path (no Triton, no mask, not causal, no dropout), ``F.scaled_dot_product_attention``
     with the caller's softmax scale."""
     freqs, bias = pos_emb
+    if q.device.type == "mps":
+        # UVR6 on a Mac: two things of this step are wrong on Apple's MPS. softplus of a rearranged
+        # view, which q and k are here, gives other numbers (torch 2.11 and torch 2.2.2 alike), and
+        # torch 2.11's attention cannot have keys wider than its values. So the whole step runs on
+        # the CPU, by the very lines below, and the result goes back to the device.
+        q_cpu, k_cpu, v_cpu, freqs_cpu, bias_cpu = mps_to_cpu(q, k, v, freqs, bias)
+        return pope_attention(q_cpu, k_cpu, v_cpu, (freqs_cpu, bias_cpu), scale).to(q.device)
     q_pope, k_pope = apply_pope_to_qk(freqs, bias, q, k)
     v_dtype = v.dtype
     v_dim = v.shape[-1]

@@ -9,16 +9,16 @@ This page only says what each tool is for. The Help Guide inside UVR6 (the quest
 - **Manual Ensemble:** merges files you already have, using an ensemble algorithm. Batch Manual Ensemble does the same for whole folders of stems, song by song.
 - **Time Stretch:** changes the speed without changing the pitch.
 - **Change Pitch:** changes the pitch, with or without changing the speed.
-- **Align Inputs:** lines Track B up in time with Track A, and can save the difference between them. With a song as Track A and its instrumental as Track B, the difference is the vocal.
+- **Align Inputs:** lines Track B up in time with Track A, and can save the difference between them. With a song as Track A and its instrumental as Track B, the difference is the vocal. When the two were mastered differently, EQ Matching evens out their tone first, and EQ Method gives it a second way to measure that tone.
 - **Key & Tempo Match:** puts Track A in the key and tempo of Track B.
 - **AutoMashup:** remixes one song with parts of other songs, matched to its key and tempo. You can listen to the remix, try another version, and save the one you like.
 - **Matchering:** masters a target file so it sounds like a reference file.
-- **Apollo Restore:** repairs audio damaged by lossy compression, such as a low bitrate MP3.
-- **Phase Swapper:** copies the phase (the timing of the sound waves) of a reference file onto a target file.
+- **Apollo Restore:** repairs audio damaged by lossy compression, such as a low bitrate MP3. When the top end of a file is damaged, Cutoff takes it away first, and Apollo rebuilds it.
+- **Phase Swapper:** copies the phase (the timing of the sound waves) of a reference file onto a target file. Scale Factor sets how strong the swap is.
 - **Separate Voices (MedleyVox):** splits two singing voices out of one recording.
 - **Upscale Audio (UniverSR):** rebuilds the missing high frequencies of a recording that was cut off at the top.
 - **Denoise Recording (Historical):** removes hiss, crackle and rumble from an old recording.
-- **Upscale Audio (AudioSR):** also rebuilds missing high frequencies, with a larger, slower model.
+- **Upscale Audio (AudioSR):** also rebuilds missing high frequencies, with a larger, slower model. Its Cutoff finds where the real sound ends by itself, or you can pick or type your own, such as 12.5 kHz.
 - **Audio to MIDI:** writes down the notes of a song or a stem as a MIDI file.
 
 Please Note:
@@ -37,13 +37,15 @@ After a run, the Play button opens a listening copy of the MIDI file in the Fini
 
 ### Getting the Model
 
-The MuScriptor model is not in the Download Center, because its makers ask every user to accept their terms. To get it:
+MuScriptor comes in three sizes. Medium is the one to start with. Small is the practical choice on a computer with only a processor. Large is a 5.1 GB file that needs a graphics card with plenty of memory, and it's slow on the processor alone.
 
-1. Open huggingface.co/MuScriptor/muscriptor-medium in your browser and sign in to Hugging Face. Make an account if you don't have one.
+The Download Center lists all three, but it can't download them for you, because their makers ask every user to accept their terms. To get one:
+
+1. Open the page of the size you want in your browser: huggingface.co/MuScriptor/muscriptor-small, huggingface.co/MuScriptor/muscriptor-medium or huggingface.co/MuScriptor/muscriptor-large. Sign in to Hugging Face. Make an account if you don't have one.
 2. Accept the conditions on that page.
 3. Open the Files tab and download model.safetensors.
 4. In UVR, open the model list of this tool and choose Install Model. Click Manual, press Choose Model File... and pick the file you downloaded. Then press Install.
 
-The model then shows in the list as MuScriptor_Medium.
+The model then shows in the list as MuScriptor_Small, MuScriptor_Medium or MuScriptor_Large.
 
 Please Note: The model is for non-commercial use only, and you may only transcribe music you have the rights to. Both are conditions of its makers.

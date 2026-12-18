@@ -11,7 +11,7 @@ from uvr6.archs.device_ops import cpu_for
 from beartype.typing import Tuple, Optional, List, Callable
 from beartype import beartype
 
-from rotary_embedding_torch import RotaryEmbedding
+from uvr6.archs.rotary_mps import RotaryEmbedding  # the package's class, with a guard for Apple's MPS
 
 from einops import rearrange, pack, unpack
 from einops.layers.torch import Rearrange
@@ -121,6 +121,10 @@ class Attention(Module):
             mix = rearrange(mix, 'b n h -> b h n 1').sigmoid()
 
             assert exists(value_residual)
+            if v.device.type == "mps":
+                # UVR6 on a Mac: torch 2.11's lerp on Apple's MPS gives wrong numbers when it is
+                # called on a rearranged view, which v is here. A tidy copy first, the same sums.
+                v = v.contiguous()
             v = v.lerp(value_residual, mix)
 
         if exists(self.rotary_embed):

@@ -1042,7 +1042,7 @@ def apply_model_catalog(catalog: Catalog, models: list) -> Catalog:
 
 
 # the folder a model behind a sign-in is installed into, by the model catalog's ``gated.arch``
-GATED_FOLDERS = {c.MIDI_TYPE: "midi_models_dir"}
+GATED_FOLDERS = {c.MIDI_TYPE: "midi_models_dir", c.MDX_ARCH_TYPE: "mdx_models_dir"}
 
 
 def gated_entries(models: list, paths: AppPaths) -> list[CatalogEntry]:

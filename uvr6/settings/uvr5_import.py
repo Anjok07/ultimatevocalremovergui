@@ -92,6 +92,37 @@ def _registry_locations() -> list[Path]:
     return found
 
 
+BUNDLE_FOLDERS = ("MacOS", "Resources", "Frameworks")      # where a Mac app can hold UVR5's things
+
+
+def _holds(folder: Path) -> tuple[bool, bool]:
+    """What a folder of a Mac UVR5 app holds of the things brought over: its settings file, its models."""
+    try:
+        return ((folder / "data.pkl").is_file(), any((folder / "models" / name).is_dir() for name in MODEL_FOLDERS))
+    except OSError:
+        return (False, False)
+
+
+def _bundle_folders(contents: Path) -> list[Path]:
+    """The folders of a Mac app's Contents to look in, the most likely first.
+
+    On a Mac the one that holds UVR5's settings file comes first. A UVR5 built with a newer PyInstaller keeps
+    its models in Contents/Resources and writes data.pkl in Contents/Frameworks, where ``models`` and the saved
+    settings are links to the other folder: only from Frameworks is everything seen, and the first folder found
+    is the one the window uses. (Looked at in the UVR5 in /Applications on 14 December 2026: from Resources the
+    models were found and no settings, from Frameworks the models and all 88 settings.) An older build has
+    everything in Contents/MacOS, and a UVR5 that never ran has no settings file anywhere: for both the order
+    is the plain one. Anywhere but on a Mac the order is the plain one too."""
+    folders = [contents / sub for sub in BUNDLE_FOLDERS]
+    if IS_MACOS:
+        folders.sort(key=_holds, reverse=True)          # a stable sort: equals keep the plain order
+    return folders
+
+
+def _mac_app_folders() -> list[Path]:
+    return [Path("/Applications"), Path.home() / "Applications"]
+
+
 def _usual_locations() -> list[Path]:
     places: list[Path] = []
     if IS_WINDOWS:
@@ -103,9 +134,8 @@ def _usual_locations() -> list[Path]:
             if root:
                 places.append(Path(root) / APP_NAME)
     elif IS_MACOS:
-        for apps in (Path("/Applications"), Path.home() / "Applications"):
-            bundle = apps / f"{APP_NAME}.app" / "Contents"
-            places += [bundle / "MacOS", bundle / "Resources", bundle / "Frameworks"]
+        for apps in _mac_app_folders():
+            places += _bundle_folders(apps / f"{APP_NAME}.app" / "Contents")
     return places
 
 
@@ -131,7 +161,7 @@ def resolve_folder(chosen: Path) -> Path | None:
     if chosen.name.lower() in ("models", "gui_data"):
         candidates.append(chosen.parent)
     if chosen.suffix.lower() == ".app":
-        candidates += [chosen / "Contents" / sub for sub in ("MacOS", "Resources", "Frameworks")]
+        candidates += _bundle_folders(chosen / "Contents")
     for candidate in candidates:
         if is_uvr5_folder(candidate):
             return candidate

@@ -25,7 +25,7 @@ change). Licence: the repository has no LICENSE file and no licence tag (no lice
 from __future__ import annotations
 
 from einops import pack, rearrange, unpack
-from rotary_embedding_torch import RotaryEmbedding
+from uvr6.archs.rotary_mps import RotaryEmbedding  # the package's class, with a guard for Apple's MPS
 from torch import nn
 from torch.nn import ModuleList
 

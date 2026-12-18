@@ -480,6 +480,9 @@ class OptionCombo(QComboBox):
         self._menu_like = False
         if editable:
             self.setEditable(True)
+            # on macOS Qt gives a box that becomes editable WheelFocus again (QComboBox::setEditable),
+            # which undid the line above for every number box there. Set it once more, a no-op elsewhere
+            self.setFocusPolicy(Qt.StrongFocus)
             self.setInsertPolicy(QComboBox.NoInsert)
             self.lineEdit().setAlignment(Qt.AlignLeft)
         if options is not None:
@@ -685,6 +688,8 @@ class OptionCombo(QComboBox):
         painter = QStylePainter(self)
         option = QStyleOptionComboBox()
         self.initStyleOption(option)
+        if self.currentIndex() < 0 and self.placeholderText():
+            option.currentText = self.placeholderText()      # nothing chosen yet: the hint, as Qt's own box shows it
         field = self.style().subControlRect(QStyle.CC_ComboBox, option, QStyle.SC_ComboBoxEditField, self)
         option.currentText = self.fontMetrics().elidedText(option.currentText, Qt.TextElideMode.ElideRight, max(8, field.width() - 4))
         painter.drawComplexControl(QStyle.CC_ComboBox, option)
@@ -1157,6 +1162,7 @@ class ConsoleWidget(QPlainTextEdit):
         self._min_height: int | None = None
         self._header = ""           # UVR5's first line ("Ultimate Vocal Remover v6 [date time]")
         self._notes = ConsoleNoteColors(self.document())
+        self._strip = 0             # the height kept free under the text for the corner's line (time_left.py)
         theme.notifier.changed.connect(self.rescale)
         self.rescale()
 
@@ -1229,6 +1235,20 @@ class ConsoleWidget(QPlainTextEdit):
         self._min_height = None if pixels is None else max(theme.pixel(32), int(pixels))
         self.rescale()
         self.updateGeometry()
+
+    def keep_strip(self, pixels: int) -> None:
+        """Keep this height free under the text. A console that showed its end still shows it."""
+        if pixels == self._strip:
+            return
+        bar = self.verticalScrollBar()
+        at_end = bar.value() >= bar.maximum()
+        self._strip = int(pixels)
+        self.setViewportMargins(0, 0, 0, self._strip)
+        if at_end:
+            bar.setValue(bar.maximum())
+
+    def strip(self) -> int:
+        return self._strip
 
     def rows_height(self, rows: int) -> int:
         """The height that shows ``rows`` lines of text: the lines at the console's font, the document

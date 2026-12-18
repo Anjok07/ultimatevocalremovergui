@@ -65,6 +65,9 @@ MPS_MARKERS = (
     ("mps_op", "not currently supported on the MPS backend"),
     ("mps_op", "is not supported on MPS"),
     ("mps_op", "not implemented for 'MPS'"),
+    # torch 2.11 on macOS 14 and older, for a convolution whose output is longer than 65,536 samples: Demucs v3 and
+    # v4 on their time branch ("Output channels > 65536 not supported at the MPS device.", 14 December 2026)
+    ("mps_op", "not supported at the MPS device"),
     ("mps_complex", "Complex types are not supported on MPS"),
     ("mps_complex", "MPS does not support complex"),
     ("mps_complex", "not supported for complex on MPS"),
@@ -302,6 +305,16 @@ def classify(error: BaseException, backend: str = "cpu") -> Failure:
         else:
             detail = f"the GPU build cannot run this model: {one_line(error)}"
         return Failure(GPU_COMPAT, kind, True, detail)
+
+    # an older Radeon card on the ROCm build (experimental, uvr6.inference.amd_older): GPU code
+    # missing for its chip. None on every other card, which keeps its handling below unchanged.
+    if backend in ACCELERATORS:
+        from uvr6.inference import amd_older
+
+        kind = amd_older.kernel_failure(text)
+        if kind is not None:
+            return Failure(GPU_COMPAT, kind, True,
+                           f"this older Radeon card has no GPU code for part of this model: {one_line(error)}")
 
     if backend in DIRECTML_BACKENDS and type(error) is RuntimeError:
         said = one_line(error)

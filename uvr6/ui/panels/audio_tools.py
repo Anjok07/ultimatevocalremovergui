@@ -24,9 +24,9 @@ drawer), then the window's processing bar and console.
                       the plan in one line, with Render Quality and Preserve Formants in the drawer
     Matchering        Choose Audio Tool | Wave Type, then the target and reference rows
     Phase Swapper     Choose Audio Tool | Low Cutoff | High Cutoff, then the target and reference
-                      rows (its WAV Type is the General page's)
+                      rows (its WAV Type is the General page's), with Scale Factor in the drawer
     Apollo Restore    Choose Audio Tool | Apollo model | saved settings, with chunk size, overlap
-                      and TTA (Off or On) in the drawer
+                      and TTA (Off or On) in the drawer, and the input's Cutoff in a section below
 
 The three control rule: a drawer shows at most three
 direct editing controls, the Settings Guide page holds everything. The
@@ -66,7 +66,7 @@ from uvr6.ui.panels.base import BAND_BOTH, DrawerSection, ModePanel
 from uvr6.ui.profile_locks import apply_profile_locks
 from uvr6.ui.widgets.common import OptionCombo, PathRow, SwitchCombo, audio_file_filter, set_role, still_label
 from uvr6.ui.widgets.menu_button import OptionsMenuButton
-from uvr6.ui.widgets.numeric import number_box
+from uvr6.ui.widgets.numeric import FrequencyCombo, number_box
 from uvr6.ui.widgets.track_analysis import TrackAnalysisRow
 
 
@@ -106,13 +106,13 @@ TOOL_TOPICS = {
     c.AUDIOSR_UPSCALE: "audiosr_upscale", c.AUTOMASHUP: "automashup", c.AUDIO_TO_MIDI: "audio_to_midi",
 }
 # the drawer id of each tool's "Reset ... to Defaults" link (uvr6.settings.sections.DRAWER_SECTIONS).
-# Phase Swapper and the Historical denoiser have no drawer, so no
-# link. Time Stretch and Change Pitch have their Rubber Band drawer.
+# The Historical denoiser has no drawer, so no link. Time Stretch and Change Pitch have their
+# Rubber Band drawer.
 TOOL_RESET = {
     c.MANUAL_ENSEMBLE: "ensemble",       # its drawer holds the Ensemble settings it runs with
     c.TIME_STRETCH: "time_stretch", c.CHANGE_PITCH: "change_pitch", c.ALIGN_INPUTS: "align", c.MATCH_INPUTS: "matchering", c.KEY_TEMPO_MATCH: "keytempo", c.AUTOMASHUP: "automashup",
     c.APOLLO_RESTORE: "apollo", c.MEDLEYVOX_SEPARATE: "medleyvox", c.AUDIOSR_UPSCALE: "audiosr",
-    c.UNIVERSR_UPSCALE: "universr", c.AUDIO_TO_MIDI: "midi",
+    c.UNIVERSR_UPSCALE: "universr", c.AUDIO_TO_MIDI: "midi", c.PHASE_REPAIR: "phase_swapper",
 }
 # the tools with a model picker, and the architecture folder each lists
 MODEL_TOOLS = {c.APOLLO_RESTORE: c.APOLLO_TYPE, c.MEDLEYVOX_SEPARATE: c.MEDLEYVOX_TYPE, c.UNIVERSR_UPSCALE: c.UNIVERSR_TYPE,
@@ -311,8 +311,8 @@ class AudioToolsPanel(ModePanel):
         # the box takes every drop on the two rows and between them (PairDropBox)
         self.files_box = PairDropBox(self, self)
         self.files_box.setVisible(False)
-        self.file_one = PathRow(tr(S.FILE_ONE_MAIN_LABEL).title(), self.files_box)
-        self.file_two = PathRow(tr(S.FILE_TWO_MAIN_LABEL).title(), self.files_box)
+        self.file_one = PathRow(theme.mixed_case(tr(S.FILE_ONE_MAIN_LABEL)), self.files_box)
+        self.file_two = PathRow(theme.mixed_case(tr(S.FILE_TWO_MAIN_LABEL)), self.files_box)
         for row, is_primary in ((self.file_one, True), (self.file_two, False)):
             row.setAcceptDrops(False)          # its drops go to the box, which knows both rows
             row.button_clicked.connect(lambda p=is_primary: self.select_file(p))
@@ -523,6 +523,10 @@ class AudioToolsPanel(ModePanel):
         self.phase_high = number_box(0, 24000, "phase_high_cutoff", step=50)
         binder.bind_spin(self.phase_high, "phase_high_cutoff")
         self.phase_high_box = self.labeled(S.PHASE_HIGH_MAIN_LABEL, self.phase_high, topic="phase_high_cutoff")
+        # how much of the reference's phase the top of the blend takes, the drawer's one control
+        self.phase_scale = number_box(0.0, 3.0, "phase_scale_factor", step=0.05, decimals=2)
+        binder.bind_spin(self.phase_scale, "phase_scale_factor", store=float)
+        self.phase_scale_box = self.labeled(S.PHASE_SCALE_MAIN_LABEL, self.phase_scale, topic="phase_scale_factor")
 
         # Apollo Restore
         self.model_control(S.CHOOSE_APOLLO_MODEL_MAIN_LABEL)
@@ -537,6 +541,10 @@ class AudioToolsPanel(ModePanel):
         # Apollo's TTA as Off or On, the drawer's third control
         self.apollo_tta = SwitchCombo(binder, "is_tta")
         self.apollo_tta_box = self.labeled("TTA", self.apollo_tta, topic="apollo_tta")
+        # where the input is cut before Apollo hears it, in a section of its own under the three
+        self.apollo_cutoff = FrequencyCombo(c.APOLLO_CUTOFFS)
+        binder.bind_frequency(self.apollo_cutoff, "apollo_cutoff")
+        self.apollo_cutoff_box = self.labeled(S.AUDIOSR_CUTOFF_MAIN_LABEL, self.apollo_cutoff, topic="apollo_cutoff")
         # Separate Voices (MedleyVox): the same model picker, its one choice in the drawer
         self.medleyvox_mode = OptionCombo(list(c.MEDLEYVOX_MODES))
         binder.bind_combo(self.medleyvox_mode, "medleyvox_mode")
@@ -564,8 +572,8 @@ class AudioToolsPanel(ModePanel):
         self.audiosr_mode = OptionCombo(list(c.AUDIOSR_MODES))
         binder.bind_combo(self.audiosr_mode, "audiosr_mode")
         self.audiosr_mode_box = self.labeled(S.AUDIOSR_MODE_MAIN_LABEL, self.audiosr_mode, topic="audiosr_mode")
-        self.audiosr_cutoff = OptionCombo(list(c.AUDIOSR_CUTOFFS))
-        binder.bind_combo(self.audiosr_cutoff, "audiosr_cutoff")
+        self.audiosr_cutoff = FrequencyCombo(c.AUDIOSR_CUTOFFS)
+        binder.bind_frequency(self.audiosr_cutoff, "audiosr_cutoff")
         self.audiosr_cutoff_box = self.labeled(S.AUDIOSR_CUTOFF_MAIN_LABEL, self.audiosr_cutoff, topic="audiosr_cutoff")
         self.audiosr_channels = OptionCombo(list(c.AUDIOSR_CHANNEL_MODES))
         binder.bind_combo(self.audiosr_channels, "audiosr_channels")
@@ -731,8 +739,8 @@ class AudioToolsPanel(ModePanel):
 
     def _retranslate_note(self) -> None:
         is_track = self.current_tool in TRACK_TOOLS
-        self.file_one.button.setText(tr(S.TRACK_A_MAIN_LABEL) if is_track else tr(S.FILE_ONE_MATCH_MAIN_LABEL).title())
-        self.file_two.button.setText(tr(S.TRACK_B_MAIN_LABEL) if is_track else tr(S.FILE_TWO_MATCH_MAIN_LABEL).title())
+        self.file_one.button.setText(tr(S.TRACK_A_MAIN_LABEL) if is_track else theme.mixed_case(tr(S.FILE_ONE_MATCH_MAIN_LABEL)))
+        self.file_two.button.setText(tr(S.TRACK_B_MAIN_LABEL) if is_track else theme.mixed_case(tr(S.FILE_TWO_MATCH_MAIN_LABEL)))
         self.ctx.hints.refresh_detail(self.tool)
         self._refresh_status()
         # the lines that are worded when their data changes follow the language too, without waiting
@@ -813,12 +821,13 @@ class AudioToolsPanel(ModePanel):
                 self.place(self.condition_line, 2, 0, colspan=3, band=BAND_BOTH)
             self._refresh_status()
             self._align_drawer_shown = ""
-            self.set_drawer_link("More Rubber Band Settings...", PAGE_TIME_PITCH)
+            self.set_drawer_link("More Time Stretch & Pitch Settings...", PAGE_TIME_PITCH)
             if tool == c.TIME_STRETCH:
                 boxes = [self.ts_crispness_box, self.ts_window_box, self.ts_transients_box]
             else:
                 boxes = [self.rb_formant_box, self.cp_crispness_box, self.cp_window_box]
-            self.set_drawer_sections([DrawerSection(tr_noop("Rubber Band"), boxes)])
+            title, translate = self.engine_drawer_title(tool)
+            self.set_drawer_sections([DrawerSection(title, boxes, translate=translate)])
             self._refresh_rubberband_controls()
             self._warm_rubberband_support()
             return
@@ -855,6 +864,10 @@ class AudioToolsPanel(ModePanel):
                 self.set_drawer_link("More Key & Tempo Settings...", PAGE_ALIGN)
                 self.set_drawer_sections([DrawerSection(tr_noop("Rendering"), [self.keytempo_quality_box, self.keytempo_formant_box])])
                 return
+            if tool == c.PHASE_REPAIR:
+                self._align_drawer_shown = ""
+                self.set_drawer_sections([DrawerSection(tr_noop("Phase Swapper"), [self.phase_scale_box])])
+                return
         elif tool == c.AUTOMASHUP:
             # the songs live in the AutoMashup window: the input area is its button and one line
             # that says what it holds; Section Length, Layers in Choruses and Match Key in the drawer
@@ -865,15 +878,16 @@ class AudioToolsPanel(ModePanel):
                                                                    self.automashup_key_box])])
             return
         elif tool == c.APOLLO_RESTORE:
-            # Apollo mirrors the Separation grid: model picker, saved settings, with chunk size and
-            # overlap in the Advanced Controls drawer under the bar
+            # Apollo mirrors the Separation grid: model picker, saved settings, with chunk size, overlap
+            # and TTA in the Advanced Controls drawer under the bar, and the input's cutoff below them
             self.model_box.label.set_source(S.CHOOSE_APOLLO_MODEL_MAIN_LABEL)
             self.ctx.hints.topic(self.model_box.label, "apollo_restore")
             self.ctx.hints.topic(self.model_combo, "apollo_restore")
             self.refresh_models()
             self.row(0, self.tool_box, self.model_box, self.saved_box)
             self._align_drawer_shown = ""
-            self.set_drawer_sections([DrawerSection("Apollo", [self.chunk_box, self.overlap_box, self.apollo_tta_box])])
+            self.set_drawer_sections([DrawerSection("Apollo", [self.chunk_box, self.overlap_box, self.apollo_tta_box]),
+                                      DrawerSection(tr_noop("Input"), [self.apollo_cutoff_box])])
             return
         elif tool == c.MEDLEYVOX_SEPARATE:
             # the same grid as Apollo's: the picker lists the MedleyVox models, the drawer its one choice
@@ -1498,6 +1512,21 @@ class AudioToolsPanel(ModePanel):
         if key in ("is_time_correction", "pitch_quality", "time_stretch_quality", "pitch_formant") or \
                 key.startswith(("time_stretch_", "pitch_")):
             self._refresh_rubberband_controls()
+            if self.current_tool in (c.TIME_STRETCH, c.CHANGE_PITCH):
+                self._set_drawer_info(*self.engine_drawer_title(self.current_tool))
+
+    def engine_drawer_title(self, tool: str) -> tuple[str, bool]:
+        """The name on the drawer bar of Time Stretch or Change Pitch, and whether it is translated:
+        the engine whose options the drawer holds. Signalsmith when it is the tool's Engine (the Rubber
+        Band options are grayed then), Rubber Band otherwise. Stem-aware sends the drums through Rubber
+        Band with these options whatever the Engine, so it stays Rubber Band there."""
+        from uvr6.audio import signalsmith
+        from uvr6.tools import time_pitch as tp
+
+        settings = self.ctx.settings
+        if signalsmith.chosen(settings, tp.engine_key(tool)) and not tp.is_stem_aware(settings, tool):
+            return signalsmith.SIGNALSMITH, False        # a name, the same in every language
+        return tr_noop("Rubber Band"), True
 
     def rubberband_options(self):
         """The options the chosen tool would run with now (uvr6.tools.time_pitch.rubberband_options)."""
@@ -1929,8 +1958,8 @@ class AudioToolsPanel(ModePanel):
         from uvr6.ui.dialogs.gated_model import SIGN_IN_FIRST
 
         self._gated = {}
-        if arch not in GATED_ARCHS:
-            return {}           # only the MIDI folder has such a model: the other tools read nothing
+        if arch not in GATED_ARCHS or arch != c.MIDI_TYPE:
+            return {}           # only the Audio to MIDI tool lists such a model: the other tools read nothing
         try:
             from uvr6.models.catalog import gated_offline
 

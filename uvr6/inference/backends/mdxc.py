@@ -97,6 +97,9 @@ def load_mdxc_variant(model_path: str, params: dict | None, config: ConfigDict, 
                                path=str(model_path))
     variant = variants.resolve(signals)
     variants.check_requirements(variant)
+    if variant.checkpoint_config is not None:
+        # the network's config is inside the file (DeFormer): the yaml beside it only names the stems
+        config = variant.checkpoint_config(checkpoint, config)
     model = variant.build(config, device)
     model = model if not isinstance(model, torch.nn.DataParallel) else model.module
     model.load_state_dict(variant.state_dict(checkpoint))
@@ -295,6 +298,11 @@ class MDXCSeparator(Separator):
         spec = variant.inference(self.gen_model_config) if variant is not None else variants.InferenceSpec()
         return variants.model_inference_spec(spec, getattr(getattr(self, "model_data", None), "model_sample_rate", None))
 
+    def stereo_network(self) -> bool:
+        """Process Left and Right Separately runs for a stereo network only: a mono one already takes each
+        channel on its own (variants.MONO_PER_CHANNEL), and an upmixer makes stereo from one channel."""
+        return not self.spec_channels.mono and not self.spec_stems.upmix
+
     def _own_secondary_stem(self, sources, stem_list) -> bool:
         """Whether the secondary stem is the model's own second output rather than a complement."""
         if not isinstance(sources, dict) or len(stem_list) != 2 or self.is_secondary_model:
@@ -480,6 +488,8 @@ class MDXCSeparator(Separator):
         inference_spec = self.spec_inference
         if inference_spec.chunk_mode == variants.CHUNK_PLAIN:
             return self._demix_plain(model, mix, num_instruments, inference_spec, chunk_add)
+        if inference_spec.chunk_mode == variants.CHUNK_HANN:
+            return self._demix_hann(model, mix, num_instruments, inference_spec, chunk_add)
         device = self.device
         with timing.stage(timing.PREPROCESS):
             mix = torch.tensor(mix, dtype=torch.float32)
@@ -630,6 +640,55 @@ class MDXCSeparator(Separator):
             with timing.stage(timing.POSTPROCESS):
                 result /= counter.clamp(min=1e-10)
                 estimated_sources = result.cpu().numpy()
+        return estimated_sources
+
+    @staticmethod
+    def hann_starts(length: int, segment: int, num_overlap: int) -> list[int]:
+        """Where the windows of CHUNK_HANN start: every hop of round(segment / num_overlap) (an overlap
+        of 1 - 1/num_overlap), and one more ending with the song when the grid does not reach it."""
+        hop = max(1, int(round(segment / max(1, int(num_overlap)))))
+        total = max(int(length), int(segment))
+        starts = list(range(0, total - segment + 1, hop))
+        if starts[-1] + segment < total:
+            starts.append(total - segment)
+        return starts
+
+    def _demix_hann(self, model, mix, num_instruments, inference_spec, chunk_add=2):
+        """Windows of exactly the network's segment (DeFormer's is fixed), the last one ending with the
+        song, each weighted by a periodic Hann window of at least 0.01, summed and divided by the
+        summed weight. A song shorter than the segment is padded with zeros and the result cut."""
+        device = self.device
+        segment = int(inference_spec.chunk_size or self.gen_model_config.audio.chunk_size)
+        length = int(mix.shape[-1])
+        total = max(length, segment)
+        blend = self.blend_device(total, num_instruments, mix.shape[0])      # the card, or main memory
+        with timing.stage(timing.PREPROCESS):
+            mix = torch.tensor(mix, dtype=torch.float32, device=blend)
+            if length < segment:
+                mix = nn.functional.pad(mix, (0, segment - length))
+        starts = self.hann_starts(length, segment, int(self.overlap_mdx23))
+        weight = torch.hann_window(segment, periodic=True, dtype=torch.float32, device=blend).clamp(min=0.01)
+        batch_size = max(1, int(getattr(self, "mdx_batch_size", 1) or 1))
+        batch_len = len(starts) * (chunk_add if self.demud_applies() else 1)
+        self.is_use_torch_inference_mode = False if self.is_using_directml else self.is_use_torch_inference_mode
+        with torch.inference_mode() if self.is_use_torch_inference_mode else torch.no_grad():
+            result = torch.zeros((num_instruments,) + tuple(mix.shape), dtype=torch.float32, device=blend)
+            counter = torch.zeros((1, 1, mix.shape[-1]), dtype=torch.float32, device=blend)
+            for first in range(0, len(starts), batch_size):
+                group = starts[first:first + batch_size]
+                arr = torch.stack([mix[:, s:s + segment] for s in group], dim=0).to(device)
+                with timing.stage(timing.INFERENCE):
+                    x = model(arr)
+                    if x.device != result.device:
+                        x = x.to(result.device)
+                with timing.stage(timing.POSTPROCESS):
+                    for j, s in enumerate(group):
+                        self.running_inference_progress_bar(batch_len)
+                        result[..., s:s + segment] += x[j] * weight
+                        counter[..., s:s + segment] += weight
+            with timing.stage(timing.POSTPROCESS):
+                result /= counter.clamp(min=1e-10)
+                estimated_sources = result[..., :length].cpu().numpy()
         return estimated_sources
 
     def _demix_variant(self, model, mix, num_instruments, chunk_add):

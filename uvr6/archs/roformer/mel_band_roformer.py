@@ -7,12 +7,14 @@ import torch.nn.functional as F
 
 from .attend import Attend
 from uvr6.archs.device_ops import cpu_for
+from uvr6.archs.device_ops import complex_scatter_add
+from uvr6.archs.device_ops import mps_attention
 from torch.utils.checkpoint import checkpoint
 
 from beartype.typing import Tuple, Optional, List, Callable
 from beartype import beartype
 
-from rotary_embedding_torch import RotaryEmbedding
+from uvr6.archs.rotary_mps import RotaryEmbedding  # the package's class, with a guard for Apple's MPS
 
 from einops import rearrange, pack, unpack, reduce, repeat
 from einops.layers.torch import Rearrange
@@ -120,7 +122,12 @@ class Attention(Module):
         if is_open_cl:
             q, k = q.to(original_device), k.to(original_device)
 
-        out = self.attend(q, k, v)
+        if q.device.type == "mps" and not self.training:
+            # UVR6 on a Mac: torch's attention gave this network other numbers than the CPU on
+            # Apple's MPS from the second chunk on. So this one step is done on the CPU.
+            out = mps_attention(q, k, v)
+        else:
+            out = self.attend(q, k, v)
 
         gates = self.to_gates(x)
         out = out * rearrange(gates, 'b n h -> b h n 1').sigmoid()
@@ -506,6 +513,11 @@ class MelBandRoformer(Module):
         # natively (uvr6.inference.capabilities). The transformer always runs on
         # the original device, so the band split input is moved back explicitly.
         x_is_mps = cpu_for(original_device, "stft", "complex", "istft")
+        if not x_is_mps and not complex_scatter_add(original_device):
+            # UVR6 on a Mac: Apple's MPS runs the STFT and the iSTFT but adds up no complex
+            # masks (scatter_add_ stops with "Yet not supported for complex"), so it takes
+            # the same CPU path for them. Every other device answers as before.
+            x_is_mps = True
         
         if x_is_mps:
             raw_audio = raw_audio.cpu()

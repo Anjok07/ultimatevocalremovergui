@@ -1,4 +1,4 @@
-"""PhantomSplit, gilliaan's BS-Roformer with a spatial head, as a built in variant.
+"""SpatialFormer (PhantomSplit), gilliaan's BS-Roformer with a spatial head, as a built in variant.
 
 The network (uvr6.archs.phantomsplit.bs_roformer) is the code of the PhantomSplit network pack, which
 is bit identical per chunk to gilliaan's own code on the CPU with the published v4 model
@@ -15,9 +15,11 @@ from uvr6.archs.phantomsplit.bs_roformer import BSRoformer
 from uvr6.inference import variants as V
 
 VARIANT = "bs_roformer_phantomsplit"
+# the kind is written in the settings file of every installed model: it keeps its first name
 KIND = "BS-Roformer PhantomSplit"
-FAMILY = "BS-Roformer PhantomSplit"
-LABEL = "BS-Roformer PhantomSplit: gilliaan's BS-Roformer with a spatial head (center and wide)"
+# the name people know the network by, in every list and tag
+FAMILY = "SpatialFormer"
+LABEL = "SpatialFormer: gilliaan's BS-Roformer with a spatial head and a stem exchange (PhantomSplit)"
 
 # the options only this network has: a BS-Roformer config with one of them is a PhantomSplit config
 PHANTOM_OPTIONS = frozenset({"spatial_head", "spatial_head_channels", "spatial_head_depth", "spatial_head_gain",

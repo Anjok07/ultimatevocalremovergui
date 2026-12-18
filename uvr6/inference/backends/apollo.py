@@ -8,7 +8,10 @@ goes through the reporter with UVR5's progress_bar_ui arithmetic.
 """
 from __future__ import annotations
 
+import contextlib
 import logging
+import platform
+import sys
 
 import numpy as np
 import torch
@@ -58,6 +61,18 @@ def _getWindowingArray(window_size, fade_size):
     return window
 
 
+def without_nnpack(device):
+    """PyTorch's NNPACK switched off while this is open, for Apollo on the processor of an Apple Silicon Mac only.
+
+    NNPACK takes the network's convolutions there and is about ten times slower at them than PyTorch's own code
+    (12.1 seconds for a second of mono, 1.2 without it). The two round differently: the samples differ by
+    0.00000008 at most. The switch is one for the whole process, so it goes back to what it was right after.
+    Every other computer, and the Mac's own graphics, run as before."""
+    if sys.platform != "darwin" or platform.machine().lower() != "arm64" or torch.device(device).type != "cpu":
+        return contextlib.nullcontext()
+    return torch.backends.nnpack.flags(False)
+
+
 def restore_audio(audio: np.ndarray, model: torch.nn.Module, device, chunk_size_seconds: int, overlap: int,
                   reporter: ProgressReporter | None = None, cancel: CancelToken | None = None) -> np.ndarray:
     """UVR5 restore_process on an in memory (channels, samples) float32 array at 44.1 kHz.
@@ -72,7 +87,7 @@ def restore_audio(audio: np.ndarray, model: torch.nn.Module, device, chunk_size_
 
     def process_chunk(chunk):
         chunk = chunk.unsqueeze(0).to(device)
-        with torch.no_grad(), timing.stage(timing.INFERENCE):
+        with torch.no_grad(), without_nnpack(device), timing.stage(timing.INFERENCE):
             return model(chunk).squeeze(0).squeeze(0).cpu()
 
     def progress_bar_ui(length):
@@ -109,7 +124,9 @@ def restore_audio(audio: np.ndarray, model: torch.nn.Module, device, chunk_size_
     if audio_data.shape[1] > 2 * border and (border > 0):
         audio_data = torch.nn.functional.pad(audio_data, (border, border), mode='reflect')
 
-    windowingArray = _getWindowingArray(C, fade_size)
+    # Without an overlap no chunk covers the end of the one before it: the window that drops a chunk's end
+    # (below) left up to 3 seconds of silence there, in UVR5 too. Every chunk is then kept whole.
+    windowingArray = _getWindowingArray(C, fade_size) if step < C else torch.ones(C)
 
     result = torch.zeros((1,) + tuple(audio_data.shape), dtype=torch.float32)
     # The window is the same for every channel, so the counter needs one channel: the division

@@ -4,7 +4,7 @@ The Help Guide inside UVR6 has a Troubleshooting section with more than is liste
 
 ## Windows Says "Windows protected your PC"
 
-The installers are not signed yet, so Windows may show this when you start one. Click **More info**, then **Run anyway**. Please only download UVR from the [release page](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest) or from [ultimatevocalremover.com](https://ultimatevocalremover.com).
+The installers are not signed yet, so Windows may show this when you start one. Click **More info**, then **Run anyway**. Please only download UVR from the [release page](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest) or from one of our official websites: [uvr6.ai](https://uvr6.ai), [ultimatevocalremover.com](https://ultimatevocalremover.com) and [ultimatevocalremover.ai](https://ultimatevocalremover.ai).
 
 ## Setup Says the Installer Doesn't Match My Card
 
@@ -15,8 +15,10 @@ Each installer is made for one group of graphics cards. If you pick one that doe
 UVR found no graphics card it can use, so it runs on the processor (CPU), which is slower. Each kind of card needs the version of UVR made for it:
 
 - **NVIDIA:** the regular version of UVR. The RTX 50 series has its own installer. If you have the right version and it's still grayed out, update the card's driver and restart UVR.
-- **AMD Radeon:** the AMD version for the RX 7000 and RX 9000 series, and the DirectML version for older cards.
+- **AMD Radeon:** the AMD version for the RX 7000 and RX 9000 series, and the DirectML version for older cards. The AMD version can also use RX 6000 and RX 5000 cards, but that's experimental.
 - **Intel:** the DirectML version.
+
+The DirectML version needs Windows 10 version 2004 or newer, or Windows 11. On an older Windows, UVR tells you when it opens and uses the processor.
 
 ## The Graphics Card Runs Out of Memory
 
@@ -42,13 +44,17 @@ If something goes wrong, UVR6 keeps two logs that tell us what happened. Both ar
 
 Both logs are always in English, whatever language UVR6 is set to, so we can read them when you send them.
 
+**Save Logs for Support**, on the General page of the Settings Guide, puts every log and the crash report in one zip file. Your settings are in it too, so the problem can be repeated, and your Windows user name is taken out of every path. Nothing is sent by UVR.
+
+Please Note: The logs name the files and folders you processed. Look inside the zip first if that matters to you.
+
 ## Reporting an Issue
 
 Please report issues on the [GitHub Issues](https://github.com/Anjok07/ultimatevocalremovergui/issues) page and include:
 
-1. The Error Log. Add the Process Log too if a run was slow or didn't finish.
+1. The zip file from Save Logs for Support.
 2. The model and the settings you used.
-3. Your version of Windows and your graphics card.
-4. Which installer you used (for example, UVR6 for AMD Radeon).
+3. Your version of Windows or macOS, and your graphics card or Mac.
+4. Which download you used (for example, UVR6 for AMD Radeon).
 
-The more detail you give, the faster we can find the problem. An issue without the Error Log is very hard to track down.
+The more detail you give, the faster we can find the problem. An issue without the logs is very hard to track down.

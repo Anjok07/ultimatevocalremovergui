@@ -16,8 +16,9 @@ import numpy as np
 import torch
 
 from uvr6.archs import historical_denoiser as hd
+from uvr6.archs.device_ops import cpu_for
 from uvr6.inference.checkpoint import load_checkpoint
-from uvr6.inference.progress import CancelToken, ProgressReporter
+from uvr6.inference.progress import CancelToken, ProgressReporter, file_progress
 
 DENOISED_STEM = "Denoised"
 NOISE_STEM = "Noise"
@@ -50,17 +51,22 @@ def denoise_segment(model: torch.nn.Module, segment: torch.Tensor, n_fft: int, h
     stage's spectrogram through the inverse STFT (the output is longer than the input by the
     appended window of zeros, the caller slices it)."""
     device = segment.device
-    window = torch.hamming_window(window_length=n_fft).to(device)
-    x = torch.cat((segment, torch.zeros(segment.shape[0], n_fft, device=device)), -1)
+    if cpu_for(device, "stft", "istft", "complex"):     # the Intel Mac app's torch has none of them on MPS
+        outside = torch.device("cpu")
+        segment = segment.to(outside)
+    else:
+        outside = device
+    window = torch.hamming_window(window_length=n_fft).to(outside)
+    x = torch.cat((segment, torch.zeros(segment.shape[0], n_fft, device=outside)), -1)
     spec = torch.stft(x, n_fft, hop_length=hop, window=window, center=False, return_complex=True, onesided=True)
-    spec = torch.view_as_real(spec).permute(0, 3, 2, 1)           # (batch, real/imag, time, freq)
+    spec = torch.view_as_real(spec).to(device).permute(0, 3, 2, 1)           # (batch, real/imag, time, freq)
     with torch.no_grad():
         pred = model(spec)
     if isinstance(pred, (tuple, list)):
         pred = pred[0]
-    pred = pred.permute(0, 3, 2, 1).contiguous()
+    pred = pred.permute(0, 3, 2, 1).contiguous().to(outside)
     pred = torch.view_as_complex(pred)
-    return torch.istft(pred, n_fft, hop_length=hop, window=window, center=False, onesided=True, return_complex=False)
+    return torch.istft(pred, n_fft, hop_length=hop, window=window, center=False, onesided=True, return_complex=False).to(device)
 
 
 def denoise_at_model_rate(mono: np.ndarray, model: torch.nn.Module, device, sample_rate: int,
@@ -106,7 +112,7 @@ def denoise_at_model_rate(mono: np.ndarray, model: torch.nn.Module, device, samp
             out[pointer:] += den[:tail]
         done += 1
         if reporter is not None:
-            reporter.on_progress(min(90, int(90 * done / total)))
+            file_progress(reporter, min(90, int(90 * done / total)))
     return out.astype(np.float32)
 
 

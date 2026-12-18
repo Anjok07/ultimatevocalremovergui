@@ -73,6 +73,9 @@ class ProcessData:
     written_files: list = field(default_factory=list)
     outputs: ResultBundle = field(default_factory=ResultBundle)
     finisher: object = None        # the run's OutputFinisher (made on first use when a test leaves it out)
+    # Process Left and Right Separately: whether this file's song is mono (or its two channels are the
+    # same), decided once for every model of the file (Separator.song_is_mono). None until then
+    song_is_mono: object = None
 
     def output_finisher(self):
         """The OutputFinisher that writes this run's stems: levels, format, records."""
@@ -97,6 +100,9 @@ class Separator:
         self.write_to_console = self.reporter.write_to_console
         self.check_cancelled = self.reporter.check_cancelled
 
+        # whether this model's runs take the song itself, or a mixture made from it (the vocal splitter
+        # takes the Vocals stem, and pre_proc_instrumental hands over the Pre-process Model's instrumental)
+        self.input_is_song = not vocal_stem_path
         if vocal_stem_path:
             self.audio_file, self.audio_file_base = vocal_stem_path
             self.audio_file_base_voc_split = lambda stem, split: os.path.join(
@@ -141,6 +147,8 @@ class Separator:
             on_pass=self._on_augment_pass)
         self.augment_passes = 1
         self.augment_pass = 0
+        # Process Left and Right Separately (see augmented): off unless the user turned it on
+        self.is_split_channels = bool(getattr(model_data, "is_split_channels", False))
         self.model_path = model_data.model_path
         self.model_name = model_data.model_name
         self.model_basename = model_data.model_basename
@@ -384,7 +392,8 @@ class Separator:
         self.check_cancelled()
         if not is_match_mix:
             self.progress_value += 1
-            length = max(1, length) * max(1, self.augment_passes)   # the bar spans every augmentation pass
+            # the bar spans every augmentation pass, and both channels of Process Left and Right Separately
+            length = max(1, length) * max(1, self.augment_passes) * max(1, self.channel_passes)
             if (0.8 / length * self.progress_value) >= 0.8:
                 length = self.progress_value + 1
             self.set_progress_bar(0.1, (0.8 / length * self.progress_value))
@@ -393,20 +402,133 @@ class Separator:
         """The engine starts a pass: the console says so once, the progress bar keeps counting."""
         self.augment_passes = max(1, total)
         self.augment_pass = index
-        if index == 0 and total > 1:
+        # with Process Left and Right Separately the line is said once, for the first channel
+        if index == 0 and total > 1 and self.channel_pass == 0:
             text = augment.describe_policy(self.augment.capability, self.augment.tta, self.augment.shift,
-                                           self._augment_length, self.augment.denoise_on)
+                                           self._augment_length, self.augment.denoise_on,
+                                           dual_mono=self.channel_dual_mono, channels=self.channel_passes)
             if text:
                 self.write_to_console(f" {text}...", base_text="")
         self.check_cancelled()
 
     _augment_length = 0
+    # Process Left and Right Separately: how many channel runs this pass has (1 without it) and which one is running
+    channel_passes = 1
+    channel_pass = 0
+    channel_dual_mono = False       # a channel runs alone as dual mono right now
+    is_split_channels = False
+    input_is_song = True
+    _split_noted = False
+    _silent_noted = False
+    _augmented_runs = 0
+
+    def stereo_network(self) -> bool:
+        """Whether the network takes a stereo mixture and gives stereo stems. A backend with mono
+        networks says no for them (mdxc.py): they already hear each channel on its own, or make
+        stereo from one channel (an upmixer)."""
+        return True
+
+    def split_channels_reason(self, mix) -> str:
+        """Why Process Left and Right Separately does not run for this mixture ("" when it does)."""
+        if not self.is_split_channels:
+            return "off"
+        if not self.augment.capability.channel_split:
+            return f"the {self.process_method} backend does not take a channel on its own"
+        if not self.stereo_network():
+            return "the model is a mono or upmixing network, which already hears each channel on its own"
+        mix = np.asarray(mix)
+        if mix.ndim != 2 or mix.shape[0] != 2:
+            return f"the mixture has the shape {mix.shape}, not two channels"
+        if self.song_is_mono(mix):
+            return "the song is mono (or its two channels are the same)"
+        return ""
+
+    def song_is_mono(self, mix) -> bool:
+        """Whether the song of this file is mono (or its two channels are the same), decided once for
+        every model of the file and kept on its ProcessData.
+
+        A model's first run on the song itself decides from the mixture it gets. A mixture made from
+        the song (the Pre-process Model's instrumental, the vocal splitter's Vocals, the De-mudder's
+        extra runs) is never exactly mono even when the song is, because a stereo network gives two
+        slightly different channels for a mono input. A run on one of those takes what an earlier run
+        decided, or reads the song from its file when no run has (the models before it skipped the
+        option for another reason, a mono network for one)."""
+        data = self.process_data
+        known = getattr(data, "song_is_mono", None)
+        if known is None:
+            if self.input_is_song and not self._augmented_runs:
+                known = augment.is_dual_mono(mix)
+            else:
+                from uvr6.audio.io import prepare_mix
+
+                try:
+                    known = augment.is_dual_mono(prepare_mix(data.audio_file))
+                except Exception:  # noqa: BLE001 (the file went away mid run: the mixture in hand decides)
+                    log.warning("Process Left and Right Separately: the song could not be read again", exc_info=True)
+                    known = augment.is_dual_mono(mix)
+            try:
+                data.song_is_mono = bool(known)
+            except AttributeError:
+                pass
+        return bool(known)
 
     def augmented(self, mix, core):
         """Run ``core`` (mixture (channels, samples) -> stems (..., channels, samples)) through the
-        augmentation engine: once as it is without TTA or BigShifts, else once per pass, averaged."""
+        augmentation engine: once as it is without TTA or BigShifts, else once per pass, averaged.
+
+        With Process Left and Right Separately on, a stereo network and a stereo mixture, each channel
+        goes through the engine alone as dual mono and the two results are put back together
+        (augment.run_channels_apart). Every pass of the engine runs inside one channel, so a channel's
+        result is exactly what a run of that channel alone as dual mono gives."""
         self._augment_length = int(np.asarray(mix).shape[-1])
-        return self.augment.run(mix, core)
+        return self.channels_apart(mix, lambda: self.augment.run(mix, core),
+                                   lambda dual: self.augment.run(dual, core, dual_mono=True))
+
+    def channels_apart(self, mix, whole, run_one):
+        """Process Left and Right Separately, or not, for this mixture (channels, samples): ``whole()``
+        when it does not run (the Process Log says why, once), else ``run_one`` for each channel as
+        dual mono, put back together by augment.run_channels_apart. ``augmented`` hands the engine's
+        runs here, and the VR backend its own pipeline (VRSeparator.channel_stems)."""
+        try:
+            reason = self.split_channels_reason(mix)
+        finally:
+            self._augmented_runs += 1
+        if reason:
+            if reason != "off" and not self._split_noted:
+                from uvr6.inference import process_log
+
+                self._split_noted = True
+                process_log.LOG.line(f"channels: Process Left and Right Separately is on, {self.model_basename} runs on "
+                                     f"the whole mixture ({reason})")
+            return whole()
+        if not self._split_noted:
+            from uvr6.inference import process_log
+
+            self._split_noted = True
+            self.write_to_console(tr(M.SPLIT_CHANNELS_TEXT), base_text="")
+            process_log.LOG.line(f"channels: Process Left and Right Separately, {self.model_basename} runs on each "
+                                 f"channel alone as dual mono, the mean of its two outputs kept for that channel")
+
+        # a channel of digital silence beside one with sound is left out (augment.silent_channels):
+        # the bar and the console count the channels that run
+        silent = augment.silent_channels(mix)
+        live = [channel for channel in range(2) if channel not in silent]
+        if silent and not self._silent_noted:
+            from uvr6.inference import process_log
+
+            self._silent_noted = True
+            process_log.LOG.line(f"channels: the {('left', 'right')[silent[0]]} channel is silent, {self.model_basename} "
+                                 f"is not run on it and its side of every stem is silence")
+
+        def on_channel(index: int) -> None:
+            self.channel_pass = live.index(index)
+            self.check_cancelled()
+
+        self.channel_passes, self.channel_pass, self.channel_dual_mono = len(live), 0, True
+        try:
+            return augment.run_channels_apart(mix, run_one, on_channel=on_channel)
+        finally:
+            self.channel_passes, self.channel_pass, self.channel_dual_mono = 1, 0, False
 
     def load_cached_sources(self) -> None:
         if self.is_secondary_model and not self.is_pre_proc_model:
@@ -457,6 +579,7 @@ class Separator:
         self.write_to_console(tr(M.DONE), base_text="")
         mix_no_voc = process_secondary_model(pre_proc_model, self.process_data, is_pre_proc_model=True)
         inst_mix = prepare_mix(mix_no_voc[c.INST_STEM])
+        self.input_is_song = False          # this model's next run takes the instrumental, not the song
         self.process_iteration()
         self.running_inference_console_write(is_no_write=True)
         self.progress_value = 0             # the bar of this step starts again (progress only)

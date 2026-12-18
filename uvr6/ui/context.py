@@ -41,6 +41,7 @@ class UIContext:
     is_online: bool = False
     is_gpu_available: bool | None = None     # None until the window's device probe has asked torch
     is_processing: Callable[[], bool] = lambda: False
+    adding_models: Callable[[], str] = lambda: ""     # "download" or "install" while a model comes in (Delete Models waits)
     waveforms: object = None     # the WaveformCache every window shares, made on first use
     favorites: object = None     # the FavoriteStore (uvr6.models.favorites), made by build_context
     gpu_device_info: object = None   # the probed GPU (uvr6.inference.performance.DeviceInfo), None until probed or absent

@@ -1034,6 +1034,63 @@ def note_change_s(seconds: float, widgets: int) -> None:
         _rate["s_per_widget"] = min(0.003, max(0.00025, 0.5 * _rate["s_per_widget"] + 0.5 * measured))
 
 
+MAC_SHOW_EVERY_S = 0.05    # macOS: the card is put on the screen at most this often during a change
+_mac_shown_at = [0.0]
+_mac_show = None       # macOS: (send, displayIfNeeded, CATransaction, flush), made once (False: not to be had)
+
+
+def _show_now(widget) -> None:
+    """macOS: puts what was just painted into ``widget``'s window on the screen at once. While a change holds
+    the GUI thread, macOS draws nothing new until the thread is free again, so the card was painted and never
+    seen (measured 16 December 2026, on an Intel Mac and through Rosetta). The window is asked to draw now
+    and Core Animation to commit. Elsewhere and on any doubt: nothing."""
+    global _mac_show
+    if _mac_show is False:
+        return
+    if _mac_show is None:
+        _mac_show = False
+        import sys
+        if sys.platform != "darwin":
+            return
+        try:
+            import ctypes
+            import ctypes.util
+
+            ctypes.CDLL("/System/Library/Frameworks/QuartzCore.framework/QuartzCore")
+            objc = ctypes.CDLL(ctypes.util.find_library("objc"))
+            objc.objc_getClass.restype = ctypes.c_void_p
+            objc.objc_getClass.argtypes = [ctypes.c_char_p]
+            objc.sel_registerName.restype = ctypes.c_void_p
+            objc.sel_registerName.argtypes = [ctypes.c_char_p]
+            send = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)(("objc_msgSend", objc))
+            parts = (send, objc.sel_registerName(b"window"), objc.sel_registerName(b"displayIfNeeded"),
+                     objc.objc_getClass(b"CATransaction"), objc.sel_registerName(b"flush"))
+            if all(parts[1:]):
+                _mac_show = parts
+        except Exception:  # noqa: BLE001
+            _mac_show = False
+            return
+    if not _mac_show:
+        return
+    now = time.perf_counter()
+    if now - _mac_shown_at[0] < MAC_SHOW_EVERY_S:
+        return
+    _mac_shown_at[0] = now
+    send, window_sel, display_sel, transaction, flush_sel = _mac_show
+    try:
+        from PySide6.QtGui import QGuiApplication
+
+        if QGuiApplication.platformName() != "cocoa":
+            return
+        top = widget.window()
+        view = int(top.winId()) if top is not None else 0
+        ns_window = send(view, window_sel) if view else None
+        if ns_window:
+            send(ns_window, display_sel)
+        send(transaction, flush_sel)
+    except Exception:  # noqa: BLE001
+        pass
+
 def tick_badges(force: bool = False) -> None:
     now = time.perf_counter()
     if not force and now - _ticker_state["last"] < BADGE_FRAME_S:
@@ -1045,7 +1102,7 @@ def tick_badges(force: bool = False) -> None:
             if badge is None or not layer.isVisible():
                 continue
             gone = now - badge["t0"]
-            alpha = _smooth((gone - BADGE_DELAY_S) / BADGE_FADE_IN_S)
+            alpha = _smooth((gone - badge.get("delay", BADGE_DELAY_S)) / BADGE_FADE_IN_S)
             expected = max(0.05, badge.get("expected", 1.0))
             by_time = 0.95 * (1.0 - (1.0 - min(1.0, gone / expected)) ** 1.4)
             if gone > expected:
@@ -1060,6 +1117,7 @@ def tick_badges(force: bool = False) -> None:
                 layer.repaint(rect)     # the card only: a few hundred thousand pixels at most
             else:
                 layer.repaint()
+            _show_now(layer)
         except RuntimeError:
             continue
 

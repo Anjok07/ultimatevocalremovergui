@@ -16,6 +16,8 @@ expands to, so the networks keep working when torch removes the old name.
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import torch
 
 from uvr6.inference import capabilities as caps
@@ -28,6 +30,58 @@ def cpu_for(device, *ops: str) -> bool:
     "complex" and "fft".
     """
     return any(caps.needs_cpu(device, op) for op in ops)
+
+
+@lru_cache(maxsize=None)
+def _complex_scatter_add(dev_type: str) -> bool:
+    """``scatter_add_`` with complex tensors on this kind of device, tried once with three numbers.
+
+    A Mel-Band Roformer adds its band masks up that way. Apple's MPS stops there ("scatter(): Yet
+    not supported for complex") although it runs the STFT, the complex multiply and the iSTFT,
+    which is all the capability table asks about. The CPU and CUDA are not tried, they have it.
+    torch-directml is not tried either: its spectral steps are on the CPU already.
+    """
+    if dev_type in caps.ALWAYS:
+        return True
+    if dev_type in caps.NEVER:
+        return False
+    try:
+        device = torch.device(dev_type)
+        index = torch.tensor([[0, 1, 1]], device=device)
+        ones = torch.ones(1, 3, device=device)
+        source = torch.complex(ones, 2 * ones)
+        summed = torch.zeros(1, 2, dtype=source.dtype, device=device).scatter_add_(1, index, source)
+        return torch.view_as_real(summed).cpu().tolist() == [[[1.0, 2.0], [2.0, 4.0]]]
+    except Exception:
+        return False
+
+
+def complex_scatter_add(device) -> bool:
+    """Whether ``scatter_add_`` takes complex tensors on ``device`` (see ``_complex_scatter_add``).
+    Asked once per forward beside ``cpu_for``, and answered from the cache after the first time."""
+    return _complex_scatter_add(caps.device_type(device))
+
+
+@lru_cache(maxsize=None)
+def _long_convolution(dev_type: str) -> bool:
+    """A convolution whose result is over 65,536 samples long, tried once on this kind of device.
+
+    torch 2.11.0 refuses it on MPS with macOS 14 ("Output channels > 65536 not supported at the MPS
+    device."). With torch 2.2.2 it runs and its samples are right. Nothing but MPS is tried."""
+    if dev_type != "mps":
+        return True
+    try:
+        signal = torch.arange(70000, dtype=torch.float32).remainder(7).reshape(1, 1, -1)
+        weight = torch.tensor([[[1.0, 2.0, 3.0]]])
+        found = torch.nn.functional.conv1d(signal.to(dev_type), weight.to(dev_type)).cpu()
+        return torch.equal(found, torch.nn.functional.conv1d(signal, weight))
+    except Exception:
+        return False
+
+
+def long_convolution(device) -> bool:
+    """Whether ``device`` takes a convolution with a long result (see ``_long_convolution``)."""
+    return _long_convolution(caps.device_type(device))
 
 
 def to_device(tensor: torch.Tensor, device, when: bool = True) -> torch.Tensor:
@@ -135,6 +189,20 @@ def _attention_in_pieces(q, k, v, attn_mask, dropout_p, is_causal, scale):
     return torch.cat(pieces, dim=0)
 
 
+def pieces_on_directml(run, x: torch.Tensor, widest: int) -> torch.Tensor:
+    """``run(x)``, for a layer whose batch items never meet and whose largest tensor is ``widest`` times
+    its input. On a DirectML device a batch that would reach the limit above goes through in pieces (an
+    Apollo chunk of 30 seconds stopped with "The parameter is incorrect."). Everywhere else, and for a
+    batch that fits, it is the plain call."""
+    if x.device.type != "privateuseone":
+        return run(x)
+    per_item = x[0].numel() * x.element_size() * widest
+    if per_item * x.shape[0] <= DIRECTML_PIECE_BYTES:
+        return run(x)
+    step = max(1, DIRECTML_PIECE_BYTES // per_item)
+    return torch.cat([run(x[start:start + step]) for start in range(0, x.shape[0], step)], dim=0)
+
+
 def use_math_attention_on_directml() -> None:
     """torch-directml cannot run ``scaled_dot_product_attention``: every Roformer stopped with
     "The parameter is incorrect." on a DirectML device. Once DirectML is loaded,
@@ -170,6 +238,74 @@ def use_math_attention_on_directml() -> None:
         return torch_pad(input, pad, mode=mode, value=value)
 
     F.pad = pad
+
+    # torch-directml ends the whole process (an access violation, no error to catch) on torch.flip: the
+    # rotary embedding of Apollo and SCNet Roformer. Picking the rows in reverse order is the same copy.
+    torch_flip, tensor_flip = torch.flip, torch.Tensor.flip
+
+    def flip(input, dims):
+        if input.device.type == "privateuseone":
+            return flip_by_index(input, dims)
+        return torch_flip(input, dims)
+
+    def method_flip(self, *dims, **kwargs):
+        if self.device.type == "privateuseone":
+            return flip_by_index(self, kwargs.get("dims", dims))
+        return tensor_flip(self, *dims, **kwargs)
+
+    torch.flip = flip
+    torch.Tensor.flip = method_flip
+
+
+def flip_by_index(tensor: torch.Tensor, dims) -> torch.Tensor:
+    """``torch.flip`` written with ``index_select``: the same values in the same places."""
+    if isinstance(dims, int):
+        dims = (dims,)
+    elif len(dims) == 1 and not isinstance(dims[0], int):
+        dims = dims[0]          # tensor.flip([0, 1])
+    for dim in dims:
+        order = torch.arange(tensor.shape[dim] - 1, -1, -1)
+        tensor = tensor.index_select(dim, order.to(tensor.device))
+    return tensor
+
+
+def mps_to_cpu(*tensors: torch.Tensor) -> tuple:
+    """Tensors that are on Apple's MPS, on the CPU, read after the device has finished its work.
+
+    The Roformers do their attention step on the CPU when their tensors are on MPS (see
+    ``mps_attention`` below, ``Attend.forward`` in ``roformer/attend.py`` and ``attend_new.py``,
+    and ``variants/_pope.py``): torch's attention on MPS gave some of them other numbers than
+    the CPU (one BS-Roformer with 63 bands and 751 frames was some 2,000 steps of 16 bit away in
+    every second), and the Polarformers gave another sound altogether.
+
+    Why the device is told to finish first: on Apple Silicon and through Rosetta, the output of a
+    Linear layer read back straight away came back wrong at times (22 of 300 reads with torch
+    2.11.0, 121 of 300 with torch 2.2.2, macOS 14.3). Read as the rearranged views the attention
+    gets, or after ``torch.mps.synchronize()``, it was right every time (300 of 300).
+    Tensors that are on the CPU already are given back as they are and nothing is waited for.
+    """
+    if any(tensor.device.type == "mps" for tensor in tensors):
+        torch.mps.synchronize()
+    return tuple(tensor.cpu() for tensor in tensors)
+
+
+def mps_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
+    """The attention of a Mel-Band Roformer whose tensors are on Apple's MPS: computed on the CPU
+    with torch's own function, the result moved back to the device. The network's layers stay
+    on the device.
+
+    On MPS, torch's ``scaled_dot_product_attention`` gave that network other numbers than the CPU
+    from its second chunk on: the first chunk right, the later ones 158 to 850 steps of 16 bit
+    away where the stem peaks at 17,932 (measured with torch 2.11.0 on Apple Silicon and with
+    torch 2.2.2, both on macOS 14.3). The written-out formula on the device was right with the one
+    torch and wrong with the other. On the CPU it is the CPU's result with both, every chunk.
+    Only the Mel-Band Roformers call this, and only for MPS tensors.
+    """
+    import torch.nn.functional as F
+
+    device = q.device
+    q, k, v = mps_to_cpu(q, k, v)
+    return F.scaled_dot_product_attention(q, k, v).to(device)
 
 
 def sdp_kernel(enable_flash: bool = True, enable_math: bool = True, enable_mem_efficient: bool = True,

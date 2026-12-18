@@ -120,6 +120,7 @@ class InputManager(QWidget):
         self._items: dict[str, QListWidgetItem] = {}      # row by path (the list is rebuilt by refresh)
         self._known_seconds = 0.0     # the durations the rows hold, summed as they arrive (the status line)
         self._known_rows = 0
+        self._refit_waiting = False   # a measure of the window is asked for the next turn of the event loop
         self._title_text = title
         i18n.bind_text(self, title, "setWindowTitle")
         self._build()
@@ -425,6 +426,7 @@ class InputManager(QWidget):
     def _show_track(self, path: str) -> None:
         self._current_path = path
         self.editor.show_track(path, self.main.input_range(path) if path else None)
+        self._refit_soon()
 
     def _on_peaks_ready(self, path: str) -> None:
         if path == self._current_path:
@@ -444,6 +446,7 @@ class InputManager(QWidget):
             self.list.viewport().update()
         if path == self._current_path:
             self._update_buttons()
+            self._refit_soon()      # an hour or more: the In and Out fields show the hours and grow
         self._update_status()
 
     def _on_failed(self, path: str, message: str) -> None:
@@ -484,8 +487,26 @@ class InputManager(QWidget):
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
-        self._fit_buttons()         # whatever changed the words while it was closed
+        # the track first: its times and its range text are part of the width the range row needs,
+        # and a window measured without them opened narrower than its row
         self.refresh()
+        self._fit_buttons()         # whatever changed the words while it was closed
+
+    def _refit_soon(self) -> None:
+        """Measure the window again once the layouts have the new track (one measure for any number
+        of calls in a row)."""
+        if self._refit_waiting or not self.isVisible():
+            return
+        from PySide6.QtCore import QTimer
+
+        self._refit_waiting = True
+
+        def refit() -> None:
+            self._refit_waiting = False
+            if self.isVisible():
+                self._fit_buttons()
+
+        QTimer.singleShot(0, self, refit)
 
 
 class ToolInputSource:

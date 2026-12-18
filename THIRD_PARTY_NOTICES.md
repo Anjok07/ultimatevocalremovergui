@@ -17,7 +17,8 @@ In an installed copy, the license texts of the bundled libraries are in the `lic
 | PyTorch | The PyTorch Foundation and contributors | BSD-3-Clause | https://pytorch.org/ |
 | NVIDIA CUDA runtime libraries and cuDNN | NVIDIA Corporation | NVIDIA Software License Agreement (not open source) | https://developer.nvidia.com/cuda-toolkit |
 | AMD ROCm libraries | Advanced Micro Devices, Inc. | several, per library (see the project page) | https://www.amd.com/en/products/software/rocm.html |
-| FFmpeg | The FFmpeg developers | LGPL-3.0-or-later (FFmpeg 9.0, built with --enable-version3 and without --enable-gpl) | https://ffmpeg.org/ |
+| FFmpeg | The FFmpeg developers | LGPL-3.0-or-later (FFmpeg 9.0.2, build n9.0.2-57-gd838f9f9ae of 16 November 2026, made with --enable-version3 and without --enable-gpl) | https://ffmpeg.org/ |
+| LAME | The LAME project | LGPL-2.0-or-later | https://lame.sourceforge.io/ |
 | Rubber Band Library | Particular Programs Ltd (Breakfast Quay) | GPL-2.0-or-later | https://breakfastquay.com/rubberband/ |
 | Signalsmith Stretch and Signalsmith Linear | Geraint Luff, Signalsmith Audio Ltd | MIT | https://github.com/Signalsmith-Audio/signalsmith-stretch |
 | libsndfile | Erik de Castro Lopo and the libsndfile team | LGPL-2.1-or-later | https://libsndfile.github.io/libsndfile/ |
@@ -48,6 +49,7 @@ In an installed copy, the license texts of the bundled libraries are in the `lic
 | UniverSR | Woongjib Choi and co-authors | MIT | https://github.com/woongzip1/UniverSR |
 | Historical recordings denoiser (bwe_historical_recordings) | Eloi Moliner and Vesa Valimaki | see the project page | https://github.com/eloimoliner/bwe_historical_recordings |
 | MuScriptor | Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Defossez (Kyutai, Mirelo AI, IRCAM) | MIT (code). The model weights are CC BY-NC 4.0 with conditions of use and are not distributed with UVR | https://github.com/muscriptor/muscriptor |
+| DeFormer | Or Tal, Yossi Adi (Meta) | UVR's own implementation, under UVR's MIT license. The model weights are CC BY-NC 4.0 with conditions of use and are not distributed with UVR | https://github.com/facebookresearch/DeFormer |
 | Matchering | Sergree | GPL-3.0 | https://github.com/sergree/matchering |
 
 ## Libraries

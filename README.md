@@ -19,34 +19,47 @@ UVR6 is a complete rewrite of UVR5. It has a new interface, a Download Center wi
 - **A New Interface.** Rebuilt from the ground up, with themes and accessibility options built in.
 - **Finished Results.** Listen to your stems, mute and solo them, and mix them before you save anything. Practice mode lets you loop a part and change its key.
 - **A New Download Center.** Every model in one table. Sort it, search it, and see what each model is for before you download it.
-- **New Architectures.** BS-Roformer, Mel-Band Roformer, SCNet, Bandit, Apollo and more, next to MDX-Net, VR and Demucs.
+- **New Architectures.** BS-Roformer, Mel-Band Roformer, SpatialFormer, DeFormer, SCNet, Bandit, Apollo and more, next to MDX-Net, VR and Demucs.
 - **Ensemble With Model Weights.** Run several models on the same song, blend their results, and let one model count more than the others.
 - **Audio Tools.** Fourteen tools in one place, from Time Stretch and Matchering to AutoMashup and Audio to MIDI.
 - **More Graphics Cards.** NVIDIA cards from the GTX 900 series up to the RTX 50 series, AMD Radeon, and Intel Arc.
-- **Spanish and French.** The whole app, the Help Guide included.
+- **Seven Languages.** English, Spanish, French, Chinese (Simplified), Korean, Brazilian Portuguese and Japanese, the Help Guide included. You can also install a language someone else made.
 - **A Command Line Tool.** `UVR_CLI.exe` separates songs from a script, without opening the window.
 
-## Download for Windows
+## Download
 
-UVR6 needs a 64-bit version of Windows 10 or Windows 11. All downloads are on the [release page](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest). Pick the installer that matches your graphics card:
+All downloads are on the [release page](https://github.com/Anjok07/ultimatevocalremovergui/releases/latest).
+
+### Windows
+
+UVR6 needs a 64-bit version of Windows 10 or Windows 11. Pick the installer that matches your graphics card:
 
 | Installer | Graphics Cards |
 |---|---|
 | **UVR6** | NVIDIA GeForce GTX 900 series up to RTX 40 series. Also the one to pick if your computer has no supported graphics card. UVR then runs on the processor. |
 | **UVR6 for RTX 50 Series** | NVIDIA GeForce RTX 50 series |
 | **UVR6 for AMD Radeon** | AMD Radeon RX 7000 and RX 9000 series |
-| **UVR6 DirectML** | Older AMD Radeon cards (RX 400 up to RX 6000 series) and Intel Arc |
+| **UVR6 DirectML** | Older AMD Radeon cards (RX 400 up to RX 6000 series) and Intel Arc, on Windows 10 version 2004 or newer |
 
 Please Note:
 - If you pick an installer that doesn't match your card, Setup tells you which one does before anything is installed.
 - One model comes with every installer, so you can separate a song right away. You download the others you want from the Download Center inside UVR6, so plan for extra disk space.
-- Please only download UVR from this page or from [ultimatevocalremover.com](https://ultimatevocalremover.com). Those are the only official downloads.
+- Please only download UVR from this page or from one of our official websites: [uvr6.ai](https://uvr6.ai), [ultimatevocalremover.com](https://ultimatevocalremover.com) and [ultimatevocalremover.ai](https://ultimatevocalremover.ai). Those are the only official downloads.
 
-### Mac and Linux
+### Mac
 
-- **Windows:** available now.
-- **Mac:** follows shortly after.
-- **Linux:** coming after the Mac version.
+UVR6 for Mac comes as two apps. Pick the one that matches your Mac:
+
+| Download | Macs | macOS |
+|---|---|---|
+| **UVR6 for Apple Silicon** (the arm64 file) | Macs with an M1 chip or newer | Ventura 13.4 or newer |
+| **UVR6 for Intel** (the x86_64 file) | Macs with an Intel processor | Monterey 12 or newer |
+
+macOS stops UVR6 the first time you open it, because it isn't signed with Apple yet. [How to open it](docs/INSTALLATION.md#mac).
+
+### Linux
+
+Coming after the Mac version.
 
 ### Looking for UVR5?
 
@@ -66,13 +79,43 @@ The Help Guide inside UVR6 has been greatly extended. It explains every option: 
 - [Troubleshooting](docs/TROUBLESHOOTING.md): the logs, GPU Safe Mode, and how to report an issue.
 - [Building From Source](docs/BUILDING_FROM_SOURCE.md): for developers.
 
+## Privacy: When UVR Goes Online
+
+Your audio never leaves your computer. Every model runs on your own processor or graphics card. UVR has no account, no tracking, no analytics and no advertising, and it never sends your files, file names, folders, settings or anything about your hardware.
+
+UVR does go online for a few things. Each one is a plain download: UVR asks for a file and sends nothing about you. The only thing UVR adds to a request is its own version (for example `UVR6/v6.0.3`). Like any download, the site that answers can see your IP address. Those sites are GitHub for almost everything, plus Hugging Face, Google Drive, Zenodo and Meta's file server for some models.
+
+**On its own, when UVR starts**
+
+| What | Why | How to turn it off |
+| --- | --- | --- |
+| A short connection check to github.com | To know if the Download Center can be used | Start UVR with `--offline` |
+| The bulletin | News from the developer, shown in the Help Guide | Start UVR with `--offline` |
+| The update check | To tell you when a new version is out | Start UVR with `--offline` |
+| Model information tables | Keeps the settings UVR knows for each model up to date | Start UVR with `--offline` |
+| The daily count, once a day | So the developer can see roughly how many copies of UVR are opened each day. It downloads one tiny file and GitHub counts the download. No ID, nothing about you | Untick **Count this copy** on the General page |
+
+**Only when you ask for it**
+
+- **Download Center:** the model list when you open it, and the models you choose to download.
+- **Install from a Hugging Face link:** the files at the link you paste.
+- **Updates:** UVR downloads a new version when you click **Download and Install**. It only does this on its own if you answered Yes to automatic updates. You can change that on the General page.
+- **Links:** Donate, Report a Problem and the links in the Help Guide open in your own browser.
+
+**What never happens**
+
+- Crash reports and support logs are saved on your computer only. UVR never uploads them. If you choose to share one, you send it yourself.
+- Nothing is sent while you separate, convert or play audio.
+
+With `--offline`, UVR contacts nothing at all, and everything except downloads works the same.
+
 ## License
 
 The **Ultimate Vocal Remover** code is [MIT-licensed](LICENSE).
 
 Please Note:
 - The MIT license covers the UVR code only. It does not cover the libraries, programs, fonts, networks or models that UVR brings together. Each of those keeps its own license, set by its own authors. You can find every one of them, with their authors and licenses, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- The MIT license covers the code, not the name. The names **Ultimate Vocal Remover**, **UVR**, **UVR5** and **UVR6**, and the UVR logo, are not licensed for anyone else to use. You're welcome to build on the code, but please don't use these names or the logo for your own app, website, service or download page, or in any way that suggests it's official or made by us.
+- The MIT license covers the code, not the name. The names **Ultimate Vocal Remover**, **UVR**, **UVR5** and **UVR6**, and the UVR logo, are not licensed for anyone else to use. You're welcome to build on the code, but please don't use these names or the logo for your own app, website, service or download page, or in any way that suggests it's official or made by us. Our only official websites are [uvr6.ai](https://uvr6.ai), [ultimatevocalremover.com](https://ultimatevocalremover.com) and [ultimatevocalremover.ai](https://ultimatevocalremover.ai). UVR is free, so any other site that uses the UVR name or charges for it is not ours. The one exception is UVR Online (uvronline.app), an independent site that uses the UVR name with permission.
 - The models in the Download Center come from many people across the community. Please check each model's license before using it in your own work, and credit its authors.
 - For all third-party application developers who wish to use UVR's code or models, please honor the MIT license by providing credit to UVR and its developers.
 
@@ -86,6 +129,9 @@ Please Note:
 
 - **Testers**
     - Thank you to everyone who tested UVR6 before its release, starting with becruily and isling.
+
+- **Translations**
+    - [KB-FW](https://github.com/KB-FW): translated UVR6 into Korean. Thank you!
 
 - **UVR5 Credits**
     - [ZFTurbo](https://github.com/ZFTurbo): created and trained the MDX23C models.
@@ -106,6 +152,7 @@ UVR6 runs these networks. Thank you to their authors.
 - [Demucs](https://github.com/facebookresearch/demucs): Alexandre Defossez and Meta Platforms, Inc.
 - [Music Source Separation Training](https://github.com/ZFTurbo/Music-Source-Separation-Training): Roman Solovyev (ZFTurbo). The training and reference code for MDX23C, Roformer, SCNet and Bandit.
 - [BS-RoFormer and Mel-Band RoFormer](https://github.com/lucidrains/BS-RoFormer): Phil Wang (lucidrains), after the papers by ByteDance
+- [DeFormer](https://github.com/facebookresearch/DeFormer): Or Tal and Yossi Adi (Meta). UVR6 runs DeFormer models with its own code.
 - [SCNet](https://github.com/starrytong/SCNet): Weinan Tong (starrytong) and co-authors
 - [Bandit](https://github.com/kwatcharasupat/bandit): Karn N. Watcharasupat
 - [Bandit v2](https://github.com/kwatcharasupat/bandit-v2): Karn N. Watcharasupat, Chih-Wei Wu and Iroro Orife
@@ -132,9 +179,12 @@ The Download Center offers models from these authors. Thank you for sharing your
 - [Kimberley Jensen](https://huggingface.co/KimberleyJSN/melbandroformer): Kim Vocal 1 and 2, Kim Inst and MelBand Roformer Kim.
 - [unwa](https://huggingface.co/pcunwa): BS-Roformer and Mel-Band Roformer models.
 - [Gabox](https://huggingface.co/GaboxR67/MelBandRoformers): Mel-Band Roformer models.
-- jarredou: DrumSep, with aufr33.
+- jarredou: DrumSep, with aufr33, and the BigShifts method.
+- becruily: Mel-Band Roformer Deux.
+- Lew: the Apollo Universal and Vocal Enhancer models.
+- [JusperLee](https://github.com/JusperLee/Apollo): the Apollo MP3 restoration model.
 - [anvuew](https://huggingface.co/anvuew): BS-Roformer karaoke and dereverb models.
-- [gilliaan](https://huggingface.co/gilliaan/Stereoize-Models): the Duality and Stereoize models.
+- [gilliaan](https://huggingface.co/gilliaan/Stereoize-Models): the SpatialFormer network and its models, and the Duality and Stereoize models.
 - wesleyr36: the phantom centre and similarity models.
 - [Lambda001](https://huggingface.co/Lambda001/BandSplitPolarFormers): BS-Polarformer solo voice models.
 - [XLANCE Lab](https://huggingface.co/chenxie95/xlance-msr-ckpt): the xlance MSR models.
@@ -146,6 +196,12 @@ The Download Center offers models from these authors. Thank you for sharing your
 - [pitbulldale305](https://huggingface.co/pitbulldale305/pitbull_UniverSR_EDM_epoch206): a UniverSR checkpoint for EDM.
 
 </details>
+
+## Missing a Credit?
+
+UVR is built on the work of a lot of people, and I want every one of them credited. If a model, a feature or a method in UVR is missing its credit, or a credit is wrong, please let me know!
+
+Please send me a pull request that adds the name to the [Credits](#credits) above, with a link to the work. Tell me what it's for and where it comes from, and I'll add it here and to the credits in UVR.
 
 ## Contributing
 

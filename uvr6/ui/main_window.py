@@ -36,11 +36,12 @@ import logging
 import os
 import sys
 import shutil
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication, QEvent, QFileSystemWatcher, QRectF, QSize, Qt, QTimer, QUrl
+from PySide6.QtCore import QCoreApplication, QEvent, QFileSystemWatcher, QRectF, QSize, Qt, QTimer, QUrl, Slot
 from PySide6.QtGui import QCloseEvent, QColor, QFont, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QHBoxLayout, QInputDialog, QMainWindow, QMenu, QMessageBox, QProgressBar, QPushButton,
@@ -49,6 +50,7 @@ from PySide6.QtWidgets import (
 
 from uvr6.ui.widgets.glide_progress import GlideProgressBar
 from uvr6 import constants as c
+from uvr6.inference import run_clock
 from uvr6.inference.context import EnsembleSelection, JobContext
 from uvr6.inference.outputs import ResultBundle
 from uvr6.inference.job import INPUT_EXT, SeparationJob, expand_input_paths, long_path_warning, storage_check, validate_job
@@ -71,6 +73,7 @@ from uvr6.ui.widgets.common import ConsoleWidget, IconButton, OptionCombo, PathR
 from uvr6.ui.widgets.play_button import PlayButton
 from uvr6.ui.widgets.run_options import RunOptionsButton
 from uvr6.ui.widgets.segmented import SegmentedControl
+from uvr6.ui.widgets.time_left import ConsoleCorner
 from uvr6.ui.windows import available_geometry, frame_extra, order_tabs, room_for, screen_override
 from uvr6.ui.dialogs.output_conflict import ConflictPrompt, QuestionPrompt
 from uvr6.ui.workers import AudioToolWorker, FunctionWorker, QtReporter, SeparationWorker, still_running
@@ -92,7 +95,7 @@ def audio_filter() -> str:
 # puts back with every other setting (UVR5 reset its whole General page)
 RESET_WINDOW_KEYS = ("ui_theme", "ui_font", "ui_scale", "ui_language", "gpu_safe_mode", "is_show_advanced_main", "is_animate_banner",
                      "is_keep_windows_centered", "is_open_results_player", "is_audible_scrub", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_reduce_motion",
-                     "is_screen_reader_announcements", "is_high_contrast_outlines")
+                     "is_screen_reader_announcements", "is_high_contrast_outlines", "stop_icon", "is_splash_progress")
 
 
 def restart_command(argv: list[str] | None = None, executable: str | None = None, frozen: bool | None = None) -> list[str]:
@@ -228,7 +231,8 @@ LOOK_KEYS = ("ui_scale", "ui_theme", "ui_font", "ui_language", "is_high_contrast
 WORKFLOW_DEFER_MS = 18    # a mode click switches one refresh later, after its button has shown the click (_on_workflow)
 SETTINGS_LISTS_AFTER_MS = 450     # the installer and the model lists are asked for this long after the guide's first open (open_settings)
 RESTYLE_WORDS = tr_noop("Just a moment...")  # what the card over the windows says while UVR restyles (apply_theme)
-RESTYLE_CARD_OFF = sys.platform == "darwin"     # no "Applying theme" card on a Mac, its restyle is quick (apply_theme)
+# The card is the same on a Mac as on Windows since 17 December 2026: it comes in at once, for every restyle
+# (apply_theme). state_fade puts it on a Mac's screen itself, which draws nothing new while the change runs
 
 
 MIN_BODY_WIDTH = 780      # the body never gets narrower than this (at scale 1.0)
@@ -568,6 +572,38 @@ SCREEN_SETTLE_MS = 150    # a screen change counts once it has been quiet this l
                           # crosses the edge a few times, and the native drag is never fought mid motion)
 
 
+SONG_LENGTH_FILES_MAX = 2000    # a batch longer than this: the rest go by the average, as before
+SONG_LENGTH_SECONDS_MAX = 10.0  # the whole reading stops after this long (a slow drive): the rest go by the average
+SONG_LENGTH_HEADERS = {".wav", ".wave", ".flac", ".aif", ".aiff", ".aifc", ".w64", ".rf64", ".caf"}
+
+
+def song_lengths(paths, ranges=None, sample=None, stop=None) -> list:
+    """How long each song runs, in seconds, for the time left: the length a file's header gives (only formats whose
+    header says it; an MP3 or M4A would have to be scanned), cut to its In and Out range or to Sample Mode's length,
+    as the run cuts it. None where it is not known. Never raises; stops when ``stop`` is set or it has taken too long."""
+    found, began = [], time.monotonic()
+    for number, path in enumerate(paths):
+        seconds = None
+        try:
+            if (number < SONG_LENGTH_FILES_MAX and not (stop is not None and stop.is_set())
+                    and time.monotonic() - began < SONG_LENGTH_SECONDS_MAX):
+                cut = (ranges or {}).get(path)
+                if cut:
+                    seconds = max(0.0, float(cut[1]) - float(cut[0])) or None
+                elif os.path.splitext(str(path))[1].lower() in SONG_LENGTH_HEADERS:
+                    import soundfile as sf
+
+                    info = sf.info(str(path))
+                    if info.samplerate > 0 and info.frames > 0:
+                        seconds = float(info.frames) / float(info.samplerate)
+                        if sample:
+                            seconds = min(seconds, float(sample))
+        except Exception:  # noqa: BLE001 (gone, damaged, locked: that song goes by the average)
+            seconds = None
+        found.append(seconds)
+    return found
+
+
 class MainWindow(QMainWindow):
     def __init__(self, ctx: UIContext):
         super().__init__()
@@ -603,8 +639,12 @@ class MainWindow(QMainWindow):
         self._update_notice = None      # the newer UVR the update notice offers, once it was read
         self._update_announced = False  # the console said so (once a session)
         self._update_asking = False     # Check for Updates is waiting for its answer
+        self._background_update = None  # (worker, notice) of Update UVR Automatically's download
+        self._auto_pending = False      # the update waiting for the close came from that download
+        self._auto_update_on = self._auto_update_active()
         self._device_info = None
         self.ctx.is_processing = lambda: self.is_busy()     # a remix being made counts (an alias, the look lock)
+        self.ctx.adding_models = self.adding_models          # Delete Models waits for a download or an install
 
         i18n.bind_text(self, "Ultimate Vocal Remover", "setWindowTitle")
         # the icon follows the theme where the system shows it large (the taskbar), never in the
@@ -633,6 +673,14 @@ class MainWindow(QMainWindow):
         self._progress_reset.setSingleShot(True)
         self._progress_reset.setInterval(2500)
         self._progress_reset.timeout.connect(self._reset_progress_if_idle)
+        # the time left of a run: asked for once a second, only while one is on (_tick_time_left)
+        self._run_left = None           # uvr6.inference.time_left.TimeLeft of the run
+        self._run_lengths_stop = threading.Event()  # set: the reading of the run's song lengths stops
+        self._run_began = 0.0
+        self._run_asked = False         # a question was on the screen at the last look
+        self._time_left_timer = QTimer(self)
+        self._time_left_timer.setInterval(1000)
+        self._time_left_timer.timeout.connect(self._tick_time_left)
 
         self._self_resizing = False            # a resize the window makes itself is in progress (never the user's)
         self._page_grown = 0                   # what the window grew by itself for pages (PAGE_GROW_MAX)
@@ -853,7 +901,7 @@ class MainWindow(QMainWindow):
         self.start_button.setProperty("role", "primary")
         self.start_button.setCursor(Qt.PointingHandCursor)
         self.start_button.clicked.connect(lambda _checked=False: self.start_processing())
-        self.stop_button = IconButton("stop_circle.svg")
+        self.stop_button = IconButton(self._stop_artwork())
         i18n.bind_text(self.stop_button, "Stop Processing", "setAccessibleName")
         self.ctx.hints.topic(self.stop_button, "stop")
         self.ctx.hints.topic(self.start_button, "start_processing")
@@ -881,6 +929,9 @@ class MainWindow(QMainWindow):
         self.console = ConsoleWidget()
         i18n.bind_text(self.console, "Console", "setAccessibleName")
         self.ctx.hints.topic(self.console, "console")
+        # at its bottom: the graphics card for a few seconds, and the time remaining while a run is on
+        self.time_left = ConsoleCorner(self.console)
+        i18n.bind(self.time_left, self.time_left.retranslate)
         # a console that shows the end of its text keeps showing it when it gets shorter (Advanced
         # Controls opening, a smaller window), so the last lines never slide out under its bottom
         # edge. A console the user scrolled up stays where they left it
@@ -1049,6 +1100,10 @@ class MainWindow(QMainWindow):
         self.ctx.hints.set_enabled(bool(self.settings.help_hints_var))
 
     def _on_setting_changed(self, key: str, value) -> None:
+        if key in ("is_auto_update_app", "is_auto_update_asked"):
+            self._auto_update_changed(self._auto_update_active())
+        if key in ("device_set", "is_use_directml") and getattr(self, "_card_said", False):
+            self._look_for_card()
         if key == "is_audible_scrub":
             from uvr6.ui.player import engine as player_engine
 
@@ -1079,6 +1134,12 @@ class MainWindow(QMainWindow):
         elif key in ("is_animate_banner", "is_reduce_motion"):
             # a stop glides to the resting frame, unless motion is to be reduced: then it is simply there
             self.banner.set_animated(self._banner_may_move(), glide=not bool(self.settings.is_reduce_motion))
+        elif key == "stop_icon":
+            artwork = self._stop_artwork()
+            if artwork != self.stop_button.artwork:
+                from uvr6.ui import state_fade
+
+                state_fade.change(self.stop_button, lambda: self.stop_button.set_artwork(artwork))
         elif key == "is_screen_reader_announcements":
             accessibility.set_announcements_enabled(bool(value))
         elif key == "is_high_contrast_outlines":
@@ -1098,6 +1159,11 @@ class MainWindow(QMainWindow):
             if key in ("device_set", "is_use_directml"):
                 self._detect_chosen_device()        # another card: its name and memory, not the first one's
         self._autosave.start()
+
+    def _stop_artwork(self) -> str:
+        """The Stop button's icon (Settings, General, Stop Button Icon). The square is a little larger than
+        the players' stop.svg, so it has the weight of the circle and of the Play button beside it."""
+        return "stop_square.svg" if str(self.settings.stop_icon) == "Square" else "stop_circle.svg"
 
     def _look_now(self) -> tuple:
         """What the window's look is made of: theme, text size, font and strong outlines."""
@@ -1146,14 +1212,12 @@ class MainWindow(QMainWindow):
         # look frozen. What shows instead: each window's old look, with a card that fades in
         # naming the change and a bar that moves on while Qt restyles (state_fade.hold, watch_change and
         # set_progress), and the busy pointer, which Windows animates by itself.
-        # On a Mac the restyle is quick, so no card is shown there: the old look still fades into
-        # the new one
-        badge = self._restyle_badge() if pictures and not RESTYLE_CARD_OFF else None
+        widgets = len(QApplication.allWidgets())
+        badge = self._restyle_badge() if pictures else None
         label = getattr(self, "_restyle_label", None)
         self._restyle_label = None
         if badge is not None and label:
             badge["text"] = label
-        widgets = len(QApplication.allWidgets())
         if badge is not None:
             badge["expected"] = state_fade.expected_change_s(widgets)
         if pictures:
@@ -1473,7 +1537,7 @@ class MainWindow(QMainWindow):
             for window in (self.settings_dialog, self.help_window, self.results_window):
                 if window is not None and hasattr(window, "retranslate"):
                     window.retranslate()
-            self.notify(tr("Language: {0}").format(i18n.available_languages().get(i18n.current_language(), "English")))
+            self.notify(tr("Language: {0}").format(i18n.language_choices().get(i18n.current_choice(), "English")))
             QCoreApplication.sendPostedEvents(None, QEvent.LayoutRequest)
             self.windows.recenter_fresh()
             self._theme_fade(pictures, soft=True)
@@ -2900,12 +2964,62 @@ class MainWindow(QMainWindow):
     def _set_progress(self, value: float) -> None:
         # the fraction too, so the fill keeps moving between whole percents
         self.progress.set_progress(value)
+        if self._run_left is not None:
+            self._run_left.progress(value, run_clock.elapsed(self._run_began), getattr(self.reporter, "total_steps", 1))
         self._mirror_console_progress()
         # a quarter, half and three quarters of the job (never every percent) go to the screen reader
         quarter = min(3, int(value) // 25)
         if self.is_processing() and quarter > self._announced_quarter and 0 < quarter < 4:
             self._announced_quarter = quarter
             self.announce(tr("{0} percent done").format(quarter * 25))
+
+    # --- the time left of a run -------------------------------------------------------------------
+    def _begin_time_left(self, job) -> None:
+        from uvr6.inference.time_left import WORK_END, TimeLeft
+
+        tool = None if isinstance(job, SeparationJob) else getattr(job, "tool", None)
+        files = len(getattr(job, "input_paths", None) or ()) if tool is None else 1
+        # these two tools' bars run to the end of the model's work, every other one keeps its last tenth for saving
+        self._run_left = estimate = TimeLeft(1.0 if tool in (c.AUDIOSR_UPSCALE, c.AUDIO_TO_MIDI) else WORK_END, files)
+        self._run_lengths_stop.set()            # a reading for the run before stops
+        if files > 1:
+            # the songs' lengths, so a long song after a short one is not taken for another short one. Off the
+            # window's thread (headers only, but a sleeping drive or a network share can take seconds to answer);
+            # until they come, and for a song that does not say, the estimate goes without
+            stop = self._run_lengths_stop = threading.Event()
+            paths, ranges = list(job.input_paths), dict(getattr(job, "ranges", None) or {})
+            sample = float(job.settings.model_sample_mode_duration) if bool(job.settings.model_sample_mode) else None
+
+            def arrived(seconds, estimate=estimate):
+                if self._run_left is estimate and not stop.is_set():
+                    estimate.set_audio(seconds)
+
+            self._run_background(lambda: song_lengths(paths, ranges, sample, stop), arrived, lambda *_: None)
+        self._run_began = run_clock.start()
+        self._run_asked = False
+        self._time_left_timer.start()
+        self.time_left.end_card()
+        self.time_left.set_seconds(None)     # no line until there is a number: a short run shows none
+
+    def _tick_time_left(self) -> None:
+        estimate, reporter = self._run_left, self.reporter
+        if estimate is None or reporter is None:
+            self._end_time_left()
+            return
+        asking = any(getattr(getattr(reporter, name, None), "is_asking", False) for name in ("conflict_prompt", "question_prompt"))
+        if asking or self._run_asked:
+            # the run waits for an answer: the time stands still, until the wait is off the run's clock
+            self._run_asked = asking
+            return
+        seconds = estimate.shown(run_clock.elapsed(self._run_began))
+        self.time_left.set_seconds(seconds)
+
+    def _end_time_left(self) -> None:
+        """The run ended, failed or was stopped: nothing is shown any more."""
+        self._run_lengths_stop.set()
+        self._run_left = None
+        self._time_left_timer.stop()
+        self.time_left.clear()
 
     def _job_context(self, process_method: str | None = None, ensemble: EnsembleSelection | None = None) -> JobContext:
         return JobContext(paths=self.ctx.paths, registry=self.ctx.registry, metadata=self.ctx.metadata,
@@ -2939,6 +3053,8 @@ class MainWindow(QMainWindow):
                 "stem_count": md.demucs_stem_count if arch == c.DEMUCS_ARCH_TYPE else md.mdx_stem_count,
                 "custom_stems": [s for s in md.demucs_source_list] if md.is_custom_demucs else [],
                 "hash": md.model_hash, "path": md.model_path, "known": md.model_data is not None,
+                # a mono network or an upmixer: Process Left and Right Separately has nothing to do for it
+                "stereo_network": md.is_stereo_network,
             }
             if arch == c.DEMUCS_ARCH_TYPE and md.model_status and not md.is_custom_demucs:
                 info["stems"] = [s.capitalize() for s in md.demucs_source_list]
@@ -3058,8 +3174,8 @@ class MainWindow(QMainWindow):
     def open_install_model(self, arch: str | None = None) -> None:
         """The Install Model window (one at a time), favouring ``arch`` when a checkpoint could be
         more than one thing. A finished install rescans and the lists follow. For the MIDI folder it
-        opens on its Manual tab: MuScriptor, the one MIDI model, can only come from a file the user
-        downloaded (its makers ask for a sign-in, so UVR can't fetch it)."""
+        opens on its Manual tab: the MIDI models (MuScriptor Small, Medium and Large) can only come from
+        a file the user downloaded (their makers ask for a sign-in, so UVR can't fetch them)."""
         from uvr6.ui.dialogs.install_model import SOURCE_MANUAL, InstallModelDialog
 
         if self.install_dialog is None:
@@ -3266,7 +3382,8 @@ class MainWindow(QMainWindow):
                 if not gpu.is_gpu:
                     gpu = None
             return {"available": available, "devices": devices.list_gpu_devices(), "describe": devices.describe(),
-                    "gpu": gpu}
+                    "gpu": gpu, "line": devices.start_line(settings.device_set, bool(settings.is_use_directml)),
+                    "old_windows": devices.old_windows()}
 
         def done(info):
             self.ctx.is_gpu_available = bool(info["available"])
@@ -3281,6 +3398,9 @@ class MainWindow(QMainWindow):
             self._device_info = info
             self.separation.on_profile_changed()
             log.info("devices: %s", info["describe"])
+            self._say_card(*info.get("line", ("", "")))
+            if info.get("old_windows"):
+                self._update_later(self.OLD_WINDOWS_AFTER_MS, lambda: self._tell_old_windows(info["old_windows"]))
             # the inference libraries are in now: their objects join the frozen startup set, so the
             # collections at a job's end never walk them (uvr6.app.freeze_startup_objects)
             from uvr6.app import freeze_startup_objects
@@ -3288,6 +3408,71 @@ class MainWindow(QMainWindow):
             QTimer.singleShot(0, freeze_startup_objects)
 
         self._run_background(work, done)
+
+    def _look_for_card(self) -> None:
+        """Another graphics card was chosen in the Settings Guide: the console's corner names that one."""
+        from uvr6.inference import device as devices
+
+        settings = self.settings.copy()
+
+        def done(line):
+            found = line[0] == devices.CARD_FOUND_TEXT
+            self.time_left.set_card(line[0] if found else "", line[1] if found else "")
+
+        self._run_background(lambda: devices.start_line(settings.device_set, bool(settings.is_use_directml)), done)
+
+    def _say_card(self, text: str, name: str = "") -> None:
+        """The graphics card UVR found stands in the console's corner for a few seconds, and on a Mac so
+        does "No GPU found" when there is none. A Windows that is too old, or a card this build cannot use, is a
+        console line instead, because it says what helps. A run that is on already has the window for itself,
+        so nothing is said then."""
+        from uvr6.inference.device import CARD_FOUND_TEXT, NO_CARD_TEXT
+        from uvr6.ui.widgets.time_left import NO_CARD_TEXT as NO_CARD_CORNER_TEXT
+
+        if not text or getattr(self, "_card_said", False):
+            return
+        self._card_said = True
+        if self.is_processing():
+            return
+        if text == CARD_FOUND_TEXT:
+            self.time_left.set_card(text, name)
+        elif text == NO_CARD_TEXT and c.IS_MACOS:
+            # a Mac with no card has nothing to read about: the corner says it where the card's name
+            # would stand, and the console stays for the run. Windows keeps the console line until
+            # v6.0.4, so its v6.0.3 behaves as it was tested
+            self.time_left.set_card(NO_CARD_CORNER_TEXT)
+        else:
+            # the other two lines (a Windows too old, a card this build cannot use) say what helps, so
+            # they stay in the console where they can be read and scrolled back to
+            self.console_note(tr(text).format(name))
+
+    OLD_WINDOWS_AFTER_MS = 1500     # once the window has settled
+    OLD_WINDOWS_RETRY_MS = 5000     # a run, a menu or another box was up: a little later
+    OLD_WINDOWS_TRIES = 720
+
+    def _tell_old_windows(self, release: str, tries: int = 0) -> None:
+        """At every start on a Windows too old for DirectML, a box says why UVR can't use the graphics card and
+        what helps, until the user ticks Don't show this again. It waits as _offer_must_wait says."""
+        try:
+            self.isVisible()
+        except RuntimeError:
+            return                  # the window is gone
+        if bool(self.settings.is_old_windows_told):
+            return
+        if self._offer_must_wait():
+            if tries < self.OLD_WINDOWS_TRIES:
+                self._update_later(self.OLD_WINDOWS_RETRY_MS, lambda: self._tell_old_windows(release, tries + 1))
+            return
+        from uvr6.ui.dialogs import old_windows
+
+        self._update_asking = True      # the other boxes at start wait for this one
+        try:
+            box, never = old_windows.notice(self, release)
+            box.exec()
+        finally:
+            self._update_asking = False
+        if never.isChecked():
+            self.ctx.binder.set_value("is_old_windows_told", True)
 
     def _detect_chosen_device(self) -> None:
         """GPU Device or DirectML changed: the device the next run will use is detected again (on a
@@ -3324,6 +3509,7 @@ class MainWindow(QMainWindow):
         self.ctx.signals.online_state_changed.emit(is_online)
         if not is_online:
             return
+        self._start_daily_count()
         paths, metadata, registry = self.ctx.paths, self.ctx.metadata, self.ctx.registry
         auto_update = bool(self.settings.is_auto_update_model_params)
 
@@ -3345,6 +3531,13 @@ class MainWindow(QMainWindow):
                 update = update_check.check()
             except update_check.UpdateCheckError as e:
                 log.info("update check: %s", e)
+            try:
+                from uvr6 import app_update
+                from uvr6.version import VERSION
+
+                app_update.clean_downloads(app_update.downloads_folder(paths.user_data_dir), VERSION)
+            except Exception as e:  # noqa: BLE001 (an old patch left over is no reason to stop)
+                log.info("old update downloads left: %s", e)
             tables = refresh_model_tables(paths, metadata) if auto_update else {"ok": False, "updated": {}, "errors": {}}
             return {"bulletin": bulletin, "tables": tables, "update": update}
 
@@ -3361,21 +3554,289 @@ class MainWindow(QMainWindow):
 
         self._run_background(work, done)
 
+    def _start_daily_count(self) -> None:
+        """The anonymous daily count (uvr6/daily_count.py): once a day an installed UVR adds one to a public
+        count on GitHub, with nothing about the user. Off with Count this copy."""
+        try:
+            from uvr6 import daily_count
+
+            settings = self.settings
+            daily_count.start(self.ctx.paths.user_data_dir, lambda: bool(settings.is_daily_count))
+        except Exception as e:  # noqa: BLE001 (a count, never an error of its own)
+            log.info("the daily count did not start: %s", e)
+
     # ------------------------------------------------------------------ application updates
+    UPDATE_OFFER_DELAY_MS = 5000                    # the box at start comes once the window has settled, after the
+                                                    # UVR5 question and the crash question had their turn
+    UPDATE_OFFER_RETRY_MS = 5000                    # and waits while a run, a remix or another box is up
+    UPDATE_OFFER_TRIES = 720                        # an hour of waiting, then the next start offers it
+    AUTO_ASK_AFTER_MS = 90_000                      # Update UVR Automatically is asked about a minute and a half
+                                                    # after the start, once, when nothing runs
+    AUTO_ASK_RETRY_MS = 5000
+    AUTO_ASK_TRIES = 720
+
+    def _auto_update_active(self) -> bool:
+        """Update UVR Automatically acts only once the user said yes to it: on by default, but nothing
+        downloads or installs by itself before the question at start (or a click on the box) was answered."""
+        return bool(self.settings.is_auto_update_app) and bool(self.settings.is_auto_update_asked)
+
     def _update_found(self, notice, announce: bool = False) -> None:
         """What the update notice offers. A newer UVR is said on the console once a session, with
-        Verbose Mode on or off (UVR5 wrote the same line at every start)."""
+        Verbose Mode on or off (UVR5 wrote the same line at every start). At the start (announce):
+        with Update UVR Automatically on (and said yes to), the patch downloads in the background and
+        installs as UVR closes, otherwise the Update Found box offers it, at every start until UVR is
+        updated."""
         self._update_notice = notice
         if notice is None or not announce or self._update_announced:
             return
         self._update_announced = True
         from uvr6.inference import messages
 
+        if self._auto_update_active() and self._can_install_update(notice) and not self._update_needs_rights():
+            self._download_in_background(notice)
+            return
         self.console_note(messages.NEW_UPDATE_FOUND_TEXT(notice.version).strip("\n"))
+        self._update_later(self.UPDATE_OFFER_DELAY_MS, lambda: self._offer_update_at_start(notice))
+
+    def _update_later(self, ms: int, call) -> None:
+        """A timer of the window's own: it ends with the window, and a call never outlives it."""
+        timer = QTimer(self)
+        timer.setSingleShot(True)
+        timer.timeout.connect(call)
+        timer.timeout.connect(timer.deleteLater)
+        timer.start(ms)
+
+    def _auto_update_changed(self, on: bool) -> None:
+        """Update UVR Automatically ticked during a session: an update already found starts downloading now.
+        Unticked: nothing installs as UVR closes, and a download in the background stops (what it has
+        downloaded stays for the next time)."""
+        from uvr6 import app_update
+
+        if on == self._auto_update_on:
+            return                  # the same value again (a saved setting loaded, a reset): nothing to do
+        self._auto_update_on = on
+        if not on:
+            if self._auto_pending:
+                app_update.cancel_install_at_close()    # one the user chose (Later, Keep Working) stays
+                self._auto_pending = False
+                self._refresh_update_button()
+            held, self._background_update = self._background_update, None
+            if held is not None:
+                held[0].stop()
+            return
+        notice = self._update_notice
+        if (notice is None or app_update.pending_at_close() is not None or not self._can_install_update(notice)
+                or self._update_needs_rights()):
+            return
+        self._download_in_background(notice)
+
+    @staticmethod
+    def _update_needs_rights() -> bool:
+        """An install for every user needs administrator rights: never asked for silently, so such an
+        install gets the box instead of the background update."""
+        from uvr6 import app_update
+
+        try:
+            return app_update.needs_rights(app_update.install_folder())
+        except Exception:  # noqa: BLE001 (when in doubt, ask the user)
+            return True
+
+    def _download_in_background(self, notice) -> bool:
+        """Update UVR Automatically: the patch downloads on a thread of its own, with no window. Once it is
+        checked, it waits for UVR to close (uvr6.app_update.install_at_close). Not while another download
+        of the patch runs (the update window's, or this one's): two would write the same file."""
+        from uvr6 import app_update
+        from uvr6.inference import messages
+        from uvr6.ui.dialogs.update_download import _RUNNING, PatchWorker
+
+        if self._background_update is not None or any(old.is_running() for old in list(_RUNNING)):
+            return False
+        self.console_note(messages.UPDATE_DOWNLOADING_TEXT(notice.version))
+        worker = PatchWorker(notice.patch, app_update.downloads_folder(self.ctx.paths.user_data_dir))
+        worker.finished_ok.connect(self._background_update_ready)
+        worker.failed.connect(self._background_update_failed)
+        self._background_update = (worker, notice)
+        worker.start()
+        return True
+
+    @Slot(str)
+    def _background_update_ready(self, path: str) -> None:
+        held = getattr(self, "_background_update", None)
+        if held is None or self.sender() is not held[0]:
+            return
+        self._background_update = None
+        notice = held[1]
+        if not self._auto_update_active():
+            return                  # unticked while it downloaded: nothing installs by itself
+        self._install_later(path, notice.patch)
+        self._auto_pending = True
+
+    @Slot(str, str)
+    def _background_update_failed(self, kind: str, message: str) -> None:
+        held = getattr(self, "_background_update", None)
+        if held is None or self.sender() is not held[0]:
+            return
+        self._background_update = None
+        if kind == "cancelled":
+            return                  # Check for Updates' window took the download over
+        from uvr6.inference import messages
+
+        log.info("background update download stopped (%s): %s", kind, message)
+        self.console_note(messages.UPDATE_DOWNLOAD_FAILED_TEXT(held[1].version))
+
+    def _offer_must_wait(self) -> bool:
+        """A box of its own at start (the Update Found box, the Update UVR Automatically question) waits
+        while a run or a remix goes on, while another box, a menu, the Bring Over from UVR5 window or the
+        crash question is up or still to come, while the update downloads in its window, and while the
+        window is minimized."""
+        from PySide6.QtWidgets import QApplication
+
+        from uvr6.ui.dialogs.update_download import _RUNNING
+
+        dialog = getattr(self, "update_dialog", None)
+        try:
+            downloading = dialog is not None and dialog.isVisible()
+        except RuntimeError:
+            downloading = False     # closed and deleted
+        return bool(self._update_asking or self.is_busy() or QApplication.activeModalWidget() is not None
+                    or QApplication.activePopupWidget() is not None or self.uvr5_import_window is not None
+                    or self.__dict__.get("_crash_pending") or self.__dict__.get("_uvr5_search_pending")
+                    or downloading or any(worker.is_running() for worker in list(_RUNNING))
+                    or not self.isVisible() or self.isMinimized())
+
+    def _offer_update_at_start(self, notice, tries: int = 0) -> None:
+        """The Update Found box at start, after the window has settled, at every start until UVR is
+        updated (Not Now asks again next time). It waits as _offer_must_wait says."""
+        try:
+            self.isVisible()
+        except RuntimeError:
+            return                  # the window is gone
+        if self._auto_update_active() and self._can_install_update(notice) and not self._update_needs_rights():
+            return                  # ticked since: the update downloads in the background instead
+        from uvr6 import app_update
+
+        if app_update.pending_at_close() is not None:
+            return                  # downloaded already (Later, Keep Working): Restart to Update is offered
+        if self._offer_must_wait():
+            if tries < self.UPDATE_OFFER_TRIES:
+                self._update_later(self.UPDATE_OFFER_RETRY_MS, lambda: self._offer_update_at_start(notice, tries + 1))
+            return
+        self._update_asking = True
+        try:
+            self._present_update(notice, self)
+        finally:
+            self._update_asking = False
+
+    def offer_auto_update_question_soon(self) -> None:
+        """The application's start: Update UVR Automatically is on by default, but UVR asks first. About a
+        minute and a half after the start, when nothing runs, a box asks whether UVR may update itself.
+        Yes keeps it on, No turns it off, and a box closed without an answer asks again at the next start.
+        Only a copy that can update itself silently asks: the installed Windows build, installed for this
+        user. A click on the box in the Settings Guide is an answer too."""
+        if self._auto_update_question_due():
+            self._update_later(self.AUTO_ASK_AFTER_MS, self._ask_auto_update)
+
+    def _auto_update_question_due(self) -> bool:
+        if bool(self.settings.is_auto_update_asked) or not bool(self.settings.is_auto_update_app):
+            return False            # answered, or unticked: the user chose
+        if sys.platform != "win32":
+            return False            # a Mac or Linux UVR is updated from its download page: nothing to ask
+        from uvr6 import app_update
+
+        try:
+            if app_update.install_folder() is None:
+                return False        # run from the source, or not the Windows build
+        except Exception:  # noqa: BLE001 (when in doubt, no question)
+            return False
+        return not self._update_needs_rights()
+
+    def _ask_auto_update(self, tries: int = 0) -> None:
+        try:
+            self.isVisible()
+        except RuntimeError:
+            return                  # the window is gone
+        if not self._auto_update_question_due():
+            return                  # answered or unticked meanwhile
+        if self._offer_must_wait():
+            if tries < self.AUTO_ASK_TRIES:
+                self._update_later(self.AUTO_ASK_RETRY_MS, lambda: self._ask_auto_update(tries + 1))
+            return
+        self._update_asking = True
+        try:
+            answer = self._auto_update_choice(self)
+        finally:
+            self._update_asking = False
+        if answer is None:
+            return                  # closed without an answer: asked again at the next start
+        log.info("Update UVR Automatically: the user said %s", "yes" if answer else "no")
+        self.ctx.binder.set_values({"is_auto_update_app": answer, "is_auto_update_asked": True})
+
+    def _auto_update_choice(self, parent) -> bool | None:
+        """The question: True for Yes, False for No, None when the box was closed without an answer."""
+        box = QMessageBox(QMessageBox.Question, tr("Update UVR Automatically"),
+                          tr("Would you like UVR to keep itself up to date?\n\nWhen a new version comes out, UVR "
+                             "downloads it in the background and installs it when you close UVR. Nothing changes "
+                             "while you're working, and your settings and models stay as they are.\n\nYou can "
+                             "change this any time with Update UVR automatically on the General page of the "
+                             "Settings Guide."),
+                          QMessageBox.Yes | QMessageBox.No | QMessageBox.Cancel, parent)
+        box.setTextFormat(Qt.PlainText)
+        box.setDefaultButton(QMessageBox.Yes)
+        later = box.button(QMessageBox.Cancel)
+        later.hide()                # Escape and the close button: no answer, asked again next time
+        box.setEscapeButton(later)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked is box.button(QMessageBox.Yes):
+            return True
+        if clicked is box.button(QMessageBox.No):
+            return False
+        return None
+
+    def _present_update(self, notice, parent) -> None:
+        """The Update Found box: Download and Install (this copy can update itself), else open the
+        download page."""
+        if self._can_install_update(notice):
+            text = tr("Ultimate Vocal Remover {version} is available!\n\nWould you like to download and install it now?").format(
+                version=notice.version)
+            if notice.message:
+                text = notice.message + "\n\n" + text
+            choice = self._update_choice(parent, text)
+            if choice == "install":
+                self.download_update(notice, parent)
+            elif choice == "page":
+                from PySide6.QtGui import QDesktopServices
+
+                QDesktopServices.openUrl(QUrl(notice.page))
+            return
+        text = tr("Ultimate Vocal Remover {version} is available!\n\nWould you like to open the download page?").format(
+            version=notice.version)
+        if notice.message:
+            text = notice.message + "\n\n" + text
+        answer = QMessageBox.question(parent, tr(S.UPDATE_FOUND_TEXT), text, QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
+        if answer == QMessageBox.Yes:
+            from PySide6.QtGui import QDesktopServices
+
+            QDesktopServices.openUrl(QUrl(notice.page))
 
     def check_for_updates(self) -> None:
         """Check for Updates on the General page: the notice is read now and the answer comes in a
-        box. An update opens its download page in the browser, on the user's yes."""
+        box. An update with a patch for this build is downloaded and installed here on the user's yes
+        (download_update), any other opens its download page in the browser. While an update waits for UVR's
+        close the button reads Restart to Update, and does that. While one downloads behind its window (Keep
+        Working), the window comes back."""
+        from uvr6 import app_update
+
+        if app_update.pending_at_close() is not None:
+            self.restart_to_update()
+            return
+        old = getattr(self, "update_dialog", None)
+        try:
+            if old is not None and old.state == "background":
+                old.show_again()
+                return
+        except RuntimeError:
+            pass                    # closed and deleted
         if self._update_asking:
             return
         self._update_asking = True
@@ -3395,15 +3856,7 @@ class MainWindow(QMainWindow):
             if notice is None:
                 QMessageBox.information(over(), tr(S.CHECK_FOR_UPDATES_TEXT), tr("You have the latest version of UVR!"))
                 return
-            text = tr("Ultimate Vocal Remover {version} is available!\n\nWould you like to open the download page?").format(
-                version=notice.version)
-            if notice.message:
-                text = notice.message + "\n\n" + text
-            answer = QMessageBox.question(over(), tr(S.UPDATE_FOUND_TEXT), text, QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
-            if answer == QMessageBox.Yes:
-                from PySide6.QtGui import QDesktopServices
-
-                QDesktopServices.openUrl(QUrl(notice.page))
+            self._present_update(notice, over())
 
         def fail(_message):
             self._update_asking = False
@@ -3411,6 +3864,163 @@ class MainWindow(QMainWindow):
                                 tr("UVR could not check for updates. Please check your internet connection and try again."))
 
         self._run_background(work, done, fail)
+
+    @staticmethod
+    def _can_install_update(notice) -> bool:
+        """Whether this copy can download and install the update itself: the installed Windows build, with a
+        patch for it in the notice."""
+        from uvr6 import app_update
+
+        return getattr(notice, "patch", None) is not None and app_update.install_folder() is not None
+
+    def _update_choice(self, parent, text: str) -> str:
+        """Download and Install, Open Download Page or Not Now: "install", "page" or ""."""
+        box = QMessageBox(QMessageBox.Information, tr(S.UPDATE_FOUND_TEXT), text, QMessageBox.NoButton, parent)
+        box.setTextFormat(Qt.PlainText)          # the notice's message is shown as written, never as a page
+        install = box.addButton(tr("Download and Install"), QMessageBox.AcceptRole)
+        page = box.addButton(tr("Open Download Page"), QMessageBox.ActionRole)
+        later = box.addButton(tr("Not Now"), QMessageBox.RejectRole)
+        box.setDefaultButton(install)
+        box.setEscapeButton(later)
+        box.exec()
+        clicked = box.clickedButton()
+        return "install" if clicked is install else "page" if clicked is page else ""
+
+    def download_update(self, notice, parent=None) -> None:
+        """The window that downloads the patch with a progress bar, then Restart to Update or Later. Keep Working
+        hides it while the download goes on."""
+        from uvr6 import app_update
+        from uvr6.ui.dialogs.update_download import UpdateDownloadDialog
+
+        old = getattr(self, "update_dialog", None)
+        try:
+            if old is not None and old.state == "background":
+                old.show_again()
+                return
+            if old is not None and old.isVisible():
+                old.raise_()
+                old.activateWindow()
+                return
+        except RuntimeError:
+            pass                    # closed and deleted
+        dialog = UpdateDownloadDialog(notice.patch, app_update.downloads_folder(self.ctx.paths.user_data_dir),
+                                      notice.page, install=self._restart_with_update, blocker=self.close_blocker,
+                                      parent=parent or self, later=self._install_later, said=self.console_note)
+        dialog.setAttribute(Qt.WA_DeleteOnClose, True)
+        self.update_dialog = dialog
+        dialog.start()
+        dialog.open()
+
+    def install_update(self, path, offer=None) -> None:
+        """Starts the downloaded patch for this install (checked again first), then closes UVR. The patch
+        installer changes the files and its last page opens UVR again. Raises OSError when the patch can't
+        be started (UVR stays open). The caller asked close_blocker first."""
+        from uvr6 import app_update
+
+        folder = app_update.install_folder()
+        if folder is None:
+            raise OSError(tr("This copy of UVR is not an installed one."))
+        app_update.start_patch(path, folder, offer)
+        app_update.cancel_install_at_close()        # installed now, not a second time as UVR closes
+        self._auto_pending = False
+        self._refresh_update_button()
+        log.info("update: started %s for %s", path, folder)
+        QTimer.singleShot(0, self._close_for_update)
+
+    def _close_for_update(self) -> None:
+        """UVR closes as at any close (settings kept, the splash's picture kept), so the patch can install. A
+        close that was refused keeps the update for a later close, without opening UVR again then."""
+        from uvr6 import app_update
+
+        if not self.close():
+            waiting = app_update.pending_at_close()
+            if waiting is not None and app_update.relaunch_at_close():
+                app_update.install_at_close(*waiting)
+
+    # ------------------------------------------------------------------ Restart to Update
+    def _update_parent(self):
+        dialog = self.settings_dialog
+        try:
+            return dialog if dialog is not None and dialog.isVisible() else self
+        except RuntimeError:
+            return self
+
+    def restart_to_update(self) -> None:
+        """Restart to Update, the Settings Guide's Check for Updates while an update waits for UVR's close: UVR
+        closes, the update installs and UVR opens again. Whatever keeps UVR open is said first."""
+        from uvr6 import app_update
+
+        waiting = app_update.pending_at_close()
+        if waiting is None:
+            self._refresh_update_button()
+            return
+        parent = self._update_parent()
+        blocked = self.close_blocker()
+        if blocked:
+            QMessageBox.information(parent, blocked[0], blocked[1] + "\n\n" + tr("Then press Restart to Update."))
+            return
+        try:
+            self._restart_with_update(*waiting)
+        except OSError as e:
+            log.warning("Restart to Update could not start the update: %s", e)
+            if not Path(waiting[0]).is_file():
+                app_update.cancel_install_at_close()    # deleted as changed: Check for Updates downloads it again
+                self._auto_pending = False
+                self._refresh_update_button()
+            QMessageBox.warning(parent, tr(S.RESTART_TO_UPDATE_TEXT),
+                                tr("UVR could not start the update.\n\n{error}\n\nPlease open the download page to "
+                                   "get it.").format(error=e))
+
+    def _restart_with_update(self, path, offer) -> None:
+        """Closes UVR, installs the update and opens UVR again. An install for this user: the patch waits for
+        the close, as with Update UVR Automatically, and starts with /RELAUNCH=1, showing only its progress.
+        An install for every user needs administrator rights, so the patch's own window does it
+        (install_update). Raises OSError when it can't start, and UVR stays open. The caller asked
+        close_blocker first."""
+        from uvr6 import app_update
+
+        if self._update_needs_rights():
+            self.install_update(path, offer)
+            return
+        folder = app_update.install_folder()
+        if folder is None:
+            raise OSError(tr("This copy of UVR is not an installed one."))
+        app_update.check_patch(path, offer)          # a file changed while it waited is deleted, never started
+        try:
+            others = app_update.other_copies(folder) if sys.platform == "win32" else []
+        except Exception:  # noqa: BLE001 (checked again as UVR closes)
+            others = []
+        if others:
+            raise OSError(tr("Another UVR window or a command line run of UVR is still open. Please close it first."))
+        app_update.install_at_close(path, offer, relaunch=True)
+        self._auto_pending = False
+        log.info("Restart to Update: %s installs as UVR closes, then UVR opens again", offer.version)
+        QTimer.singleShot(0, self._close_for_update)
+
+    def _install_later(self, path, offer) -> None:
+        """Later in the update window, or a download that finished behind it (Keep Working), or Update UVR
+        Automatically's own: the update installs when UVR closes, and the Settings Guide's Check for Updates
+        reads Restart to Update until then."""
+        from uvr6 import app_update
+        from uvr6.inference import messages
+
+        app_update.install_at_close(path, offer)
+        self._auto_pending = False
+        log.info("update %s downloaded, it installs as UVR closes", offer.version)
+        self.console_note(messages.UPDATE_READY_AT_CLOSE_TEXT(offer.version))
+        self._refresh_update_button()
+
+    def _refresh_update_button(self) -> None:
+        """Check for Updates reads Restart to Update while an update waits for UVR's close."""
+        from uvr6 import app_update
+
+        pages = getattr(self.settings_dialog, "_pages", None) or {}
+        page = pages.get("general")
+        if page is not None and hasattr(page, "show_update_ready"):
+            try:
+                page.show_update_ready(app_update.pending_at_close() is not None)
+            except RuntimeError:
+                pass                # the page is gone
 
     # ------------------------------------------------------------------ Bring Over from UVR5
     UVR5_ASK_AFTER_MS = 1500     # after the first paint and the device probe's start, once the window has settled
@@ -3427,6 +4037,7 @@ class MainWindow(QMainWindow):
             return
         log.info("the last session ended in a crash: %s", crash)
         self._crash_tries = 0
+        self._crash_pending = True      # the Update Found box at start waits for this question
         QTimer.singleShot(self.CRASH_ASK_AFTER_MS, self._offer_crash_report)
 
     def _offer_crash_report(self) -> None:
@@ -3434,6 +4045,7 @@ class MainWindow(QMainWindow):
 
         from uvr6.ui.dialogs import support_report
 
+        self._crash_pending = False
         try:
             if not self.isVisible() or not bool(getattr(self.settings, "is_offer_crash_report", True)):
                 return
@@ -3443,6 +4055,7 @@ class MainWindow(QMainWindow):
                 # never over a run, a menu or another question
                 self._crash_tries += 1
                 if self._crash_tries < self.CRASH_ASK_TRIES:
+                    self._crash_pending = True
                     QTimer.singleShot(self.CRASH_ASK_AGAIN_MS, self._offer_crash_report)
                 return
             box, never = support_report.crash_question(self)
@@ -3463,6 +4076,7 @@ class MainWindow(QMainWindow):
 
         if uvr5_import.was_asked(self.ctx.paths):
             return
+        self._uvr5_search_pending = True    # the Update Found box at start waits for this question
         QTimer.singleShot(self.UVR5_ASK_AFTER_MS, self._offer_uvr5_import)
 
     def _offer_uvr5_import(self) -> None:
@@ -3470,7 +4084,15 @@ class MainWindow(QMainWindow):
 
         base = self.ctx.paths.base_dir
 
+        def search():
+            try:
+                return uvr5_import.find_uvr5(base)
+            except Exception as e:  # noqa: BLE001 (an offer, never an error of its own)
+                log.info("the UVR5 search failed: %s", e)
+                return []
+
         def found(folders):
+            self._uvr5_search_pending = False
             if not folders or uvr5_import.was_asked(self.ctx.paths) or self.uvr5_import_window is not None:
                 return
             if self.is_processing() or not self.isVisible():
@@ -3478,7 +4100,7 @@ class MainWindow(QMainWindow):
             uvr5_import.mark_asked(self.ctx.paths, "shown")
             self.open_uvr5_import(folders)
 
-        self._run_background(lambda: uvr5_import.find_uvr5(base), found)
+        self._run_background(search, found)
 
     def open_uvr5_import(self, folders=None) -> None:
         """The Bring Over from UVR5 window (the Settings Guide's button, or by itself at the first start)."""
@@ -3952,6 +4574,10 @@ class MainWindow(QMainWindow):
         # an install in progress) leaves one UVR running, never two
         if not self.close():
             return
+        # an update waiting for UVR to close would close the new UVR: it waits for the next real close
+        from uvr6 import app_update
+
+        app_update.cancel_install_at_close()
         # UVR.exe is a windowed program and opens no console, but a run from source restarts
         # python.exe, which would
         subprocess.Popen(restart_command(), creationflags=subprocess_no_window_flags())
@@ -4077,6 +4703,27 @@ class MainWindow(QMainWindow):
             QTimer.singleShot(400, self._watch_winding_remix)
         elif not creating and not self.is_processing():
             self._automashup_creating_changed(False)
+
+    def adding_models(self) -> str:
+        """What is bringing a model in right now: "download" (the Download Center, or Install Model
+        fetching from Hugging Face), "install" (Install Model placing files in the models folder), or ""
+        when nothing is. Delete Models waits for both: a Demucs model being fetched may need a file an
+        installed model shares."""
+        try:
+            if self.settings_dialog is not None and self.settings_dialog.is_downloading():
+                return "download"
+        except RuntimeError:        # a window Qt already deleted
+            pass
+        dialog = self.install_dialog
+        try:
+            hf = getattr(dialog, "hf_page", None)
+            if dialog is not None and (dialog.is_installing() or (hf is not None and hf.is_installing())):
+                return "install"
+            if hf is not None and hf.is_downloading():
+                return "download"
+        except RuntimeError:
+            pass
+        return ""
 
     def is_processing(self) -> bool:
         # The worker is cleared in _on_finished, so this stays True until the
@@ -4291,6 +4938,7 @@ class MainWindow(QMainWindow):
                 self._mirror_console_progress()
             self._announced_quarter = 0
             self._warm_dsp_beside_job(job)      # the STFT path's one time costs, beside the first job's model load
+            self._begin_time_left(job)
         except Exception:  # noqa: BLE001
             log.exception("something beside the run's start failed, the run starts all the same")
         self.worker.start()
@@ -4379,6 +5027,7 @@ class MainWindow(QMainWindow):
             # Stop is said once: the button goes off, and the progress text is kept from writing
             # over "Stopping" on Start
             self._stop_requested = True
+            self._end_time_left()
             self.stop_button.setEnabled(False)
             if self.reporter is not None:
                 try:
@@ -4395,6 +5044,7 @@ class MainWindow(QMainWindow):
         has_outputs = False
         ran = None          # the run's own tool, read below (a failure before it opens no player for AutoMashup)
         try:
+            self._end_time_left()
             if self.automashup_window is not None:
                 self.automashup_window.set_busy(False)
             self.banner.set_level(BannerWidget.IDLE_LEVEL)
@@ -4847,32 +5497,32 @@ class MainWindow(QMainWindow):
             lead = "\n" if shown and not shown.endswith("\n") else ""
             self.console.write(lead + line)
 
-    def closeEvent(self, event: QCloseEvent) -> None:
+    def close_blocker(self) -> tuple[str, str] | None:
+        """Why UVR can't close now, as (title, text) for a warning box, or None when it can. Asked at a
+        close and before an update starts (the patch installer needs UVR closed)."""
+        running = (tr(S.EXIT_PROCESS_ERROR[0]) if isinstance(S.EXIT_PROCESS_ERROR, tuple) else tr("Process Running"),
+                   tr(S.EXIT_PROCESS_ERROR[1]) if isinstance(S.EXIT_PROCESS_ERROR, tuple) else tr("Stop the current process before closing."))
         if not self.is_processing() and self.is_busy():
             # AutoMashup is making a remix: its separation runs on a thread of its own, and closing would
             # take the networks away under it. As for a run: stop it first
-            QMessageBox.warning(self, tr(S.EXIT_PROCESS_ERROR[0]) if isinstance(S.EXIT_PROCESS_ERROR, tuple) else tr("Process Running"),
-                                tr(S.EXIT_PROCESS_ERROR[1]) if isinstance(S.EXIT_PROCESS_ERROR, tuple) else tr("Stop the current process before closing."))
-            event.ignore()
-            return
+            return running
         if self.is_processing() and getattr(self, "_stop_requested", False):
             # UVR5's halting message: Stop was said already, the run is winding down
-            QMessageBox.warning(self, tr(S.EXIT_HALTED_PROCESS_ERROR[0]), tr(S.EXIT_HALTED_PROCESS_ERROR[1]))
-            event.ignore()
-            return
+            return tr(S.EXIT_HALTED_PROCESS_ERROR[0]), tr(S.EXIT_HALTED_PROCESS_ERROR[1])
         if self.is_processing():
-            QMessageBox.warning(self, tr(S.EXIT_PROCESS_ERROR[0]) if isinstance(S.EXIT_PROCESS_ERROR, tuple) else tr("Process Running"),
-                                tr(S.EXIT_PROCESS_ERROR[1]) if isinstance(S.EXIT_PROCESS_ERROR, tuple) else tr("Stop the current process before closing."))
-            event.ignore()
-            return
+            return running
         if self.settings_dialog is not None and self.settings_dialog.is_downloading():
-            QMessageBox.warning(self, tr("Download in Progress"), tr("A model is still downloading. Please stop the download before "
-                                                                     "you close UVR. You can start it again later, and it will continue where it left off."))
-            event.ignore()
-            return
+            return tr("Download in Progress"), tr("A model is still downloading. Please stop the download before "
+                                                  "you close UVR. You can start it again later, and it will continue where it left off.")
         if self.install_dialog is not None and getattr(self.install_dialog, "is_installing", lambda: False)():
-            QMessageBox.warning(self, tr("Install in Progress"), tr("A model is still being installed. Please wait for it to finish "
-                                                                    "before you close UVR."))
+            return tr("Install in Progress"), tr("A model is still being installed. Please wait for it to finish "
+                                                 "before you close UVR.")
+        return None
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        blocked = self.close_blocker()
+        if blocked is not None:
+            QMessageBox.warning(self, *blocked)
             event.ignore()
             return
         for window in (self.results_window, self.help_window, self.settings_dialog, self.input_manager,

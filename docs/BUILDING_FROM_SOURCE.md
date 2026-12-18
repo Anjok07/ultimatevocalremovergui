@@ -12,6 +12,7 @@ pip install -r requirements/base.txt -r requirements/cuda13.txt        # NVIDIA 
 pip install --no-cache-dir -r requirements/base.txt -r requirements/rocm-windows.txt  # AMD Radeon RX 7000 and RX 9000 on Windows (Python 3.12, AMD driver 26.2.2 or newer)
 pip install -r requirements/base.txt -r requirements/directml.txt      # Older AMD Radeon and Intel Arc on Windows (Python 3.12 at most)
 pip install -r requirements/base.txt -r requirements/cpu.txt           # No supported graphics card
+pip install -r requirements/base.txt -r requirements/macos.txt         # Macs with an M1 chip or newer
 ```
 
 4. Start UVR6:

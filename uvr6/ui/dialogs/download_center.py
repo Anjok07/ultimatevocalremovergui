@@ -49,6 +49,7 @@ ANY_USE_CASE = "Any use case"
 # model lists use, then the name), or by name alone. Also by every other
 # column of the table and by use case, in the order of the table's columns (the header
 # sort is easy to miss, so Sort By offers every order a header gives)
+SORT_RECOMMENDED = "Recommended"     # the best and newest models first, the older networks last (the default)
 SORT_CATALOG = "Catalog order"
 SORT_NETWORK = "Network"
 SORT_NAME = "Name"
@@ -57,14 +58,15 @@ SORT_USE_CASE = "Use Case"
 SORT_MAINTAINER = "Maintainer"
 SORT_LICENSE = "License"
 SORT_STATUS = "Status"
-SORT_ORDERS = (SORT_CATALOG, SORT_NAME, SORT_NETWORK, SORT_TYPE, SORT_USE_CASE, SORT_MAINTAINER, SORT_LICENSE, SORT_STATUS)
+SORT_ORDERS = (SORT_RECOMMENDED, SORT_CATALOG, SORT_NAME, SORT_NETWORK, SORT_TYPE, SORT_USE_CASE, SORT_MAINTAINER, SORT_LICENSE,
+               SORT_STATUS)
 
 
 def sort_labels() -> list:
     """The rows of Sort By in the language shown, in the order of SORT_ORDERS (literal tr calls, so
     the translation template collects them)."""
-    return [tr("Catalog order"), tr("Name"), tr("Network"), tr("Model Type"), tr("Use Case"), tr("Maintainer"),
-            tr("License"), tr("Status")]
+    return [tr("Recommended"), tr("Catalog order"), tr("Name"), tr("Network"), tr("Model Type"), tr("Use Case"),
+            tr("Maintainer"), tr("License"), tr("Status")]
 FOLDER_ARCHS = (c.VR_ARCH_TYPE, c.MDX_ARCH_TYPE, c.DEMUCS_ARCH_TYPE, c.APOLLO_TYPE)
 
 
@@ -405,9 +407,9 @@ class DownloadCenterPage(QWidget):
 
     @property
     def current_sort(self) -> str:
-        """The list's order: one of SORT_ORDERS (SORT_CATALOG unless Sort By says otherwise)."""
+        """The list's order: one of SORT_ORDERS (SORT_RECOMMENDED unless Sort By says otherwise)."""
         index = max(0, self.sort.currentIndex())
-        return SORT_ORDERS[index] if index < len(SORT_ORDERS) else SORT_CATALOG
+        return SORT_ORDERS[index] if index < len(SORT_ORDERS) else SORT_RECOMMENDED
 
     def select_sort(self, order: str) -> None:
         """Order the list by one of SORT_ORDERS, as Sort By does. A header's order ends."""
@@ -511,11 +513,21 @@ class DownloadCenterPage(QWidget):
         valued.sort(key=lambda pair: pair[0], reverse=descending)
         return [e for _k, e in valued] + [e for k, e in keyed if k is None]
 
+    def _recommended_key(self, entry) -> tuple:
+        """The place of an entry in the Recommended order (``sorted`` keeps the published order of
+        the entries that share one)."""
+        place = getattr(entry.meta, "recommended", None) if entry.meta else None
+        if place is not None:
+            return (0, place)
+        return (2 if F.family_group_name(self.family_of(entry)) in F.CLASSIC_FAMILIES else 1, 0)
+
     def sorted_entries(self, entries: list) -> list:
         """``entries`` in the chosen order. A clicked header comes first: its column's text, case
         blind (Status: what can be downloaded, then what is installed, then what is not available),
         ascending or descending, the rows without a value last either way, and rows that compare
-        equal in the order they came in. Else Sort By. Network: the families in the order the
+        equal in the order they came in. Else Sort By. Recommended: the models the catalog ranks, then
+        every other model, then the ones on the older networks (VR, MDX-Net, Demucs), each part as
+        published. Network: the families in the order the
         model lists use (VR, MDX-Net, MDX23C, the Roformers, SCNet, Bandit, Demucs, Apollo, then any
         other name), the versions of one family together, the names alphabetical within a family.
         Name: alphabetical, case blind. Model Type, Maintainer, License and Status: as the header
@@ -526,6 +538,8 @@ class DownloadCenterPage(QWidget):
             column, order = self._header_sort
             return self._ordered(entries, lambda e: self._column_key(e, column), order == Qt.DescendingOrder)
         choice = self.current_sort
+        if choice == SORT_RECOMMENDED:
+            return sorted(entries, key=self._recommended_key)
         if choice == SORT_NAME:
             return sorted(entries, key=lambda e: F.name_sort_key(e.display_name))
         if choice == SORT_NETWORK:

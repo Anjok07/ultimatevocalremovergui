@@ -154,6 +154,7 @@ def config_file_name(name) -> str:
 # name says:
 #
 #   lengths in samples and rates (chunk_size, sample_rate, fs, sr)   largest real 960,000   limit 16,000,000
+#   and the overlap or segment of a chunk (overlap_size, segment_size: at most a chunk long)
 #   sizes of the spectrum (n_fft, hop, win, dim_f, dim_t, freq ...)   largest real 12,288    limit 131,072
 #   and filter lengths in samples (SubRoformer's bandpass_filter_len and upsample_filter_len,
 #   48,000 and 12,000 by default)
@@ -182,6 +183,10 @@ def config_number_limit(key: str) -> int:
         return CONFIG_RATE_LIMIT
     if any(word in key for word in _SPECTRUM_WORDS):
         return CONFIG_SPECTRUM_LIMIT
+    if "overlap" in key or "segment" in key:
+        # a length in samples like a chunk's: overlap_size once got a width's limit and its config was
+        # refused (num_overlap, a count, stays one above)
+        return CONFIG_RATE_LIMIT
     return CONFIG_SIZE_LIMIT
 
 
@@ -304,6 +309,7 @@ class MetadataTables:
         self.historical_denoiser_table = hash_entries(_load_json(self.paths.bundled_historical_denoiser_hash_json, {}))
         self.audiosr_table = hash_entries(_load_json(self.paths.bundled_audiosr_hash_json, {}))
         self.universr_table = hash_entries(_load_json(self.paths.bundled_universr_hash_json, {}))
+        self.apollo_table = hash_entries(_load_json(self.paths.bundled_apollo_hash_json, {}))
 
     def _hash_dir(self, arch: str) -> Path:
         if arch == c.VR_ARCH_TYPE:
@@ -347,6 +353,8 @@ class MetadataTables:
             return self.audiosr_table
         if arch == c.UNIVERSR_TYPE:
             return self.universr_table
+        if arch == c.APOLLO_TYPE:
+            return self.apollo_table
         return {}
 
     def override_path(self, arch: str, model_hash: str) -> Path:
@@ -448,7 +456,13 @@ class MetadataTables:
         return bundled if bundled.is_file() else local
 
     def apollo_config_path(self, config_yaml: str) -> Path:
-        return self.paths.apollo_config_dir / config_file_name(config_yaml)
+        """The models folder copy wins, the bundled copy is the fallback."""
+        config_yaml = config_file_name(config_yaml)
+        local = self.paths.apollo_config_dir / config_yaml
+        if local.is_file():
+            return local
+        bundled = self.paths.bundled_apollo_config_dir / config_yaml
+        return bundled if bundled.is_file() else local
 
     def list_mdx_c_configs(self) -> list[str]:
         names = set()

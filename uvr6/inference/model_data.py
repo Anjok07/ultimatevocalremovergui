@@ -24,7 +24,7 @@ from uvr6.inference import device as devices
 from uvr6.inference import preproc
 from uvr6.inference import variants
 from uvr6.inference.context import JobContext
-from uvr6.models.metadata import load_yaml_config
+from uvr6.models.metadata import config_file_problem, load_yaml_config
 from uvr6.settings import Settings
 
 log = logging.getLogger(__name__)
@@ -90,6 +90,8 @@ class ModelData:
         self.shift_averaging = str(settings.get("shift_averaging", "Standard") or "Standard")
         self.bigshifts_passes = settings.get("bigshifts_passes", 3)
         self.bigshifts_step = settings.get("bigshifts_step", 1.0)
+        # Process Left and Right Separately: each channel through a stereo network alone (backends/base.py)
+        self.is_split_channels = bool(settings.get("is_split_channels", False))
         self.is_force_mdx_c_seg_def = settings.is_mdx_c_seg_def
         self.is_use_torch_inference_mode = settings.is_use_torch_inference_mode
         self.is_use_onnx_runtime = settings.is_use_onnx_runtime
@@ -107,6 +109,7 @@ class ModelData:
         self.is_mdx_c = False
         self.is_mdx_combine_stems = settings.is_mdx23_combine_stems
         self.mdx_c_configs = None
+        self.config_problem = ""      # why the config's numbers were refused (models.metadata.config_problem)
         self.mdx_model_stems: list = []
         self.mdx_dim_f_set = None
         self.mdx_dim_t_set = None
@@ -290,6 +293,11 @@ class ModelData:
 
                         self.is_mdx_c = True
                         config_path = ctx.metadata.mdx_c_config_path(self.model_data["config_yaml"])
+                        if self.mdx_model_type == "DeFormer" and self.model_path and not os.path.isfile(config_path):
+                            # its config is inside the file: the yaml UVR wrote at install is written again
+                            from uvr6.archs.variants.deformer import ensure_config
+
+                            ensure_config(self.model_path, config_path)
                         config = load_yaml_config(config_path)
 
                         if config:
@@ -339,6 +347,8 @@ class ModelData:
                             self.primary_stem_native = self.primary_stem
                         else:
                             self.model_status = False
+                            # the run's error says why, so it reaches the Error Log and not only the log file
+                            self.config_problem = config_file_problem(config_path)
                     else:
                         self.compensate = (self.model_data["compensate"]
                                            if settings.compensate == c.AUTO_SELECT or self.is_calculate_comp
@@ -457,6 +467,15 @@ class ModelData:
             self.primary_stem, self.secondary_stem = primary, c.secondary_stem(primary)
 
         self.vocal_splitter_model_data()
+
+    @property
+    def is_stereo_network(self) -> bool:
+        """Whether the network takes a stereo mixture and gives stereo stems, so Process Left and Right
+        Separately can run for it: not a mono network (it already hears each channel on its own) and
+        not an upmixer (it makes stereo from one channel). The window hides the option for the others,
+        and the MDXC backend skips them (MDXCSeparator.stereo_network)."""
+        channels, stems = self.channel_spec, self.stem_spec
+        return not ((channels is not None and channels.mono) or (stems is not None and stems.upmix))
 
     # ------------------------------------------------------------------ chain
     def is_pre_proc_capable(self) -> bool:

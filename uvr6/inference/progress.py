@@ -70,6 +70,15 @@ def point_to_log(reporter) -> None:
         method()
 
 
+def file_progress(reporter, percent: float) -> None:
+    """``percent`` (0 to 100) of the file that runs now, on the whole bar: in a batch every file has its own
+    share, so the bar never starts over with the next file."""
+    if getattr(reporter, "total_steps", 1) > 1 and getattr(reporter, "iteration", 0) >= 1:
+        reporter.set_progress_bar(percent / 100.0)
+    else:
+        reporter.on_progress(percent)
+
+
 class ProgressReporter:
     """Base reporter: console lines and a 0 to 100 progress value.
 

@@ -1,0 +1,6 @@
+# The settings of Apollo MP3 Restoration and Apollo Vocal Enhancer v1.
+model:
+  sr: 44100
+  win: 20
+  feature_dim: 256
+  layer: 6

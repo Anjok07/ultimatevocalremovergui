@@ -89,6 +89,7 @@ class SummaryButton(QPushButton):
         self._fixed_width = fixed_width
         self._face_only = bool(face_only)
         self._open = False
+        self._under_lists = False
         theme.notifier.changed.connect(self.rescale)
         i18n.bind(self, self._retranslate_title)
         self.rescale()
@@ -188,9 +189,15 @@ class SummaryButton(QPushButton):
         self.updateGeometry()
         self.update()
 
+    def line_up_with_lists(self) -> None:
+        """For a button that stands in a column of drop-down lists: its title and its chevron go to the
+        pixel where a list paints its own (one pixel further left at scale 1.0)."""
+        self._under_lists = True
+        self.update()
+
     def _pad(self) -> int:
         """The room at the button's left end (the text inset every painted title shares)."""
-        return theme.current().text_inset
+        return theme.current().text_inset - (theme.pixel(1) if self._under_lists else 0)
 
     def _gap(self) -> int:
         """The room between the title and the summary."""
@@ -300,7 +307,8 @@ class SummaryButton(QPushButton):
 
     def _chevron_x(self) -> int:
         rect = self.contentsRect()
-        return chevron_left(rect.right() + 1, theme.current().icon_size)
+        shift = theme.pixel(1) if self._under_lists else 0
+        return chevron_left(rect.right() + 1, theme.current().icon_size) - shift
 
     def _text_room(self) -> int:
         """The width the title and the summary share, between the left pad and the chevron."""

@@ -75,6 +75,7 @@ class Resource:
     title: str
     url: str
     description: str
+    more_urls: tuple = ()      # further addresses of the same people, shown under the first
 
 
 @dataclass
@@ -88,6 +89,7 @@ class Credit:
 class CreditGroup:
     title: str
     credits: list[Credit] = field(default_factory=list)
+    note: str = ""     # a line under the group's names
 
 
 # ---------------------------------------------------------------- the guide
@@ -168,12 +170,18 @@ def search(query: str, sections: list[HelpSection] | None = None) -> list[tuple[
 # ---------------------------------------------------------------- resources, credits, license
 
 
+def _not_uvrs(text: str, site: str) -> str:
+    """A resource's text, then the note that the site is somebody else's and no part of UVR."""
+    return tr(text).rstrip() + "\n\n" + tr(S.RESOURCE_NOT_UVR_TEXT).format(site)
+
+
 def resources() -> list[Resource]:
     """UVR5's Resources tab, verbatim."""
     return [
         Resource(tr(S.RESOURCE_GITHUB_TITLE), c.UVR_GITHUB_LINK, tr(S.RESOURCE_GITHUB_TEXT)),
-        Resource(tr(S.RESOURCE_XMINUS_TITLE), c.XMINUS_LINK, tr(S.RESOURCE_XMINUS_TEXT)),
-        Resource(tr(S.RESOURCE_MVSEP_TITLE), c.MVSEP_LEADERBOARD_LINK, tr(S.RESOURCE_MVSEP_TEXT)),
+        Resource(tr(S.RESOURCE_XMINUS_TITLE), c.XMINUS_LINK, tr(S.RESOURCE_XMINUS_TEXT).rstrip() + "\n\n" + tr(S.RESOURCE_XMINUS_NOTE_TEXT),
+                 (c.UVR_ONLINE_LINK,)),
+        Resource(tr(S.RESOURCE_MVSEP_TITLE), c.MVSEP_LEADERBOARD_LINK, _not_uvrs(S.RESOURCE_MVSEP_TEXT, "MVSep")),
         Resource(tr(S.RESOURCE_FFMPEG_TITLE), c.FFMPEG_INSTALL_LINK, tr(S.RESOURCE_FFMPEG_TEXT)),
         Resource(tr(S.RESOURCE_RUBBERBAND_TITLE), c.RUBBERBAND_LINK, tr(S.RESOURCE_RUBBERBAND_TEXT)),
         Resource(tr(S.RESOURCE_MATCHERING_TITLE), c.MATCHERING_LINK, tr(S.RESOURCE_MATCHERING_TEXT)),
@@ -181,24 +189,66 @@ def resources() -> list[Resource]:
     ]
 
 
+# The separation networks after UVR5's three, with a line each: (name, message, page)
+NETWORK_CREDITS = (
+    ("ZFTurbo", S.CREDIT_ZFTURBO_TEXT, "https://github.com/ZFTurbo"),
+    ("lucidrains", S.CREDIT_LUCIDRAINS_TEXT, "https://github.com/lucidrains/BS-RoFormer"),
+)
+
+# (name, authors, with co-authors, page). The authors and pages are THIRD_PARTY_NOTICES.md's. Names stay
+# as they are in every language.
+# Every other network of the separation tabs
+SEPARATION_CREDITS = (
+    ("SCNet", "Weinan Tong (starrytong)", True, "https://github.com/starrytong/SCNet"),
+    ("Bandit", "Karn N. Watcharasupat", False, "https://github.com/kwatcharasupat/bandit"),
+    ("Bandit v2", "Karn N. Watcharasupat, Chih-Wei Wu & Iroro Orife", False, "https://github.com/kwatcharasupat/bandit-v2"),
+    ("Dynamic Band Splitting (DBS-BSRNN)", "Kai Li (JusperLee)", False, "https://github.com/JusperLee/Dynamic-Band-Splitting"),
+    ("SubRoformer", "ArchiMickey", False, "https://github.com/ArchiMickey/SubRoformer"),
+    ("ViT Mel RoFormer", "Qiuqiang Kong", False, "https://github.com/qiuqiangkong/music_source_separation"),
+    ("DeFormer", "Or Tal & Yossi Adi (Meta)", False, "https://github.com/facebookresearch/DeFormer"),
+)
+# The networks and programs of the Audio Tools
+AUDIO_TOOL_CREDITS = (
+    ("Apollo", "Kai Li (JusperLee)", False, "https://github.com/JusperLee/Apollo"),
+    ("MedleyVox", "Chang-Bin Jeon", True, "https://github.com/jeonchangbin49/MedleyVox"),
+    ("AudioSR", "Haohe Liu", True, "https://github.com/haoheliu/versatile_audio_super_resolution"),
+    ("UniverSR", "Woongjib Choi", True, "https://github.com/woongzip1/UniverSR"),
+    ("Historical Recordings Denoiser", "Eloi Moliner & Vesa Valimaki", False,
+     "https://github.com/eloimoliner/bwe_historical_recordings"),
+    ("MuScriptor", "Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel & Alexandre Defossez "
+     "(Kyutai, Mirelo AI, IRCAM)", False, "https://github.com/muscriptor/muscriptor"),
+    ("Matchering", "Sergree", False, "https://github.com/sergree/matchering"),
+    ("Rubber Band Library", "Particular Programs Ltd (Breakfast Quay)", False, "https://breakfastquay.com/rubberband/"),
+    ("Signalsmith Stretch", "Geraint Luff, Signalsmith Audio Ltd", False, "https://github.com/Signalsmith-Audio/signalsmith-stretch"),
+)
+
+
+def _named(entries) -> list[Credit]:
+    return [Credit(f"{name}: {tr(S.CREDIT_COAUTHORS_TEXT).format(authors) if more else authors}", "", url)
+            for name, authors, more, url in entries]
+
+
 def credits() -> list[CreditGroup]:
-    """UVR5's Credits tab: the core developers and the special thanks. Model and network creators
-    are credited with their models in the Download Center, not here. The
-    networks stay listed with their licenses on the license page (``third_party``)."""
-    return _uvr5_credits()
-
-
-def _uvr5_credits() -> list[CreditGroup]:
+    """The Credits tab: the core developer, the separation networks, the Audio Tools' networks and
+    programs, and the special thanks. Model makers are credited with their
+    models in the Download Center. Every library and program is on the license page (``third_party``)."""
     return [
-        CreditGroup(tr(S.CORE_UVR_DEVELOPERS_TEXT), [Credit(S.CREDIT_ANJOK07_NAME), Credit(S.CREDIT_AUFR33_NAME)]),
-        CreditGroup(tr(S.SPECIAL_THANKS_TEXT), [
+        CreditGroup(tr(S.CORE_UVR_DEVELOPERS_TEXT), [Credit(S.CREDIT_ANJOK07_NAME, "", c.UVR_GITHUB_LINK)]),
+        CreditGroup(tr(S.NETWORKS_CREDITS_TEXT), [
             Credit(S.CREDIT_TSURUMESO_NAME, tr(S.CREDIT_TSURUMESO_TEXT), c.VOCAL_REMOVER_LINK),
             Credit(S.CREDIT_KUIELAB_NAME, tr(S.CREDIT_KUIELAB_TEXT), c.KUIELAB_LINK),
             Credit(S.CREDIT_DEMUCS_NAME, tr(S.CREDIT_DEMUCS_TEXT), c.DEMUCS_LINK),
-            Credit(S.CREDIT_BAS_CURTIZ_NAME, tr(S.CREDIT_BAS_CURTIZ_TEXT)),
-            Credit(S.CREDIT_DILANBOSKAN_NAME, tr(S.CREDIT_DILANBOSKAN_TEXT)),
-            Credit(tr(S.CREDIT_COMMUNITIES_NAME), tr(S.CREDIT_COMMUNITIES_TEXT)),
+            *(Credit(name, tr(message), url) for name, message, url in NETWORK_CREDITS),
+            *_named(SEPARATION_CREDITS),
         ]),
+        CreditGroup(tr(c.AUDIO_TOOLS), _named(AUDIO_TOOL_CREDITS)),
+        CreditGroup(tr(S.SPECIAL_THANKS_TEXT), [
+            Credit(S.CREDIT_AUFR33_NAME, tr(S.CREDIT_AUFR33_TEXT)),
+            Credit(S.CREDIT_DILANBOSKAN_NAME, tr(S.CREDIT_DILANBOSKAN_TEXT)),
+            Credit(S.CREDIT_BAS_CURTIZ_NAME, tr(S.CREDIT_BAS_CURTIZ_TEXT)),
+            Credit(S.CREDIT_JARREDOU_NAME, tr(S.CREDIT_JARREDOU_TEXT)),
+            Credit(tr(S.CREDIT_COMMUNITIES_NAME), tr(S.CREDIT_COMMUNITIES_TEXT)),
+        ], tr(S.CREDITS_LICENSE_NOTE_TEXT)),
     ]
 
 

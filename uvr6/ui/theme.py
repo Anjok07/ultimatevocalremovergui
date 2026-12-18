@@ -172,6 +172,29 @@ SYSTEM_FONT_STACK = (
     else ("Noto Sans", "DejaVu Sans", "Liberation Sans")
 )
 
+# The fonts that draw Chinese and Korean characters, per platform, best first. None of UVR6's fonts has
+# them, and on a Windows not set to Chinese, Qt's own choice for Chinese is a Japanese font
+# (MS UI Gothic, mixed with SimSun), which draws some characters the Japanese way. The first installed
+# one of each stack becomes a substitute of every family UVR6 uses (load_fonts), so letters keep their
+# font and only the characters a font lacks come from these. The Chinese font is asked first: it has no
+# Korean letters, so those always reach the Korean one.
+CJK_FONT_STACK = (
+    ("Microsoft YaHei UI", "Microsoft YaHei", "SimHei") if sys.platform.startswith("win")
+    else ("PingFang SC", "Hiragino Sans GB", "Heiti SC") if sys.platform == "darwin"
+    else ("Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Droid Sans Fallback")
+)
+KOREAN_FONT_STACK = (
+    ("Malgun Gothic", "Gulim") if sys.platform.startswith("win")
+    else ("Apple SD Gothic Neo", "AppleGothic") if sys.platform == "darwin"
+    else ("Noto Sans CJK KR", "Source Han Sans KR", "NanumGothic", "UnDotum")
+)
+# Japanese shares most of its characters with Chinese and draws many of them differently, so while UVR
+# is in Japanese its font is asked before the Chinese one (prefer_japanese).
+JAPANESE_FONT_STACK = (
+    ("Yu Gothic UI", "Meiryo UI", "Meiryo", "MS UI Gothic") if sys.platform.startswith("win")
+    else ("Hiragino Sans", "Hiragino Kaku Gothic ProN", "Hiragino Kaku Gothic Pro") if sys.platform == "darwin"
+    else ("Noto Sans CJK JP", "Source Han Sans JP", "IPAexGothic", "TakaoPGothic", "VL Gothic")
+)
 # The design's own wave gradient, left to right (position, hex): the teal to navy of the UVR6 banner
 # artwork. UVR Dark, UVR Classic and the light family set it as their ``banner_wave`` in so many
 # words, and the banner falls back on it for a theme whose ``banner_wave`` is ().
@@ -1178,6 +1201,7 @@ class _Notifier(QObject):
 notifier = _Notifier()
 
 _fonts_loaded: dict[str, str] = {}
+_japanese_first = False         # UVR is in Japanese (prefer_japanese)
 _current: Theme = UVR_DARK
 _current_scale: float = DEFAULT_SCALE
 _strong_outlines: bool = False     # High contrast outlines: the border tokens step up
@@ -1269,7 +1293,7 @@ def _mixed_word(word: str, first: bool, sentence: bool = False) -> str:
         return lead + core.lower() + tail      # STEM(S) -> Stem(s)
     if not first and (sentence or core in _SMALL_WORDS):
         return lead + core.lower() + tail
-    parts = [p[:1].upper() + p[1:].lower() if p else p for p in core.split("-")]
+    parts = [p[:1].upper() + p[1:].lower() if p and not (sentence and i) else p.lower() for i, p in enumerate(core.split("-"))]
     return lead + "-".join(parts) + tail
 
 
@@ -1281,6 +1305,8 @@ def mixed_case(text: str) -> str:
     Outil Audio")."""
     if not text or text != text.upper() or not any(ch.isalpha() for ch in text):
         return text
+    if any(ch >= "\u1100" for ch in text if ch.isalpha()):
+        return text         # Chinese and Korean have no capitals: "EQ 匹配" is as its translator wrote it
     from uvr6.ui import i18n  # here, not at the top: i18n is loaded after the theme in some tools
     language = i18n.current_language().lower()
     sentence = not (language.startswith("en") or language == "pseudo")  # pseudo stands in for English
@@ -1312,6 +1338,68 @@ def load_fonts() -> None:
         if families and family not in loaded:
             loaded[family] = families[0]
     _fonts_loaded = loaded or {"__none__": ""}
+    _substitute_cjk(_text_families())
+
+
+def _text_families() -> list[str]:
+    """Every family UVR6's text is set in: the bundled ones and the platform's."""
+    return list(_fonts_loaded.values()) + list(BUNDLED_FONTS.values()) + list(SYSTEM_FONT_STACK) + list(FIXED_PITCH_STACK)
+
+
+def japanese_family() -> str:
+    """The first family of JAPANESE_FONT_STACK that is installed, "" when none is."""
+    installed = _installed_families()
+    return next((f for f in JAPANESE_FONT_STACK if f in installed), "")
+
+
+def prefer_japanese(on: bool) -> None:
+    """UVR is in Japanese, or no longer (i18n.install_translator). Before the fonts are loaded this is only
+    remembered. After it, the substitutes are put in their new order, and Qt is made to forget the fonts it
+    has already built, or a text size already in use would keep its old characters until the next start."""
+    global _japanese_first
+    if on == _japanese_first:
+        return
+    _japanese_first = on
+    if not _fonts_loaded or QGuiApplication.instance() is None or not japanese_family():
+        return
+    ours = {f.lower() for f in (cjk_family(), korean_family(), japanese_family())}    # Qt gives them back in lower case
+    for family in dict.fromkeys(_text_families()):
+        if family:
+            others = [f for f in QFont.substitutes(family) if f.lower() not in ours]
+            QFont.removeSubstitutions(family)
+            if others:
+                QFont.insertSubstitutions(family, others)
+    _substitute_cjk(_text_families())
+    path = RESOURCES / "fonts" / "Questrial-Regular.ttf"
+    if path.is_file():              # a font that comes and goes empties Qt's store of built fonts
+        font_id = QFontDatabase.addApplicationFontFromData(path.read_bytes())
+        if font_id >= 0:
+            QFontDatabase.removeApplicationFont(font_id)
+
+
+def cjk_family() -> str:
+    """The first family of CJK_FONT_STACK that is installed, "" when none is (or no application exists yet)."""
+    installed = _installed_families()
+    return next((f for f in CJK_FONT_STACK if f in installed), "")
+
+
+def korean_family() -> str:
+    """The first family of KOREAN_FONT_STACK that is installed, "" when none is."""
+    installed = _installed_families()
+    return next((f for f in KOREAN_FONT_STACK if f in installed), "")
+
+
+def _substitute_cjk(families: list[str]) -> None:
+    """Chinese and Korean characters in any of ``families`` come from cjk_family() and korean_family(), and
+    while UVR is in Japanese its characters come from japanese_family() first.
+    A substitute is only asked for the characters a family lacks, so text in every other language looks
+    and measures as before."""
+    for cjk in ((japanese_family(),) if _japanese_first else ()) + (cjk_family(), korean_family()):
+        if not cjk:
+            continue
+        for family in dict.fromkeys(families):
+            if family and family != cjk and cjk.lower() not in (f.lower() for f in QFont.substitutes(family)):
+                QFont.insertSubstitution(family, cjk)
 
 
 def _installed_families() -> set[str]:
@@ -1385,6 +1473,7 @@ def fixed_pitch_family() -> str:
     return family
 
 
+HINT_EDGE_STRENGTH = 0.10   # how much of the text colour the edge of a help hint takes: a soft bubble, still seen on the dark themes
 POPUP_EDGE_STRENGTH = 0.45  # how much of the focus edge colour the edge of an open list or menu takes
 
 
@@ -1760,9 +1849,10 @@ def stylesheet(theme: Theme | None = None, scale: float | None = None) -> str:
     QToolTip {{
         background-color: {t.bg_raised};
         color: {t.text};
-        border: {popup_edge};    /* the menus' softer edge */
-        border-radius: {radius};    /* no sharp corners, round_popups.py */
-        padding: {px(6)} {px(8)};
+        /* a soft bubble: a faint edge close to its own fill, rounder corners and a little more room */
+        border: 1px solid {_mix(t.text, t.bg_raised, HINT_EDGE_STRENGTH)};
+        border-radius: {px(10)};    /* no sharp corners, round_popups.py */
+        padding: {px(8)} {px(11)};
         font-size: {t.small_pt}pt;
     }}
 

@@ -50,6 +50,17 @@ SLOW_REST_S = 60.0
 _cuts: list[float] = []     # when motions were cut short, the last few
 _rest_until = 0.0
 _started: dict[int, float] = {}     # popup id -> when its open began (before_show), until its first frame
+
+# --- macOS: never an invisible list ----------------------------------------------------------
+# A popup is shown at opacity 0 and its fade brings it up. Were the fade ever not to run (on a Mac Qt's
+# animation clock stood still while the banner drew nothing, and a list must never be invisible), a plain timer, which needs no animation clock, makes the popup whole
+# SHOWN_BY_MS after its open. That is well after every fade has ended, so where the fades run it changes
+# nothing. The motions then rest, as after late frames: what opens next is simply there. Windows makes no
+# such timer.
+SHOWN_GUARD = sys.platform == "darwin"
+SHOWN_BY_MS = 600
+guard_count = 0                     # how many popups the timer had to make whole (for diagnosis)
+_guards: dict[int, QTimer] = {}     # popup id -> its timer, started again at each open
 cut_count = 0               # motions cut short since the start
 strict_budget = False       # True judges the frames on the offscreen platform too
 
@@ -91,6 +102,37 @@ def cut_short(counted: bool = True) -> None:
         _cuts.clear()
 
 
+def _guard_shown(popup: QWidget) -> None:
+    """macOS (SHOWN_GUARD): ``popup`` was put at opacity 0 to fade in. Look again SHOWN_BY_MS from now."""
+    timer = _guards.get(id(popup))
+    if timer is None:
+        timer = QTimer(popup)
+        timer.setSingleShot(True)
+        timer.timeout.connect(lambda p=popup: _shown_by_now(p))
+        _guards[id(popup)] = timer
+        popup.destroyed.connect(lambda _=None, key=id(popup): _guards.pop(key, None))
+    timer.start(SHOWN_BY_MS)
+
+
+def _shown_by_now(popup: QWidget) -> None:
+    """The look of _guard_shown: a popup that is open and still see-through is made whole, in place."""
+    global _rest_until, guard_count
+    import time
+
+    try:
+        if not popup.isVisible() or popup.windowOpacity() >= 1.0:
+            return
+        motion = _motions.get(id(popup))
+        if motion is not None:
+            motion.finish()
+        else:
+            popup.setWindowOpacity(1.0)
+    except RuntimeError:
+        return
+    guard_count += 1
+    _rest_until = time.perf_counter() + SLOW_REST_S
+
+
 def motion_allowed() -> bool:
     """Whether a list may fade and a drawer may slide now: not with Reduce Motion, and not while the
     motions rest after frames came late."""
@@ -101,12 +143,13 @@ def motion_allowed() -> bool:
 
 def forget_late_frames() -> None:
     """Forget every late frame and every rest: the state as at the start."""
-    global _rest_until, cut_count
+    global _rest_until, cut_count, guard_count
     _cuts.clear()
     _started.clear()
     _rest_until = 0.0
     globals()["_burst"] = False
     cut_count = 0
+    guard_count = 0
 
 
 def _screen_rect(widget: QWidget) -> QRect:
@@ -495,7 +538,10 @@ def before_show(popup: QWidget) -> None:
         if _burst:
             _at_once.add(id(popup))
     # at opacity 0 to fade in, or simply there while the motions rest (frames came late)
-    popup.setWindowOpacity(0.0 if motion_allowed() and not LIST_INSTANT and id(popup) not in _at_once else 1.0)
+    see_through = motion_allowed() and not LIST_INSTANT and id(popup) not in _at_once
+    popup.setWindowOpacity(0.0 if see_through else 1.0)
+    if see_through and SHOWN_GUARD:
+        _guard_shown(popup)         # macOS: whole at the latest SHOWN_BY_MS from now, whatever the fade does
 
 
 def fade_in(popup: QWidget, downward: bool = True, settle: bool = True) -> None:

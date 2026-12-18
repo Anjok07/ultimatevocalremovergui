@@ -385,6 +385,12 @@ class ModelConfigDialog(QDialog):
         yaml_page = QWidget()
         yform = QFormLayout(yaml_page)
         self.config_yaml = OptionCombo(self.ctx.metadata.list_mdx_c_configs())
+        # a model with no config yet starts on none: the first yaml of the list stood there before
+        # (BS_Inst_EXP_VRL.yaml, a BS-Roformer's), and a Save that only set the type paired a
+        # Mel-Band checkpoint with it without a word, which a screen reader user could not see
+        # (17 December 2026). Save asks for a choice
+        self.config_yaml.setPlaceholderText(tr("Choose the model's config"))
+        self.config_yaml.setCurrentIndex(-1)
         self.config_yaml.setCurrentText(str(self.found.get("config_yaml", "")))
         from uvr6.inference import variants as V
 
@@ -608,6 +614,15 @@ class ModelConfigDialog(QDialog):
                     params.pop("variant", None)
             elif "model_type" in params and "is_roformer" not in params:
                 params["is_roformer"] = "Roformer" in model_type
+            if params.get("model_type"):
+                # the type must fit the yaml: a BS-Roformer yaml for a Mel-Band Roformer is refused
+                # here with the yaml's name, not later as options a network "does not have"
+                from uvr6.models import installer as I
+
+                kind = I.spec_of(c.MDX_ARCH_TYPE).kind_from_params(params, self.model_path)
+                mismatch = I.config_mismatch(kind, self.ctx.metadata.mdx_c_config_path(params["config_yaml"]))
+                if mismatch:
+                    raise ValueError(mismatch)
             return params
         stem = self._stem_value(self.stem_combo, self.stem_custom)
         if not stem:

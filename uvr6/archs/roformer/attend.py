@@ -9,6 +9,7 @@ import torch.nn.functional as F
 from einops import rearrange, reduce
 
 from uvr6.archs.device_ops import sdp_kernel
+from uvr6.archs.device_ops import mps_to_cpu
 
 # constants
 
@@ -88,6 +89,12 @@ class Attend(nn.Module):
         n, i, j - sequence length (base sequence length, source, target)
         d - feature dimension
         """
+
+        if q.device.type == "mps" and not self.training:
+            # UVR6 on a Mac: on Apple's MPS torch's attention gave some BS-Roformers other numbers
+            # than the CPU. So this one step runs on the CPU, by the very lines below, and the
+            # result goes back to the device (uvr6.archs.device_ops.mps_to_cpu tells what was measured).
+            return self.forward(*mps_to_cpu(q, k, v)).to(q.device)
 
         q_len, k_len, device = q.shape[-2], k.shape[-2], q.device
 

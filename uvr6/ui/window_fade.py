@@ -11,14 +11,20 @@ its own splash). Fade-in only. Off with Reduce Motion, on the offscreen platform
 (state_fade.active)."""
 from __future__ import annotations
 
+import sys
 import time
 
-from PySide6.QtCore import QEasingCurve, QEvent, QObject, Qt, QVariantAnimation
+from PySide6.QtCore import QEasingCurve, QEvent, QObject, Qt, QTimer, QVariantAnimation
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget
 
 from uvr6.ui import state_fade
 
 WINDOW_MS = 110     # quick and subtle
+# macOS: never an invisible window. A window is shown at opacity 0 and its fade brings it up. Were the fade
+# ever not to run (on a Mac Qt's animation clock stood still while the banner drew nothing), a plain timer, which needs no animation clock, makes the window whole SHOWN_BY_MS after its show,
+# well after every fade has ended. Windows makes no such timer.
+SHOWN_GUARD = sys.platform == "darwin"
+SHOWN_BY_MS = 500
 _KINDS = (Qt.Window, Qt.Dialog, Qt.Sheet)
 
 
@@ -28,6 +34,8 @@ class _WindowFader(QObject):
         self.motions: dict[int, QVariantAnimation] = {}
         self.last_step: dict[int, float] = {}
         self.started = 0
+        self.guards: dict[int, QTimer] = {}     # macOS (SHOWN_GUARD): window id -> its timer
+        self.guarded = 0                        # how many windows the timer had to make whole (for diagnosis)
 
     @staticmethod
     def wants(obj) -> bool:
@@ -68,6 +76,29 @@ class _WindowFader(QObject):
         self.started += 1
         self.last_step[id(window)] = time.perf_counter()
         motion.start()
+        if SHOWN_GUARD:
+            self._guard(window)
+
+    def _guard(self, window: QWidget) -> None:
+        """macOS (SHOWN_GUARD): look again SHOWN_BY_MS from now, one timer a window."""
+        timer = self.guards.get(id(window))
+        if timer is None:
+            timer = QTimer(self)
+            timer.setSingleShot(True)
+            timer.timeout.connect(lambda w=window: self._shown_by_now(w))
+            self.guards[id(window)] = timer
+        timer.start(SHOWN_BY_MS)
+
+    def _shown_by_now(self, window: QWidget) -> None:
+        """A window that is shown and still see-through is made whole, and the fades rest for a moment."""
+        try:
+            if not window.isVisible() or window.windowOpacity() >= 1.0:
+                return
+        except RuntimeError:
+            return
+        self.guarded += 1
+        state_fade._rest("late_ticks")
+        self._end(window)
 
     def _step(self, window: QWidget, value: float) -> None:
         """One frame of the fade, or its end when the window could not keep up (state_fade's budget:
@@ -92,6 +123,10 @@ class _WindowFader(QObject):
         if motion is not None:
             motion.stop()
             motion.deleteLater()
+        timer = self.guards.pop(key, None)
+        if timer is not None:
+            timer.stop()
+            timer.deleteLater()
 
     def fading(self, window: QWidget) -> bool:
         motion = self.motions.get(id(window))

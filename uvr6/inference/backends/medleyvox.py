@@ -17,7 +17,7 @@ import torch
 
 from uvr6.archs import medleyvox as mv
 from uvr6.inference.checkpoint import load_checkpoint
-from uvr6.inference.progress import CancelToken, ProgressReporter
+from uvr6.inference.progress import CancelToken, ProgressReporter, file_progress
 from uvr6.translate import tr, tr_noop
 
 UVR_RATE = 44100
@@ -87,7 +87,7 @@ def separate_voices_24k(mix: np.ndarray, model: torch.nn.Module, device, args: d
     voices = out[0].cpu().numpy().astype(np.float64) * mv.db2linear(-gain)
     voices = voices.astype(np.float32)
     if reporter is not None:
-        reporter.on_progress(90)
+        file_progress(reporter, 90)
     return voices
 
 

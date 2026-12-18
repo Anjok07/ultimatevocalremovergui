@@ -56,7 +56,8 @@ from uvr6.ui.context import UIContext
 from uvr6.ui.i18n import tr, tr_noop
 from uvr6.ui.panels.base import BAND_BOTH, DrawerSection, ModePanel
 from uvr6.ui.profile_locks import apply_profile_locks
-from uvr6.ui.widgets.common import SWITCH_OFF, SWITCH_ON, IconButton, OptionCombo, hint_label, plain_tooltip, set_flag, switch_label, switch_value
+from uvr6.ui.widgets.common import (SWITCH_OFF, SWITCH_ON, IconButton, OptionCombo, SwitchCombo, hint_label, plain_tooltip, set_flag,
+                                    switch_label, switch_value)
 from uvr6.ui.widgets.enhancements import EnhancementsButton, EnhancementsPopup
 from uvr6.ui.widgets.family_delegate import FAMILY_ROLE, FAVORITE_ROLE, STARRABLE_ROLE, FamilyDelegate
 from uvr6.ui.widgets.numeric import NumberCombo, number_presets
@@ -459,6 +460,12 @@ TTA_ON = SWITCH_ON
 tta_value = switch_value
 tta_label = switch_label
 
+# Process Left and Right Separately in the Inference Enhancements popup (the Settings Guide's check box
+# says it in full), and its word on the popup's button when it is on (with its shorter form)
+SPLIT_CHANNELS_LABEL = tr_noop("Left and Right Separately")
+SPLIT_CHANNELS_FACE = tr_noop("L/R Separately")
+SPLIT_CHANNELS_FACE_SHORT = tr_noop("L/R")
+
 
 class SeparationPanel(ModePanel):
     """One grid for every single model architecture."""
@@ -588,6 +595,10 @@ class SeparationPanel(ModePanel):
         binder.bind_combo(self.tta_mode, "is_tta", coerce=tta_value, display=tta_label)
         i18n.bind(self.tta_mode, self._retranslate_tta)
         self.tta_box = self.labeled("TTA", self.tta_mode, topic="is_tta")
+        # Process Left and Right Separately: Off or On like TTA (the Settings Guide's check box), for
+        # the backends that can take one channel at a time (AugmentCapability.channel_split)
+        self.split_channels = SwitchCombo(binder, "is_split_channels")
+        self.split_channels_box = self.labeled(SPLIT_CHANNELS_LABEL, self.split_channels, topic="is_split_channels")
         # the runs per file the enhancements add up to, at the right of the popup's heading
         self.passes_note = hint_label("")
         self.passes_note.setProperty("role", "section-note")
@@ -652,7 +663,7 @@ class SeparationPanel(ModePanel):
         self.bigshifts_box = self.labeled("BigShifts Passes", self.bigshifts, topic="bigshifts_passes")
         self.shift_mode.currentTextChanged.connect(lambda _t: self._refresh_shift_controls())
         # the live estimate rides on the hint of every control that changes it, and on the button's
-        for control in (self.tta_mode, self.shift_mode, self.bigshifts, self.shifts, self.enhancements_button):
+        for control in (self.tta_mode, self.shift_mode, self.bigshifts, self.shifts, self.split_channels, self.enhancements_button):
             self.ctx.hints.set_detail(control, self._passes_line)
         self.ctx.binder.changed.connect(self._on_enhancement_setting)
 
@@ -809,6 +820,9 @@ class SeparationPanel(ModePanel):
             enhancements.append(self.shifts_box)
         if capability.rotation:
             enhancements.extend([self.shift_mode_box, self.bigshifts_box])
+        if self._splits_channels(capability):
+            # last, so the boxes before it keep their places (with three it fills the empty cell)
+            enhancements.append(self.split_channels_box)
         title = family.badge if family is not None else (tr("VR Architecture") if method == c.VR_ARCH_PM else method)
         return {"title": title, "tuning": tuning, "enhancements": enhancements, "enhancement_toggles": toggles,
                 "stem_toggles": self._toggles_demucs if method == c.DEMUCS_ARCH_TYPE else self._toggles_default,
@@ -893,7 +907,18 @@ class SeparationPanel(ModePanel):
                 shifts = 0
             if shifts > 0:
                 parts.append(tr("Shifts x{0}").format(shifts) if counts else tr("Shifts"))
+        if bool(s.get("is_split_channels", False)) and self._splits_channels(capability):
+            parts.append(tr(SPLIT_CHANNELS_FACE) if counts else tr(SPLIT_CHANNELS_FACE_SHORT))
         return ", ".join(parts)
+
+    def _splits_channels(self, capability) -> bool:
+        """Whether Process Left and Right Separately can run for the chosen model: its backend takes one
+        channel at a time (AugmentCapability.channel_split) and, once its details are read, it is not
+        a mono network or an upmixer (the "stereo_network" of the model's info)."""
+        if not capability.channel_split:
+            return False
+        info = getattr(self, "_info", None)
+        return not (isinstance(info, dict) and info.get("stereo_network") is False)
 
     def _refresh_enhancements_button(self) -> None:
         self.enhancements_button.set_summary(self.enhancements_summary(), short=self.enhancements_summary(counts=False))
@@ -910,7 +935,8 @@ class SeparationPanel(ModePanel):
         except (TypeError, ValueError):
             shifts = 0
         return AUG.estimate_passes(capability, AUG.TTAPolicy(enabled=bool(s.is_tta)), AUG.ShiftPolicy.from_settings(s),
-                                   native_shifts=shifts, denoise_on=str(getattr(s, "denoise_option", "None")) == c.DENOISE_S)
+                                   native_shifts=shifts, denoise_on=str(getattr(s, "denoise_option", "None")) == c.DENOISE_S,
+                                   split_channels=bool(s.get("is_split_channels", False)) and self._splits_channels(capability))
 
     def _passes_line(self) -> str:
         n = self.estimated_passes()
@@ -919,14 +945,15 @@ class SeparationPanel(ModePanel):
     def _refresh_passes(self) -> None:
         n = self.estimated_passes()
         self.passes_note.setText(tr("{0} passes per file").format(n) if n > 1 else tr("1 pass per file"))
-        for control in (self.tta_mode, self.shift_mode, self.bigshifts, self.shifts, self.enhancements_button):
+        for control in (self.tta_mode, self.shift_mode, self.bigshifts, self.shifts, self.split_channels, self.enhancements_button):
             self.ctx.hints.refresh_detail(control)
         self._refresh_enhancements_button()
 
     def _on_enhancement_setting(self, key: str, _value) -> None:
         """A setting of the section changed anywhere (the drawer, the Settings Guide, a preset): the
         count and the live boxes follow."""
-        if key in ("is_tta", "shift_averaging", "bigshifts_passes", "bigshifts_step", "shifts", "denoise_option"):
+        if key in ("is_tta", "shift_averaging", "bigshifts_passes", "bigshifts_step", "shifts", "denoise_option",
+                   "is_split_channels"):
             if key == "shift_averaging":
                 self._refresh_shift_controls()
             self._refresh_passes()
@@ -1210,7 +1237,10 @@ class SeparationPanel(ModePanel):
             self._show_choice("mdx_stems", [c.ALL_STEMS] + stems)
             return
         elif info and info.get("primary_stem"):
-            self.ctx.binder.set_value("mdx_stems", stems[0] if len(stems) == 2 else info["primary_stem"])
+            # mdx_stems is the multi stem models' choice and a two stem model leaves it alone: it once took
+            # this model's first stem, so the next multi stem model opened on that stem and not on the
+            # user's All Stems. A two stem model's run never reads the choice (ModelData takes its stems
+            # from the model, and the Pre-process Model goes by the model's kind).
             self._show_pair(info["primary_stem"], stems[1] if len(stems) == 2 else None)
         else:
             self._show_pair(None)

@@ -41,6 +41,8 @@ INFERENCE_STEP_2 = "Inference complete."
 INFERENCE_STEP_2_SEC_CACHED = "Loading cached secondary model source(s)... Done!\n"
 INFERENCE_STEP_2_PRIMARY_CACHED = " Model cache loaded.\n"
 INFERENCE_STEP_DEVERBING = " Deverbing..."
+# Process Left and Right Separately is on and runs for this model and file
+SPLIT_CHANNELS_TEXT = " Processing the left and right channels separately..."
 
 
 def INFERENCE_STEP_1_4_STEM(stem):
@@ -76,7 +78,28 @@ def MPS_INCOM(m):
 
 
 def NEW_UPDATE_FOUND_TEXT(version):
-    return tr("\n\nNew update found: {version}\n\nClick the update button in the \"Settings\" menu to download and install!").format(version=version)
+    return tr("\n\nNew update found: {version}\n\nPress Check for Updates at the bottom of the General page in the Settings Guide "
+              "to get it.").format(version=version)
+
+
+def UPDATE_DOWNLOADING_TEXT(version):
+    return tr("New update found: {version}. It is downloading in the background and installs when you close UVR.").format(
+        version=version)
+
+
+def UPDATE_READY_AT_CLOSE_TEXT(version):
+    return tr("UVR {version} is downloaded. It installs when you close UVR, or press Restart to Update on the "
+              "General page of the Settings Guide to install it now.").format(version=version)
+
+
+def UPDATE_KEEP_WORKING_TEXT(version):
+    return tr("UVR {version} is downloading in the background. You can keep working, and UVR says here when it's "
+              "ready.").format(version=version)
+
+
+def UPDATE_DOWNLOAD_FAILED_TEXT(version):
+    return tr("UVR {version} could not be downloaded right now. UVR tries again the next time it opens, or press Check "
+              "for Updates on the General page.").format(version=version)
 
 
 def SAVING_STEM_TEXT(stem):

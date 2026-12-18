@@ -536,6 +536,11 @@ class HuggingFacePage(QWidget):
         """Files are being placed in UVR's folders: the window waits for that."""
         return self._installing
 
+    def is_downloading(self) -> bool:
+        """A model is coming down from Hugging Face (its files are read on the same worker afterwards).
+        A check of a link is not a download."""
+        return self._worker is not None and self._cancel is not None
+
     def drop_work(self) -> None:
         """The window closes: a check or a download stops (the download keeps its part files) and
         ends on its own, unheard. An install is never dropped (the window waits for it)."""

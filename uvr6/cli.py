@@ -53,8 +53,10 @@ def _load_language(store) -> None:
 
         if QCoreApplication.instance() is not None:
             return
+        from uvr6.ui import language_packs
         from uvr6.ui.i18n import install_translator
 
+        language_packs.set_packs_dir(store.paths.languages_dir)
         _app = QCoreApplication([sys.argv[0] if sys.argv else "uvr6"])
         install_translator(_app, language)
     except Exception as e:  # noqa: BLE001 (the command goes on in English)

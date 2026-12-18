@@ -60,7 +60,7 @@ UVR_CLI --version
 You should see something like:
 
 ```
-Ultimate Vocal Remover 6 v6.0.0 (UVR6_Patch_12_10_26_21_50)
+Ultimate Vocal Remover 6 v6.0.3 (UVR6_Patch_12_17_26_06_40)
 ```
 
 `UVR_CLI --help` lists the commands, and `UVR_CLI separate --help` lists every option of `separate`.
@@ -343,7 +343,8 @@ The setting names are the names UVR uses in its settings file (`settings.json` i
 | `is_normalization` | Normalize Output | `false` |
 | `normalize_target_db` | Normalize Output: Target, in dBFS | `0` |
 | `is_limiter` | Limiter | `false` |
-| `is_denoise` | MDX-Net: Denoise Output | `false` |
+| `denoise_option` | MDX-Net: Denoise Output (`None`, `Standard`, `Denoise Model`) | `None` |
+| `is_split_channels` | Process Left and Right Separately | `false` |
 | `is_save_all_outputs_ensemble` | Ensemble: save each model's stems too | `true` |
 | `is_add_model_name` | Add the model name to the file names | `false` |
 | `is_create_model_folder` | Save into a folder named after the model | `false` |

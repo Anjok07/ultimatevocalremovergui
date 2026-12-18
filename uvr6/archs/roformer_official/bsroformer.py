@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import torchaudio
-from rotary_embedding_torch import RotaryEmbedding
+from uvr6.archs.rotary_mps import RotaryEmbedding  # the package's class, with a guard for Apple's MPS
 
 from .roformer import RMSNorm, RoFormerBlock, masked_istft, stft_real_imag
 

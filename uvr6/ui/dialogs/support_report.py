@@ -48,7 +48,7 @@ def crash_question(parent: QWidget) -> tuple[QMessageBox, QCheckBox]:
     later = box.addButton(tr("Not Now"), QMessageBox.RejectRole)
     box.setDefaultButton(save)
     box.setEscapeButton(later)
-    never = QCheckBox(tr("Don't ask again"))
+    never = QCheckBox(tr("Don't ask again"), box)      # the box owns it: a tick freed before its box ends UVR
     box.setCheckBox(never)
     box.save_button = save
     return box, never

@@ -18,6 +18,10 @@ from __future__ import annotations
 
 import gc
 import logging
+import os
+import platform
+import re
+import sys
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -44,6 +48,10 @@ MPS = "mps"
 CPU = "cpu"
 
 
+# Why DirectML did not load although this copy of UVR carries it (_directml_module), empty when it did
+_directml_refused: list = []
+
+
 @lru_cache(maxsize=1)
 def _directml_module():
     """torch_directml is optional and Windows only. Import once, lazily."""
@@ -51,7 +59,13 @@ def _directml_module():
         return None
     try:
         import torch_directml  # type: ignore
-    except Exception:
+    except ModuleNotFoundError:
+        return None             # a copy of UVR without DirectML
+    except Exception as e:
+        # carried, but Windows could not load it. torch-directml links to dxcore.dll, which Windows 10 has
+        # since version 2004 (build 19041): on an older one the card is never found, and the log says why
+        log.warning("DirectML is in this copy of UVR but did not load (it needs Windows 10 version 2004 or newer): %s", e)
+        _directml_refused.append(str(e))
         return None
     try:
         from uvr6.archs.device_ops import use_math_attention_on_directml
@@ -59,6 +73,12 @@ def _directml_module():
         use_math_attention_on_directml()     # the Roformers' attention, on DirectML tensors only
     except Exception as e:
         log.debug("DirectML attention wrapper not installed: %s", e)
+    try:
+        from uvr6.archs import directml_pace
+
+        directml_pace.install()             # the card finishes its work in steps, see there
+    except Exception as e:
+        log.warning("DirectML runs without its steps: %s", e)
     return torch_directml
 
 
@@ -184,6 +204,70 @@ UNSUPPORTED_CARD_TEXT = tr_noop("This version of UVR cannot use the {0} graphics
                                  "UVR has a second installer for NVIDIA cards that supports it.")
 
 
+# The line the console shows when the window has looked for a graphics card at start (start_line)
+CARD_FOUND_TEXT = tr_noop("GPU found: {0}.")
+OLD_WINDOWS_TEXT = tr_noop("UVR needs Windows 10 version 2004 or newer to use your graphics card, so UVR will use the CPU.")
+NO_CARD_TEXT = tr_noop("No supported graphics card was found, so UVR will use the CPU.")
+CARD_NOT_USABLE_TEXT = tr_noop("This version of UVR cannot use the {0} graphics card, so UVR will use the CPU. "
+                               "UVR has a second installer for NVIDIA cards that supports it.")
+
+
+def tidy_card_name(name: str) -> str:
+    """A card's name as a person says it: no trademark signs, no padding."""
+    text = re.sub(r"\((?:TM|R|C)\)|[\u2122\u00ae\u00a9]", " ", str(name or ""), flags=re.IGNORECASE)
+    return " ".join("".join(ch if ch.isprintable() else " " for ch in text).split())
+
+
+@lru_cache(maxsize=1)
+def apple_chip_name() -> str:
+    """The chip of a Mac with Apple silicon as macOS names it ("Apple M2 Pro"), "" anywhere else or when macOS
+    does not say."""
+    if not c.IS_MACOS:
+        return ""
+    try:
+        import subprocess
+
+        from uvr6.platform import subprocess_no_window_flags
+
+        out = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, timeout=3,
+                             creationflags=subprocess_no_window_flags()).stdout
+    except Exception as e:  # noqa: BLE001 (the name is a nicety: without it the Mac is "Apple Silicon")
+        log.debug("the name of the Apple chip is unavailable: %s", e)
+        return ""
+    name = tidy_card_name(out)
+    return name if name.lower().startswith("apple m") and len(name) <= 40 else ""
+
+
+def card_name(device_set: str = c.DEFAULT, is_use_directml: bool = False) -> str:
+    """The short name of the graphics card a run with GPU Conversion on uses, "" when that is the CPU."""
+    choice = select_device(True, device_set, is_use_directml)
+    if choice.backend == MPS:
+        # an Intel Mac says Metal whatever card it has: macOS does not tell which one Metal uses without a slow scan
+        return (apple_chip_name() or "Apple Silicon") if platform.machine().lower() in ("arm64", "aarch64") else "Metal"
+    if choice.backend not in (CUDA, DIRECTML):
+        return ""
+    name, index = "", _cuda_index(str(choice.device))
+    try:
+        name = tidy_card_name(_torch().cuda.get_device_name(index) if choice.backend == CUDA
+                              else _directml_module().device_name(index))
+    except Exception as e:  # noqa: BLE001 (a card that will not say its name is still there)
+        log.debug("the name of the graphics card is unavailable: %s", e)
+    if name:
+        return name
+    return "DirectML" if choice.backend == DIRECTML else "AMD Radeon" if is_rocm_build() else "NVIDIA"
+
+
+def start_line(device_set: str = c.DEFAULT, is_use_directml: bool = False) -> tuple[str, str]:
+    """(text, card name) of the start's one line about the graphics card, the text untranslated."""
+    name = card_name(device_set, is_use_directml)
+    if name:
+        return CARD_FOUND_TEXT, name
+    if old_windows():
+        return OLD_WINDOWS_TEXT, ""
+    blocked = unsupported_card(True, device_set, is_use_directml)
+    return (CARD_NOT_USABLE_TEXT, tidy_card_name(blocked)) if blocked else (NO_CARD_TEXT, "")
+
+
 @lru_cache(maxsize=1)
 def mps_available() -> bool:
     if not c.IS_MACOS:
@@ -204,6 +288,28 @@ def directml_available() -> bool:
         return bool(mod and mod.is_available())
     except Exception:
         return False
+
+
+# The Windows 10 releases before version 2004 by their build numbers. None of them has dxcore.dll.
+WINDOWS_10_RELEASES = {10240: "1507", 10586: "1511", 14393: "1607", 15063: "1703", 16299: "1709", 17134: "1803",
+                       17763: "1809", 18362: "1903", 18363: "1909"}
+
+
+def _windows_build() -> int:
+    version = sys.getwindowsversion()
+    return int((getattr(version, "platform_version", None) or version)[2])
+
+
+def old_windows() -> str:
+    """The release of a Windows that is too old for the DirectML this copy of UVR carries ("1709", or "build
+    17074" for one without a name), "" when Windows is not the reason. torch-directml links to dxcore.dll,
+    a part of Windows since Windows 10 version 2004: without it no graphics card can be found."""
+    if not c.IS_WINDOWS or cuda_available() or directml_available() or not _directml_refused:
+        return ""
+    if os.path.exists(os.path.join(os.environ.get("SystemRoot") or r"C:\Windows", "System32", "dxcore.dll")):
+        return ""               # Windows is new enough: DirectML did not load for another reason (the log has it)
+    build = _windows_build()
+    return WINDOWS_10_RELEASES.get(build, f"build {build}")
 
 
 def is_directml_only() -> bool:
@@ -327,7 +433,8 @@ def list_gpu_devices() -> list[tuple[str, str]]:
         try:
             for i in range(mod.device_count()):
                 name = mod.device_name(i)
-                devices.append((f"{name}:{i}", f"{name} ({i})"))
+                # the name can end in a NUL (an RX 580 does): the saved value keeps it, what is shown does not
+                devices.append((f"{name}:{i}", f"{tidy_card_name(name) or 'GPU'} ({i})"))
         except Exception:
             pass
     return devices

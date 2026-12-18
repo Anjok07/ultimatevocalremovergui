@@ -200,6 +200,17 @@ class SettingsBinder(QObject):
         widget.valueChanged.connect(lambda v: self._set(key, to_setting(v), widget))
         self._register(key, widget, refresh)
 
+    def bind_frequency(self, widget, key: str) -> None:
+        """A FrequencyCombo. The setting keeps a text ("Auto", "12 kHz", "12.5 kHz"), as the fixed list
+        before it did."""
+        def refresh():
+            widget.blockSignals(True)
+            widget.set_setting(self.settings.get(key))
+            widget.blockSignals(False)
+
+        widget.valueChanged.connect(lambda _value: self._set(key, widget.setting(), widget))
+        self._register(key, widget, refresh)
+
     # --- refresh ----------------------------------------------------------------------
     def refresh(self, key: str | None = None, exclude: QWidget | None = None) -> None:
         keys = [key] if key else list(self._bindings)

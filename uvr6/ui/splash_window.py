@@ -43,6 +43,11 @@ def splash_glyph_lift(chosen) -> float:
     return max(own, SPLASH_DARK_GLYPH_LIFT) if getattr(chosen, "is_dark", False) else own
 KEPT_FILE = "splash_logo.json"     # in <user data>/temp: the kept logo's facts and the step times
 KEPT_LOGO = "splash_logo.png"
+SHIPPED_COPY = ".logo"              # the ending of shipped_logo_copy
+SHIPPED_FOLDER = ("img", "splash")  # in the resources: the logo of every theme, shown until a kept picture is good
+LOGO_RETRY_S = 5.0                 # a logo that can't be read at first (a virus scanner holding a new file) is tried every 0.1 s
+LOGO_RETRY_SLOW_S = 0.5            # and after that every half second, for as long as the splash is up
+LOGO_FADE_S = 0.25                 # a logo that comes after the splash is up fades in
 LIMIT_S = 150.0                    # the splash never stays longer (the window's own limit is 120 s)
 
 
@@ -225,7 +230,20 @@ _link = None       # the one link of this process
 
 
 def user_data_folder(user_data: str = "") -> str:
+    if os.name != "nt" and not user_data and not os.environ.get("UVR_USER_DATA_DIR"):
+        return _user_data_folder_posix()
     return user_data or os.environ.get("UVR_USER_DATA_DIR") or os.path.join(os.environ.get("APPDATA", ""), "UVR")
+
+
+def _user_data_folder_posix() -> str:
+    """``user_data_folder`` away from Windows, where there is no APPDATA: the folder the application
+    itself keeps its settings in (the rule of uvr6.paths.default_user_data_dir, repeated here so the
+    splash loads nothing for it). Without it the splash of a Mac read no settings: UVR Dark's colours
+    whatever the theme, and no kept logo."""
+    home = os.path.expanduser("~")
+    if sys.platform == "darwin":
+        return os.path.join(home, "Library", "Application Support", "UVR")
+    return os.path.join(os.environ.get("XDG_DATA_HOME", os.path.join(home, ".local", "share")), "UVR")
 
 
 def _child_command() -> tuple:
@@ -250,6 +268,12 @@ def start_child(user_data: str = "") -> StageLink:
                                    bufsize=0, close_fds=True, cwd=folder,
                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         _link = StageLink(process)
+        if os.name != "nt":
+            # macOS keeps a finished child in its process table until its parent asks how it ended.
+            # A thread that only waits for the splash asks, so no dead entry stays for as long as UVR runs
+            import threading
+
+            threading.Thread(target=process.wait, name="uvr6-splash-ended", daemon=True).start()
     except Exception:  # noqa: BLE001
         _link = StageLink(None)
     return _link
@@ -315,6 +339,87 @@ def logo_source_stamp(logo_path: str) -> list:
     return [len(data), hashlib.sha1(data).hexdigest()]
 
 
+def stamp_matches(kept_source, logo_path: str) -> bool:
+    """Whether the kept picture was made from this logo. UVR 6.0.0 and 6.0.1 stamped it with the logo's
+    size and time, and a patch writes the logo again with a new time, so the first splash after the
+    update to 6.0.2 showed the plain logo. That older stamp is taken on its size alone. The next close
+    writes the new stamp."""
+    now = logo_source_stamp(logo_path)
+    if kept_source == now:
+        return True
+    return (isinstance(kept_source, list) and len(kept_source) == 2 and type(kept_source[0]) is int
+            and type(kept_source[1]) is int and kept_source[0] == now[0])
+
+
+def logo_inks(chosen) -> list:
+    """The colours a theme's logo is made with. They are kept with the picture at a close: a patch that changes
+    them makes the kept picture stale, and the splash shows the theme's own picture instead."""
+    hue = getattr(chosen, "banner_mark_hue", -1.0)
+    return [str(getattr(chosen, "banner_logo_ink", "") or ""), str(getattr(chosen, "banner_subtitle_ink", "") or ""),
+            round(float(-1.0 if hue is None else hue), 4), round(float(getattr(chosen, "banner_six_lift", 0.0) or 0.0), 4),
+            round(float(splash_glyph_lift(chosen)), 4)]
+
+
+def theme_named(theme_name):
+    """The theme of that name. None when there is none or the themes can't be read."""
+    try:
+        from uvr6.ui import theme
+
+        return theme.THEMES.get(str(theme_name or ""))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def picked_splash_font(theme_name, choice) -> str:
+    """The font the logo's lettering is set in, decided as the application decides it (theme.picked_font): the
+    Font choice when it is one of the choices and not the theme's own font, else "" (the logo as drawn)."""
+    try:
+        from uvr6.ui import theme
+
+        chosen = theme.THEMES.get(str(theme_name or ""))
+        if choice and choice in theme.FONT_CHOICES and (chosen is None or choice != chosen.main_font):
+            return str(choice)
+    except Exception:  # noqa: BLE001
+        pass
+    return ""
+
+
+def shipped_logo_name(theme_name) -> str:
+    """The file of a theme's own splash logo: "UVR Dark" is uvr_dark.png."""
+    return str(theme_name or "").strip().lower().replace(" ", "_") + ".png"
+
+
+def shipped_logo_path(theme_name) -> str:
+    return os.path.join(resources_folder(), *SHIPPED_FOLDER, shipped_logo_name(theme_name))
+
+
+def shipped_logo_copy(theme_name) -> str:
+    """The same picture once more, byte for byte, under a name that isn't a picture's. Norton (and Avast and
+    AVG) first run a program they don't know in a closed test box, where every .png and .jpg is hidden. That
+    run shows the splash for ten seconds, and it had no logo."""
+    return os.path.splitext(shipped_logo_path(theme_name))[0] + SHIPPED_COPY
+
+
+def themed_splash_logo(chosen, font: str = ""):
+    """The logo as the banner shows it in this theme: the banner's own colours in the banner's own order
+    (BannerWidget.themed_logo), the 6's lift included, with the lettering in the picked font when there
+    is one. remember() keeps it at every close, and tools/dev/make_splash_logos.py makes the picture of
+    every theme that ships with UVR from it, with no font picked."""
+    from PySide6.QtGui import QPixmap
+
+    from uvr6.ui import theme
+    from uvr6.ui.widgets.banner import LOGO_FILE, BannerWidget, lettered_logo
+
+    logo = QPixmap(str(theme.RESOURCES / "img" / LOGO_FILE))
+    if logo.isNull():
+        return logo
+    if font:
+        logo = lettered_logo(logo, font)
+    return BannerWidget.themed_logo(logo, chosen.banner_logo_ink, chosen.banner_subtitle_ink,
+                                    chosen.banner_mark_hue, float(getattr(chosen, "banner_six_lift", 0.0) or 0.0),
+                                    splash_glyph_lift(chosen))
+
+
 def remember(user_data_dir, link=None) -> None:
     """Called when the application closes. Keeps, for the next splash, the logo as the current theme
     shows it (the subtitle line in the theme's ink, and on some themes the coloured marks turned to
@@ -326,28 +431,22 @@ def remember(user_data_dir, link=None) -> None:
         from PySide6.QtGui import QColor, QPixmap
 
         from uvr6.ui import theme
-        from uvr6.ui.widgets.banner import LOGO_FILE, BannerWidget, lettered_logo
+        from uvr6.ui.widgets.banner import LOGO_FILE
 
         chosen = theme.current()
         logo_path = str(theme.RESOURCES / "img" / LOGO_FILE)
         folder = os.path.join(str(user_data_dir), "temp")
         before = read_kept(str(user_data_dir))
-        facts = {"theme": chosen.name, "source": logo_source_stamp(logo_path), "made": LOGO_VERSION}
+        facts = {"theme": chosen.name, "source": logo_source_stamp(logo_path), "made": LOGO_VERSION,
+                 "inks": logo_inks(chosen)}
         font = theme.picked_font()
         if font:
             facts["font"] = font        # the lettering in the picked font, as the banner shows it
         picture = os.path.join(folder, KEPT_LOGO)
         if any(before.get(k) != v for k, v in facts.items()) or before.get("font", "") != font or not os.path.isfile(picture):
-            logo = QPixmap(logo_path)
+            logo = themed_splash_logo(chosen, font)
             if logo.isNull():
                 return
-            if font:
-                logo = lettered_logo(logo, font)
-            # the banner's own colours in the banner's own order (BannerWidget.themed_logo), the 6's
-            # lift included, so the splash logo matches the banner
-            logo = BannerWidget.themed_logo(logo, chosen.banner_logo_ink, chosen.banner_subtitle_ink,
-                                            chosen.banner_mark_hue, float(getattr(chosen, "banner_six_lift", 0.0) or 0.0),
-                                            splash_glyph_lift(chosen))
             os.makedirs(folder, exist_ok=True)
             logo.save(picture)
         times = blend_times(before.get("times"), link.durations() if link is not None else {})
@@ -366,15 +465,20 @@ def resources_folder() -> str:
     base = os.environ.get("UVR6_SPLASH_BASE")
     if not base and getattr(sys, "frozen", False):
         base = os.path.dirname(sys.executable)
+        if os.name != "nt":
+            # a Mac application keeps its files apart from its programs (Contents/Frameworks and
+            # Contents/Resources, nothing beside UVR in Contents/MacOS): without this the splash of
+            # the Mac application found neither the logo nor its font
+            base = getattr(sys, "_MEIPASS", "") or base
     if base:
         return os.path.join(base, "uvr6", "ui", "resources")
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "resources")
 
 
 def start_settings(folder: str) -> dict:
-    """The three settings the splash follows, read straight from settings.json (the settings
+    """The settings the splash follows, read straight from settings.json (the settings
     module is far too heavy for a splash). Anything missing or unreadable gives the defaults."""
-    found = {"theme": None, "language": "system", "scale": 1.0, "font": ""}
+    found = {"theme": None, "language": "system", "scale": 1.0, "font": "", "progress": True}
     try:
         with open(os.path.join(folder, "settings.json"), encoding="utf-8") as f:
             data = json.load(f)
@@ -384,6 +488,8 @@ def start_settings(folder: str) -> dict:
             found["language"] = data["ui_language"]
         if isinstance(data.get("ui_font"), str):
             found["font"] = data["ui_font"]
+        if isinstance(data.get("is_splash_progress"), bool):
+            found["progress"] = data["is_splash_progress"]
         scale = data.get("ui_scale")
         if isinstance(scale, (int, float)) and not isinstance(scale, bool) and math.isfinite(scale):
             found["scale"] = min(1.5, max(0.9, float(scale)))
@@ -477,22 +583,108 @@ def splash_palette(theme_name) -> dict:
     return palette
 
 
-def splash_logo(folder: str, theme_name: str):
-    """The logo to draw: as the theme showed it at the last close when that picture is still good
-    (same theme, same logo file, made the current way), else the logo as drawn."""
+def splash_logo(folder: str, theme_name: str, font_choice: str = ""):
+    """The logo to draw (best_splash_logo)."""
+    return best_splash_logo(folder, theme_name, font_choice)[0]
+
+
+def best_splash_logo(folder: str, theme_name: str, font_choice: str = ""):
+    """The logo to draw, always in the theme's own colours, and whether it is the theme's real logo. The
+    first start after a patch showed the plain logo, its 6 and its lettering in UVR Dark's teal, under
+    another theme's background and waves: the picture kept at the last close was the only themed logo
+    there was, and a patch or a theme changed since made it stale.
+
+    - with a font picked (the lettering redrawn in it), the picture kept at the last close, when it was made
+      for this theme, this font, this logo and these logo colours
+    - else the theme's own picture that ships with UVR, exactly what the banner shows with no font picked:
+      every start with no font picked, the first start after an install or a patch, a kept picture that
+      is stale
+    - when that can't be read, its copy (shipped_logo_copy)
+    - when that can't be read either (a virus scanner holding the new files of an install or a patch), the same
+      picture made here, the way UVR makes it at a close
+    - when not even that can be made, the logo as drawn filled with the theme's own colour (inked_whole),
+      and build_splash keeps trying for the real one
+
+    A null picture only while no logo file can be read at all: build_splash tries again until one can."""
     from PySide6.QtGui import QPixmap
 
     logo_path = os.path.join(resources_folder(), "img", "uvr6_logo.png")
-    logo = QPixmap(logo_path)
+    picked = picked_splash_font(theme_name, font_choice)
+    if picked:
+        try:
+            kept = read_kept(folder)
+            chosen = theme_named(theme_name)
+            if (chosen is not None and kept.get("made") == LOGO_VERSION and kept.get("theme") == theme_name
+                    and kept.get("font", "") == picked and kept.get("inks") == logo_inks(chosen)
+                    and stamp_matches(kept.get("source"), logo_path)):
+                themed = QPixmap(os.path.join(folder, "temp", KEPT_LOGO))
+                if not themed.isNull():
+                    return themed, True
+        except Exception:  # noqa: BLE001
+            pass
+    shipped = QPixmap(shipped_logo_path(theme_name))
+    if not shipped.isNull():
+        return shipped, True
     try:
-        kept = read_kept(folder)
-        if kept.get("made") == LOGO_VERSION and kept.get("theme") == theme_name and kept.get("source") == logo_source_stamp(logo_path):
-            themed = QPixmap(os.path.join(folder, "temp", KEPT_LOGO))
-            if not themed.isNull():
-                return themed
+        with open(shipped_logo_copy(theme_name), "rb") as f:
+            shipped.loadFromData(f.read())
     except OSError:
         pass
-    return inked_for_light(logo, theme_name)
+    if not shipped.isNull():
+        return shipped, True
+    made = made_in_splash(theme_name)
+    if not made.isNull():
+        return made, True
+    return inked_whole(QPixmap(logo_path), theme_name), False
+
+
+def made_in_splash(theme_name: str):
+    """The theme's own picture made here, the way UVR makes it at a close (it needs numpy and the banner
+    module, a moment longer than reading the shipped picture). A null picture when it can't be made."""
+    from PySide6.QtGui import QPixmap
+
+    try:
+        chosen = theme_named(theme_name)
+        if chosen is not None:
+            return themed_splash_logo(chosen)
+    except Exception:  # noqa: BLE001
+        pass
+    return QPixmap()
+
+
+def last_resort_ink(chosen) -> str:
+    """The one colour of inked_whole: the light family's deep logo ink, the lettering's ink on a dark theme.
+    "" when the logo as drawn is the theme's own look (it has no inks of its own)."""
+    if not chosen.is_dark:
+        return chosen.banner_logo_ink or chosen.heading
+    if not (chosen.banner_logo_ink or chosen.banner_subtitle_ink) and float(chosen.banner_mark_hue) < 0.0:
+        return ""
+    return chosen.banner_subtitle_ink or chosen.banner_logo_ink or chosen.accent_bright
+
+
+def inked_whole(logo, theme_name):
+    """The last resort, when neither the shipped picture nor a picture made here is there: the logo as drawn
+    filled with the theme's own colour (one cheap fill), so that not even then does the plain logo's teal
+    show under a theme with other colours. A theme whose own look has the plain colours keeps it as drawn."""
+    try:
+        from PySide6.QtGui import QColor, QPainter
+
+        from uvr6.ui import theme
+
+        chosen = theme.THEMES.get(theme_name)
+        if chosen is None or logo.isNull():
+            return logo
+        ink = last_resort_ink(chosen)
+        if not ink:
+            return logo
+        inked = logo.copy()
+        p = QPainter(inked)
+        p.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceIn)
+        p.fillRect(inked.rect(), QColor(ink))
+        p.end()
+        return inked
+    except Exception:  # noqa: BLE001
+        return logo
 
 
 def inked_for_light(logo, theme_name):
@@ -518,8 +710,9 @@ def inked_for_light(logo, theme_name):
         return logo
 
 
-def _install_language(app, language: str) -> None:
-    """The label in the user's language. English, the usual case, loads nothing."""
+def _install_language(app, language: str, folder: str = "") -> None:
+    """The label in the user's language. English, the usual case, loads nothing. ``folder`` is the user data
+    folder, where an installed language pack is."""
     try:
         from PySide6.QtCore import QLocale
 
@@ -528,12 +721,19 @@ def _install_language(app, language: str) -> None:
             return
         from uvr6.ui import i18n
 
+        if language.startswith(i18n.PACK_PREFIX):
+            from uvr6.ui import language_packs
+
+            language_packs.set_packs_dir(os.path.join(folder, "languages"))
+            i18n.install_pack(app, language, only=LABELS.values())      # the rest is the window's to read
+            return
         i18n.install_translator(app, language)
     except Exception:  # noqa: BLE001
         pass
 
 
 WIDTH, HEIGHT, RADIUS = 560, 300, 18
+NO_PROGRESS_DROP = 27              # how far the logo and the waves stand lower without the bar and its label
 # (amplitude, wavelength, speed, phase, opacity): the look of the banner, a few slow sine lines
 WAVES = [(26, 1.15, 0.55, 0.0, 0.85), (20, 1.7, -0.4, 1.3, 0.55), (32, 0.8, 0.3, 2.6, 0.35),
          (14, 2.3, 0.75, 4.0, 0.45), (24, 1.4, -0.6, 5.2, 0.25)]
@@ -558,9 +758,13 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
         if font_id >= 0 and QFontDatabase.applicationFontFamilies(font_id):
             family = QFontDatabase.applicationFontFamilies(font_id)[0]
     colours = splash_palette(settings["theme"])
-    logo = splash_logo(folder, colours["theme"])
+    logo, logo_good = best_splash_logo(folder, colours["theme"], settings.get("font", ""))
     teal, blue = colours["wave_a"], colours["wave_b"]
     scale = settings["scale"]           # the label follows the user's text size, the picture does not
+    # Show progress on the startup screen off: no bar and no label, and the logo and the waves move down
+    # to the middle of the room that leaves
+    with_progress = settings["progress"]
+    drop = 0 if with_progress else NO_PROGRESS_DROP
 
     class Splash(QWidget):
         def __init__(self):
@@ -576,6 +780,11 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
             self.started = clock()
             self.colours = colours
             self.pacer = Pacer(read_kept(folder).get("times"), self.started, started_ago)
+            self.logo = logo
+            self.logo_good = logo_good      # the theme's real logo: nothing more to look for
+            self.logo_tried = self.started
+            self.logo_before = None         # the stand-in a better logo fades over
+            self.logo_since = None          # when a logo that came late arrived (it fades in from then)
             self.progress = 0.0
             self.checked = 0.0
             self.closing = False
@@ -600,6 +809,16 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
                 elif word != PIPE_CLOSED and self.pacer.report(word, now) and trace is not None:
                     trace(f"{self.pacer.stage} {self.pacer.shown:.4f}")
 
+        def look_for_logo(self, now):
+            """The first start after an install or a patch: a virus scanner can hold the new files for a moment.
+            Tried again for as long as the splash is up. The logo fades in when it comes, over the stand-in."""
+            self.logo_tried = now
+            found, good = best_splash_logo(folder, colours["theme"], settings.get("font", ""))
+            if found.isNull() or (not good and not self.logo.isNull()):
+                return
+            self.logo_before = None if self.logo.isNull() else self.logo
+            self.logo, self.logo_good, self.logo_since = found, good, now
+
         def tick(self):
             now = clock()
             elapsed = now - self.started
@@ -607,6 +826,8 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
                 self.grab().save(os.environ["UVR6_SPLASH_SNAPSHOT"])       # saves one picture of the splash and leaves
                 self.leave()
                 return
+            if not self.logo_good and now - self.logo_tried > (0.1 if elapsed < LOGO_RETRY_S else LOGO_RETRY_SLOW_S):
+                self.look_for_logo(now)
             self.take_messages(now)
             if self.pacer.done_at is None:
                 if now - self.checked > 0.1:
@@ -654,7 +875,7 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
             p.setClipPath(panel)
 
             # the waves, fading out toward both edges as the waves of the banner do
-            middle = HEIGHT * 0.635
+            middle = HEIGHT * 0.635 + drop
             for amplitude, length, speed, phase, opacity in WAVES:
                 path = QPainterPath()
                 for i in range(0, WIDTH + 1, 4):
@@ -680,11 +901,29 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
                 p.drawPath(path)
 
             # the logo, above the waves
-            if not logo.isNull():
+            shown = 1.0
+            if self.logo_since is not None:
+                shown = max(0.0, min(1.0, (clock() - self.logo_since) / LOGO_FADE_S))
+                if shown >= 1.0:
+                    self.logo_before, self.logo_since = None, None
+            for logo, opacity in ((self.logo_before, 1.0 - shown), (self.logo, shown)):
+                if logo is None or logo.isNull() or opacity <= 0.0:
+                    continue
                 w = 330
                 h = w * logo.height() / logo.width()
-                p.drawPixmap(QRectF((WIDTH - w) / 2, 36, w, h), logo, QRectF(logo.rect()))
+                p.setOpacity(opacity)
+                p.drawPixmap(QRectF((WIDTH - w) / 2, 36 + drop, w, h), logo, QRectF(logo.rect()))
+            p.setOpacity(1.0)
+            if with_progress:
+                self.paint_progress(p)
 
+            p.setClipping(False)
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.setPen(QPen(colours["edge"], 1))
+            p.drawPath(panel)
+            p.end()
+
+        def paint_progress(self, p):
             # the load bar
             bar = QRectF(70, HEIGHT - 56, WIDTH - 140, 5)
             p.setPen(Qt.PenStyle.NoPen)
@@ -713,12 +952,6 @@ def build_splash(folder: str, messages, parent_alive, parent_window_up, started_
             p.setFont(font)
             p.drawText(QRectF(0, HEIGHT - 43, WIDTH, 24), Qt.AlignmentFlag.AlignCenter, text)
 
-            p.setClipping(False)
-            p.setBrush(Qt.BrushStyle.NoBrush)
-            p.setPen(QPen(colours["edge"], 1))
-            p.drawPath(panel)
-            p.end()
-
     return Splash()
 
 
@@ -730,6 +963,9 @@ def _read_steps(messages) -> None:
     """Runs on a thread of the splash process: reads the words the application writes to this
     process's standard input and hands them to the window. Windows calls are used directly, so
     it works in the windowed executable too, where Python's own sys.stdin is not set up."""
+    if os.name != "nt":
+        _read_steps_posix(messages)
+        return
     try:
         import ctypes
         from ctypes import wintypes
@@ -760,9 +996,158 @@ def _read_steps(messages) -> None:
         messages.append(NO_PIPE)
 
 
+_pipe_gone = []      # not empty once the reader below has no pipe left to read (macOS)
+
+
+def _read_steps_posix(messages) -> None:
+    """``_read_steps`` on macOS: the same words from the same pipe, read from file descriptor 0
+    itself, which is there in the windowed application too."""
+    try:
+        import stat
+
+        if not stat.S_ISFIFO(os.fstat(0).st_mode):
+            _pipe_gone.append(NO_PIPE)
+            messages.append(NO_PIPE)
+            return
+        pending = b""
+        while True:
+            block = os.read(0, 256)
+            if not block:
+                _pipe_gone.append(PIPE_CLOSED)
+                messages.append(PIPE_CLOSED)
+                return
+            pending += block
+            while b"\n" in pending:
+                line, pending = pending.split(b"\n", 1)
+                messages.append(line.decode("ascii", "replace").strip())
+            if len(pending) > 256:          # never a word this long: whatever writes is not UVR
+                pending = b""
+    except Exception:  # noqa: BLE001
+        _pipe_gone.append(NO_PIPE)
+        messages.append(NO_PIPE)
+
+
+def _mac_window_on_screen(pid: int) -> bool:
+    """True when the process ``pid`` has an ordinary window on the screen. Asks macOS for the list of
+    windows (owner and layer only, which needs no permission). False on any doubt."""
+    try:
+        import ctypes
+
+        cg = ctypes.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+        cf = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+        cg.CGWindowListCopyWindowInfo.restype = ctypes.c_void_p
+        cg.CGWindowListCopyWindowInfo.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+        cf.CFArrayGetCount.restype = ctypes.c_long
+        cf.CFArrayGetCount.argtypes = [ctypes.c_void_p]
+        cf.CFArrayGetValueAtIndex.restype = ctypes.c_void_p
+        cf.CFArrayGetValueAtIndex.argtypes = [ctypes.c_void_p, ctypes.c_long]
+        cf.CFDictionaryGetValue.restype = ctypes.c_void_p
+        cf.CFDictionaryGetValue.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        cf.CFNumberGetValue.restype = ctypes.c_bool
+        cf.CFNumberGetValue.argtypes = [ctypes.c_void_p, ctypes.c_long, ctypes.c_void_p]
+        cf.CFRelease.argtypes = [ctypes.c_void_p]
+        key_owner = ctypes.c_void_p.in_dll(cg, "kCGWindowOwnerPID")
+        key_layer = ctypes.c_void_p.in_dll(cg, "kCGWindowLayer")
+        windows = cg.CGWindowListCopyWindowInfo(1 | 16, 0)      # on screen only, no desktop elements
+        if not windows:
+            return False
+        try:
+            for i in range(cf.CFArrayGetCount(windows)):
+                entry = cf.CFArrayGetValueAtIndex(windows, i)
+                owner, layer = ctypes.c_int32(-1), ctypes.c_int32(-1)
+                owner_ref = cf.CFDictionaryGetValue(entry, key_owner)
+                layer_ref = cf.CFDictionaryGetValue(entry, key_layer)
+                if owner_ref and layer_ref and cf.CFNumberGetValue(owner_ref, 3, ctypes.byref(owner)) \
+                        and cf.CFNumberGetValue(layer_ref, 3, ctypes.byref(layer)):      # 3: a 32 bit number
+                    if owner.value == pid and layer.value == 0:
+                        return True
+            return False
+        finally:
+            cf.CFRelease(windows)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _mac_no_dock_icon() -> None:
+    """The splash process draws one window and nothing else: macOS is told it is an accessory, so it
+    gets no icon in the Dock and no menu bar of its own beside UVR's. Never raises."""
+    try:
+        import ctypes
+        import ctypes.util
+
+        objc = ctypes.CDLL(ctypes.util.find_library("objc"))
+        objc.objc_getClass.restype = ctypes.c_void_p
+        objc.objc_getClass.argtypes = [ctypes.c_char_p]
+        objc.sel_registerName.restype = ctypes.c_void_p
+        objc.sel_registerName.argtypes = [ctypes.c_char_p]
+        shared = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)(("objc_msgSend", objc))
+        policy = ctypes.CFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_long)(("objc_msgSend", objc))
+        application = shared(objc.objc_getClass(b"NSApplication"), objc.sel_registerName(b"sharedApplication"))
+        if application:
+            policy(application, objc.sel_registerName(b"setActivationPolicy:"), 1)      # 1: accessory
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _run_posix(parent_pid: int, user_data: str = "", spawned_at: float = 0.0) -> int:
+    """``run`` on macOS. The application says "ready" over the pipe once its window is shown, and that
+    is what ends the splash. The look at the screen is only for a start whose pipe is gone before
+    that word (a message box shown in place of the window): the splash leaves for it too."""
+    import collections
+    import threading
+
+    if sys.platform == "darwin":
+        os.environ.setdefault("QT_MAC_DISABLE_FOREGROUND_APPLICATION_TRANSFORM", "1")
+    from PySide6.QtWidgets import QApplication
+
+    def parent_alive() -> bool:
+        try:
+            if os.getppid() == 1:       # the application is gone and this process was handed to the system
+                return False
+            os.kill(parent_pid, 0)
+            return True
+        except OSError:
+            return False
+
+    def parent_window_up() -> bool:
+        return bool(_pipe_gone) and sys.platform == "darwin" and _mac_window_on_screen(parent_pid)
+
+    trace = None
+    if os.environ.get("UVR6_SPLASH_TRACE"):      # prints the steps the splash took to its output
+        def trace(line: str) -> None:
+            try:
+                sys.stdout.write(line + "\n")
+                sys.stdout.flush()
+            except Exception:  # noqa: BLE001
+                pass
+
+    app = QApplication(sys.argv[:1])
+    if sys.platform == "darwin" and app.platformName() == "cocoa":
+        _mac_no_dock_icon()
+    folder = user_data_folder(user_data)
+    _install_language(app, start_settings(folder)["language"], folder)
+    messages = collections.deque()
+    threading.Thread(target=_read_steps, args=(messages,), name="uvr6-splash-steps", daemon=True).start()
+    started_ago = min(30.0, max(0.0, time.time() - spawned_at)) if spawned_at > 0 else 0.0
+    splash = build_splash(folder, messages, parent_alive, parent_window_up, started_ago, trace=trace)
+    if sys.platform == "darwin":
+        # macOS hides a window of this kind the moment another application comes to the front, and UVR
+        # itself does exactly that when its window opens: the splash would be gone before it could fade
+        # over the finished window. With this it stays until it leaves by itself, as on Windows
+        from PySide6.QtCore import Qt
+
+        splash.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow)
+    splash.show()
+    if trace is not None:
+        trace(f"shown {started_ago:.3f}")
+    return app.exec()
+
+
 def run(parent_pid: int, user_data: str = "", spawned_at: float = 0.0) -> int:
     """The splash process. It closes when the application's window is on screen, when the
     application is gone, or after ``LIMIT_S``."""
+    if os.name != "nt":
+        return _run_posix(parent_pid, user_data, spawned_at)
     import collections
     import ctypes
     import threading
@@ -821,7 +1206,7 @@ def run(parent_pid: int, user_data: str = "", spawned_at: float = 0.0) -> int:
 
     app = QApplication(sys.argv[:1])
     folder = user_data_folder(user_data)
-    _install_language(app, start_settings(folder)["language"])
+    _install_language(app, start_settings(folder)["language"], folder)
     messages = collections.deque()
     threading.Thread(target=_read_steps, args=(messages,), name="uvr6-splash-steps", daemon=True).start()
     started_ago = min(30.0, max(0.0, time.time() - spawned_at)) if spawned_at > 0 else 0.0

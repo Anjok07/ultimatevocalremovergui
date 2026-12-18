@@ -70,8 +70,9 @@ MODEL_TYPES = ("Vocals", "Instrumental", "Karaoke", "Multi-Stem", "Dereverb", "D
 FILE_KINDS = ("model", "config")
 ARCHS = (c.VR_ARCH_TYPE, c.MDX_ARCH_TYPE, c.DEMUCS_ARCH_TYPE, "Apollo", "MedleyVox", "AudioSR", "Historical Denoiser", "UniverSR")
 # the model folders a model behind a sign-in may name (``gated``): the user brings its file in with
-# Install Model, which puts it there. Never a download list's folder: nothing here is ever fetched
-GATED_ARCHS = (c.MIDI_TYPE,)
+# Install Model, which puts it there. Nothing here is ever fetched. The MDX-Net folder holds DeFormer
+# (Meta's twelve stem models, behind a sign-in on Hugging Face since December 2026)
+GATED_ARCHS = (c.MIDI_TYPE, c.MDX_ARCH_TYPE)
 
 _ID = re.compile(r"^[a-z0-9][a-z0-9._-]{1,95}$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -220,6 +221,9 @@ def validate_model(model) -> list[str]:
                 problems.append("install.params must hold plain values only (text, numbers, true or false, lists, objects)")
     if model.get("capabilities") is not None and not (isinstance(model["capabilities"], dict) and _plain(model["capabilities"])):
         problems.append("capabilities must be an object of plain values")
+    recommended = model.get("recommended")
+    if recommended is not None and not (isinstance(recommended, int) and not isinstance(recommended, bool) and 0 < recommended < 1000):
+        problems.append("recommended must be a whole number from 1 (the top of the list)")
     gated = model.get("gated")
     if gated is not None:
         problems += _validate_gated(gated)
@@ -513,6 +517,13 @@ class ModelMeta:
     def capabilities(self) -> dict:
         value = self.data.get("capabilities")
         return dict(value) if isinstance(value, dict) else {}
+
+    @property
+    def recommended(self) -> int | None:
+        """The model's place among the models the Download Center shows first (1 is the top), None
+        for every other model."""
+        value = self.data.get("recommended")
+        return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
 
     # --- a model behind a sign-in (``gated``): "" or None when the catalog has no such block ---
     @property

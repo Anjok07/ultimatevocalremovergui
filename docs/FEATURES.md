@@ -12,7 +12,7 @@ The selector under the banner switches between three workflows:
 
 Note for UVR5 users: The process methods (VR Architecture, MDX-Net, Demucs) still run underneath. The model you pick decides which one is used, so your presets and saved settings mean what they always did.
 
-UVR6 runs VR, MDX-Net, MDX23C, BS-Roformer, Mel-Band Roformer, SCNet, Bandit and Demucs models. The Roformers are among the cleanest models available today.
+UVR6 runs VR, MDX-Net, MDX23C, BS-Roformer, Mel-Band Roformer, SpatialFormer, DeFormer, SCNet, Bandit and Demucs models. The Roformers are among the cleanest models available today.
 
 ## Ensemble Mode and Model Weights
 
@@ -32,19 +32,19 @@ To play or sing along, open the **Practice** bar under the stems. You can move t
 
 ## Download Center
 
-Every model published for UVR, in one table. Filter it by model family and by what the model is for, sort it, search it, tick the models you want and press Download. Each one is saved into the right folder and is ready to use.
+Every model published for UVR, in one table. A few are grayed out with a Sign in tag, because their makers ask you to accept their terms first. UVR opens their page for you. Filter it by model family and by what the model is for, sort it, search it, tick the models you want and press Download. Each one is saved into the right folder and is ready to use.
 
 You can also install a model yourself with **Install Model**, from a file you downloaded or from the link of a model's Hugging Face page.
 
 ## Themes, Text Size and Accessibility
 
-- **Themes:** twelve to choose from. Six dark ones, each with a light theme to match. The sun and moon switch on the banner flips between a theme and its match. UVR Classic brings back UVR5's grays, fonts and capital headings.
+- **Themes:** twenty-two to choose from. Eleven dark ones, each with a light theme to match. The sun and moon switch on the banner flips between a theme and its match. UVR Classic brings back UVR5's grays, fonts and capital headings.
 - **Font and Text Size:** seven fonts, and five text sizes from Compact to Huge.
 - **Accessibility:** UVR works with a screen reader and from the keyboard alone. Reduce motion, Announce progress to screen readers and High contrast outlines are on the General page of the Settings Guide.
 
 ## Languages
 
-English, Spanish and French, the Help Guide included. The console and the logs stay in English, so they can be read when you send them in.
+English, Spanish, French, Chinese (Simplified), Korean, Brazilian Portuguese and Japanese, the Help Guide included. You can also install a language someone else made: Install Language, under More Languages on the General page, checks the file first. To translate UVR yourself, choose Save Language Template in the same menu. The note at the top of the file explains how to fill it in. The console and the logs stay in English, so they can be read when you send them in.
 
 ## Graphics Cards and Memory
 

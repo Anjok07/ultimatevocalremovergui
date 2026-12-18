@@ -13,6 +13,11 @@ every file name so an existing UVR5 models folder works unchanged.
 
 Override the models folder with the UVR_MODELS_DIR environment variable or
 the --models-dir flag. Override user data with UVR_USER_DATA_DIR or --user-data-dir.
+
+The built Mac app is the one exception to "models in the application": a Mac app is replaced
+as a whole when a newer one is dragged over it, and models kept inside it would go with the
+old one. So the built Mac app keeps its models folder beside the settings, in the user data
+folder (``models_beside_settings``). Windows and a source checkout are as they were.
 """
 from __future__ import annotations
 
@@ -35,6 +40,17 @@ def default_base_dir() -> Path:
     if frozen:
         return frozen
     return Path(__file__).resolve().parent.parent
+
+
+def models_beside_settings() -> bool:
+    """Whether the models folder belongs in the user data folder: only in the built Mac app.
+
+    Dragging a newer UVR over the one in Applications replaces the whole app, so a models folder
+    inside it (Contents/Frameworks/models) would be thrown away with every update, and each
+    model's own settings file with it. Beside the settings (~/Library/Application Support/UVR/models)
+    every model outlives the app. The Windows installer updates its folder in place and keeps
+    <app>/models, and a source checkout keeps <checkout>/models, on a Mac as well."""
+    return IS_MACOS and _frozen_base() is not None
 
 
 def default_user_data_dir(app_name: str = "UVR") -> Path:
@@ -62,6 +78,8 @@ class AppPaths:
         if self.models_dir is None:
             env = os.environ.get("UVR_MODELS_DIR")
             self.models_dir = Path(env) if env else self.base_dir / "models"
+            if not env and models_beside_settings():
+                self.models_dir = self.user_data_dir / "models"      # the built Mac app only
         self.models_dir = Path(self.models_dir)
 
     # --- application files -------------------------------------------------
@@ -103,6 +121,15 @@ class AppPaths:
     @property
     def bundled_universr_hash_json(self) -> Path:
         return self.bundled_data_dir / "universr_model_data.json"
+
+    @property
+    def bundled_apollo_hash_json(self) -> Path:
+        return self.bundled_data_dir / "apollo_model_data.json"
+
+    @property
+    def bundled_apollo_config_dir(self) -> Path:
+        """The configs of the Apollo models in the Download Center (data/apollo_configs)."""
+        return self.bundled_data_dir / "apollo_configs"
 
     @property
     def bundled_historical_denoiser_hash_json(self) -> Path:
@@ -312,6 +339,11 @@ class AppPaths:
     def packs_dir(self) -> Path:
         """Signed network packs (``uvr6.packs``). The loader makes the folder when it first needs it."""
         return self.user_data_dir / "packs"
+
+    @property
+    def languages_dir(self) -> Path:
+        """The installed language packs (``uvr6.ui.language_packs``). Made when the first one is installed."""
+        return self.user_data_dir / "languages"
 
     @property
     def logs_dir(self) -> Path:

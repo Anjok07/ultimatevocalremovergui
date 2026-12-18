@@ -866,6 +866,37 @@ def foreground_elsewhere() -> bool:
         return False
 
 
+_coregraphics = None
+
+
+def screen_asleep() -> bool:
+    """True when macOS says the main display sleeps (its sleep timer, a locked screen gone dark). Qt goes on
+    drawing a window that is in front of a sleeping display, and with nothing to hold it to the screen's rate:
+    the lines' layer drew about 8,000 frames a second for nobody and kept half a processor core busy (measured
+    in the built app, 14 December 2026). False elsewhere than macOS, and when macOS gives no answer: then Qt's
+    state stands. Never raises."""
+    global _coregraphics
+    import sys
+
+    if sys.platform != "darwin":
+        return False
+    try:
+        import ctypes
+        import ctypes.util
+
+        if _coregraphics is None:
+            dll = ctypes.CDLL(ctypes.util.find_library("CoreGraphics")
+                              or "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+            dll.CGMainDisplayID.argtypes = []
+            dll.CGMainDisplayID.restype = ctypes.c_uint32
+            dll.CGDisplayIsAsleep.argtypes = [ctypes.c_uint32]
+            dll.CGDisplayIsAsleep.restype = ctypes.c_int
+            _coregraphics = dll
+        return bool(_coregraphics.CGDisplayIsAsleep(_coregraphics.CGMainDisplayID()))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 class BannerWidget(QWidget):
     theme_switch_requested = Signal()   # the sun / moon switch was clicked
     _toggle_locked = False              # a class default: _retranslate runs from __init__ before the attribute is set
@@ -1002,6 +1033,15 @@ class BannerWidget(QWidget):
             self._front.setTimerType(Qt.VeryCoarseTimer)
             self._front.setInterval(FRONT_CHECK_MS)
             self._front.timeout.connect(self._front_tick)
+        # on macOS, macOS' own word on whether the display sleeps, once a second while the banner is shown (see
+        # screen_asleep): in front of a dark screen Qt still calls the application active
+        self._dark: QTimer | None = None
+        self._dark_last = False
+        if app is not None and app.platformName() == "cocoa":
+            self._dark = QTimer(self)
+            self._dark.setTimerType(Qt.VeryCoarseTimer)
+            self._dark.setInterval(FRONT_CHECK_MS)
+            self._dark.timeout.connect(self._dark_tick)
         self.rescale()
 
     # --- public API -------------------------------------------------------------------------
@@ -1469,11 +1509,14 @@ class BannerWidget(QWidget):
 
     def _in_background(self, app) -> bool:
         """Another application is in front: Qt's application state says so, or on Windows Windows does (a window
-        that opened without the focus is never told it does not have it)."""
+        that opened without the focus is never told it does not have it). On macOS a sleeping display counts
+        the same: nobody sees the banner (screen_asleep)."""
         name = app.platformName()
         if name == "offscreen":
             return False
         if app.applicationState() == Qt.ApplicationInactive:
+            return True
+        if name == "cocoa" and screen_asleep():
             return True
         return name == "windows" and foreground_elsewhere()
 
@@ -1481,6 +1524,12 @@ class BannerWidget(QWidget):
         elsewhere = foreground_elsewhere()
         if elsewhere != self._front_last:
             self._front_last = elsewhere
+            self._update_timer()
+
+    def _dark_tick(self) -> None:
+        asleep = screen_asleep()
+        if asleep != self._dark_last:
+            self._dark_last = asleep
             self._update_timer()
 
     def _apply_ceiling(self) -> None:
@@ -1589,6 +1638,9 @@ class BannerWidget(QWidget):
         if self._front is not None:
             self._front_last = foreground_elsewhere()
             self._front.start()
+        if self._dark is not None:
+            self._dark_last = screen_asleep()
+            self._dark.start()
         if self._gpu is not None:
             self._gpu.on_show()
         self._update_timer()
@@ -1598,6 +1650,8 @@ class BannerWidget(QWidget):
         super().hideEvent(event)
         if self._front is not None:
             self._front.stop()
+        if self._dark is not None:
+            self._dark.stop()
         self._update_timer()        # stopped, and resting: shown again, it starts from the resting frame
 
     def changeEvent(self, event) -> None:

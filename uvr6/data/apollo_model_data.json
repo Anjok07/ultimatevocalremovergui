@@ -1,0 +1,14 @@
+{
+    "d687711d32baa00b50bc06391a0dc6c9": {
+        "config_yaml": "apollo_universal_384.yaml"
+    },
+    "9f0f0ee4a1f2c74c097b04e4cfd936e3": {
+        "config_yaml": "apollo_vocal_v2_192.yaml"
+    },
+    "5f740abe31e74c49d0a3b46613888b6d": {
+        "config_yaml": "apollo_base_256.yaml"
+    },
+    "6ac70f3230878a7084e084f49ab820ed": {
+        "config_yaml": "apollo_base_256.yaml"
+    }
+}

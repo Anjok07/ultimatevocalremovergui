@@ -1,7 +1,7 @@
 """Phase Swapper (UVR5 AudioTools.phase_repair_inputs).
 
 The target keeps its magnitudes and takes the reference's phase, blended
-by frequency between the low and high cut offs
+by frequency between the low and high cut offs, as strongly as the Scale Factor says
 (spec_utils.transfer_magnitude_phase). Written as ``{target}_(Corrected).wav``.
 """
 from __future__ import annotations
@@ -30,6 +30,7 @@ def phase_repair_inputs(settings: Settings, audio_inputs: tuple[str, str], expor
     # line) is a valid value
     phase_low_cutoff_val = int(float(settings.phase_low_cutoff))
     phase_high_cutoff_val = int(float(settings.phase_high_cutoff))
+    scale_factor = float(settings.phase_scale_factor)
 
     command_text(reporter, tr("Processing... "))
     # a reference shorter than the target leaves the target's end with no phase to borrow, which
@@ -48,7 +49,8 @@ def phase_repair_inputs(settings: Settings, audio_inputs: tuple[str, str], expor
     save_path = os.path.join(export_dir, f"{options.is_testing_audio}{audio_file_base}_(Corrected).wav")
     with timing.stage(timing.PROCESS):
         modified_audio, target_sr = spec_utils.transfer_magnitude_phase(reference, target, low_cutoff=phase_low_cutoff_val,
-                                                                        high_cutoff=phase_high_cutoff_val, cancel=cancel.check)
+                                                                        high_cutoff=phase_high_cutoff_val, cancel=cancel.check,
+                                                                        scale_factor=scale_factor)
 
     # The output keeps the target's magnitudes by definition: the output levels are bypassed on purpose
     # (see uvr6.inference.finishing), the format, the conflict policy and the safe write still apply.

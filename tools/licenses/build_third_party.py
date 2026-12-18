@@ -48,8 +48,10 @@ PROGRAMS = [
     {"name": "AMD ROCm libraries", "author": "Advanced Micro Devices, Inc.", "license": "several, per library (" + SEE + ")",
      "url": "https://www.amd.com/en/products/software/rocm.html",
      "note": "In the AMD installer. They let PyTorch use a Radeon card."},
-    {"name": "FFmpeg", "author": "The FFmpeg developers", "license": "LGPL-3.0-or-later (FFmpeg 9.0, built with --enable-version3 and without --enable-gpl)",
-     "url": "https://ffmpeg.org/", "note": "ffmpeg.exe and ffprobe.exe, run as separate programs to read and write audio formats."},
+    {"name": "FFmpeg", "author": "The FFmpeg developers", "license": "LGPL-3.0-or-later (FFmpeg 9.0.2, build n9.0.2-57-gd838f9f9ae of 16 November 2026, made with --enable-version3 and without --enable-gpl)",
+     "url": "https://ffmpeg.org/", "note": "ffmpeg.exe and ffprobe.exe, run as separate programs to read and write audio formats. This FFmpeg build includes other libraries, LAME among them, and ffmpeg -version lists them all."},
+    {"name": "LAME", "author": "The LAME project", "license": "LGPL-2.0-or-later", "url": "https://lame.sourceforge.io/",
+     "note": "The MP3 encoder inside ffmpeg.exe (libmp3lame). UVR saves MP3 files with it."},
     {"name": "Rubber Band Library", "author": "Particular Programs Ltd (Breakfast Quay)", "license": "GPL-2.0-or-later",
      "url": "https://breakfastquay.com/rubberband/", "note": "rubberband.exe, run as a separate program for Time Stretch and Change Pitch."},
     {"name": "Signalsmith Stretch and Signalsmith Linear", "author": "Geraint Luff, Signalsmith Audio Ltd", "license": "MIT",
@@ -97,6 +99,9 @@ NETWORKS = [
      "author": "Simon Rouard, Michael Krause, Axel Roebel, Carl-Johann Simon-Gabriel, Alexandre Defossez (Kyutai, Mirelo AI, IRCAM)",
      "license": "MIT (code). The model weights are CC BY-NC 4.0 with conditions of use and are not distributed with UVR",
      "url": "https://github.com/muscriptor/muscriptor"},
+    {"name": "DeFormer", "author": "Or Tal, Yossi Adi (Meta)",
+     "license": "UVR's own implementation, under UVR's MIT license. The model weights are CC BY-NC 4.0 with conditions of use and are not distributed with UVR",
+     "url": "https://github.com/facebookresearch/DeFormer"},
     {"name": "Matchering", "author": "Sergree", "license": "GPL-3.0", "url": "https://github.com/sergree/matchering"},
 ]
 

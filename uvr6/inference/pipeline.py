@@ -80,6 +80,12 @@ def run_header(plog: process_log.ProcessLog, settings, models: list, input_paths
             family = f"{family}, {model.mdx_model_type}"
         plog.line(f"model: {getattr(model, 'model_basename', getattr(model, 'model_name', '?'))} ({family})")
     plog.line(f"backend: {device_text}" + (f", CPU fallback for {', '.join(lacking)}" if lacking else ""))
+    if backend != "cpu":
+        from uvr6.inference import amd_older
+
+        older = amd_older.note()        # "" on every card but an RX 5000 or RX 6000 on the ROCm build
+        if older:
+            plog.line(f"note: {older}")
     plog.line(f"profile: {profile.describe()}" if profile is not None else "profile: none")
     return backend
 
@@ -353,6 +359,10 @@ def run_separation(job: SeparationJob, paths: AppPaths, registry: ModelRegistry,
 
         for model in models:
             if not model.model_status:
+                why = getattr(model, "config_problem", "")
+                if why:
+                    # its config was refused for a number no model has: the Error Log names the number
+                    raise RuntimeError(f"Model Missing: {model.model_name} has a config UVR does not use. {why}")
                 raise RuntimeError(f"Model Missing: {model.model_name} was not found or has no settings. "
                                    "Please verify the model is present in the models folder.")
 
@@ -515,8 +525,11 @@ def run_separation(job: SeparationJob, paths: AppPaths, registry: ModelRegistry,
 
             recovery.run_model_with_recovery(attempt, current_model,
                                              reporter=reporter, clear_cache=clear_gpu_cache, process_log=plog)
+            # processing only, as the run's total: the time a question waited on the user is left out (run_clock)
+            from uvr6.inference import run_clock
+
             plog.line(f"file {run.num}/{total} {os.path.basename(run.audio_file)}: {current_model.model_basename} "
-                      f"in {process_log.seconds(time.perf_counter() - started)}")
+                      f"in {process_log.seconds(run_clock.elapsed(started))}")
 
             if is_ensemble:
                 reporter.write_to_console("\n", "")

@@ -41,7 +41,7 @@ from torch import nn
 from torch.nn import Module, ModuleList
 import torch.nn.functional as F
 
-from rotary_embedding_torch import RotaryEmbedding
+from uvr6.archs.rotary_mps import RotaryEmbedding  # the package's class, with a guard for Apple's MPS
 
 from einops import rearrange, pack, unpack
 from einops.layers.torch import Rearrange

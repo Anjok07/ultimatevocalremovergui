@@ -72,9 +72,37 @@ DOWNLOAD_CENTER_LINK_PATH = "download-center"
 # is its help topic key. Four section keys are also topic keys (download_center, output_stems ...),
 # so the section anchors take a prefix no topic key has.
 SECTION_ANCHOR_PREFIX = "section-"
-CREDITS_PICTURE = "credits.png"
+CREDITS_PICTURE = "credits.png"  # the default picture, and the document's own name for whichever picture it shows
 CREDITS_PICTURE_WIDTH = 173     # logical pixels at the normal text size
 CREDITS_PICTURE_RADIUS = 8      # its rounded corners, the same unit
+# Each theme's own colouring of the credits picture (files in img/credits, 880 pixels square). A theme
+# not listed shows the default picture, whose cyan is the one UVR Dark, UVR Ultra Dark, UVR Classic,
+# UVR Obsidian and UVR Graphite use. Every light theme is listed, so a light page never shows the
+# dark picture.
+CREDITS_PICTURES: dict[str, str] = {
+    theme.UVR_MIDNIGHT.name: "credits/midnight.jpg",
+    theme.UVR_TEAL.name: "credits/teal.jpg",
+    theme.UVR_EMERALD.name: "credits/emerald.jpg",
+    theme.UVR_VIOLET.name: "credits/violet.jpg",
+    theme.UVR_COBALT.name: "credits/cobalt.jpg",
+    theme.UVR_AMBER.name: "credits/amber.jpg",
+    theme.UVR_LIGHT.name: "credits/light.jpg",
+    theme.UVR_ULTRA_LIGHT.name: "credits/light.jpg",
+    theme.UVR_CLASSIC_LIGHT.name: "credits/light.jpg",
+    theme.UVR_OBSIDIAN_LIGHT.name: "credits/light.jpg",
+    theme.UVR_SILVER.name: "credits/light.jpg",
+    theme.UVR_PEARL.name: "credits/pearl.jpg",
+    theme.UVR_SEAFOAM.name: "credits/seafoam.jpg",
+    theme.UVR_EMERALD_LIGHT.name: "credits/emerald_light.jpg",
+    theme.UVR_LAVENDER.name: "credits/lavender.jpg",
+    theme.UVR_COBALT_LIGHT.name: "credits/cobalt_light.jpg",
+    theme.UVR_AMBER_LIGHT.name: "credits/amber_light.jpg",
+}
+
+
+def credits_picture(theme_name: str) -> str:
+    """The picture file (under img) the Credits page shows in ``theme_name``."""
+    return CREDITS_PICTURES.get(theme_name, CREDITS_PICTURE)
 
 
 def open_url(url: str) -> None:
@@ -150,6 +178,10 @@ def document_stylesheet() -> str:
     # capital headings drawn by the text's format, the words kept: a screen reader
     # and a search of the guide read words, as with the labels' font (uvr6.ui.caps_headings)
     caps = " text-transform: uppercase;" if t.uppercase_headings else ""
+    group_look = (f"color: {t.heading}; font-family: '{label}'; font-size: {t.section_pt}pt;"
+                  f" font-weight: {heading_weight}; letter-spacing: {tracking};{caps}")
+    # the Credits' group headings: the same look, a size above the names they stand over
+    credit_group_look = group_look.replace(f"font-size: {t.section_pt}pt;", f"font-size: {t.base_pt + 2:g}pt;")
     return (
         f"p {{ margin-top: 0px; margin-bottom: 0px; color: {t.text}; }}\n"
         f"a {{ color: {t.accent}; text-decoration: none; }}\n"
@@ -180,14 +212,30 @@ def document_stylesheet() -> str:
         f"li {{ color: {t.text}; margin-top: {px(3)}px; margin-bottom: 0px; }}\n"
         # the small pages: a credit's name, its message, a resource's link and its address
         f"p.picture {{ margin-top: {px(12)}px; }}\n"
-        f"p.group {{ color: {t.heading}; font-family: '{label}'; font-size: {t.section_pt}pt;"
-        f" font-weight: {heading_weight}; letter-spacing: {tracking}; margin-top: {px(20)}px;{caps} }}\n"
-        f"p.name {{ color: {t.heading}; margin-top: {px(12)}px; }}\n"
+        f"p.group {{ {group_look} margin-top: {px(20)}px; }}\n"
+        # the Credits page's first heading, the one above the picture: the picture's own gap below the title
+        # the Credits page reads in four steps: a group's heading, a person's name, the line under it,
+        # and the closing note, each smaller or softer than the one before
+        f"p.group-top {{ {credit_group_look} margin-top: {px(12)}px; }}\n"
+        f"p.credit-group {{ {credit_group_look} margin-top: {px(36)}px; margin-bottom: {px(2)}px; }}\n"
+        f"a.credit {{ color: {t.heading}; }}\n"
+        f"p.item {{ color: {t.heading}; margin-top: {px(8)}px; margin-left: {px(CREDITS_SIDE)}px;"
+        f" margin-right: {px(CREDITS_SIDE)}px; }}\n"
+        f"p.item-first {{ color: {t.heading}; margin-top: {px(22)}px; margin-left: {px(CREDITS_SIDE)}px;"
+        f" margin-right: {px(CREDITS_SIDE)}px; }}\n"
+        # the Credits' names and lines keep a narrower column, so a long one wraps
+        f"p.name {{ color: {t.heading}; font-weight: 600; margin-top: {px(16)}px; margin-left: {px(CREDITS_SIDE)}px;"
+        f" margin-right: {px(CREDITS_SIDE)}px; }}\n"
         f"p.name-core {{ color: {t.heading}; font-weight: 600; margin-top: {px(12)}px; }}\n"
-        f"p.message {{ margin-top: {px(17)}px; margin-bottom: {px(23)}px; }}\n"
+        f"p.message {{ color: {t.text_dim}; margin-top: {px(4)}px; margin-left: {px(CREDITS_SIDE)}px;"
+        f" margin-right: {px(CREDITS_SIDE)}px; }}\n"
+        # the Credits page's last line, the one that points to the License page
+        f"p.note {{ color: {t.text_dim}; font-size: {t.small_pt}pt; margin-top: {px(36)}px; margin-left: {px(CREDITS_SIDE)}px;"
+        f" margin-right: {px(CREDITS_SIDE)}px; }}\n"
         f"p.link {{ margin-top: {px(19)}px; }}\n"
         f"p.description {{ margin-top: {px(17)}px; white-space: pre-wrap; }}\n"
         f"p.address {{ color: {t.text_dim}; font-size: {t.small_pt}pt; margin-top: {px(12)}px; }}\n"
+        f"p.address-more {{ color: {t.text_dim}; font-size: {t.small_pt}pt; margin-top: {px(4)}px; }}\n"
         f"p.body {{ margin-top: {t.panel_gap}px; white-space: pre-wrap; }}\n"
     )
 
@@ -210,6 +258,10 @@ def _rule_html(kind: str = "") -> str:
 
 def _anchor_html(anchor: str, kind: str = "anchor") -> str:
     return f"<p class='{kind}'><a name='{html.escape(anchor)}'></a>&nbsp;</p>"
+
+
+# room on each side of the Credits' names and lines (scaled with the text)
+CREDITS_SIDE = 100
 
 
 def _link_html(href: str, text: str, tooltip: str = "", css_class: str = "", whole: bool = False) -> str:
@@ -713,36 +765,67 @@ def framed_picture(picture: QPixmap, side: int, radius: float, edge: str) -> QPi
 
 
 class _CreditsPage(_DocumentPage):
-    """UVR5's Credits tab: the picture, then every group with its names and their messages, centered."""
+    """UVR5's Credits tab, centered: the first group's heading, the picture in the theme's colours
+    (``CREDITS_PICTURES``) and that group's names under it, then every other group with its names and
+    their messages."""
 
     def __init__(self, groups: list[CreditGroup], parent: QWidget | None = None):
         super().__init__(tr(S.CREDITS_TEXT), parent)
         self.groups = groups
-        self.picture = pixmap(CREDITS_PICTURE)
+        # the file shown and its picture: only the current theme's is held, a theme change reads its own
+        self._picture: tuple[str, QPixmap] = ("", QPixmap())
         self.rebuild()
 
+    @property
+    def picture_name(self) -> str:
+        """The file the page shows now ("" when none could be read)."""
+        return self._picture[0] if not self._picture[1].isNull() else ""
+
+    def picture(self) -> QPixmap:
+        """The current theme's picture, or the default one when its file is missing or unreadable."""
+        name = credits_picture(theme.current_name())
+        if self._picture[0] != name or self._picture[1].isNull():
+            loaded = pixmap(name)
+            if loaded.isNull() and name != CREDITS_PICTURE:
+                name, loaded = CREDITS_PICTURE, pixmap(CREDITS_PICTURE)
+            self._picture = (name, loaded)
+        return self._picture[1]
+
     def body_html(self) -> str:
-        parts = []
-        if not self.picture.isNull():
+        picture_html = ""
+        picture = self.picture()
+        if not picture.isNull():
             # scaled once, to the screen's own pixels: a picture the document stretched for a
             # 125% or 150% display would be soft
             ratio = float(self.browser.devicePixelRatioF()) or 1.0
             width = theme.pixel(CREDITS_PICTURE_WIDTH)
-            scaled = framed_picture(self.picture, max(1, round(width * ratio)),
+            scaled = framed_picture(picture, max(1, round(width * ratio)),
                                     theme.pixel(CREDITS_PICTURE_RADIUS) * ratio, theme.current().border)
             scaled.setDevicePixelRatio(ratio)
             self.browser.document().addResource(QTextDocument.ImageResource, QUrl(CREDITS_PICTURE), scaled)
-            parts.append(f"<p class='picture' align='center'><img src='{CREDITS_PICTURE}' width='{width}' height='{width}'/></p>")
-        for group in self.groups:
-            parts.append(f"<p class='group' align='center'>{html.escape(theme.heading_text(group.title))}</p>")
-            core = group is self.groups[0]
+            picture_html = f"<p class='picture' align='center'><img src='{CREDITS_PICTURE}' width='{width}' height='{width}'/></p>"
+        parts = []
+        for index, group in enumerate(self.groups):
+            core = index == 0
+            # the core developer's heading stands above the picture, the name right under it
+            parts.append(f"<p class='{'group-top' if core else 'credit-group'}' align='center'>{html.escape(theme.heading_text(group.title))}</p>")
+            if core and picture_html:
+                parts.append(picture_html)
+            previous = ""
             for credit in group.credits:
+                # a person with a line under it is a name, a network and its authors one line of a list
+                kind = "name" if credit.message else "item"
+                if kind == "item" and previous == "name":
+                    kind = "item-first"     # a list after a person's line starts a step lower, so it reads as its own
+                previous = "name" if credit.message else "item"
                 if credit.url:
-                    parts.append(f"<p class='name' align='center'>{_link_html(credit.url, credit.name, credit.url)}</p>")
+                    parts.append(f"<p class='{'name-core' if core else kind}' align='center'>{_link_html(credit.url, credit.name, credit.url, 'credit')}</p>")
                 else:
-                    parts.append(f"<p class='{'name-core' if core else 'name'}' align='center'>{html.escape(credit.name)}</p>")
+                    parts.append(f"<p class='{'name-core' if core else kind}' align='center'>{html.escape(credit.name)}</p>")
                 if credit.message:
                     parts.append(f"<p class='message' align='center'>{html.escape(credit.message)}</p>")
+            if group.note:
+                parts.append(f"<p class='note' align='center'>{html.escape(group.note)}</p>")
         return "".join(parts)
 
 
@@ -761,6 +844,8 @@ class _ResourcesPage(_DocumentPage):
             parts.append(f"<p class='link'>{_link_html(resource.url, resource.title, resource.url)}</p>")
             parts.append(f"<p class='description'>{html.escape(resource.description)}</p>")
             parts.append(f"<p class='address'>{html.escape(resource.url)}</p>")
+            for url in resource.more_urls:
+                parts.append(f"<p class='address-more'>{html.escape(url)}</p>")
         return "".join(parts)
 
 

@@ -70,6 +70,7 @@ SECTIONS: dict[str, Section] = {
         "is_demucs_combine_stems")),
     "tta": Section(tr_noop("TTA (Test Time Augmentation)"), ("is_tta",), "shared"),
     "shift_averaging": Section(tr_noop("Shift Averaging"), ("shift_averaging", "bigshifts_passes", "bigshifts_step"), "shared"),
+    "split_channels": Section(tr_noop("Process Left and Right Separately"), ("is_split_channels",), "shared"),
     "secondary": Section(tr_noop("Secondary Models"), _secondary_keys()),
     "preproc": Section(tr_noop("Pre-process & Vocal Split"), (
         "demucs_pre_proc_model", "is_demucs_pre_proc_model_activate", "is_demucs_pre_proc_model_inst_mix",
@@ -81,7 +82,7 @@ SECTIONS: dict[str, Section] = {
     "align": Section(tr_noop("Align Inputs"), (
         "align_mode", "align_save_difference", "align_global_method", "align_max_offset", "align_subsample",
         "align_drift", "align_local_timing", "align_local_range_ms", "align_block_ms", "align_interpolation",
-        "align_polarity", "align_level", "align_manual_gain_db", "align_eq_match", "align_eq_segment_s",
+        "align_polarity", "align_level", "align_manual_gain_db", "align_eq_match", "align_eq_segment_s", "align_eq_fit",
         "align_min_confidence", "align_strict", "is_save_align",
         # the Legacy (UVR5) mode's own settings
         "phase_option", "phase_shifts", "time_window", "intro_analysis", "db_analysis", "is_match_silence",
@@ -103,7 +104,8 @@ SECTIONS: dict[str, Section] = {
         "automashup_match_key", "automashup_max_stretch", "automashup_max_shift", "automashup_min_score",
         "automashup_part_level", "automashup_main_dip", "automashup_low_cut", "automashup_fade_bars",
         "automashup_auto_fades", "automashup_keep_phrases", "automashup_remix_drums")),
-    "apollo": Section(tr_noop("Apollo Restore"), ("apollo_chunk_size", "apollo_overlap")),
+    "apollo": Section(tr_noop("Apollo Restore"), ("apollo_chunk_size", "apollo_overlap", "apollo_cutoff")),
+    "phase_swapper": Section(tr_noop("Phase Swapper"), ("phase_scale_factor",)),
     "medleyvox": Section(tr_noop("MedleyVox"), ("medleyvox_mode",)),
     "universr": Section(tr_noop("UniverSR"), (
         "universr_bandwidth", "universr_ode_method", "universr_ode_steps", "universr_guidance", "universr_seed")),
@@ -123,7 +125,8 @@ SECTIONS: dict[str, Section] = {
         "device_set", "is_gpu_conversion", "is_use_directml", "performance_profile", "gpu_safe_mode")),
     "interface": Section(tr_noop("Interface"), (
         "is_animate_banner", "is_keep_windows_centered", "is_open_results_player", "is_audible_scrub",
-        "is_show_timings", "is_confirm_stop", "is_offer_crash_report")),
+        "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_auto_update_app",
+        "is_auto_update_asked", "is_old_windows_told", "is_daily_count", "stop_icon", "is_splash_progress")),
     "sample_mode": Section(tr_noop("Sample Mode"), ("model_sample_mode", "model_sample_mode_duration")),
 }
 
@@ -157,10 +160,10 @@ KEEP: dict[str, tuple[str, tuple[str, ...]]] = {
 # so the two must be kept the same)
 PAGE_SECTIONS: dict[str, tuple[str, ...]] = {
     "General": ("output_format", "output_levels", "general_process", "device", "interface", "sample_mode"),
-    "VR Architecture": ("vr", "tta"),
-    "MDX-Net": ("mdx", "mdx_shared", "pitch_invert", "tta", "shift_averaging"),
-    "Roformer & MDX23C": ("roformer", "mdx_shared", "pitch_invert", "tta", "shift_averaging"),
-    "Demucs": ("demucs", "pitch_invert", "tta", "shift_averaging"),
+    "VR Architecture": ("vr", "tta", "split_channels"),
+    "MDX-Net": ("mdx", "mdx_shared", "pitch_invert", "tta", "shift_averaging", "split_channels"),
+    "Roformer & MDX23C": ("roformer", "mdx_shared", "pitch_invert", "tta", "shift_averaging", "split_channels"),
+    "Demucs": ("demucs", "pitch_invert", "tta", "shift_averaging", "split_channels"),
     "Ensemble": ("ensemble",),
     "Secondary Models": ("secondary",),
     "Pre-process & Vocal Split": ("preproc",),
@@ -183,6 +186,7 @@ DRAWER_SECTIONS: dict[str, tuple[str, tuple[str, ...]]] = {
     "time_stretch": (tr_noop("Time Stretch"), ("time_stretch",)),
     "change_pitch": (tr_noop("Change Pitch"), ("change_pitch",)),
     "apollo": (tr_noop("Apollo Restore"), ("apollo", "tta")),
+    "phase_swapper": (tr_noop("Phase Swapper"), ("phase_swapper",)),
     "medleyvox": (tr_noop("MedleyVox"), ("medleyvox",)),
     "audiosr": (tr_noop("AudioSR"), ("audiosr",)),
     "universr": (tr_noop("UniverSR"), ("universr",)),

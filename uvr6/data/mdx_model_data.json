@@ -737,5 +737,17 @@
         "is_roformer": true,
         "model_type": "BS-Roformer PhantomSplit",
         "is_karaoke": false
+    },
+    "89de208c7ea8d53bc0813cb792423458": {
+        "config_yaml": "mdx23c_drumsep_5stem_aufr33_jarredou_config.yaml",
+        "is_roformer": false,
+        "model_type": "MDX23C",
+        "is_karaoke": false
+    },
+    "22441da3954e85691f3ed8127969785f": {
+        "config_yaml": "config_deux_becruily.yaml",
+        "is_roformer": true,
+        "model_type": "MelBand-Roformer",
+        "is_karaoke": false
     }
 }

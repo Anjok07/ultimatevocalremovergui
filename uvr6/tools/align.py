@@ -59,6 +59,7 @@ ALIGN_FIELDS = {
     "align_manual_gain_db": "manual_gain_db",
     "align_eq_match": "eq_match",
     "align_eq_segment_s": "eq_segment_s",
+    "align_eq_fit": "eq_fit",
     "align_min_confidence": "min_confidence",
     "align_strict": "strict",
     "align_save_difference": "difference",

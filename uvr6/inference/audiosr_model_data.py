@@ -22,18 +22,7 @@ from uvr6.models.metadata import MetadataTables
 from uvr6.models.registry import ModelRegistry
 from uvr6.paths import AppPaths
 from uvr6.settings import Settings
-
-
-def cutoff_hz(choice) -> float | None:
-    """The Cutoff setting as Hz: None for Auto, else the frequency ("12 kHz", "12000" or 12000)."""
-    text = str(choice or "").strip().lower()
-    if not text or text.startswith("auto"):
-        return None
-    digits = "".join(ch for ch in text.split("k")[0] if ch.isdigit() or ch == ".")
-    if not digits:
-        return None
-    value = float(digits)
-    return value * 1000.0 if "khz" in text.replace(" ", "") else value
+from uvr6.settings.frequency import cutoff_hz     # None for Auto, else the Cutoff setting in Hz
 
 
 def options_from_settings(settings: Settings) -> UpscaleOptions:

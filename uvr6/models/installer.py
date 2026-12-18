@@ -94,6 +94,7 @@ KIND_UNIVERSR = "UniverSR"
 KIND_HISTORICAL_DENOISER = "Historical Denoiser"
 KIND_AUDIOSR = "AudioSR"
 KIND_MUSCRIPTOR = "MuScriptor"            # the music transcription network of the MIDI folder
+KIND_DEFORMER = "DeFormer"                # a yaml-less separator in the MDX-Net folder: its config is inside the file
 
 CONFIG_MDX_C = "mdx_c"          # models/MDX_Net_Models/model_data/mdx_c_configs
 CONFIG_APOLLO = "apollo"        # models/Apollo_Models/model_configs
@@ -560,9 +561,9 @@ class ArchSpec:
     def rewrite_source(self, source: str, staged: Path, rewrite: dict) -> None:
         """Write the staged model with its companion references renamed (a yaml bag)."""
 
-    def convert_source(self, source: str, staged: Path) -> bool:
-        """Write ``source`` to ``staged`` in the form UVR stores (a safetensors file as a .ckpt) and
-        return True, or return False when the file is stored as it is."""
+    def convert_source(self, source: str, staged: Path, probe: dict | None = None) -> bool:
+        """Write ``source`` to ``staged`` in the form UVR stores and return True, or return False when
+        the file is stored as it is (every model but a DeFormer training file or bare weights)."""
         return False
 
     def validate_in_place(self, source: str) -> bool:
@@ -780,11 +781,16 @@ def _state_dict_kind(keys: Iterable[str]) -> str | None:
     return None
 
 
+# the community kinds whose config is inside the model file: no yaml is asked for, UVR writes its own
+CONFIG_INSIDE_KINDS = (KIND_DEFORMER,)
+
+
 def _community_kind_specs() -> tuple[KindSpec, ...]:
     """One KindSpec per community variant (uvr6.inference.variants): yaml models in the MDX-Net folder."""
     from uvr6.inference import variants as V
 
-    return tuple(KindSpec(kind, c.MDX_ARCH_TYPE, CONFIG_MDX_C) for kind in V.community_kinds())
+    return tuple(KindSpec(kind, c.MDX_ARCH_TYPE, None if kind in CONFIG_INSIDE_KINDS else CONFIG_MDX_C)
+                 for kind in V.community_kinds())
 
 
 class MDXSpec(ArchSpec):
@@ -794,7 +800,7 @@ class MDXSpec(ArchSpec):
     # network is stored under a .ckpt name, byte for byte (the folder, the names and the aliases
     # know .ckpt files, and the loader tells a safetensors file by its content). Its hash therefore
     # stays the hash of the published file, whatever name it is installed under.
-    extensions = (c.ONNX, c.CKPT, ".chpt", c.PTH, SAFETENSORS_EXT)
+    extensions = (c.ONNX, c.CKPT, ".chpt", c.PTH, SAFETENSORS_EXT, c.PT_EXT)
     kinds = (
         KindSpec(KIND_MDX_NET, c.MDX_ARCH_TYPE),
         KindSpec(KIND_MDX_NET_CKPT, c.MDX_ARCH_TYPE),
@@ -807,7 +813,7 @@ class MDXSpec(ArchSpec):
     ) + _community_kind_specs()
     needs_settings = True
     yaml_kinds = (KIND_MDX23C, KIND_BS_ROFORMER, KIND_MEL_ROFORMER, KIND_SCNET, KIND_BANDIT, KIND_BANDIT_2) + tuple(
-        k.kind for k in _community_kind_specs())
+        k.kind for k in _community_kind_specs() if k.config == CONFIG_MDX_C)
 
     def probe(self, path, suffix, structure, hint):
         if suffix == c.ONNX:
@@ -831,6 +837,12 @@ class MDXSpec(ArchSpec):
                 return Probe()                      # a Demucs v2 state dict, the Demucs spec claims it
             if is_muscriptor_state_dict(sd.keys()):
                 return Probe()                      # a MuScriptor transcription model: its own spec claims it
+            from uvr6.archs.deformer import is_deformer_state_dict
+
+            if is_deformer_state_dict(sd.keys()):
+                return _deformer_probe(structure, path)
+            if suffix == c.PT_EXT:
+                return Probe()                      # a .pt of another network: the denoiser spec's (or nobody's)
             from uvr6.inference import variants as V
 
             if suffix == c.PTH and not (_state_dict_kind(sd.keys()) or V.kind_of_state_dict(sd.keys())):
@@ -867,6 +879,8 @@ class MDXSpec(ArchSpec):
     def kind_from_params(self, params, path):
         if "config_yaml" in params:
             model_type = params.get("model_type")
+            if model_type == KIND_DEFORMER:
+                return KIND_DEFORMER
             if model_type in (c.BSRO_MODEL_TYPE, c.BSRO_NEW_MODEL_TYPE, c.BSRO_NEW_MODEL_TYPE_):
                 return KIND_BS_ROFORMER
             if model_type in (c.MELRO_MODEL_TYPE, c.MELRO_NEW_MODEL_TYPE, c.MELRO_NEW_MODEL_TYPE_):
@@ -896,7 +910,17 @@ class MDXSpec(ArchSpec):
             return name[:-len(c.PTH)] + c.CKPT      # the MDX folder lists .ckpt files (the xlance .pth state dicts)
         if low.endswith(SAFETENSORS_EXT):
             return name[:-len(SAFETENSORS_EXT)] + c.CKPT
+        if low.endswith(c.PT_EXT):
+            return name[:-len(c.PT_EXT)] + c.CKPT      # DeFormer's published .pt files
         return name
+
+    def probe_params(self, kind, probe):
+        if kind == KIND_DEFORMER and probe.get("deformer_config"):
+            from uvr6.archs.deformer import DeFormerConfig
+            from uvr6.archs.variants.deformer import params_for
+
+            return params_for(DeFormerConfig.from_mapping(probe["deformer_config"]))
+        return None
 
     def default_params(self, kind, config_name):
         if kind in self.yaml_kinds:
@@ -906,6 +930,17 @@ class MDXSpec(ArchSpec):
     def load(self, path, kind, params, metadata, paths, probe):
         from uvr6.models import families as F
 
+        if kind == KIND_DEFORMER or (params or {}).get("model_type") == KIND_DEFORMER:
+            # built from the config inside the file (the yaml is written after the install)
+            from uvr6.archs.deformer import load_model
+            from uvr6.inference.checkpoint import load_checkpoint
+
+            from uvr6.archs.deformer import DeFormerConfig
+
+            cfg = DeFormerConfig.from_mapping(probe["deformer_config"]) if probe.get("deformer_config") else None
+            model = load_model(load_checkpoint(path, map_location="cpu", weights_only=True), "cpu", cfg=cfg)
+            del model
+            return F.DEFORMER
         if params and "config_yaml" in params:
             from uvr6.inference.backends.mdxc import load_mdxc_model
             from uvr6.models.metadata import load_yaml_config
@@ -932,9 +967,82 @@ class MDXSpec(ArchSpec):
 
     def friendly_error(self, kind, e):
         text = str(e)
+        if kind == KIND_DEFORMER:
+            if "size mismatch" in text or "Missing key" in text or "Unexpected key" in text or type(e).__name__ == "DeFormerConfigError":
+                return tr_noop("The weights in this file don't match the DeFormer network it describes, so UVR couldn't load it.")
+            return super().friendly_error(kind, e)
         if "size mismatch" in text or "Missing key" in text or "Unexpected key" in text or "state_dict" in text:
             return tr_noop("The checkpoint does not match the chosen config, so UVR could not build the network from it.")
         return super().friendly_error(kind, e)
+
+    def convert_source(self, source, staged, probe=None):
+        probe = probe or {}
+        if probe.get("deformer_form") not in ("training", "bare") or not probe.get("deformer_config"):
+            return False
+        # a training file (3 to 4 times the weights) or bare weights: stored as a release file, the
+        # weights in the precision they came in and the resolved settings beside them
+        import torch
+
+        from uvr6.archs.deformer import DeFormerConfig
+        from uvr6.archs.variants.deformer import release_form
+        from uvr6.inference.checkpoint import load_checkpoint
+
+        cfg = DeFormerConfig.from_mapping(probe["deformer_config"])
+        obj = load_checkpoint(source, map_location="cpu", weights_only=True)
+        release = release_form(obj, cfg)
+        del obj                                     # the optimizer and the rest, freed before the copy is written
+        torch.save(release, str(staged))
+        return True
+
+    def after_install(self, registry, paths, final, kind, probe):
+        if kind != KIND_DEFORMER:
+            return []
+        # the yaml UVR's lists read (the stem names and the segment), written from the file's own config
+        from uvr6.archs.deformer import DeFormerConfig, config_of_checkpoint
+        from uvr6.archs.variants.deformer import write_config
+
+        if probe.get("deformer_config"):
+            cfg = DeFormerConfig.from_mapping(probe["deformer_config"])
+        else:
+            from uvr6.inference.checkpoint import load_checkpoint
+
+            cfg = config_of_checkpoint(load_checkpoint(str(final), map_location="cpu", weights_only=True))
+        write_config(cfg, paths.mdx_c_config_dir)
+        return []
+
+
+def _deformer_probe(structure: Structure, path: str) -> Probe:
+    """A DeFormer file of any form: a release file and a training file carry the network's settings,
+    bare weights take them from a yaml beside them, else from their shapes and the published
+    defaults. Everything is checked here, before anything is built."""
+    from uvr6.archs.deformer import DeFormerConfigError, config_of_checkpoint, display_names, split_checkpoint
+    from uvr6.archs.variants.deformer import beside_config, is_release_form
+
+    try:
+        _state, raw = split_checkpoint(structure.obj)
+    except DeFormerConfigError as e:
+        log.warning("DeFormer file refused: %s", e)
+        return Probe(error=tr("UVR can't build the network this DeFormer file describes, so it wasn't installed."))
+    yaml_path = ""
+    fallback = None
+    if raw is None:
+        fallback, yaml_path = beside_config(path)
+    try:
+        cfg = config_of_checkpoint(structure.obj, fallback=fallback, log=log)
+    except DeFormerConfigError as e:
+        log.warning("DeFormer config refused: %s", e)
+        if raw is None and fallback is None:
+            return Probe(error=tr("This DeFormer model came without its settings, and UVR couldn't work them out. "
+                                  "Put the model's yaml file next to it and try again."))
+        return Probe(error=tr("UVR can't build the network this DeFormer file describes, so it wasn't installed."))
+    if raw is not None:
+        form = "release" if is_release_form(structure.obj) else "training"
+    else:
+        form = "bare"
+    text = tr("A DeFormer model ({stems} stems).").format(stems=cfg.num_sources)
+    return Probe(kind=KIND_DEFORMER, reason=text,
+                 probe={"deformer_config": cfg.as_dict(), "deformer_form": form, "deformer_yaml": yaml_path,
+                        "stems": display_names(cfg.sources), "tensors": len(structure.state_dict or {})})
 
 
 # --- Demucs ---------------------------------------------------------------------------------------------
@@ -1595,9 +1703,25 @@ def _complete_community_kinds() -> None:
     missing = [kind for kind in V.community_kinds() if kind not in KINDS]
     if not missing:
         return
-    MDXSpec.kinds = MDXSpec.kinds + tuple(KindSpec(kind, c.MDX_ARCH_TYPE, CONFIG_MDX_C) for kind in missing)
-    MDXSpec.yaml_kinds = MDXSpec.yaml_kinds + tuple(missing)
+    MDXSpec.kinds = MDXSpec.kinds + tuple(KindSpec(kind, c.MDX_ARCH_TYPE, None if kind in CONFIG_INSIDE_KINDS else CONFIG_MDX_C)
+                                          for kind in missing)
+    MDXSpec.yaml_kinds = MDXSpec.yaml_kinds + tuple(kind for kind in missing if kind not in CONFIG_INSIDE_KINDS)
     register_spec(SPECS[c.MDX_ARCH_TYPE])
+
+
+# the name the windows show for a kind whose stored name people would not look for. The stored name stays
+# in every settings file, so a model installed by an earlier version keeps working.
+KIND_SHOWN = {"BS-Roformer PhantomSplit": "SpatialFormer"}
+
+
+def shown_kind(kind: str) -> str:
+    """The name of a kind on screen."""
+    return KIND_SHOWN.get(kind, kind)
+
+
+def kind_of_shown(text: str) -> str:
+    """The kind behind a name on screen (``shown_kind`` the other way)."""
+    return next((kind for kind, shown in KIND_SHOWN.items() if shown == text), text)
 
 
 def kind_needs_config(kind: str) -> str | None:
@@ -1861,6 +1985,53 @@ def check_config(kind: str, config_path: str) -> str:
     return ""
 
 
+def _config_model_section(config_path) -> dict | None:
+    """The model section of a yaml as the loaders read it (MSRKit translated), None when unreadable."""
+    import yaml
+    from uvr6.models import msrkit
+    from uvr6.models.metadata import _YAML_LOADER
+
+    try:
+        with open(config_path, "r", encoding="utf-8") as f:
+            data = yaml.load(f, Loader=_YAML_LOADER)
+    except (OSError, ValueError, yaml.YAMLError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    model = msrkit.translate_if_msrkit(data).get("model")
+    return model if hasattr(model, "keys") else None
+
+
+def config_mismatch(kind: str, config_path) -> str:
+    """"" unless the yaml at ``config_path`` is plainly another kind's config: a BS-Roformer yaml
+    (``freqs_per_bands``) for a Mel-Band Roformer, a Mel-Band yaml (``num_bands``) for a BS-Roformer,
+    a Roformer yaml for an MDX23C or SCNet. The message names the file, so a model paired with the
+    wrong yaml (a Model Settings choice, a same-named config in UVR's folder) is told as that, never as
+    a network UVR does not know (17 December 2026, becruily's Mel-Band instrumental). Only these
+    markers are read: a config that is merely unusual is left to the loader."""
+    spec = KINDS.get(kind)
+    if spec is None or spec.config != CONFIG_MDX_C or not config_path:
+        return ""
+    model = _config_model_section(config_path)
+    if model is None:
+        return ""
+    name = os.path.basename(str(config_path))
+    if kind == KIND_MEL_ROFORMER and "freqs_per_bands" in model:
+        other = KIND_BS_ROFORMER
+    elif kind == KIND_BS_ROFORMER and "num_bands" in model and "freqs_per_bands" not in model:
+        other = KIND_MEL_ROFORMER
+    elif kind in (KIND_MDX23C, KIND_SCNET) and ("freqs_per_bands" in model or "num_bands" in model):
+        other = "Roformer"
+    else:
+        return ""
+    return tr('The config "{name}" is a {other} config, so it does not fit this {kind} model. '
+              'Choose the yaml that came with the model, or the right Model Type.').format(name=name, other=other, kind=kind)
+
+
+def _identical_to_one_before(file: Path, kept: list[Path]) -> bool:
+    return any(_same_file(file, other) for other in kept)
+
+
 def config_candidates(source: str, kind: str) -> list[ConfigCandidate]:
     """The yaml files beside the model that could be its config, the surest first. One is ``sure``
     when it is named after the model or it is the only compatible yaml there."""
@@ -1873,11 +2044,18 @@ def config_candidates(source: str, kind: str) -> list[ConfigCandidate]:
     if not folder.is_dir():
         return found
     suffixes = (c.JSON,) if which == CONFIG_MEDLEYVOX else (c.YAML, ".yml")
-    for file in sorted(folder.iterdir()):
-        if file.suffix.lower() not in suffixes or not file.is_file():
-            continue
+    # the longer names first: among byte identical copies (becruily ships config.yaml and
+    # config_instrumental_becruily.yaml, the same file) the more specific name is the one kept,
+    # so it is imported under a name no other model's config.yaml takes
+    files = sorted((f for f in folder.iterdir() if f.suffix.lower() in suffixes and f.is_file()),
+                   key=lambda f: (-len(f.stem), f.name))
+    kept: list[Path] = []
+    for file in files:
         if check_config(kind, str(file)):
             continue
+        if _identical_to_one_before(file, kept):
+            continue                # the same yaml under another name is one choice, not two
+        kept.append(file)
         name = file.stem.lower()
         named = name == stem or name in (f"{stem}_config", f"config_{stem}", f"{stem}.config") or (
             len(stem) >= 6 and (name.startswith(stem) or stem.startswith(name)))
@@ -2028,6 +2206,15 @@ def validate(arch: str, kind: str, path: str, model_hash: str | None, metadata, 
         absurd = config_file_problem(config_path) if config_path else ""
         if absurd:
             return ValidationResult(False, absurd, params=params, override_written=override_written)
+        # the network the settings name (their model type) must fit the yaml: a Mel-Band checkpoint
+        # paired with a BS-Roformer yaml is refused here, naming the yaml, before the loader reports
+        # options its network "does not have". Settings without a model type (UVR5's is_roformer
+        # entries) let the yaml decide the network, so they cannot mismatch it
+        if arch == c.MDX_ARCH_TYPE and params and params.get("model_type") and config_path:
+            mismatch = config_mismatch(spec.kind_from_params(params, path), config_path)
+            if mismatch:
+                log.warning("model validation refused %s: %s", path, mismatch)
+                return ValidationResult(False, mismatch, params=params, override_written=override_written)
     if not load:
         return ValidationResult(True, params=params, override_written=override_written, family=_family_of(arch, kind, params))
     try:
@@ -2153,7 +2340,7 @@ def install(source: str, arch: str, kind: str, registry: ModelRegistry, metadata
         say(tr("Copying..."))
         if plan.rewrite:
             spec.rewrite_source(source, staged, plan.rewrite)
-        elif spec.convert_source(source, staged):
+        elif spec.convert_source(source, staged, probe):
             # the stored file is not the source byte for byte, so it has a hash of its own. What the
             # tables know about the published file goes with it as its settings
             source_digest, digest = digest, uvr_model_hash(staged)
@@ -2192,6 +2379,13 @@ def install(source: str, arch: str, kind: str, registry: ModelRegistry, metadata
                 params = spec.default_params(kind, plan.config.name)
             elif params.get("config_yaml") != plan.config.name:
                 params = dict(params, config_yaml=plan.config.name)
+            if (config_source and arch == c.MDX_ARCH_TYPE and params.get("model_type") and kind in MDXSpec.yaml_kinds
+                    and spec.kind_from_params(params, source) != kind
+                    and (not digest or getattr(metadata, "_table_entry", lambda *_: None)(arch, digest) is None)):
+                # settings saved earlier for a model the tables do not know (a Model Settings window),
+                # installed now with the yaml and the type chosen here: the choice made now is the network
+                params = {k: v for k, v in params.items() if k != "variant"}
+                params.update(model_type=kind, is_roformer="Roformer" in kind)
         say(tr("Checking the model..."))
         if spec.validate_in_place(source):
             # the loader reads the model by its final name next to its companions: place them now,
@@ -2514,7 +2708,7 @@ __all__ = ["Inspection", "Existing", "ValidationResult", "InstallResult", "Insta
            "CompanionPlan", "Structure", "ArchSpec", "KindSpec", "Probe", "SPECS", "KINDS", "register_spec", "spec_of",
            "AliasManager", "inspect", "read_structure", "scan_torch_file", "check_existing", "install", "plan_install",
            "validate", "validate_alias", "normalize_alias", "numbered_name", "target_folder", "install_name",
-           "check_config", "config_candidates", "probe_file", "plan_config", "resolved_config", "kind_needs_config", "config_folder",
+           "check_config", "config_mismatch", "config_candidates", "probe_file", "plan_config", "resolved_config", "kind_needs_config", "config_folder",
            "alias_limit", "has_alias", "FILE_FILTER", "ARCH_EXTENSIONS", "ARCH_LABELS", "KIND_ARCH", "YAML_KINDS",
            "MODEL_KEYS_BY_ARCH", "rename_in_settings", "KIND_VR", "KIND_VR6", "KIND_MDX_NET", "KIND_MDX_NET_CKPT", "KIND_MDX23C",
            "KIND_BS_ROFORMER", "KIND_MEL_ROFORMER", "KIND_SCNET", "KIND_BANDIT", "KIND_BANDIT_2", "KIND_DEMUCS",

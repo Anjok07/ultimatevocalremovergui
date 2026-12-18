@@ -353,8 +353,8 @@ _t("model_sample_mode", "Sample Mode",
    "processes only that. Use it to compare models or settings in seconds, then turn it off for the real run.\n"
    "- The switch is in Run Options beside Start Processing, and on the General page of the Settings Guide.\n"
    "- Clip Duration on the General page sets how long the clip is.\n"
-   "- If you set a processing range for a track in the Input Manager, that range is what gets processed, "
-   "whether Sample Mode is on or not.",
+   "- To choose the part yourself, set In and Out on the track's waveform in the Input Manager. That range is "
+   "what gets processed, whether Sample Mode is on or not.",
    page=PAGE_GENERAL, keywords=("sample", "clip", "duration", "seconds", "quick", "preview"))
 
 _t("model_sample_mode_duration", "Clip Duration",
@@ -370,6 +370,7 @@ _t("start_processing", "Start Processing",
    "- The button reads Please wait.\n"
    "- The console shows the file and model being worked on, the stems saved and any notes.\n"
    "- The bar under the console shows how far along the whole job is.\n"
+   "- The button shows the percent too and, once the model has settled into its pace, about how much time is left.\n"
    "When it's done, the Play button on the same row opens the results. If Notification Chimes is on, a chime "
    "plays too.",
    keywords=("start", "run", "progress", "process"))
@@ -379,7 +380,8 @@ _t("stop", "Stop",
    "While a job runs, a square Stop button takes the place of Run Options. It asks you to confirm, then "
    "stops the run.\n"
    "- Everything saved so far is kept.\n"
-   "- A file is never left half written. Each result is put in place only once it's complete.",
+   "- A file is never left half written. Each result is put in place only once it's complete.\n"
+   "- Stop Button Icon on the General page of the Settings Guide changes how the button looks.",
    keywords=("stop", "cancel", "halt", "abort"))
 
 _t("console", "Console",
@@ -389,6 +391,7 @@ _t("console", "Console",
    "saved, the alignment report, the detected key and tempo, and notes such as a file that clipped (got too "
    "loud and was cut off at the top) or was renamed. Messages always appear here, so the window never shifts "
    "while a job runs.\n"
+   "- When UVR opens, one line tells you which graphics card it found.\n"
    "- Right click to copy the selected text, copy everything or clear the console.\n"
    "- Verbose Mode on the General page of the Settings Guide adds technical details and timings.",
    keywords=("console", "log", "status", "messages"))
@@ -486,6 +489,10 @@ _t("ui_language", "Language",
    "right away.",
    "Changes the language of every open window at once. System default uses your computer's language when a "
    "translation for it exists.\n"
+   "- More Languages: Installs a language file that someone outside of UVR made. It has to be a .ts file, so UVR can "
+   "check it for anything harmful. A text that doesn't pass stays in English. UVR can't check what the words say, so "
+   "only install a file from someone you trust. An installed language can be removed there too.\n"
+   "- Save Language Template: Saves a file with every text in UVR, for when you'd like to translate UVR yourself.\n"
    "Note: Model names, file names and the technical names of settings are never translated.",
    page=PAGE_GENERAL, keywords=("language", "translation", "locale"))
 
@@ -530,9 +537,41 @@ _t("uvr5_import", "Bring Over from UVR5",
    "press Stop at any time. It never leaves half a file behind.",
    page=PAGE_GENERAL, keywords=("uvr5", "import", "transfer", "migrate", "models", "move", "old version", "copy"))
 
+_t("is_auto_update_app", "Update UVR Automatically",
+   "Downloads new versions of UVR by itself and installs them when you close UVR.",
+   "When a new version of UVR comes out, UVR downloads it in the background the next time it opens, then "
+   "installs it when you close UVR. The next time you open UVR, it is up to date.\n"
+   "- Nothing is installed while UVR is open, so a process is never interrupted.\n"
+   "- Only the update for your build of UVR is downloaded (the regular, RTX 50, AMD or DirectML build), from "
+   "UVR's own GitHub releases, and it is checked before it is installed.\n"
+   "- Your settings, presets and models stay as they are.\n"
+   "- When this is off, UVR tells you about a new version each time it opens and asks before it downloads anything.\n"
+   "- It is on from the start, but UVR asks you first. A little while after UVR opens for the first time, a box "
+   "asks whether UVR may keep itself up to date. Nothing downloads by itself before you say yes.\n"
+   "Please Note: This needs an internet connection. When UVR is installed for every user of the computer, the "
+   "update needs administrator rights, so UVR asks you first instead.",
+   page=PAGE_GENERAL, keywords=("update", "automatic", "auto update", "new version", "upgrade", "patch"))
+
+_t("is_daily_count", "Count This Copy",
+   "Adds this copy of UVR, once a day, to an anonymous count of how many copies were opened. Nothing about you is sent.",
+   "Once a day, when UVR opens, it adds one to an anonymous count of how many copies of UVR were opened that "
+   "day. All that comes out of it is one number for each day.\n"
+   "- It works like UVR's check for updates. UVR fetches a tiny file from UVR's page on GitHub, and GitHub "
+   "counts how many times that file was fetched. UVR already fetches a small file from there each time it "
+   "opens, to look for updates.\n"
+   "- Nothing about you is sent. No name, no ID for your copy, no settings, and nothing about your computer "
+   "or your files.\n"
+   "- The count can't tell one copy from another, and it can't follow a copy from one day to the next.\n"
+   "- Your copy counts once a day at most, and not at all while you're offline. The only thing UVR keeps is "
+   "the date it last counted, on your own computer.\n"
+   "- Untick it and UVR stops counting.\n"
+   "Please Note: The daily numbers are public on UVR's GitHub page, so anyone can look at them.",
+   page=PAGE_GENERAL, keywords=("daily", "users", "count", "anonymous", "usage", "statistics", "privacy",
+                                "tracking", "analytics", "telemetry"))
+
 _t("check_for_updates", "Check for Updates",
    "Checks online for a newer version of UVR.",
-   "Looks online for a newer version of UVR and tells you what it finds.\n- UVR also looks by itself each time it opens. When there is a newer version, a line in the console says so.\n- When there is one, UVR offers to open its download page. Nothing is downloaded or installed for you.\nPlease Note: This needs an internet connection.",
+   "Looks online for a newer version of UVR and tells you what it finds.\n- UVR also looks by itself each time it opens. When there is a newer version, a line in the console says so.\n- When there is one, UVR offers to download and install it for you. A small window shows the download. Press Keep Working to hide it and go on with what you were doing.\n- When the download is done, Restart to Update closes UVR, installs the update and opens UVR again. Later installs it when you close UVR instead, and until then this button reads Restart to Update. Your settings and models stay as they are.\n- When UVR can't update itself, it offers to open the download page instead.\nPlease Note: This needs an internet connection.",
    page=PAGE_GENERAL, keywords=("update", "new version", "upgrade", "latest", "patch"))
 
 _t("save_support_logs", "Save Logs for Support",
@@ -574,6 +613,28 @@ _t("is_animate_banner", "Animate the banner",
    "slows down while a job runs and stops when the computer is busy, so it never slows down the window or "
    "your run. Turned off, the banner shows one still picture.",
    page=PAGE_GENERAL, keywords=("banner", "animation", "waves", "motion"))
+
+_t("stop_icon", "Stop Button Icon",
+   "Chooses the icon on the Stop button of the main window: a small square in a circle, or a plain square.",
+   "The Stop button takes the place of Run Options while a job runs.\n"
+   "- Circle: a small square inside a circle. This is the default.\n"
+   "- Square: a plain square, like the Stop button on a music player.\n"
+   "Only the icon changes. The button works the same way with both.",
+   page=PAGE_GENERAL, keywords=("stop", "icon", "button", "square", "circle", "look"))
+
+_t("is_splash_progress", "Show progress on the startup screen",
+   "Shows a bar and a short line of text on the startup screen while UVR opens. Turn it off to see only the "
+   "logo and the waves.",
+   "While UVR opens, the startup screen shows a bar and a few words about what is being loaded. Turned off, it "
+   "shows only the logo and the waves. UVR takes the same time to open either way.\n"
+   "Note: You'll see the change the next time UVR opens.",
+   page=PAGE_GENERAL, keywords=("startup", "splash", "screen", "progress", "bar", "loading", "logo"))
+
+_t("donate", "Donate",
+   "Opens UVR's Buy Me a Coffee page in your browser.",
+   "The Donate button opens UVR's Buy Me a Coffee page in your browser. UVR is free to use. A donation is "
+   "optional and helps the work on UVR continue. Nothing in UVR unlocks or changes either way.",
+   page=PAGE_GENERAL, keywords=("donate", "donation", "support", "coffee", "free", "money"))
 
 _t("is_reduce_motion", "Reduce motion",
    "Turns off all movement in the window. The Advanced Controls open at once instead of sliding, and the "
@@ -1173,6 +1234,36 @@ _t("installed_models", "Installed Models",
    "Note: The UID is a fingerprint of the file's contents. It's how UVR recognizes a model no matter what "
    "the file is called.",
    section=SECTION_MODELS, page=PAGE_MODELS, keywords=("installed", "manage", "models", "alias", "uid"))
+
+_t("installed_models_view", "Details or Delete Models",
+   "Two tabs for your installed models. Details shows one model's file, alias and settings. Delete Models "
+   "is where you delete the models you no longer need.",
+   "- Details: choose a model to see its file name, type and UID, set its alias, or edit its settings.\n"
+   "- Delete Models: tick one model or many, then delete them in one go.",
+   section=SECTION_MODELS, page=PAGE_MODELS, keywords=("delete", "remove", "details", "tab"))
+
+_t("delete_models", "Delete Models",
+   "Tick the models you no longer need, then click Delete Selected Models. They go to the Recycle Bin (the "
+   "Trash on a Mac), so you can still bring one back.",
+   "Deleting models you no longer use gives space back on your drive once you empty the Recycle Bin.\n"
+   "- Tick each model you want to delete. Search narrows the list, and Select All ticks every model the list "
+   "shows. The line under the list says how many are ticked, and how many of them your search hides.\n"
+   "- Click Delete Selected Models. UVR asks first, and says which models and how much space emptying the "
+   "Recycle Bin gives back.\n"
+   "The files go to the Recycle Bin (the Trash on a Mac), so you can bring a model back from there until you "
+   "empty it. A model's alias goes with it. Its saved settings stay, so they're back if you install it again. A "
+   "Demucs model is several files, so bring back every file that went with it.\n"
+   "If a deleted model was picked anywhere, for example on a page, as a secondary model or in the Ensemble "
+   "list, that choice is cleared.\n"
+   "Ticks are for now. Leaving the page or closing the Settings Guide clears them.\n"
+   "Note: A model brought over from UVR5 on the same drive is shared with UVR5. Deleting it here removes it "
+   "from UVR6 only, UVR5 keeps it, and no space comes back.\n"
+   "Note: A drive with no Recycle Bin, like a USB stick or a network drive, can't take deleted models. UVR asks "
+   "again before deleting them there for good, and then they can't be brought back.\n"
+   "Note: Models can't be deleted while UVR is processing, or while a model is downloading or being "
+   "installed.",
+   section=SECTION_MODELS, page=PAGE_MODELS,
+   keywords=("delete", "remove", "uninstall", "free space", "recycle bin", "trash", "disk space"))
 
 _t("copy_model_name", "Copy Name",
    "Copies the chosen model's file name, so you can paste it into a message or a search.",
@@ -1879,6 +1970,7 @@ _t("phase_swapper", "Phase Swapper",
    "- Below the Low Cutoff, the target keeps most of its own phase.\n"
    "- Above the High Cutoff, the target takes most of the reference's phase.\n"
    "- Between the two, it moves gradually from one to the other.\n"
+   "- Scale Factor, under Advanced Controls, sets how strong the swap is.\n"
    "Please Note: If the two files have different sample rates, the reference is converted to the target's rate. "
    "The result is saved under the target's name with "
    "_(Corrected) added.",
@@ -1906,6 +1998,19 @@ _t("phase_high_cutoff", "High Cutoff (Hz)",
    "leave it at 5000.",
    section=SECTION_AUDIO_TOOLS, keywords=("phase", "cutoff", "high", "hz"))
 
+_t("phase_scale_factor", "Scale Factor",
+   "How strong the phase swap is. Higher values take more of the reference's phase above the Low Cutoff.",
+   "The Phase Swapper always takes a tenth of the reference's phase. This value is added on top of that as the "
+   "frequencies go up, and all of it is added from the High Cutoff on.\n"
+   "- 0.8: the default. The target ends up with nine tenths of the reference's phase.\n"
+   "- 0.9: the highs take the reference's phase completely.\n"
+   "- Above 0.9: it goes past the reference's phase. Many people do this on purpose to remove buzzing from an "
+   "instrumental. A common setting is 1.4 with a Low Cutoff of 500 and a High Cutoff from 5000 to 9000. Too much "
+   "can make the sound worse, so listen to the result.\n"
+   "- Lower: a lighter swap.\n"
+   "You can pick a value or type one from 0 to 3. If you are unsure, leave it at 0.8.",
+   section=SECTION_AUDIO_TOOLS, keywords=("phase", "scale", "factor", "strength", "fixer", "swap"))
+
 _t("wav_type_tool", "WAV Type (Audio Tools)",
    "Sets the bit depth, meaning how precisely each sample is stored, of the WAV files this tool writes. It "
    "is the same setting as WAV Type on the General page.",
@@ -1928,7 +2033,7 @@ _t("apollo_restore", "Apollo Restore",
    "2. Select your input files and press Start Processing.\n"
    "What to know:\n"
    "- The restored file is named after the input with _restored added, and it is always written at 44.1 kHz.\n"
-   "- Chunk Size, Overlap and TTA are in the Advanced Controls drawer under the main controls.\n"
+   "- Chunk Size, Overlap, TTA and Cutoff are in the Advanced Controls drawer under the main controls.\n"
    "- GPU Conversion in Run Options works here the same way it does for a separation.",
    section=SECTION_AUDIO_TOOLS, keywords=("apollo", "restore", "mp3", "lossy", "codec"), keys=("apollo_model",))
 
@@ -2080,16 +2185,20 @@ _t("audio_to_midi", "Audio to MIDI",
    "point, not a finished score.\n"
    "- A whole song takes minutes on a graphics card, and much longer on the processor alone. With DirectML, or "
    "a card that can't run the model, UVR uses the processor and says so in the console.\n"
-   "Choose a MIDI model first. UVR can't download the MuScriptor model for you, because its makers ask every "
-   "user to sign in and accept their terms. Until you have it, it's grayed out with a Sign in tag in this "
-   "tool's model list and in the Download Center. Choose it there to see these steps:\n"
-   "1. Open huggingface.co/MuScriptor/muscriptor-medium in your browser and sign in to Hugging Face. Make an "
-   "account if you don't have one.\n"
+   "Choose a MIDI model first. MuScriptor comes in three sizes. Medium is the one to start with. Small is the "
+   "practical choice on a computer with only a processor. Large is a 5.1 GB file that needs a graphics card "
+   "with plenty of memory, and it's slow on the processor alone.\n"
+   "UVR can't download these models for you, because their makers ask every user to sign in and accept their "
+   "terms. Until you have one, it's grayed out with a Sign in tag in this tool's model list and in the "
+   "Download Center. Choose it there to see these steps:\n"
+   "1. Open the page of the size you want in your browser: huggingface.co/MuScriptor/muscriptor-small, "
+   "huggingface.co/MuScriptor/muscriptor-medium or huggingface.co/MuScriptor/muscriptor-large. Sign in to "
+   "Hugging Face. Make an account if you don't have one.\n"
    "2. Accept the conditions on that page.\n"
    "3. Open the Files tab and download model.safetensors.\n"
    "4. In UVR, open the model list of this tool and choose Install Model. Click Manual, press Choose Model "
    "File... and pick the file you downloaded. Then press Install.\n"
-   "The model then shows in the list as MuScriptor_Medium.\n"
+   "The model then shows in the list as MuScriptor_Small, MuScriptor_Medium or MuScriptor_Large.\n"
    "Please Note: The model is for non-commercial use only, and you may only transcribe music you have the "
    "rights to. Both are conditions of its makers.",
    section=SECTION_AUDIO_TOOLS, keywords=("midi", "transcribe", "transcription", "notes", "muscriptor", "sheet music", "daw", "score"),
@@ -2167,7 +2276,8 @@ _t("audiosr_cutoff", "Cutoff (AudioSR)",
    "yourself if hiss or noise above the real sound misleads Auto.",
    "AudioSR keeps the sound below the cutoff and replaces everything above it with newly generated sound.\n"
    "- Auto: the default. UVR measures where almost all of the sound's energy is and cuts there.\n"
-   "- 4, 6, 8, 10, 12, 16 or 20 kHz: a fixed cutoff that you choose.\n"
+   "- A frequency: a fixed cutoff that you choose. Pick one from the list, or type your own from 1 kHz to 22 kHz, "
+   "such as 12.5 kHz or 12500.\n"
    "Note: If there is hiss or noise above the real sound, Auto treats the noise as content and keeps it. In "
    "that case, set the cutoff to where the music or speech actually stops.",
    section=SECTION_AUDIO_TOOLS, keywords=("audiosr", "cutoff", "low pass", "bandwidth", "detector"), keys=("audiosr_cutoff",))
@@ -2237,6 +2347,18 @@ _t("apollo_overlap", "Overlap (Apollo)",
    "- Higher: more passes over every part, smoother joins, longer processing.\n"
    "- 0 or 1: no overlap. The fastest.",
    section=SECTION_AUDIO_TOOLS, keywords=("apollo", "overlap", "seams"))
+
+_t("apollo_cutoff", "Cutoff (Apollo)",
+   "Removes everything above this frequency before Apollo hears the file, so Apollo rebuilds the top end from "
+   "scratch. It helps when the top end of the file is damaged. Off is right for most files.",
+   "Apollo normally works with all of the sound in your file, including a damaged top end. With a cutoff, UVR "
+   "removes everything above it first, and Apollo fills it in again.\n"
+   "- Off: the default, and right for most files. Apollo gets the file as it is.\n"
+   "- A frequency: pick one from the list, or type your own from 1 kHz to 22 kHz, such as 15.5 kHz or 15500. Try "
+   "16 kHz for a 128 kbps MP3.\n"
+   "Note: Everything above the cutoff is made up by the model, so don't set it lower than you need to. The sound "
+   "below the cutoff reaches Apollo unchanged.",
+   section=SECTION_AUDIO_TOOLS, keywords=("apollo", "cutoff", "low pass", "mp3", "top end"), keys=("apollo_cutoff",))
 
 _t("apollo_tta", "TTA (Apollo)",
    "Restores the track a second time with left and right swapped, then averages the two results. It can "
@@ -2490,6 +2612,20 @@ _t("align_eq_segment_s", "EQ Segment Length",
    "If you're unsure, leave it at 30.\n"
    "Note: It has no effect when EQ Matching is Off or Global.",
    section=SECTION_ALIGN, page=PAGE_ALIGN, keywords=("align", "eq", "segment", "seconds"))
+
+_t("align_eq_fit", "EQ Method",
+   "How EQ Matching measures the tone difference between the two tracks. Try the other choice when the "
+   "result doesn't cancel well or the tone sounds off.",
+   "EQ Matching has to work out how the tone of Track B differs from Track A, and a vocal that only one of "
+   "the tracks has gets in the way of that. There are two ways to measure it. Neither is the better one for "
+   "every pair of tracks, so try the other when the first doesn't sound right.\n"
+   "- Best Matches: the default, and how EQ Matching has always worked. It measures the tone on the parts "
+   "of the track where the two versions already match best.\n"
+   "- Whole Track: measures over every moment both tracks play. It also works out which of the two tracks "
+   "holds the vocal, so the vocal doesn't throw the measurement off whichever track it is in.\n"
+   "If you're unsure, leave it at Best Matches.\n"
+   "Note: It has no effect when EQ Matching is Off.",
+   section=SECTION_ALIGN, page=PAGE_ALIGN, keywords=("align", "eq", "tone", "method", "vocal"))
 
 _t("align_min_confidence", "Confidence Threshold",
    "The lowest match score, in percent, that Align Inputs will trust. A result below it is flagged as a poor "
@@ -3742,9 +3878,9 @@ _t("download_sign_in", "Sign In First",
    "Some models can only be downloaded after you sign in on their page and accept their makers' terms. UVR "
    "can't do that for you, so it shows you how to get them.",
    "A few models are kept behind a sign-in by their makers, who ask every user to accept their terms first. "
-   "MuScriptor, the model of the Audio to MIDI tool, is one of them. UVR never downloads these models for you, so "
-   "until you have one, it's grayed out with a Sign in tag in the Download Center and in the model list "
-   "of its tool.\n"
+   "The three MuScriptor models of the Audio to MIDI tool are among them. UVR never downloads these models for "
+   "you, so until you have one, it's grayed out with a Sign in tag in the Download Center and in the model "
+   "list of its tool.\n"
    "Click it in the Download Center, or choose it in the model list, and a window shows the steps:\n"
    "1. Open the model page and sign in to Hugging Face. Make an account if you don't have one.\n"
    "2. Accept the conditions on that page.\n"
@@ -3762,6 +3898,8 @@ _t("download_sign_in", "Sign In First",
                                                              "account", "terms", "muscriptor", "midi", "download center"))
 _t("download_sort", "Sort By",
    "Sets the order of the Download Center's model table. You can sort by any column, or by use case.",
+   "- Recommended: the best and newest models come first, picked from the community's model guide. The older "
+   "VR, MDX-Net and Demucs models come last. This is the order UVR starts with.\n"
    "- Catalog order: the order the model list is published in.\n"
    "- Name: the whole list in alphabetical order.\n"
    "- Network: groups the models by architecture (the type of network a model is built on), in the same "
@@ -3965,8 +4103,8 @@ _t("gpu_out_of_memory", "GPU Out of Memory",
 # Troubleshooting
 # =====================================================================================================
 _t("runs_locally", "UVR Runs Entirely on Your Computer",
-   "Your audio never leaves this computer. UVR only goes online to fetch models, model information and the "
-   "bulletin.",
+   "Your audio never leaves this computer. UVR only goes online to fetch models, model information, the "
+   "bulletin and updates, and for an anonymous daily count.",
    "Every model runs on this computer's processor or graphics card. Nothing about your files is sent "
    "anywhere.\n"
    "UVR only uses the internet for these:\n"
@@ -3974,6 +4112,8 @@ _t("runs_locally", "UVR Runs Entirely on Your Computer",
    "- The list of models, and the models you download.\n"
    "- Updates to the model information UVR keeps.\n"
    "- The bulletin on the Additional Information page of the Help Guide.\n"
+   "- A check for a new version of UVR, and the update when you ask for it or have automatic updates on.\n"
+   "- The anonymous daily count, once a day. Count this copy turns it off.\n"
    "Everything else works offline.",
    section=SECTION_TROUBLESHOOTING, keywords=("privacy", "upload", "cloud", "internet", "offline"))
 
@@ -3998,8 +4138,11 @@ _t("gpu_greyed_out", "GPU Conversion Is Grayed Out",
    "Each kind of graphics card needs the version of UVR made for it:\n"
    "- NVIDIA: the regular version of UVR. The RTX 50 series has its own installer. If you have the right "
    "version and it's still grayed out, update the card's driver and restart UVR.\n"
-   "- AMD Radeon: the AMD version for the RX 7000 and RX 9000 series, and the DirectML version for older cards.\n"
+   "- AMD Radeon: the AMD version for the RX 7000 and RX 9000 series, and the DirectML version for older cards. "
+   "The AMD version can also use RX 5000 and RX 6000 cards, but that's experimental.\n"
    "- Intel: the DirectML version.\n"
+   "The DirectML version needs Windows 10 version 2004 or newer, or Windows 11. On an older Windows, UVR tells "
+   "you when it opens and uses the processor.\n"
    "If your version doesn't match your card, get the installer that does from the UVR GitHub page and run it. "
    "The link is on the Resources page of the Help Guide.\n"
    "If you run UVR from its source code, install the PyTorch build for your card from the requirements folder "
@@ -4379,14 +4522,16 @@ _t("is_demucs_combine_stems", "Combine Stems (Demucs)",
 
 # --- Inference Enhancements (every architecture, as its capability allows) ---
 _t("inference_enhancements", "Inference Enhancements",
-   "Opens a small panel of options that run the model more than once and average the results: TTA, Shift "
-   "Averaging and BigShifts. The result is often a little cleaner, but every extra run adds time. The button "
+   "Opens a small panel of options that run the model more than once: TTA, Shift Averaging, BigShifts and Left "
+   "and Right Separately. The result is often a little cleaner, but every extra run adds time. The button "
    "shows which options are on.",
    "Inference Enhancements is the third control in a model's Advanced Controls on the main window. Clicking "
    "it opens a small panel with the options the chosen model supports. Each one runs the model more than "
    "once and averages the results, which evens out small mistakes.\n"
    "- TTA: runs the model on slightly altered copies of the song.\n"
    "- Shift Averaging, with BigShifts Passes or Shifts: runs the model on copies of the song moved in time.\n"
+   "- Left and Right Separately: runs the model on the left and the right channel one at a time, each as a "
+   "mono song, and puts the two back together instead of averaging. See Process Left and Right Separately.\n"
    "- Passes per file, at the top right of the panel: how many times the model will run on each file with "
    "what you have set.\n"
    "Please Note:\n"
@@ -4394,7 +4539,8 @@ _t("inference_enhancements", "Inference Enhancements",
    "- The button names what is on, such as TTA, BigShifts x4. It reads None when everything is off.\n"
    "- Press Esc or click outside the panel to close it.\n"
    "- The same settings are on the model family's page of the Settings Guide.",
-   section=SECTION_ADVANCED, keywords=("enhancements", "tta", "bigshifts", "shift averaging", "passes", "popup"))
+   section=SECTION_ADVANCED, keywords=("enhancements", "tta", "bigshifts", "shift averaging", "passes", "popup",
+                                       "left and right"))
 
 _t("is_tta", "TTA",
    "Runs the model on slightly altered copies of the song and averages the results, which often sounds a "
@@ -4412,6 +4558,34 @@ _t("is_tta", "TTA",
    "to.",
    section=SECTION_ADVANCED, page=PAGE_MDX, keywords=("tta", "test time augmentation", "passes", "cleaner"))
 
+_t("is_split_channels", "Process Left and Right Separately",
+   "Runs the model on the left channel and then on the right channel, each as its own mono song, and puts the "
+   "two results back together into a stereo file. Try it when a model has trouble with a song's stereo mix, "
+   "such as a lead vocal panned to one side. It takes about twice as long.",
+   "Most models are trained on stereo songs where the lead vocal sits in the middle. When a song is mixed "
+   "differently, such as an older recording with the vocal on one side, the model can miss parts of it or "
+   "take the wrong sound for the lead. This option does what you would otherwise do by hand: it splits the "
+   "song into its left and right channels, separates each one on its own as a mono song, and puts the "
+   "results back together into one stereo file.\n"
+   "- The model hears each channel with nothing beside it, so it judges every sound by how it sounds and not "
+   "by where it sits in the stereo mix. Some models, such as de-effect models, can do a noticeably better job "
+   "this way.\n"
+   "- It takes about twice as long, because the model runs once for each channel. Passes per file, in the "
+   "Inference Enhancements panel, counts it.\n"
+   "- It works with MDX-Net, MDX23C, Roformer, SCNet, Bandit, Demucs and VR Architecture models, and in an "
+   "Ensemble with each of those models. The Pre-process Model, secondary models, the vocal splitter and the "
+   "De-mudder's extra runs are done the same way.\n"
+   "- A mono song runs once, as usual, since its two channels are the same. Mono models and models that turn "
+   "mono into stereo also run as usual. A channel with no sound at all is not run and stays silent.\n"
+   "- With TTA on, the copy with the left and right channels swapped is skipped, since it would be the same "
+   "as the song itself here.\n"
+   "Please Note: Each channel is separated without the model knowing about the other one, so a sound in the "
+   "middle of the mix can come out slightly differently on each side. Listen to both ways on your song before "
+   "choosing.\n"
+   "Off by default. In the Inference Enhancements panel it is called Left and Right Separately.",
+   section=SECTION_ADVANCED, page=PAGE_ROFORMER,
+   keywords=("left", "right", "channels", "mono", "dual mono", "stereo", "panned", "separately", "de-effect"))
+
 _t("shift_averaging", "Shift Averaging",
    "Runs the model several times with the song moved in time and averages the results, which evens out small "
    "mistakes. Standard does this for Demucs models only, with their Shifts setting, and BigShifts works with "
@@ -4420,8 +4594,8 @@ _t("shift_averaging", "Shift Averaging",
    "music, and averaging those runs evens out small mistakes.\n"
    "- Off: no shift averaging. The Demucs Shifts setting is ignored as well.\n"
    "- Standard: the default. Demucs models use their own Shifts setting. All other models run once.\n"
-   "- BigShifts: the whole song is moved one step further for each pass, and the part that runs past the end "
-   "wraps around to the start. Every result is moved back into place, and the passes are averaged. With "
+   "- BigShifts: jarredou's method. The whole song is moved one step further for each pass, and the part that runs "
+   "past the end wraps around to the start. Every result is moved back into place, and the passes are averaged. With "
    "Demucs, it replaces the Shifts setting.\n"
    "Note: BigShifts is available for MDX-Net, MDX23C, Roformer, SCNet, Bandit and Demucs models, not for VR "
    "or Apollo models.",
@@ -4430,7 +4604,7 @@ _t("shift_averaging", "Shift Averaging",
 _t("bigshifts_passes", "BigShifts Passes",
    "How many shifted runs BigShifts averages. Each pass is a full run of the model, so 3 passes take about "
    "three times as long as 1. The default is 3, and 1 is a plain run with no shift.",
-   "Sets how many passes BigShifts makes and averages, from 1 to 20. The default is 3.\n"
+   "Sets how many passes BigShifts, jarredou's method, makes and averages, from 1 to 20. The default is 3.\n"
    "- 1: a plain run, with no shift.\n"
    "- Each pass takes as long as a full run. With TTA also on, each pass runs once for every TTA copy.\n"
    "- Each added pass improves the result less than the one before, so a high number costs a lot of time for "
@@ -4440,11 +4614,14 @@ _t("bigshifts_passes", "BigShifts Passes",
    section=SECTION_ADVANCED, page=PAGE_MDX, keywords=("bigshifts", "passes", "inference"))
 
 _t("inference_passes", "Passes per file",
-   "How many times the model will run on each file with your current TTA, Shift Averaging and BigShifts "
-   "settings. A plain run is 1, so this is roughly how many times longer the separation will take.",
-   "The number comes from multiplying three things:\n"
+   "How many times the model will run on each file with your current TTA, Shift Averaging, BigShifts and Left "
+   "and Right Separately settings. A plain run is 1, so this is roughly how many times longer the separation "
+   "will take.",
+   "The number comes from multiplying four things:\n"
    "- The TTA copies: 1 with TTA off, up to 3 with it on.\n"
    "- The BigShifts passes.\n"
+   "- Left and Right Separately: 2 when it is on, one run for each channel. TTA then skips its copy with the "
+   "channels swapped.\n"
    "- What the model type adds on top: the extra TTA run of a VR model, the Demucs Shifts when Shift "
    "Averaging is on Standard, and the second run that Denoise Output makes when set to Standard.\n"
    "For example, TTA with 3 copies and 7 BigShifts passes comes to 21 runs.\n"

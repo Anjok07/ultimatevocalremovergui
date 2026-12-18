@@ -166,6 +166,8 @@ def run_in_child(kind: str, job, paths, reporter: ProgressReporter):
             if what == "console":
                 reporter.on_console(message[1])
             elif what == "progress":
+                if len(message) > 2:
+                    reporter.total_steps = message[2]       # how many passes the bar is made of (time_left)
                 reporter.on_progress(message[1])
             elif what == "status":
                 reporter.on_status(message[1])
@@ -236,7 +238,7 @@ class _ChildReporter(ProgressReporter):
         self.send("console", text)
 
     def on_progress(self, value: float) -> None:
-        self.send("progress", value)
+        self.send("progress", value, self.total_steps)
 
     def on_status(self, text: str) -> None:
         self.send("status", text)
@@ -332,16 +334,17 @@ def _window_language() -> str:
     i18n = sys.modules.get("uvr6.ui.i18n")
     if i18n is None:
         return ""
-    code = i18n.current_language()
+    code = i18n.current_choice()        # "pack:<code>" for a language pack
     return "" if code in (i18n.DEFAULT_LANGUAGE, "pseudo") else code
 
 
 _child_app = None       # the child's QCoreApplication, kept alive for its translator
 
 
-def _load_language() -> None:
+def _load_language(paths=None) -> None:
     """Load the window's translation in the child, so what it writes to the console reads the same
-    as in the window. English (nothing to load) when the variable is missing or the load fails."""
+    as in the window. English (nothing to load) when the variable is missing or the load fails.
+    ``paths`` are the window's: an installed language pack is in its user data folder."""
     global _child_app
     language = os.environ.get(ENV_LANGUAGE, "")
     if not language:
@@ -349,8 +352,10 @@ def _load_language() -> None:
     try:
         from PySide6.QtCore import QCoreApplication
 
+        from uvr6.ui import language_packs
         from uvr6.ui.i18n import install_translator
 
+        language_packs.set_packs_dir(getattr(paths, "languages_dir", None))
         _child_app = QCoreApplication.instance() or QCoreApplication([sys.argv[0] if sys.argv else "uvr6"])
         install_translator(_child_app, language)
     except Exception as e:  # noqa: BLE001 (the run goes on in English)
@@ -358,9 +363,9 @@ def _load_language() -> None:
 
 
 def _child_main(Client) -> int:
-    _load_language()
     conn = Client(os.environ[ENV_ADDRESS], authkey=bytes.fromhex(os.environ[ENV_KEY]))
     kind, job, paths = conn.recv()
+    _load_language(paths)
     reporter = _ChildReporter(conn)
     threading.Thread(target=reporter.listen, daemon=True).start()
     _forward_process_log(reporter)

@@ -41,7 +41,7 @@ VECTOR_ICONS = (
     "folder.svg", "wrench.svg", "help.svg", "stop.svg", "play.svg", "pause.svg", "clear.svg", "copy.svg",
     "download.svg", "key.svg", "heart.svg", "heart_outline.svg", "chevron_down.svg", "chevron_up.svg", "chevron_left.svg",
     "chevron_right.svg", "sliders.svg", "refresh.svg", "external.svg", "star.svg", "star_outline.svg",
-    "run_branch.svg", "stop_circle.svg", "more.svg", "stack.svg", "zoom_in.svg", "zoom_out.svg",
+    "run_branch.svg", "stop_circle.svg", "stop_square.svg", "more.svg", "stack.svg", "zoom_in.svg", "zoom_out.svg",
 )
 MONOCHROME = set(VECTOR_ICONS)
 
@@ -189,10 +189,11 @@ def _device_ratio() -> float:
 
 
 @lru_cache(maxsize=None)
-def _rendered(name: str, color: str | None, size: int, ratio: float) -> QPixmap:
+def _rendered(name: str, color: str | None, size: int, ratio: float, drop: float = 0.0) -> QPixmap:
     px = max(1, int(round(size * ratio)))
     if is_vector(name):
-        image = render_svg(name, px, vector_shift(name))
+        dx, dy = vector_shift(name)
+        image = render_svg(name, px, (dx, dy - drop))
         if image.isNull():
             return QPixmap()
     else:
@@ -207,25 +208,79 @@ def _rendered(name: str, color: str | None, size: int, ratio: float) -> QPixmap:
     return pixmap
 
 
-def pixmap(name: str, size: int | None = None, color: str | None = None, tinted: bool | None = None) -> QPixmap:
+def pixmap(name: str, size: int | None = None, color: str | None = None, tinted: bool | None = None,
+           drop: float = 0.0) -> QPixmap:
     """A centered icon pixmap at ``size`` logical pixels, tinted with ``color`` (the
-    theme's icon color by default) when the icon is one of the monochrome ones."""
+    theme's icon color by default) when the icon is one of the monochrome ones. ``drop``: a vector icon
+    drawn that much lower (a fraction of the side, label_drop)."""
     t = theme.current()
     size = size or t.icon_size
     if tinted is None:
         tinted = name in MONOCHROME or is_vector(name)
     fill = (color or t.icon) if tinted else None
-    return _rendered(name, fill, int(size), _device_ratio())
+    return _rendered(name, fill, int(size), _device_ratio(), round(float(drop), 4) if is_vector(name) else 0.0)
 
 
-def themed_icon(name: str, size: int | None = None, tinted: bool | None = None) -> QIcon:
-    """A QIcon with the theme's normal, hover, disabled and checked tints."""
+def label_drop(button, limit: float = 0.15) -> float:
+    """How far a button's icon has to move down (a fraction of its side, up when below zero) so the middle of
+    its visible pixels is level with the middle of the label's first capital. The heart beside Donate sat
+    higher than the word, its bottom on the baseline and its top above the capitals. Measured by drawing the
+    label the way the button's own style draws it, so the font, the text size and the screen are all in it.
+    Held within ``limit``, the free margin of the artwork. 0.0 when it can't be told."""
+    try:
+        import numpy as np
+        from PySide6.QtWidgets import QStyle, QStyleOptionButton
+
+        button.ensurePolished()
+        hint = button.sizeHint()
+        side = button.iconSize().height()
+        ratio = float(button.devicePixelRatioF()) or 1.0
+        if hint.isEmpty() or side <= 0 or not button.text() or button.icon().isNull():
+            return 0.0
+        option = QStyleOptionButton()
+        button.initStyleOption(option)
+        option.rect = QRect(0, 0, hint.width(), hint.height())
+        image = QImage(int(round(hint.width() * ratio)), int(round(hint.height() * ratio)),
+                       QImage.Format_ARGB32_Premultiplied)
+        image.setDevicePixelRatio(ratio)
+        image.fill(Qt.transparent)
+        painter = QPainter(image)
+        button.style().drawControl(QStyle.CE_PushButtonLabel, option, painter, button)
+        painter.end()
+        w, h = image.width(), image.height()
+        rows = np.frombuffer(image.constBits(), np.uint8, image.bytesPerLine() * h).reshape(h, image.bytesPerLine())
+        cover = rows[:, :w * 4].reshape(h, w, 4)[..., 3].astype(float) / 255.0
+        columns = cover.max(axis=0) > 0.25
+        parts, start = [], None
+        for x, on in enumerate(list(columns) + [False]):
+            if on and start is None:
+                start = x
+            elif not on and start is not None:
+                parts.append((start, x))
+                start = None
+        if len(parts) < 2:
+            return 0.0
+
+        def middle(a: int, b: int) -> float:
+            line = cover[:, a:b].max(axis=1)
+            lit = np.nonzero(line > 0.02)[0]
+            top, bottom = int(lit[0]), int(lit[-1])
+            return (top + 1.0 - float(line[top]) + bottom + float(line[bottom])) / 2.0
+
+        moved = (middle(*parts[1]) - middle(*parts[0])) / (side * ratio)
+        return round(max(-limit, min(limit, moved)), 4)
+    except Exception:  # noqa: BLE001 (the icon simply stays where the style puts it)
+        return 0.0
+
+
+def themed_icon(name: str, size: int | None = None, tinted: bool | None = None, drop: float = 0.0) -> QIcon:
+    """A QIcon with the theme's normal, hover, disabled and checked tints. ``drop``: see pixmap."""
     t = theme.current()
     if tinted is None:
         tinted = name in MONOCHROME or is_vector(name)
     icon = QIcon()
     if not tinted:
-        pm = pixmap(name, size, tinted=False)
+        pm = pixmap(name, size, tinted=False, drop=drop)
         if not pm.isNull():
             icon.addPixmap(pm)
         return icon
@@ -242,7 +297,7 @@ def themed_icon(name: str, size: int | None = None, tinted: bool | None = None) 
         (t.icon, QIcon.Selected, QIcon.On),
     )
     for color, mode, state in variants:
-        pm = pixmap(name, size, color=color, tinted=True)
+        pm = pixmap(name, size, color=color, tinted=True, drop=drop)
         if not pm.isNull():
             icon.addPixmap(pm, mode, state)
     return icon

@@ -132,7 +132,7 @@
         "Roformer Model: BS-Roformer Inst FNO | (by unwa)": {
             "bs_roformer_fno.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Inst-FNO/resolve/main/bs_roformer_fno.ckpt"
         },
-        "Roformer Model: BS-Roformer PhantomSplit CenterWide v4 | (by gilliaan)": {
+        "Roformer Model: SpatialFormer CenterWide v4 (PhantomSplit) | (by gilliaan)": {
             "gilliaan_bsspatialroformer_centerwide_v4.ckpt": "https://huggingface.co/gilliaan/CenterWide-Models/resolve/f6a0b7a3ff71c307f9f7eff382a725fe1312c9dd/BandSplitSpatialFormer/gilliaan_bsspatialroformer_centerwide_v4.ckpt"
         }
     },
@@ -428,7 +428,7 @@
             "license": "",
             "license_url": ""
         },
-        "Roformer Model: BS-Roformer PhantomSplit CenterWide v4 | (by gilliaan)": {
+        "Roformer Model: SpatialFormer CenterWide v4 (PhantomSplit) | (by gilliaan)": {
             "author": "gilliaan (model and network, from PhantomSplit: https://github.com/gilliaangilliaan/PhantomSplit)",
             "source": "https://huggingface.co/gilliaan/CenterWide-Models",
             "license": "CC BY-NC-SA 4.0",

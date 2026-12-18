@@ -1,0 +1,6 @@
+# The settings of Apollo Universal.
+model:
+  sr: 44100
+  win: 20
+  feature_dim: 384
+  layer: 6

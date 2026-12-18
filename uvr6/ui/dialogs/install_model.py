@@ -744,14 +744,14 @@ class InstallModelDialog(QDialog):
             self._set_condition(tr("UVR cannot install this file. {0}").format(tr(info.error)))
             return
         if info.kind:
-            self.kind.addItem(info.kind)
+            self.kind.addItem(I.shown_kind(info.kind))
             self.kind.setCurrentIndex(0)
             self.kind.setEnabled(False)
             self.kind.blockSignals(False)
             self._set_condition("")
             self.status.setText(tr("{0}: {1}").format(info.name, tr(info.reason)))
         else:
-            self.kind.addItems(list(info.candidates))
+            self.kind.addItems([I.shown_kind(kind) for kind in info.candidates])
             self.kind.setCurrentIndex(-1)
             self.kind.setEnabled(True)
             self.kind.blockSignals(False)
@@ -768,8 +768,13 @@ class InstallModelDialog(QDialog):
             fitting = [kind for kind in info.candidates
                        if any(cand.sure for cand in I.config_candidates(info.path, kind))]
             if len(fitting) == 1:
-                self.kind.setCurrentText(fitting[0])        # the row and the config follow (_kind_changed)
+                self.kind.setCurrentText(I.shown_kind(fitting[0]))        # the row and the config follow (_kind_changed)
         self._refresh_ready()
+
+    @property
+    def chosen_kind(self) -> str:
+        """The kind the Model Type box stands on ("" for none), under the name the settings files use."""
+        return I.kind_of_shown(self.kind.currentText())
 
     def _kind_changed(self) -> None:
         """The chosen kind decides whether a config is needed and which yaml beside the model fits."""
@@ -778,23 +783,30 @@ class InstallModelDialog(QDialog):
 
     def _refresh_config(self) -> None:
         info = self._info
-        kind = self.kind.currentText()
+        kind = self.chosen_kind
         if info is None or info.error or not kind or not I.kind_needs_config(kind):
             self._show_config_row(False)
             return
-        if info.known and I.resolved_config(kind, info.params, self.ctx.metadata):
+        if info.known and I.resolved_config(kind, info.params, self.ctx.metadata) and not self._saved_config_unfit(kind, info.params):
             self._show_config_row(False)        # the tables know the model and UVR has its config
             return
         params = self.ctx.metadata.lookup(I.KIND_ARCH[kind], info.hash) if info.hash else None
-        if params and I.resolved_config(kind, params, self.ctx.metadata):
+        unfit = self._saved_config_unfit(kind, params)
+        if params and I.resolved_config(kind, params, self.ctx.metadata) and not unfit:
             self._show_config_row(False)
             return
         candidates = I.config_candidates(info.path, kind)
         sure = next((cand for cand in candidates if cand.sure), None)
         self._set_config(sure.path if sure else "", candidates)
         self._show_config_row(True)
-        wanted = params.get("config_yaml") if params else ""
-        if sure:
+        wanted = params.get("config_yaml") if params and not unfit else ""
+        if unfit:
+            # settings saved earlier name a yaml of another kind (17 December 2026): said, and the
+            # yaml beside the model is offered in its place
+            self._set_condition(unfit if not sure else "")
+            if sure:
+                self.status.setText(tr("Config found beside the model: {0} ({1}).").format(os.path.basename(sure.path), tr(sure.reason)))
+        elif sure:
             self._set_condition("")
             self.status.setText(tr("Config found beside the model: {0} ({1}).").format(os.path.basename(sure.path), tr(sure.reason)))
         elif candidates:
@@ -803,6 +815,15 @@ class InstallModelDialog(QDialog):
             self._set_condition(tr('The model needs its config "{0}", which UVR does not have. Choose the yaml file.').format(wanted))
         else:
             self._set_condition(tr("This kind of model comes with a yaml config. Choose it so UVR can build the network."))
+
+    def _saved_config_unfit(self, kind: str, params: dict | None) -> str:
+        """Why the config the model's saved settings name cannot be this kind's ("" when it can, or
+        when nothing is saved). A Model Settings window once left at its first yaml paired a Mel-Band
+        checkpoint with a BS-Roformer yaml, and the row stayed hidden over it."""
+        if not params or not params.get("config_yaml"):
+            return ""
+        path = I.resolved_config(kind, params, self.ctx.metadata)
+        return I.config_mismatch(kind, path) if path else ""
 
     def _show_config_row(self, shown: bool) -> None:
         self._config_needed = bool(shown)
@@ -837,7 +858,7 @@ class InstallModelDialog(QDialog):
 
     def set_config(self, path: str) -> None:
         """A config chosen by hand: checked against the kind before it counts."""
-        kind = self.kind.currentText()
+        kind = self.chosen_kind
         problem = I.check_config(kind, path) if kind else ""
         if problem:
             self._set_condition(tr(problem) if problem.startswith("The config") else problem)
@@ -854,7 +875,7 @@ class InstallModelDialog(QDialog):
             open_path(folder)
 
     def _refresh_ready(self) -> None:
-        ready = bool(self._info and not self._info.error and self.kind.currentText() and self._worker is None
+        ready = bool(self._info and not self._info.error and self.chosen_kind and self._worker is None
                      and self._result is None and not self.is_installing())
         if ready and self.config_needed() and not self._config_source:
             ready = False
@@ -893,9 +914,9 @@ class InstallModelDialog(QDialog):
     # --- the install ----------------------------------------------------------------------------------
     def install(self) -> None:
         info = self._info
-        if info is None or info.error or not self.kind.currentText() or self.is_installing():
+        if info is None or info.error or not self.chosen_kind or self.is_installing():
             return
-        kind = self.kind.currentText()
+        kind = self.chosen_kind
         arch = I.KIND_ARCH[kind]
         name = I.install_name(arch, self._target_name or os.path.basename(info.path), info.probe)
         # what is already there, by hash and by name
@@ -904,7 +925,7 @@ class InstallModelDialog(QDialog):
             self._set_condition(existing.message)       # translated by the installer
             self.status.setText(tr("Nothing was copied."))
             if existing.model is not None:
-                self._show_installed(existing.model.arch, existing.model.path, kind, info.hash)
+                self._show_installed(existing.model.arch, existing.model.path, I.shown_kind(kind), info.hash)
             return
         if existing.status == "collision":
             folder = I.target_folder(self.ctx.paths, arch, kind, info.probe)
@@ -1013,7 +1034,7 @@ class InstallModelDialog(QDialog):
         if len(result.notes) > 1:
             self._set_condition(" ".join(result.notes[1:]))
         self.ctx.signals.models_changed.emit()
-        self._show_installed(result.arch, Path(result.path), result.family or result.kind, result.hash)
+        self._show_installed(result.arch, Path(result.path), result.family or I.shown_kind(result.kind), result.hash)
         if self.alias.field.isEnabled():
             self.alias.field.setFocus()
         self.installed.emit(result.arch, result.path)

@@ -26,7 +26,7 @@ from torch import nn
 
 from uvr6.archs import universr as U
 from uvr6.inference.checkpoint import load_checkpoint
-from uvr6.inference.progress import CancelToken, ProgressReporter
+from uvr6.inference.progress import CancelToken, ProgressReporter, file_progress
 from uvr6.translate import tr
 
 TARGET_RATE = 48000
@@ -180,11 +180,20 @@ def bandwidth_limit(wav: torch.Tensor, effective_rate: int, target_rate: int = T
     return lr[..., :original_len]
 
 
+def spectral_device(device) -> torch.device:
+    """Where the steps around the network run: the resampling, the STFT and its inverse. On ``device``, except on
+    Apple's MPS, which stops at them (a resampled signal over 65,536 samples on macOS 14, the STFT with torch
+    2.2.2, and macOS 12 and 13 have no complex numbers there). They are a small part of the work, so there they
+    run on the CPU, the network stays on MPS and only real numbers go across."""
+    device = torch.device(device)
+    return torch.device("cpu") if device.type == "mps" else device
+
+
 def prepare_48k(mono: torch.Tensor, file_rate: int, effective_rate: int, device) -> torch.Tensor:
     """The reference's path from the loaded mono signal to the 48 kHz model input [1, T]: a 48 kHz
     file is band limited, any other rate is resampled to 48 kHz (on the device, as the reference
     moves the signal there first)."""
-    wav = mono.to(device)
+    wav = mono.to(spectral_device(device))
     if int(file_rate) == TARGET_RATE:
         return bandwidth_limit(wav, effective_rate)
     return resample(wav, int(file_rate), TARGET_RATE)
@@ -197,7 +206,8 @@ def upscale_48k(model: UniverSRModel, wav48: torch.Tensor, effective_rate: int, 
     ([1, T] or [T]) and the result is [1, L] with L the input length or a hop less (see the module
     note). Bit for bit the reference's arithmetic on the same device."""
     device = model.device
-    wav = wav48.to(device)
+    outside = spectral_device(device)
+    wav = wav48.to(outside)
     if wav.ndim == 1:
         wav = wav.unsqueeze(0)
     original_len = wav.shape[-1]
@@ -211,7 +221,7 @@ def upscale_48k(model: UniverSRModel, wav48: torch.Tensor, effective_rate: int, 
 
     with torch.no_grad():
         spec = transform(wav)                                         # [1, 1, F, T] complex
-        real = torch.view_as_real(spec.squeeze(1)).permute(0, 3, 1, 2)   # [1, 2, F, T]
+        real = torch.view_as_real(spec.squeeze(1)).to(device).permute(0, 3, 1, 2)   # [1, 2, F, T]
         Y = real[:, :, :-1, :]                                        # drop the Nyquist bin
         Y_lr = Y[:, :, :lr_bin_count, :]
         Y_hr = Y[:, :, hf_start_bin:, :]
@@ -228,13 +238,13 @@ def upscale_48k(model: UniverSRModel, wav48: torch.Tensor, effective_rate: int, 
             if cancel is not None:
                 cancel.check()
             if reporter is not None:
-                reporter.on_progress(int(10 + 80 * i / n))
+                file_progress(reporter, int(10 + 80 * i / n))
 
         x1 = U.integrate(ode.drift, x0, ts, method, on_step=on_step)
         slice_start = max(0, lr_bin_count - hf_start_bin)
         full = torch.cat([Y_lr, x1[:, :, slice_start:, :]], dim=2)
         full = torch.nn.functional.pad(full, [0, 0, 0, 1], value=0)   # the Nyquist bin back
-        full = torch.view_as_complex(full.permute(0, 2, 3, 1).contiguous())
+        full = torch.view_as_complex(full.permute(0, 2, 3, 1).contiguous().to(outside))
         out = transform.invert(full)                                  # [1, L]
     return out[..., :original_len]
 
@@ -262,7 +272,7 @@ def upscale(audio: np.ndarray, file_rate: int, model: UniverSRModel, options: Up
         wav48 = prepare_48k(mono, int(file_rate), effective, model.device)
     length = int(wav48.shape[-1])
     if reporter is not None:
-        reporter.on_progress(10)
+        file_progress(reporter, 10)
     out = upscale_48k(model, wav48, effective, options.method, int(options.steps), options.guidance, options.seed,
                       reporter=reporter, cancel=cancel)
     out = out.detach().cpu().float().reshape(-1).numpy()
@@ -272,5 +282,5 @@ def upscale(audio: np.ndarray, file_rate: int, model: UniverSRModel, options: Up
     elif out.shape[0] > length:
         out = out[:length]
     if reporter is not None:
-        reporter.on_progress(92)
+        file_progress(reporter, 92)
     return np.stack([out, out]).astype(np.float32, copy=False), padded

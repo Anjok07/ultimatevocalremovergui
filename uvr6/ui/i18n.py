@@ -12,7 +12,9 @@ are never passed through ``tr``: they are compatibility values, not prose.
 
 ``install_translator`` loads ``uvr6/ui/translations/uvr6_<lang>.qm`` for
 the chosen language and installs it on the application. Call it before
-the window is built. ``available_languages`` lists what is shipped.
+the window is built. ``available_languages`` lists what is shipped, and
+``language_choices`` adds the language packs the user installed
+(``uvr6.ui.language_packs``).
 
 Live switching: a widget whose text must follow the language registers
 how to redo it with ``bind`` (any callable) or ``bind_text`` (a setter and
@@ -32,6 +34,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QLocale, QObject, QTranslator
+from PySide6.QtGui import QGuiApplication
 
 log = logging.getLogger(__name__)
 
@@ -41,12 +44,15 @@ TRANSLATIONS_DIR = Path(__file__).resolve().parent / "translations"
 TEMPLATE_TS = Path(__file__).resolve().parent / "translations" / "uvr6_template.ts"
 SYSTEM_LANGUAGE = "system"
 DEFAULT_LANGUAGE = "en"
+PACK_PREFIX = "pack:"       # the ui_language of an installed language pack is "pack:<code>" (uvr6.ui.language_packs)
 # A translation is offered, and followed from the system language, only when it covers nearly all of
 # the strings: a partial one gives a window that is half English.
 MIN_COMPLETENESS = 0.9
 
 _installed: list[QTranslator] = []
 _current_language: str = DEFAULT_LANGUAGE
+_own_catalog: tuple[str, QTranslator | None] | None = None      # own_words' shipped catalog, not installed
+_current_pack: str = ""     # the ui_language of the pack in use, "" for English and the shipped languages
 _QM_MAGIC = bytes.fromhex("3cb86418caef9c95cd211cbf60a1bddd")
 _QM_HASHES_TAG = 0x42
 _counts: dict[tuple, int] = {}
@@ -122,11 +128,22 @@ def available_languages() -> dict[str, str]:
     return found
 
 
+def language_choices() -> dict[str, str]:
+    """ui_language value -> display name for the Language list: the shipped languages, then the
+    installed packs under values of their own."""
+    from uvr6.ui import language_packs
+
+    found = available_languages()
+    for code in language_packs.installed():
+        found[language_packs.setting_of(code)] = language_packs.display_name(code)
+    return found
+
+
 # The name each shipped language has in its own tongue. Qt's own name for "es" is "español de
 # España": a plain name reads better, and the Spanish is for every Spanish speaker,
 # not only Spain.
 LANGUAGE_NAMES = {"en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "it": "Italiano",
-                  "pt": "Português", "ja": "日本語", "ko": "한국어", "zh": "中文", "ru": "Русский"}
+                  "pt": "Português", "ja": "日本語", "ko": "한국어", "zh": "简体中文", "ru": "Русский"}
 
 
 def language_name(code: str) -> str:
@@ -150,8 +167,32 @@ def resolve_language(setting: str) -> str:
 
 
 def current_language() -> str:
-    """The language code in effect ('en' when no translator is installed)."""
+    """The language code in effect ('en' when no translator is installed). A language pack gives the
+    plain code of its language."""
     return _current_language
+
+
+def current_choice() -> str:
+    """The ui_language value in effect: ``current_language``, or "pack:<code>" for a language pack."""
+    return _current_pack or _current_language
+
+
+def own_words(text: str) -> str:
+    """``tr`` without the language pack in use: the shipped translation of the pack's language, else English.
+    For what the user has to be able to trust while a pack is in use, like the question that removes it."""
+    global _own_catalog
+    if not _current_pack:
+        return tr(text)
+    from uvr6.ui import language_packs
+
+    code = language_packs.qt_words_code(language_packs.code_of(_current_pack))
+    if _own_catalog is None or _own_catalog[0] != code:
+        catalog = QTranslator()
+        if code not in available_languages() or not catalog.load(str(Path(TRANSLATIONS_DIR) / f"uvr6_{code}.qm")):
+            catalog = None
+        _own_catalog = code, catalog
+    catalog = _own_catalog[1]
+    return (catalog.translate(CONTEXT, text) if catalog is not None else "") or text
 
 
 def install_translator(app: QCoreApplication, language: str) -> bool:
@@ -161,8 +202,14 @@ def install_translator(app: QCoreApplication, language: str) -> bool:
     (``switch_language`` does both)."""
     global _current_language
     remove_translators(app)
+    if str(language).startswith(PACK_PREFIX):
+        return install_pack(app, str(language))
     code = resolve_language(language)
     _current_language = DEFAULT_LANGUAGE
+    if isinstance(app, QGuiApplication):        # UVR_CLI has no window and needs no fonts
+        from uvr6.ui import theme
+
+        theme.prefer_japanese(code == "ja")
     if code == DEFAULT_LANGUAGE:
         return False
     qm = Path(TRANSLATIONS_DIR) / f"uvr6_{code}.qm"
@@ -174,6 +221,37 @@ def install_translator(app: QCoreApplication, language: str) -> bool:
     if not qm.is_file() or not translator.load(str(qm)):
         log.warning("no translation for %s (%s)", code, qm)
         return False
+    _add_translator(app, translator, code)
+    _current_language = code
+    return True
+
+
+def install_pack(app: QCoreApplication, setting: str, only=None) -> bool:
+    """``install_translator`` for a language pack. A pack that was removed, or that no longer passes the
+    check, means English. ``only``: the few English texts this process shows (the splash)."""
+    global _current_language, _current_pack
+    from uvr6.ui import language_packs
+
+    code = language_packs.code_of(setting)
+    translator = None
+    try:
+        translator = language_packs.PackTranslator(language_packs.load(code, only))
+    except language_packs.PackRefused as e:
+        log.warning("the language pack %s can't be used, UVR is in English: %s", code or "?", e)
+    language = language_packs.base_code(code) if translator is not None else DEFAULT_LANGUAGE
+    if isinstance(app, QGuiApplication):
+        from uvr6.ui import theme
+
+        theme.prefer_japanese(language == "ja")
+    if translator is None:
+        return False
+    _add_translator(app, translator, language_packs.qt_words_code(code))
+    _current_language, _current_pack = language, setting
+    return True
+
+
+def _add_translator(app: QCoreApplication, translator: QTranslator, code: str) -> None:
+    """Install a loaded translator, and Qt's own words for ``code`` where UVR ships them."""
     # Qt's own words (Yes, No, OK, Cancel, Save, Close, the menu of a text field) come from Qt's own
     # catalog, shipped beside ours: without it they stay English in every language.
     # First in, so our own catalog is asked first.
@@ -186,8 +264,6 @@ def install_translator(app: QCoreApplication, language: str) -> bool:
         log.warning("Qt's own words stay English for %s (%s)", code, qt_qm)
     app.installTranslator(translator)
     _installed.append(translator)
-    _current_language = code
-    return True
 
 
 def switch_language(app: QCoreApplication, language: str) -> bool:
@@ -198,11 +274,11 @@ def switch_language(app: QCoreApplication, language: str) -> bool:
 
 
 def remove_translators(app: QCoreApplication) -> None:
-    global _current_language
+    global _current_language, _current_pack
     for translator in _installed:
         app.removeTranslator(translator)
     _installed.clear()
-    _current_language = DEFAULT_LANGUAGE
+    _current_language, _current_pack = DEFAULT_LANGUAGE, ""
 
 
 # ------------------------------------------------------------------ live retranslation

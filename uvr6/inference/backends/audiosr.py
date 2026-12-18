@@ -26,7 +26,8 @@ from torch import nn
 
 from uvr6.archs import audiosr as A
 from uvr6.archs.audiosr import features as feat
-from uvr6.inference.progress import CancelToken, ProgressReporter
+from uvr6.archs.device_ops import long_convolution
+from uvr6.inference.progress import CancelToken, ProgressReporter, file_progress
 
 TARGET_RATE = A.SAMPLING_RATE
 UPSCALED_STEM = "Upscaled"
@@ -238,7 +239,9 @@ def generate(model: AudioSRModel, batch: dict, steps: int, guidance: float, repo
                 progress(i + 1, total)
         mel = model.decoder.decode(1.0 / model.scale_factor * x)
         mel = feat.mel_replace(mel, lowpass_mel)
-        waveform = model.vocoder(mel.squeeze(1).permute(0, 2, 1))
+        # the vocoder's result is some 490,000 samples long: where the graphics refuse that, it alone runs on the CPU
+        where = device if long_convolution(device) else torch.device("cpu")
+        waveform = model.vocoder.to(where)(mel.squeeze(1).permute(0, 2, 1).to(where))
     waveform = waveform.cpu().detach().numpy()
     waveform = feat.splice_low_band(waveform, batch["waveform_lowpass"].cpu().numpy())
     return feat.finish_waveform(waveform)
@@ -375,7 +378,7 @@ def upscale(audio: np.ndarray, file_rate: int, model: AudioSRModel, options: Ups
     for idx, signal in enumerate(signals):
         def progress(done, total, _idx=idx):
             if reporter is not None:
-                reporter.on_progress(int(100 * ((_idx * total) + done) / (len(signals) * total)))
+                file_progress(reporter, int(100 * ((_idx * total) + done) / (len(signals) * total)))
 
         out, fact = run(signal, file_rate, model, options, reporter, cancel, progress)
         outputs.append(np.asarray(out, dtype=np.float32))

@@ -4,7 +4,7 @@ import torch.nn.functional as F
 import numpy as np
 from .base_model import BaseModel
 
-from uvr6.archs.device_ops import cpu_for
+from uvr6.archs.device_ops import cpu_for, mps_attention, pieces_on_directml
 
 # UVR5 moved the STFT, the complex band split and the iSTFT to the CPU for every
 # device that was not CUDA. UVR6 only does so when the device cannot run them
@@ -41,6 +41,12 @@ def reverse_sign_on(device, dtype) -> torch.Tensor:
     if sign is None:
         sign = _keep(_reverse_signs, (device, dtype), torch.from_numpy(np.asarray([-1, 1])).to(device).type(dtype))
     return sign
+
+
+def gate_in_place(wanted: bool, device: torch.device) -> bool:
+    """Whether the GLU gate's silu may run in place. Never on MPS: torch 2.2.2 (the Intel Mac app) gets an in place
+    silu on such a view wrong and says nothing (23 dB against the CPU, 121 dB without it). The same samples elsewhere."""
+    return bool(wanted) and device.type != "mps"
 
 
 def set_inplace_activations(model: nn.Module, enabled: bool = True) -> int:
@@ -187,13 +193,17 @@ class Roformer(nn.Module):
         Q_rot = self._add_rotary_sequence(Q)
         K_rot = self._add_rotary_sequence(K)
 
-        attention_output = F.scaled_dot_product_attention(Q_rot.contiguous(), K_rot.contiguous(), V.contiguous(), dropout_p=self.attention_drop, is_causal=self.causal)  # B, num_head, T, N
+        if Q_rot.device.type == "mps" and not self.causal and not self.training:
+            # torch's attention on Apple's MPS gave Apollo Universal an almost silent result on some starts and said nothing
+            attention_output = mps_attention(Q_rot.contiguous(), K_rot.contiguous(), V.contiguous())
+        else:
+            attention_output = F.scaled_dot_product_attention(Q_rot.contiguous(), K_rot.contiguous(), V.contiguous(), dropout_p=self.attention_drop, is_causal=self.causal)  # B, num_head, T, N
         attention_output = attention_output.mT.reshape(B, -1, T)
         output = self.output(attention_output) + input
 
         gate, z = self.MLP(output).chunk(2, dim=1)
         # gate is a view of the MLP's output that nothing else reads: in place when asked
-        output = output + self.MLP_output(F.silu(gate, inplace=self.inplace_gate) * z)
+        output = output + self.MLP_output(F.silu(gate, inplace=gate_in_place(self.inplace_gate, gate.device)) * z)
 
         return output, (K_rot, V)
     
@@ -255,11 +265,11 @@ class BSNet(nn.Module):
 
         # band comm
         band_input = input.permute(0,3,2,1).reshape(B*T, -1, nband)
-        band_output, _ = self.band_net(band_input)
+        band_output = pieces_on_directml(lambda x: self.band_net(x)[0], band_input, 8)
         band_output = band_output.reshape(B, T, -1, nband).permute(0,3,2,1)
 
         # sequence modeling
-        output = self.seq_net(band_output.reshape(B*nband, -1, T)).reshape(B, nband, -1, T)  # B, nband, N, T
+        output = pieces_on_directml(self.seq_net, band_output.reshape(B*nband, -1, T), 4).reshape(B, nband, -1, T)  # B, nband, N, T
 
         return output
     

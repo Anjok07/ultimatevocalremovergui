@@ -16,6 +16,7 @@ import copy
 from typing import Any
 
 from uvr6 import constants as c
+from uvr6.settings.frequency import frequency_text, held, parse_frequency
 
 SETTINGS_VERSION = 1
 
@@ -142,6 +143,7 @@ DEFAULT_DATA: dict[str, Any] = {
     "align_manual_gain_db": 0.0,
     "align_eq_match": "Off",
     "align_eq_segment_s": 30.0,
+    "align_eq_fit": "Best Matches",
     "align_min_confidence": 25.0,
     "align_strict": False,
     # Output: the source's tags (title, artist, album, art...) carried to the outputs
@@ -209,6 +211,9 @@ DEFAULT_DATA: dict[str, Any] = {
     "shift_averaging": "Standard",
     "bigshifts_passes": 3,
     "bigshifts_step": 1.0,
+    # Process Left and Right Separately: each channel of a stereo song runs through a stereo
+    # network alone, as dual mono, and the two results are put back together (twice the time)
+    "is_split_channels": False,
     # Settings > Interface: UVR's own windows open centered on the main window and move with it
     "is_keep_windows_centered": True,
     "is_mdx_c_seg_def": True,
@@ -221,15 +226,25 @@ DEFAULT_DATA: dict[str, Any] = {
     "ui_scale": 1.0,                 # UI scale factor (see uvr6.ui.theme.SCALE_OPTIONS)
     "ui_theme": "UVR Dark",          # a name from uvr6.ui.theme.THEMES
     "ui_font": "",                   # "" for the theme's own font, or a name from uvr6.ui.theme.FONT_CHOICES
-    "ui_language": "system",         # "system", "en" or a shipped translation code
+    "ui_language": "system",         # "system", "en", a shipped translation code, or "pack:<code>" for an installed language pack
     "is_show_advanced_main": False,  # the Advanced Controls drawer (architecture tuning) is open
     "is_open_results_player": False, # open the Finished Results player when a job completes
     "is_audible_scrub": False,       # the sound follows a drag across a waveform (off: silent until the release)
     "is_animate_banner": True,       # the wave banner moves (off: one still frame)
+    "stop_icon": "Circle",           # the Stop button's icon on the main window (Settings, General): Circle or Square
+    "is_splash_progress": True,      # the startup screen shows its bar and its line of text (off: the logo and the waves)
     "default_export_path": "",       # "Save Current Output Path as Default" / "Restore Default Output Path"
     "is_confirm_stop": True,         # Stop asks "Are you sure?" first (Settings, General). On by default: a
                                      # slip of the mouse must not end a long run
     "is_offer_crash_report": True,   # at the start after a crash UVR offers to save a report (Settings, General)
+    "is_auto_update_app": True,      # Update UVR Automatically (Settings, General, Windows): a new version downloads in
+                                     # the background and installs as UVR closes. Off: the Update Found box at start.
+                                     # On by default, but it acts only once the user said yes (is_auto_update_asked)
+    "is_auto_update_asked": False,   # the question at start about Update UVR Automatically was answered (or the box
+                                     # clicked): until then nothing downloads or installs by itself
+    "is_old_windows_told": False,    # Don't show this again, in the box at start on a Windows too old for DirectML
+    "is_daily_count": True,          # Count this copy (Settings, General): once a day an installed
+                                     # UVR adds one to a public count on GitHub, nothing about the user (uvr6/daily_count.py)
     "is_show_timings": False,        # "Verbose Mode" (Settings, General): the profile's choices, the
                                      # schedule, the stage timings and the finishing details (the Process Log has
                                      # them always). Off by default: the console is for the user
@@ -270,6 +285,7 @@ DEFAULT_DATA: dict[str, Any] = {
     "is_append_ensemble_name": False,
     "apollo_overlap": "2",
     "apollo_chunk_size": "5",
+    "apollo_cutoff": c.APOLLO_CUTOFFS[0],       # Off: the input reaches the model as it is
     "apollo_model": c.CHOOSE_MODEL,
     "medleyvox_model": c.CHOOSE_MODEL,
     "medleyvox_mode": c.MEDLEYVOX_MODES[1],     # Chunked. A saved Whole file stays
@@ -347,6 +363,7 @@ DEFAULT_DATA: dict[str, Any] = {
     "time_window": "3",
     "phase_low_cutoff": "500",
     "phase_high_cutoff": "5000",
+    "phase_scale_factor": 0.8,       # UVR5's blend (0.1 of the reference's phase at the bottom, 0.9 at the top)
     "intro_analysis": c.DEFAULT,
     "db_analysis": "Medium",
     "fileOneEntry": "",
@@ -398,6 +415,7 @@ NUMBER_RANGES: dict[str, tuple[float, float]] = {
     "audiosr_guidance": (0.0, 20.0),
     "audiosr_seed": (0, 999999),
     "matchering_tone_amount": (0, 100),
+    "phase_scale_factor": (0.0, 3.0),
     **{f"{arch}_{stem}_secondary_model_scale": (0.0, 1.0)
        for arch in ("vr", "mdx", "demucs") for stem in ("voc_inst", "other", "bass", "drums")},
 }
@@ -417,6 +435,7 @@ CHOICES: dict[str, tuple[str, ...]] = {
     "normalize_mode": ("Linked", "Per Stem"),
     "performance_profile": ("Auto (Recommended)", "Conservative Memory", "Maximum Throughput", "Custom"),
     "gpu_safe_mode": ("Auto (Recommended)", "On", "Off"),
+    "stop_icon": ("Circle", "Square"),
     "denoise_option": ("None", "Standard", "Denoise Model"),
     "demudder_method": ("Phase Rotate", "Phase Remix", "Combine Methods"),
     "deverb_vocal_opt": ("Main Vocals Only", "Lead Vocals Only", "Backing Vocals Only", "All Vocal Types"),
@@ -426,6 +445,7 @@ CHOICES: dict[str, tuple[str, ...]] = {
                           "Upscale Audio (UniverSR)", "Denoise Recording (Historical)", "Upscale Audio (AudioSR)", "Audio to MIDI"),
     "align_mode": ("Standard", "Precise", "Quick", "Legacy (UVR5)", "Custom"),
     "align_eq_match": ("Off", "Global", "Segmented"),
+    "align_eq_fit": ("Best Matches", "Whole Track"),
     "align_global_method": ("Automatic", "Cross Correlation", "Phase Correlation", "Off"),
     "align_interpolation": ("Standard", "High", "Best"),
     "align_level": ("Automatic", "Adaptive", "Manual", "None"),
@@ -452,7 +472,6 @@ CHOICES: dict[str, tuple[str, ...]] = {
     "medleyvox_mode": ("Whole file", "Chunked"),
     "audiosr_mode": ("Chunked", "Whole file"),
     "audiosr_channels": ("Each channel", "Mid and side"),
-    "audiosr_cutoff": ("Auto", "4 kHz", "6 kHz", "8 kHz", "10 kHz", "12 kHz", "16 kHz", "20 kHz"),
     "midi_instruments": ("All Instruments", "Piano", "Guitar", "Bass", "Drums", "Vocals"),
     "universr_bandwidth": ("Auto (file rate)", "8 kHz", "12 kHz", "16 kHz", "24 kHz"),
     "universr_ode_method": ("euler", "midpoint", "rk4"),
@@ -507,6 +526,9 @@ AUTOMASHUP_AUTOMATIC: dict[str, tuple[float, float, float, float]] = {
     "automashup_low_cut": (160.0, 40.0, 500.0, 10.0),
     "automashup_fade_bars": (1.0, 0.25, 4.0, 0.25),
 }
+# The cutoff boxes, which list frequencies and take a typed one: the word each stores for "no fixed
+# frequency". The value is that word or a text such as "12.5 kHz" (uvr6.settings.frequency).
+FREQUENCY_SETTINGS: dict[str, str] = {"audiosr_cutoff": c.AUDIOSR_CUTOFFS[0], "apollo_cutoff": c.APOLLO_CUTOFFS[0]}
 # the special texts as the Spanish and French catalogs wrote "Default", folded
 _SPECIAL_SPELLINGS = {c.DEF_OPT: {"default", "predeterminado", "par défaut", "par defaut"},
                       "Automatic": {"automatic", "auto", "automático", "automatico", "automatique"}}
@@ -521,11 +543,26 @@ def _box_text(number: float, decimals: int) -> str:
     return text if text not in ("", "-0") else "0"
 
 
+def clamp_frequency(key: str, value: Any) -> tuple[Any, bool]:
+    """``value`` of a cutoff box (FREQUENCY_SETTINGS) as the box stores it, and whether it changed: the
+    word, or the frequency brought into the range. What names neither becomes the default."""
+    word = FREQUENCY_SETTINGS[key]
+    if isinstance(value, str) and value.strip().casefold() == word.casefold():
+        return word, value != word
+    hz = parse_frequency(value)
+    if hz is None:
+        return DEFAULT_DATA[key], True
+    text = frequency_text(held(hz)) if hz else word
+    return text, value != text
+
+
 def clamp_text_number(key: str, value: Any) -> tuple[Any, bool]:
     """``value`` of a spin box that stores text (TEXT_NUMBER_RANGES), as the box would hold it, and
     whether it changed. Other keys and values that are not text come back as they are."""
     import math
 
+    if key in FREQUENCY_SETTINGS:
+        return clamp_frequency(key, value)
     bounds = TEXT_NUMBER_RANGES.get(key)
     if bounds is None or not isinstance(value, str):
         return value, False
@@ -617,14 +654,14 @@ GENERAL_KEYS = (
     "is_save_to_input_path", "last_export_path", "is_task_complete", "is_create_model_folder",
     "mp3_bit_set", "flac_compression_level", "semitone_shift", "save_format", "wav_type_set", "device_set", "user_code",
     "phase_option", "phase_shifts", "is_save_align", "time_window", "phase_low_cutoff",
-    "phase_high_cutoff", "is_match_silence", "is_spec_match", "intro_analysis", "db_analysis",
+    "phase_high_cutoff", "phase_scale_factor", "is_match_silence", "is_spec_match", "intro_analysis", "db_analysis",
     "fileOneEntry", "fileOneEntry_Full", "fileTwoEntry", "fileTwoEntry_Full",
     "align_mode", "align_save_difference", "align_global_method", "align_max_offset", "align_subsample",
     "align_drift", "align_local_timing", "align_local_range_ms", "align_block_ms", "align_interpolation",
-    "align_polarity", "align_level", "align_manual_gain_db", "align_eq_match", "align_eq_segment_s",
+    "align_polarity", "align_level", "align_manual_gain_db", "align_eq_match", "align_eq_segment_s", "align_eq_fit",
     "align_min_confidence", "align_strict",
     "ensemble_fft_size", "ensemble_hop_divisor", "ensemble_trim_shortest",
-    "shift_averaging", "bigshifts_passes", "bigshifts_step",
+    "shift_averaging", "bigshifts_passes", "bigshifts_step", "is_split_channels",
     "keytempo_match_key", "keytempo_match_tempo", "keytempo_quality", "keytempo_formant",
     "time_stretch_quality", "pitch_quality", "pitch_formant", "stem_aware_model", "automashup_quality", "automashup_formant",
     "time_stretch_engine", "pitch_engine", "automashup_engine",
@@ -650,11 +687,11 @@ AUTOMASHUP_KEYS = ("automashup_amount", "automashup_verses", "automashup_section
                    "automashup_auto_fades", "automashup_keep_phrases", "automashup_remix_drums")
 OUTPUT_KEYS = ("is_preserve_metadata", "performance_profile")
 ENSEMBLE_SETTING_KEYS = ("ensemble_fft_size", "ensemble_hop_divisor", "ensemble_trim_shortest", "ensemble_model_weights")
-AUGMENT_KEYS = ("shift_averaging", "bigshifts_passes", "bigshifts_step")
+AUGMENT_KEYS = ("shift_averaging", "bigshifts_passes", "bigshifts_step", "is_split_channels")
 ALIGN_KEYS = (
     "align_mode", "align_save_difference", "align_global_method", "align_max_offset", "align_subsample",
     "align_drift", "align_local_timing", "align_local_range_ms", "align_block_ms", "align_interpolation",
-    "align_polarity", "align_level", "align_manual_gain_db", "align_eq_match", "align_eq_segment_s",
+    "align_polarity", "align_level", "align_manual_gain_db", "align_eq_match", "align_eq_segment_s", "align_eq_fit",
     "align_min_confidence", "align_strict",
 )
 # Always loaded from a preset, whatever architecture filter is active.
@@ -663,7 +700,7 @@ SHARED_KEYS = (
     "limiter_ceiling_db", "limiter_true_peak", "is_preserve_metadata", "performance_profile", "is_use_directml",
     "is_wav_ensemble", "help_hints_var",
     "set_vocal_splitter", "is_set_vocal_splitter", "is_save_inst_set_vocal_splitter", "deverb_vocal_opt",
-    "voc_split_save_opt", "is_deverb_vocals", "demudder_method", "apollo_overlap", "apollo_chunk_size",
+    "voc_split_save_opt", "is_deverb_vocals", "demudder_method", "apollo_overlap", "apollo_chunk_size", "apollo_cutoff",
     "apollo_model", "model_sample_mode", "model_sample_mode_duration", "medleyvox_model", "medleyvox_mode",
     "universr_model", "universr_bandwidth", "universr_ode_method", "universr_ode_steps", "universr_guidance", "universr_seed",
     "historical_denoiser_model",
@@ -674,22 +711,22 @@ SHARED_KEYS = (
 SESSION_ONLY_KEYS = (
     "chosen_process_method", "input_paths", "audio_tool_inputs", "manual_ensemble_inputs", "lastDir", "export_path", "DualBatch_inputPaths",
     "model_hash_table", "last_export_path", "time_window", "phase_low_cutoff", "phase_high_cutoff",
-    "intro_analysis", "db_analysis", "fileOneEntry", "fileOneEntry_Full", "fileTwoEntry",
+    "phase_scale_factor", "intro_analysis", "db_analysis", "fileOneEntry", "fileOneEntry_Full", "fileTwoEntry",
     "fileTwoEntry_Full",
     # UVR6 window preferences live with the user, not in a preset.
     "ui_scale", "ui_theme", "ui_font", "ui_language", "is_show_advanced_main", "is_open_results_player", "is_audible_scrub", "is_animate_banner",
-    "default_export_path", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
+    "default_export_path", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_auto_update_app", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
     "dual_ranges", "is_benchmark_mode", "is_screen_reader_announcements", "is_high_contrast_outlines",
-    "gpu_safe_mode",
+    "gpu_safe_mode", "is_auto_update_asked", "is_old_windows_told", "is_daily_count", "stop_icon", "is_splash_progress",
     # AutoMashup's songs and its variation belong to the session, not to a preset
     "automashup_tracks", "automashup_variation",
     # the weights go with the ticked models of an ensemble (a saved ensemble keeps them), not with a preset
     "ensemble_model_weights",
 )
 UI_KEYS = ("ui_scale", "ui_theme", "ui_font", "ui_language", "is_show_advanced_main", "is_open_results_player", "is_audible_scrub", "is_animate_banner",
-           "default_export_path", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
+           "default_export_path", "is_show_timings", "is_confirm_stop", "is_offer_crash_report", "is_auto_update_app", "is_reduce_motion", "input_ranges", "audio_tool_ranges", "is_keep_windows_centered",
            "dual_ranges", "is_benchmark_mode", "is_screen_reader_announcements", "is_high_contrast_outlines",
-           "gpu_safe_mode")
+           "gpu_safe_mode", "is_auto_update_asked", "is_old_windows_told", "is_daily_count", "stop_icon", "is_splash_progress")
 
 
 class Settings:
@@ -782,6 +819,7 @@ __all__ = [
     "GENERAL_KEYS", "SHARED_KEYS", "SESSION_ONLY_KEYS", "UI_KEYS", "ALIGN_KEYS", "ENSEMBLE_SETTING_KEYS",
     "AUGMENT_KEYS", "KEYTEMPO_KEYS", "RUBBERBAND_KEYS", "RB_TOOL_OPTIONS", "RB_TUNING_DEFAULTS", "rb_key", "rb_tool_keys",
            "migrate_shared_rubberband", "AUTOMASHUP_KEYS", "OUTPUT_KEYS", "NUMBER_RANGES", "AUTOMATIC", "AUTOMASHUP_AUTOMATIC", "clamp_number", "CHOICES", "clamp_choice", "TEXT_NUMBER_RANGES", "clamp_text_number",
+           "FREQUENCY_SETTINGS", "clamp_frequency",
 ]
 
 

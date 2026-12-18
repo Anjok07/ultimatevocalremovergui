@@ -176,6 +176,7 @@ class ChannelSpec:
 
 CHUNK_FADES = "fades"       # UVR5 / MSST generic: reflect padded borders, fade in and out windows
 CHUNK_PLAIN = "plain"       # MSST demucs mode: segment sized chunks, plain overlap add, no fades, no border
+CHUNK_HANN = "hann"         # fixed windows of the segment, the last one ending with the song, a periodic Hann weight (DeFormer)
 
 
 @dataclass(frozen=True)
@@ -289,6 +290,9 @@ class ModelVariant:
     priority: int = 0                                 # higher wins when several variants claim a model
     kind: str | None = None                           # installer kind (defaults to the model_type or name)
     claims_state_dict: Callable[[frozenset], bool] | None = None   # the installer's probe: these tensor names are mine
+    # a network whose config is inside its checkpoint (DeFormer): (checkpoint, yaml config) -> what ``build``
+    # gets. None for every yaml network, which is built from the yaml as before
+    checkpoint_config: Callable[[Any, Any], Any] | None = None
 
     @property
     def install_kind(self) -> str:
@@ -457,11 +461,24 @@ def unsupported_options(cls, model_keys: Iterable[str]) -> list[str]:
 class UnsupportedModelOptions(ValueError):
     """The config carries options the network UVR builds for it does not have."""
 
-    def __init__(self, family: str, options: list[str]):
+    # the marker key of the other Roformer: a config carrying it is that Roformer's config, not a
+    # modified script's (17 December 2026, a Mel-Band checkpoint paired with a BS-Roformer yaml)
+    OTHER_FAMILY = {"Mel-Band Roformer": ("freqs_per_bands", "BS-Roformer"),
+                    "BS-Roformer": ("num_bands", "Mel-Band Roformer")}
+
+    def __init__(self, family: str, options: list[str], config_name: str = ""):
         self.family = family
         self.options = list(options)
-        super().__init__(f"The config uses options UVR's {family} network does not have: {', '.join(self.options)}. "
-                         "The model was trained with a modified script that UVR does not know yet.")
+        self.config_name = config_name
+        named = f'The config "{config_name}"' if config_name else "The config"
+        marker, other = self.OTHER_FAMILY.get(family, ("", ""))
+        if marker and marker in self.options:
+            text = (f"{named} is a {other} config ({marker}), so it does not fit this {family} model. "
+                    "Choose the yaml that came with the model in its Model Settings.")
+        else:
+            text = (f"{named} uses options UVR's {family} network does not have: {', '.join(self.options)}. "
+                    "The model was trained with a modified script that UVR does not know yet.")
+        super().__init__(text)
 
 
 class MissingDependency(RuntimeError):
@@ -827,4 +844,4 @@ __all__ = ["StemSpec", "ChannelSpec", "InferenceSpec", "Signals", "ModelVariant"
            "kind_of_state_dict", "canonical_stem", "canonical_training", "known_pair", "family_of_kind", "stem_spec", "channel_spec", "unwrap_state_dict",
            "state_dict_keys", "accepted_kwargs", "unsupported_options", "UnsupportedModelOptions", "MissingDependency",
            "legacy_class", "check_legacy_options", "describe", "MONO_PER_CHANNEL", "MONO_DOWNMIX", "CHUNK_FADES",
-           "CHUNK_PLAIN", "config_section", "section_value", "UPMIX_STEM", "UPMIX_PAIRS"]
+           "CHUNK_PLAIN", "CHUNK_HANN", "config_section", "section_value", "UPMIX_STEM", "UPMIX_PAIRS"]

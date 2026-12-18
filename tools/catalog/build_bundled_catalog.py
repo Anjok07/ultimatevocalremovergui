@@ -101,11 +101,16 @@ def build(paths) -> dict:
             for key in ("author", "source_url", "license", "network", "model_type", "categories", "name"):
                 if key in old and key not in model:
                     model[key] = old[key]             # stated by hand where the tree states nothing
+            if "recommended" in old:
+                model["recommended"] = old["recommended"]     # its place in the Download Center's order
         models.append(model)
     # a model that carries its own download, or sits behind a sign-in (gated), is not in the download
     # lists: it stays as it is
     models += [m for m in existing if (isinstance(m.get("download"), dict) or isinstance(m.get("gated"), dict))
                and not isinstance(m.get("match"), dict)]
+    # every model keeps the place it has in the file, a new one comes last
+    place = {m["id"]: n for n, m in enumerate(existing) if isinstance(m.get("id"), str)}
+    models.sort(key=lambda m: place.get(m["id"], len(place)))
     document = MC.new_document(models)
     if target.is_file():
         old_document = MC.read_file(target)

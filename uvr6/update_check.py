@@ -16,8 +16,10 @@ The notice is one small JSON file (constants.UPDATE_NOTICE_LINK):
 
 A platform's entry can also be the version alone ("windows": "v6.0.1"). A platform that is missing
 has no update. Only a version higher than the running one counts, so an older notice never offers
-a downgrade. UVR never downloads or runs anything from here: the user is shown the download page
-in the browser, and only a page of UVR's own repository is accepted.
+a downgrade. Only a page of UVR's own repository is opened.
+
+The Windows entry can also name each build's patch, with its SHA-256 and size (uvr6/app_update.py).
+Then the installed UVR6 offers to download that patch itself and start it, on the user's yes.
 
 Nothing in this module touches Qt, so it can be tested and used from the command line.
 """
@@ -47,6 +49,7 @@ class UpdateNotice:
     version: str        # as the notice writes it, "v6.0.1"
     page: str           # the download page, always one of UVR's own repository
     message: str = ""   # an optional plain line of the notice
+    patch: object = None    # the patch of this build it offers (app_update.PatchOffer), None when there is none
 
 
 def parse_version(text) -> tuple[int, int, int, int] | None:
@@ -86,8 +89,9 @@ def clean_message(message) -> str:
     return text[:MESSAGE_LIMIT].rstrip()
 
 
-def read_notice(data, current: str = VERSION, platform: str | None = None) -> UpdateNotice | None:
-    """The update a notice offers this install, or None when it offers none.
+def read_notice(data, current: str = VERSION, platform: str | None = None, build: str = "") -> UpdateNotice | None:
+    """The update a notice offers this install, or None when it offers none. ``build``: the installed
+    Windows build (app_update.installed_build), whose patch the notice may name.
 
     Raises UpdateCheckError when ``data`` is not a notice at all. An entry that cannot be read
     (no version, a version that is not one) offers nothing."""
@@ -102,8 +106,14 @@ def read_notice(data, current: str = VERSION, platform: str | None = None) -> Up
     running = parse_version(current)
     if offered is None or running is None or offered <= running:
         return None
-    return UpdateNotice(version=str(entry["version"]).strip(), page=safe_page(entry.get("page")),
-                        message=clean_message(entry.get("message")))
+    version = str(entry["version"]).strip()
+    patch = None
+    if build and platform_key(platform) == "windows":
+        from uvr6 import app_update
+
+        patch = app_update.read_patch(entry, version, build, current)
+    return UpdateNotice(version=version, page=safe_page(entry.get("page")), message=clean_message(entry.get("message")),
+                        patch=patch)
 
 
 def fetch_notice(url: str | None = None, timeout: float = 10.0):
@@ -128,11 +138,17 @@ def fetch_notice(url: str | None = None, timeout: float = 10.0):
         raise UpdateCheckError(f"the update notice is not JSON: {e}") from e
 
 
-def check(current: str = VERSION, platform: str | None = None, fetch=None, timeout: float = 10.0) -> UpdateNotice | None:
+def check(current: str = VERSION, platform: str | None = None, fetch=None, timeout: float = 10.0,
+          build: str | None = None) -> UpdateNotice | None:
     """One check: the update offered to this install, or None. Raises UpdateCheckError when the
-    notice could not be read. ``fetch``: a callable that returns the parsed notice (for tests)."""
+    notice could not be read. ``fetch``: a callable that returns the parsed notice (for tests).
+    ``build``: the installed build, read beside UVR.exe when not given ("" for the dev build)."""
     data = fetch() if fetch is not None else fetch_notice(timeout=timeout)
-    return read_notice(data, current=current, platform=platform)
+    if build is None:
+        from uvr6 import app_update
+
+        build = app_update.installed_build(app_update.install_folder())
+    return read_notice(data, current=current, platform=platform, build=build)
 
 
 def fetch_bulletin(timeout: float = 10.0, urls: tuple[str, ...] | None = None) -> str:

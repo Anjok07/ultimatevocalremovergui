@@ -270,10 +270,10 @@ def detect_device(settings=None) -> DeviceInfo:
     if choice.backend == "directml":
         name = "DirectML device"
         try:
-            from uvr6.inference.device import _directml_module
+            from uvr6.inference.device import _directml_module, tidy_card_name
 
             mod = _directml_module()
-            name = str(mod.device_name(0))
+            name = tidy_card_name(mod.device_name(0)) or name       # it can end in a NUL (an RX 580 does)
         except Exception:
             pass
         return DeviceInfo("directml", name, 0, ram)

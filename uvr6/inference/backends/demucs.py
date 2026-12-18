@@ -86,6 +86,7 @@ class DemucsSeparator(Separator):
                     self.write_to_console(tr(M.DONE), base_text="")
                     mix_no_voc = process_secondary_model(self.pre_proc_model, self.process_data, is_pre_proc_model=True)
                     inst_mix = prepare_mix(mix_no_voc[c.INST_STEM])
+                    self.input_is_song = False      # the next run takes the instrumental (Separator.song_is_mono)
                     self.process_iteration()
                     self.running_inference_console_write(is_no_write=is_no_write)
                     inst_source = self.demix_demucs(inst_mix)
@@ -246,9 +247,11 @@ class DemucsSeparator(Separator):
         def progress(step, inference_iterations=0):
             # The vendored demucs calls this per segment, which makes it the cancel point too.
             self.check_cancelled()
-            passes = max(1, self.augment_passes)
+            # every augmentation pass, inside each channel of Process Left and Right Separately
+            passes = max(1, self.augment_passes) * max(1, self.channel_passes)
             if passes > 1:
-                inference_iterations = (self.augment_pass + inference_iterations / 0.8) / passes * 0.8
+                index = self.channel_pass * max(1, self.augment_passes) + self.augment_pass
+                inference_iterations = (index + inference_iterations / 0.8) / passes * 0.8
             self.set_progress_bar(step, inference_iterations)
 
         def core(mix_in):

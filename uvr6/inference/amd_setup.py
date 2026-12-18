@@ -111,6 +111,46 @@ def _adapter_names() -> list[str]:
     return sorted(names)
 
 
+def _driver_versions() -> list[str]:
+    """The display drivers' versions, the second key of the cache: a driver put in or updated can
+    change what AMD's lister sees (a card it did not list before), though no adapter's name changes."""
+    found: list[str] = []
+    try:
+        import winreg
+
+        root = r"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}"
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, root) as key:
+            for i in range(64):
+                try:
+                    sub = winreg.EnumKey(key, i)
+                except OSError:
+                    break
+                try:
+                    with winreg.OpenKey(key, sub) as device:
+                        name = str(winreg.QueryValueEx(device, "DriverDesc")[0])
+                        try:
+                            version = str(winreg.QueryValueEx(device, "DriverVersion")[0])
+                        except OSError:
+                            version = ""
+                        found.append(f"{name}={version}")
+                except OSError:
+                    continue
+    except (ImportError, OSError):
+        pass
+    return sorted(found)
+
+
+def _kept_answer_holds(saved: dict, adapters: list[str], drivers: list[str]) -> bool:
+    """Whether the answer kept from an earlier start still stands. Not after a change of the adapters or
+    of a driver. And never an answer that hides nothing while Windows shows two AMD adapters: AMD's lister
+    may not have seen the card yet (its driver not in, the computer not restarted), and with both devices
+    in one process every run ends in an access violation. Asking again costs under a second."""
+    if saved.get("adapters") != adapters or saved.get("drivers") != drivers or not isinstance(saved.get("visible"), str):
+        return False
+    amd = [name for name in adapters if "radeon" in name.lower() or "amd" in name.lower()]
+    return bool(saved["visible"]) or len(amd) < 2
+
+
 # The installed app's folder holds an old C++ runtime (msvcp140.dll 14.16, from the Python that
 # PyInstaller packed). The frozen app tells Windows to look for DLLs in that folder
 # (SetDllDirectory), and a child process inherits it, so hipInfo.exe, built with a newer compiler,
@@ -189,12 +229,13 @@ def hide_integrated(paths=None) -> str:
         if exe is None:
             return ""
         adapters = _adapter_names()
+        drivers = _driver_versions()
         cache = Path(getattr(paths, "user_data_dir", "") or "") / CACHE_FILE if paths is not None else None
         value = None
         if cache is not None and adapters and cache.is_file():
             try:
                 saved = json.loads(cache.read_text(encoding="utf-8"))
-                if saved.get("adapters") == adapters and isinstance(saved.get("visible"), str):
+                if _kept_answer_holds(saved, adapters, drivers):
                     value = saved["visible"]
             except (OSError, ValueError):
                 value = None
@@ -204,10 +245,15 @@ def hide_integrated(paths=None) -> str:
             log.info("AMD devices: %s, visible to UVR: %s", ", ".join(
                 f"{d['index']} {d['name']}{' (integrated)' if d['integrated'] else ''}" for d in devices) or "none found",
                 value or "all")
+            from uvr6.inference import amd_older
+
+            hint = amd_older.driver_hint(adapters, devices)     # "" unless an RX 5000 or RX 6000 card went unseen
+            if hint:
+                log.warning(hint)
             if cache is not None and adapters and devices:
                 try:
                     cache.parent.mkdir(parents=True, exist_ok=True)
-                    cache.write_text(json.dumps({"adapters": adapters, "visible": value, "devices": devices}, indent=1),
+                    cache.write_text(json.dumps({"adapters": adapters, "drivers": drivers, "visible": value, "devices": devices}, indent=1),
                                      encoding="utf-8")
                 except OSError:
                     pass

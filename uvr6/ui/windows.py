@@ -51,6 +51,11 @@ from PySide6.QtWidgets import QApplication, QDialog, QMainWindow, QWidget
 log = logging.getLogger(__name__)
 
 
+def _is_cocoa() -> bool:
+    """True when Qt draws through macOS itself, the only platform whose windows have an NSWindow behind them."""
+    return QApplication.platformName() == "cocoa"
+
+
 class NativeChildren:
     """macOS child windows through the Objective-C runtime (no extra dependency): ``attach`` makes
     a window move with its parent and stay above it, ``detach`` undoes it. Off macOS, or when the
@@ -78,6 +83,11 @@ class NativeChildren:
         return fn(obj, self._lib.sel_registerName(selector), *args)
 
     def _ns_window(self, widget: QWidget) -> int | None:
+        # Only Qt's own macOS platform ("cocoa") hands out an NSView. Under "offscreen" or "minimal" winId() is a
+        # plain number, and a message sent to it ends the whole process, which no except can catch (the first
+        # test run on a Mac, 14 December 2026, stopped here with a segmentation fault).
+        if not _is_cocoa():
+            return None
         view = int(widget.winId())
         if not view:
             return None

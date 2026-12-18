@@ -288,10 +288,13 @@ UNIVERSR_ODE_METHODS = ("euler", "midpoint", "rk4")
 # lower case names
 UNIVERSR_ODE_METHOD_LABELS = {"euler": "Euler", "midpoint": "Midpoint", "rk4": "RK4"}
 # AudioSR: the entry point's whole file pass or its 15 s chunking, what a stereo file's channels are, and the
-# cutoff the low pass front end uses (Auto is the reference's detector)
+# cutoff the low pass front end uses (Auto is the reference's detector). The box lists these and takes any
+# typed frequency (uvr6.settings.frequency)
 AUDIOSR_MODES = ("Chunked", "Whole file")
 AUDIOSR_CHANNEL_MODES = ("Each channel", "Mid and side")
 AUDIOSR_CUTOFFS = ("Auto", "4 kHz", "6 kHz", "8 kHz", "10 kHz", "12 kHz", "16 kHz", "20 kHz")
+# Apollo Restore: where the input is cut before the model hears it, from the same kind of box (Off is UVR5's)
+APOLLO_CUTOFFS = ("Off", "8 kHz", "10 kHz", "12 kHz", "14 kHz", "16 kHz", "17 kHz", "18 kHz", "20 kHz")
 MANUAL_ENSEMBLE_OPTIONS = (MIN_SPEC, MAX_SPEC, AUDIO_AVERAGE, COMBINE_INPUTS)
 MANUAL_ENSEMBLE_OPTIONS_ALL = ENSEMBLE_ALGORITHMS + (COMBINE_INPUTS,)
 TIME_TEXT = "_time_stretched"
@@ -331,8 +334,6 @@ MDX_SEGMENTS = [DEFAULT] + list(range(32, 4000 + 1, 32))
 DEMUD_PHASE_ROTATE = "Phase Rotate"
 DEMUD_PHASE_INVERT = "Phase Remix"
 DEMUD_COMBINE_METHODS = "Combine Methods"
-DEMUD_PHASE_SWAP = "Swap Phase"
-DEMUD_ADJUST_CLIP = "Adjust Clips"
 DEMUD_OPTIONS = (DEMUD_PHASE_ROTATE, DEMUD_PHASE_INVERT, DEMUD_COMBINE_METHODS)
 
 # Align tool mappers
@@ -518,6 +519,7 @@ DONATE_LINK_PATREON = "https://www.patreon.com/uvr"
 
 # ---------------------------------------------------------------- help window links (UVR5 menu_help values)
 XMINUS_LINK = "https://x-minus.pro/ai"
+UVR_ONLINE_LINK = "https://uvronline.app/ai"
 MVSEP_LEADERBOARD_LINK = "https://mvsep.com/quality_checker/leaderboard.php"
 FFMPEG_INSTALL_LINK = "https://www.wikihow.com/Install-FFmpeg-on-Windows"
 RUBBERBAND_LINK = "https://breakfastquay.com/rubberband/"

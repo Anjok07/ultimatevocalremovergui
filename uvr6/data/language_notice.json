@@ -1,0 +1,182 @@
+{
+ "en": {
+  "title": "Install This Language?",
+  "text": "Someone outside UVR made this language file. UVR checked it for anything harmful, but it can't check what the words say. A button could be translated wrong, even on purpose.\n\nOnly install it if you trust the person who made it.",
+  "install": "Install",
+  "cancel": "Cancel"
+ },
+ "es": {
+  "title": "¿Instalar este idioma?",
+  "text": "Este archivo de idioma lo hizo alguien ajeno a UVR. UVR comprobó que no tenga nada dañino, pero no puede comprobar lo que dicen las palabras. Un botón podría estar mal traducido, incluso a propósito.\n\nInstálalo solo si confías en la persona que lo hizo.",
+  "install": "Instalar",
+  "cancel": "Cancelar"
+ },
+ "fr": {
+  "title": "Installer cette langue ?",
+  "text": "Ce fichier de langue a été créé par quelqu'un d'extérieur à UVR. UVR a vérifié qu'il ne contient rien de dangereux, mais ne peut pas vérifier ce que disent les mots. Un bouton pourrait être mal traduit, même exprès.\n\nInstallez-le seulement si vous faites confiance à la personne qui l'a créé.",
+  "install": "Installer",
+  "cancel": "Annuler"
+ },
+ "pt": {
+  "title": "Instalar este idioma?",
+  "text": "Este arquivo de idioma foi feito por alguém de fora do UVR. O UVR verificou se há algo prejudicial nele, mas não consegue verificar o que as palavras dizem. Um botão pode estar traduzido errado, até de propósito.\n\nInstale só se você confia em quem fez o arquivo.",
+  "install": "Instalar",
+  "cancel": "Cancelar"
+ },
+ "de": {
+  "title": "Diese Sprache installieren?",
+  "text": "Diese Sprachdatei stammt von jemandem außerhalb von UVR. UVR hat sie auf Schädliches geprüft, kann aber nicht prüfen, was die Wörter bedeuten. Eine Schaltfläche könnte falsch übersetzt sein, sogar mit Absicht.\n\nInstalliere sie nur, wenn du der Person vertraust, die sie gemacht hat.",
+  "install": "Installieren",
+  "cancel": "Abbrechen"
+ },
+ "it": {
+  "title": "Installare questa lingua?",
+  "text": "Questo file di lingua è stato creato da qualcuno esterno a UVR. UVR ha controllato che non contenga nulla di dannoso, ma non può controllare che cosa dicono le parole. Un pulsante potrebbe essere tradotto male, anche di proposito.\n\nInstallalo solo se ti fidi di chi lo ha creato.",
+  "install": "Installa",
+  "cancel": "Annulla"
+ },
+ "nl": {
+  "title": "Deze taal installeren?",
+  "text": "Dit taalbestand is gemaakt door iemand buiten UVR. UVR heeft gecontroleerd of er niets schadelijks in zit, maar kan niet controleren wat de woorden zeggen. Een knop kan verkeerd vertaald zijn, zelfs met opzet.\n\nInstalleer het alleen als je de maker vertrouwt.",
+  "install": "Installeren",
+  "cancel": "Annuleren"
+ },
+ "pl": {
+  "title": "Zainstalować ten język?",
+  "text": "Ten plik językowy stworzył ktoś spoza UVR. UVR sprawdził, czy nie ma w nim niczego szkodliwego, ale nie może sprawdzić, co znaczą słowa. Przycisk może być źle przetłumaczony, nawet celowo.\n\nZainstaluj go tylko wtedy, gdy ufasz osobie, która go stworzyła.",
+  "install": "Zainstaluj",
+  "cancel": "Anuluj"
+ },
+ "ru": {
+  "title": "Установить этот язык?",
+  "text": "Этот языковой файл создал кто-то, не связанный с UVR. UVR проверил, что в нём нет ничего вредоносного, но не может проверить смысл слов. Кнопка может быть переведена неверно, даже намеренно.\n\nУстанавливайте его, только если доверяете тому, кто его создал.",
+  "install": "Установить",
+  "cancel": "Отмена"
+ },
+ "uk": {
+  "title": "Встановити цю мову?",
+  "text": "Цей мовний файл створив хтось, не пов'язаний з UVR. UVR перевірив, що в ньому немає нічого шкідливого, але не може перевірити зміст слів. Кнопку могли перекласти неправильно, навіть навмисно.\n\nВстановлюйте його, лише якщо довіряєте тому, хто його створив.",
+  "install": "Встановити",
+  "cancel": "Скасувати"
+ },
+ "cs": {
+  "title": "Nainstalovat tento jazyk?",
+  "text": "Tento jazykový soubor vytvořil někdo mimo UVR. UVR zkontroloval, že v něm není nic škodlivého, ale nemůže zkontrolovat, co slova znamenají. Tlačítko může být přeložené špatně, i schválně.\n\nNainstalujte ho, jen pokud jeho autorovi věříte.",
+  "install": "Nainstalovat",
+  "cancel": "Zrušit"
+ },
+ "hu": {
+  "title": "Telepíted ezt a nyelvet?",
+  "text": "Ezt a nyelvi fájlt valaki az UVR-en kívül készítette. Az UVR ellenőrizte, hogy nincs-e benne káros tartalom, de azt nem tudja ellenőrizni, mit jelentenek a szavak. Egy gomb fordítása hibás lehet, akár szándékosan is.\n\nCsak akkor telepítsd, ha megbízol a készítőjében.",
+  "install": "Telepítés",
+  "cancel": "Mégse"
+ },
+ "ro": {
+  "title": "Instalezi această limbă?",
+  "text": "Acest fișier de limbă a fost făcut de cineva din afara UVR. UVR a verificat că nu conține nimic dăunător, dar nu poate verifica ce spun cuvintele. Un buton poate fi tradus greșit, chiar intenționat.\n\nInstalează-l doar dacă ai încredere în persoana care l-a făcut.",
+  "install": "Instalează",
+  "cancel": "Anulează"
+ },
+ "el": {
+  "title": "Εγκατάσταση αυτής της γλώσσας;",
+  "text": "Αυτό το αρχείο γλώσσας το έφτιαξε κάποιος εκτός UVR. Το UVR έλεγξε ότι δεν περιέχει κάτι βλαβερό, αλλά δεν μπορεί να ελέγξει τι λένε οι λέξεις. Ένα κουμπί μπορεί να έχει μεταφραστεί λάθος, ακόμη και επίτηδες.\n\nΕγκαταστήστε το μόνο αν εμπιστεύεστε το άτομο που το έφτιαξε.",
+  "install": "Εγκατάσταση",
+  "cancel": "Άκυρο"
+ },
+ "tr": {
+  "title": "Bu dil yüklensin mi?",
+  "text": "Bu dil dosyasını UVR dışından biri hazırladı. UVR dosyada zararlı bir şey olup olmadığını kontrol etti, ama kelimelerin ne dediğini kontrol edemez. Bir düğme yanlış çevrilmiş olabilir, hatta bilerek.\n\nYalnızca hazırlayan kişiye güveniyorsan yükle.",
+  "install": "Yükle",
+  "cancel": "İptal"
+ },
+ "sv": {
+  "title": "Installera det här språket?",
+  "text": "Den här språkfilen är gjord av någon utanför UVR. UVR har kontrollerat att den inte innehåller något skadligt, men kan inte kontrollera vad orden säger. En knapp kan vara felöversatt, till och med med flit.\n\nInstallera den bara om du litar på den som har gjort den.",
+  "install": "Installera",
+  "cancel": "Avbryt"
+ },
+ "da": {
+  "title": "Vil du installere dette sprog?",
+  "text": "Denne sprogfil er lavet af en person uden for UVR. UVR har tjekket den for skadeligt indhold, men kan ikke tjekke, hvad ordene siger. En knap kan være oversat forkert, endda med vilje.\n\nInstaller den kun, hvis du stoler på den, der har lavet den.",
+  "install": "Installer",
+  "cancel": "Annuller"
+ },
+ "nb": {
+  "title": "Installere dette språket?",
+  "text": "Denne språkfilen er laget av noen utenfor UVR. UVR har sjekket at den ikke inneholder noe skadelig, men kan ikke sjekke hva ordene sier. En knapp kan være oversatt feil, til og med med vilje.\n\nInstaller den bare hvis du stoler på den som har laget den.",
+  "install": "Installer",
+  "cancel": "Avbryt"
+ },
+ "fi": {
+  "title": "Asennetaanko tämä kieli?",
+  "text": "Tämän kielitiedoston on tehnyt joku UVR:n ulkopuolinen. UVR tarkisti, ettei siinä ole mitään haitallista, mutta se ei voi tarkistaa, mitä sanat tarkoittavat. Painike voi olla käännetty väärin, jopa tahallaan.\n\nAsenna se vain, jos luotat sen tekijään.",
+  "install": "Asenna",
+  "cancel": "Peruuta"
+ },
+ "id": {
+  "title": "Pasang bahasa ini?",
+  "text": "File bahasa ini dibuat oleh seseorang di luar UVR. UVR sudah memeriksa apakah ada yang berbahaya di dalamnya, tetapi tidak bisa memeriksa arti kata-katanya. Sebuah tombol bisa saja diterjemahkan salah, bahkan dengan sengaja.\n\nPasang hanya jika kamu percaya pada pembuatnya.",
+  "install": "Pasang",
+  "cancel": "Batal"
+ },
+ "vi": {
+  "title": "Cài đặt ngôn ngữ này?",
+  "text": "Tệp ngôn ngữ này do một người bên ngoài UVR tạo ra. UVR đã kiểm tra xem có gì gây hại không, nhưng không thể kiểm tra nội dung của các từ. Một nút có thể bị dịch sai, thậm chí là cố ý.\n\nChỉ cài đặt nếu bạn tin người đã tạo ra nó.",
+  "install": "Cài đặt",
+  "cancel": "Hủy"
+ },
+ "th": {
+  "title": "ติดตั้งภาษานี้หรือไม่",
+  "text": "ไฟล์ภาษานี้สร้างโดยบุคคลภายนอก UVR โดย UVR ได้ตรวจแล้วว่าไม่มีสิ่งที่เป็นอันตราย แต่ไม่สามารถตรวจได้ว่าข้อความแปลว่าอะไร ปุ่มอาจถูกแปลผิด หรือแม้แต่จงใจแปลผิด\n\nติดตั้งเฉพาะเมื่อคุณเชื่อใจผู้ที่สร้างไฟล์นี้",
+  "install": "ติดตั้ง",
+  "cancel": "ยกเลิก"
+ },
+ "hi": {
+  "title": "यह भाषा इंस्टॉल करें?",
+  "text": "यह भाषा फ़ाइल UVR से बाहर के किसी व्यक्ति ने बनाई है। UVR ने जाँच लिया है कि इसमें कुछ हानिकारक नहीं है, लेकिन वह यह नहीं जाँच सकता कि शब्द क्या कहते हैं। किसी बटन का अनुवाद गलत हो सकता है, जानबूझकर भी।\n\nइसे तभी इंस्टॉल करें जब आपको इसे बनाने वाले पर भरोसा हो।",
+  "install": "इंस्टॉल करें",
+  "cancel": "रद्द करें"
+ },
+ "ar": {
+  "title": "هل تريد تثبيت هذه اللغة؟",
+  "text": "أنشأ ملف اللغة هذا شخص من خارج UVR. تحقق UVR من خلوه من أي شيء ضار، لكنه لا يستطيع التحقق مما تقوله الكلمات. قد يكون أحد الأزرار مترجمًا بشكل خاطئ، حتى عن قصد.\n\nثبّته فقط إذا كنت تثق بالشخص الذي أنشأه.",
+  "install": "تثبيت",
+  "cancel": "إلغاء"
+ },
+ "he": {
+  "title": "להתקין את השפה הזו?",
+  "text": "קובץ השפה הזה נוצר על ידי מישהו מחוץ ל-UVR. התוכנה UVR בדקה שאין בו שום דבר מזיק, אבל היא לא יכולה לבדוק מה המילים אומרות. ייתכן שכפתור תורגם לא נכון, אפילו בכוונה.\n\nכדאי להתקין אותו רק אם יש לך אמון במי שיצר אותו.",
+  "install": "התקנה",
+  "cancel": "ביטול"
+ },
+ "fa": {
+  "title": "این زبان نصب شود؟",
+  "text": "این فایل زبان را شخصی خارج از UVR ساخته است. UVR بررسی کرده که چیز مضری در آن نباشد، اما نمی‌تواند بررسی کند که واژه‌ها چه می‌گویند. ممکن است دکمه‌ای اشتباه ترجمه شده باشد، حتی عمداً.\n\nفقط اگر به سازنده‌اش اعتماد دارید آن را نصب کنید.",
+  "install": "نصب",
+  "cancel": "لغو"
+ },
+ "ko": {
+  "title": "이 언어를 설치할까요?",
+  "text": "이 언어 파일은 UVR 외부의 누군가가 만들었습니다. UVR이 해로운 내용이 없는지 검사했지만, 글의 뜻까지는 확인할 수 없습니다. 버튼이 잘못 번역되었을 수 있고, 일부러 그랬을 수도 있습니다.\n\n만든 사람을 믿을 수 있을 때만 설치하세요.",
+  "install": "설치",
+  "cancel": "취소"
+ },
+ "ja": {
+  "title": "この言語をインストールしますか？",
+  "text": "この言語ファイルは、UVRとは関係のない人が作ったものです。UVRは有害なものがないか確認しましたが、言葉の意味までは確認できません。ボタンの訳がまちがっていることもあり、わざとそうされている場合もあります。\n\n作った人を信頼できる場合だけインストールしてください。",
+  "install": "インストール",
+  "cancel": "キャンセル"
+ },
+ "zh": {
+  "title": "要安装这个语言吗？",
+  "text": "这个语言文件是由 UVR 以外的人制作的。UVR 已检查过其中没有有害内容，但无法检查文字的意思。某个按钮可能翻译错误，甚至是故意的。\n\n只有在你信任制作者时才安装。",
+  "install": "安装",
+  "cancel": "取消"
+ },
+ "zh_Hant": {
+  "title": "要安裝這個語言嗎？",
+  "text": "這個語言檔是由 UVR 以外的人製作的。UVR 已檢查過其中沒有有害內容，但無法檢查文字的意思。某個按鈕可能翻譯錯誤，甚至是故意的。\n\n只有在你信任製作者時才安裝。",
+  "install": "安裝",
+  "cancel": "取消"
+ }
+}

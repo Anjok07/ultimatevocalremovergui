@@ -8,6 +8,6 @@ Please include what you found, how to reproduce it, and which version and instal
 
 ## Official downloads
 
-UVR is free and always will be. The only official downloads are on ultimatevocalremover.com and github.com/Anjok07. We never DM you first, never ask for payment, and never send installers in chat. If someone does, it's a scam.
+UVR is free and always will be. The only official downloads are on github.com/Anjok07 and on our official websites: uvr6.ai, ultimatevocalremover.com and ultimatevocalremover.ai. We never DM you first, never ask for payment, and never send installers in chat. If someone does, it's a scam.
 
 Every release lists the SHA-256 of each file in its notes and in `SHA256SUMS.txt`.

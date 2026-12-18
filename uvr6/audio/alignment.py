@@ -110,6 +110,14 @@ EQ_GLOBAL = "Global"
 EQ_SEGMENTED = "Segmented"
 EQ_MODES = (EQ_OFF, EQ_GLOBAL, EQ_SEGMENTED)
 
+# How EQ Matching measures the tone difference. Best Matches is the estimate UVR had up to v6.0.2
+# and the default: it keeps the third of the track where the two tracks already match best. Whole
+# Track is the estimate of 14 and 15 December 2026: every moment both tracks play, and the fit
+# turned over when the sound the other track lacks (the vocal) is in Track B.
+EQ_FIT_MATCHES = tr_noop("Best Matches")
+EQ_FIT_WHOLE = tr_noop("Whole Track")
+EQ_FITS = (EQ_FIT_MATCHES, EQ_FIT_WHOLE)
+
 # The rate the coarse offset search runs at: enough for a few samples of precision at any
 # music sample rate, and an FFT of a ten minute track stays small.
 COARSE_RATE = 8000
@@ -144,6 +152,23 @@ POLARITY_VOTE_RATIO = 2.0
 POLARITY_VOTE_PROMINENCE = 10.0
 # EQ estimation never builds the spectrogram of a whole track: at most this many frames per estimate.
 EQ_MAX_FRAMES = 2048
+# A frame where a track's energy (150 Hz to 8 kHz) is below this share of its mean (-50 dB) is
+# silence for the EQ estimate and left out of it.
+EQ_SILENT_SHARE = 1e-5
+# EQ Matching works out which track holds the sound the other one lacks (the vocal). Block of frames
+# by block of frames, 150 Hz to 8 kHz, it asks how the level of Track A against Track B moves with
+# how badly the two match: -1.0 when the extra sound is all in Track B, +1.0 when it is all in
+# Track A, 0.0 when nothing says. The estimate is the fit of A from B as long as the answer is
+# above EQ_SIDE_FROM (the song in Track A, two instrumentals, anything unclear), and it is fully
+# the fit of B from A turned over at EQ_SIDE_FULL and below (the song in Track B).
+EQ_SIDE_BLOCKS = 128            # the track's frames are looked at in about this many blocks
+EQ_SIDE_BLOCK_FRAMES = 8        # and never fewer frames than this in a block
+EQ_SIDE_MIN_BLOCKS = 12         # fewer usable blocks than this say nothing
+EQ_SIDE_MIN_SPREAD_DB = 0.1     # the match must move by this much (dB, RMS) for an answer
+EQ_SIDE_FROM = -0.4
+EQ_SIDE_FULL = -0.7
+# Turned over, a bin is lifted by what of it does not match, never by more than 18 dB.
+EQ_MATCH_FLOOR = 1.0 / 64.0
 # The drift and local timing stages need related material: this much windowed match (percent),
 # or the confidence threshold when it is lower, is the least they run on.
 RELATED_FLOOR = 10.0
@@ -189,6 +214,7 @@ class AlignmentSettings:
     manual_gain_db: float = 0.0
     eq_match: str = EQ_OFF
     eq_segment_s: float = 30.0
+    eq_fit: str = EQ_FIT_MATCHES
     # QUALITY
     min_confidence: float = 25.0     # percent
     strict: bool = False
@@ -242,6 +268,7 @@ class AlignmentReport:
     gain_db: list = field(default_factory=list)
     level_mode: str = ""
     eq_match: str = ""
+    eq_fit: str = ""
     # quality
     confidence: float = 0.0            # percent: how much of A the matched B explains, block median
     correlation: float = 0.0           # the same as a coefficient, signed
@@ -296,7 +323,10 @@ class AlignmentReport:
         elif self.level_mode:
             out.append(tr("Level: {level_mode}").format(level_mode=self.level_mode))
         if self.eq_match and self.eq_match != EQ_OFF:
-            out.append(tr("EQ matching: {eq_match}").format(eq_match=self.eq_match))
+            if self.eq_fit == EQ_FIT_WHOLE:
+                out.append(tr("EQ matching: {eq_match}, {eq_fit}").format(eq_match=self.eq_match, eq_fit=self.eq_fit))
+            else:
+                out.append(tr("EQ matching: {eq_match}").format(eq_match=self.eq_match))
         if self.cancellation_depth_db or self.correlation:
             out.append(tr("Cancellation depth: {cancellation_depth_db:.1f} dB").format(
                 cancellation_depth_db=self.cancellation_depth_db))
@@ -1055,12 +1085,204 @@ def _frames(x: np.ndarray, indices: np.ndarray, nfft: int, hop: int, win: np.nda
     return out
 
 
+def _eq_frame_indices(n: int, nfft: int, hop: int, frame_range: tuple[int, int] | None, max_frames: int) -> np.ndarray:
+    """The frames an EQ estimate reads: every frame of the range, or max_frames spread evenly over it."""
+    total = max(1, (n - nfft) // hop + 1)
+    lo, hi = frame_range if frame_range else (0, total)
+    lo, hi = max(0, lo), min(total, hi)
+    count = max(0, hi - lo)
+    if count == 0:
+        return np.zeros(0, np.int64)
+    if count > max_frames:
+        return np.unique(np.linspace(lo, hi - 1, num=max_frames).astype(np.int64))
+    return np.arange(lo, hi, dtype=np.int64)
+
+
+def _eq_playing(m: np.ndarray, i: np.ndarray, band: np.ndarray) -> np.ndarray:
+    """The frames where both tracks play (a silent stretch of either one says nothing about the EQ)."""
+    e_a = (np.abs(m[band]) ** 2).sum(axis=0)
+    e_b = (np.abs(i[band]) ** 2).sum(axis=0)
+    playing = (e_a > EQ_SILENT_SHARE * (float(e_a.mean()) + EPS)) & (e_b > EQ_SILENT_SHARE * (float(e_b.mean()) + EPS))
+    if int(playing.sum()) < 8:
+        playing = np.ones(m.shape[1], bool)
+    return playing
+
+
+def _eq_side_sums(m: np.ndarray, i: np.ndarray, playing: np.ndarray, fbins: np.ndarray, sr: int) -> tuple[float, float, int]:
+    """Which track holds sound the other lacks, from the spectra of the frames an estimate reads:
+    -1.0 when it is all in Track B, +1.0 when it is all in Track A, 0.0 when nothing says.
+
+    The frames are taken in blocks, and in each of eight bands from 150 Hz to 8 kHz a block has
+    three numbers: the power of A, the power of B and what the two share (their cross spectrum,
+    turned by the phase it has over the whole track). Where the two match badly, one of them holds
+    something the other lacks. When that is a vocal in Track A, A is louder against B in just those
+    blocks, and when it is in Track B, A is quieter against B there. The answer is how the level of A
+    against B (dB) moves with the mismatch (dB) across the blocks: the slope of the one on the
+    other, all bands taken together. A level difference that drifts along the track (two masters)
+    moves the level alone and not the mismatch, so it only adds noise to the answer.
+
+    Returns the two sums of that slope (level times mismatch, mismatch squared) and how many blocks
+    went into them, so that the channels of a pair can be put together into one answer."""
+    cols = np.flatnonzero(playing)
+    per = max(EQ_SIDE_BLOCK_FRAMES, len(cols) // EQ_SIDE_BLOCKS)
+    blocks = len(cols) // per
+    if blocks < EQ_SIDE_MIN_BLOCKS:
+        return 0.0, 0.0, 0
+    cols = cols[:blocks * per]
+    top = min(8000.0, 0.45 * sr)
+    if top <= 300.0:
+        return 0.0, 0.0, 0
+    edges = np.geomspace(150.0, top, 9)
+    slope_top = slope_bottom = 0.0
+    seen = 0
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        sel = (fbins >= lo) & (fbins < hi)
+        if not sel.any():
+            continue
+        a = m[sel][:, cols]
+        b = i[sel][:, cols]
+        cross = a * np.conj(b)
+        whole = cross.sum(axis=1)
+        turn = np.conj(whole) / (np.abs(whole) + EPS)
+        shared = (cross * turn[:, None]).real.sum(axis=0).reshape(blocks, per).sum(axis=1)
+        pa = (np.abs(a) ** 2).sum(axis=0).reshape(blocks, per).sum(axis=1)
+        pb = (np.abs(b) ** 2).sum(axis=0).reshape(blocks, per).sum(axis=1)
+        good = (shared > 0.0) & (pa > 1e-4 * (float(pa.mean()) + EPS)) & (pb > 1e-4 * (float(pb.mean()) + EPS))
+        if int(good.sum()) < EQ_SIDE_MIN_BLOCKS:
+            continue
+        la, lb, ls = 10.0 * np.log10(pa[good]), 10.0 * np.log10(pb[good]), 10.0 * np.log10(shared[good])
+        level = la - lb
+        mismatch = np.clip(la + lb - 2.0 * ls, 0.0, 40.0)
+        level = level - level.mean()
+        mismatch = mismatch - mismatch.mean()
+        slope_top += float(level @ mismatch)
+        slope_bottom += float(mismatch @ mismatch)
+        seen += int(good.sum())
+    return slope_top, slope_bottom, seen
+
+
+def _eq_side_of(slope_top: float, slope_bottom: float, seen: int) -> float:
+    """The answer of the sums of ``_eq_side_sums``: -1.0 to +1.0, and 0.0 when too little moved to say."""
+    if seen == 0 or slope_bottom / seen < EQ_SIDE_MIN_SPREAD_DB ** 2:
+        return 0.0
+    return float(min(1.0, max(-1.0, slope_top / slope_bottom)))
+
+
+def eq_extra_side(a: np.ndarray, b: np.ndarray, sr: int, nfft: int, hop: int,
+                  frame_range: tuple[int, int] | None = None, max_frames: int = EQ_MAX_FRAMES) -> float:
+    """Which track holds sound the other lacks (``_eq_side_sums``): -1.0 when it is all in Track B,
+    +1.0 when it is all in Track A, 0.0 when nothing says. ``a`` and ``b`` are one channel each (n,)
+    or whole tracks (n, channels), whose channels then give one answer together, so the left and
+    the right of a pair are never matched two different ways."""
+    a = np.asarray(a)
+    b = np.asarray(b)
+    if a.ndim == 1:
+        a = a[:, None]
+    if b.ndim == 1:
+        b = b[:, None]
+    n = min(a.shape[0], b.shape[0])
+    indices = _eq_frame_indices(n, nfft, hop, frame_range, max_frames)
+    if len(indices) == 0:
+        return 0.0
+    win = _hann(nfft)
+    sums = [0.0, 0.0, 0]
+    for ch in range(min(a.shape[1], b.shape[1])):
+        m = _frames(a[:, ch].astype(np.float64), indices, nfft, hop, win)
+        i = _frames(b[:, ch].astype(np.float64), indices, nfft, hop, win)
+        fbins = np.arange(m.shape[0]) * (sr / float(nfft))
+        band = (fbins > 150.0) & (fbins < min(8000.0, 0.45 * sr))
+        for k, value in enumerate(_eq_side_sums(m, i, _eq_playing(m, i, band), fbins, sr)):
+            sums[k] += value
+    return _eq_side_of(*sums)
+
+
+def eq_side_turn(side: float) -> float:
+    """How far the estimate is turned to the fit of B from A: 0.0 for every answer above EQ_SIDE_FROM,
+    1.0 at EQ_SIDE_FULL and below, a straight line between."""
+    return float(min(1.0, max(0.0, (EQ_SIDE_FROM - side) / (EQ_SIDE_FROM - EQ_SIDE_FULL))))
+
+
+def _eq_fit_matches(m: np.ndarray, i: np.ndarray, p: np.ndarray, mean_p: float, band: np.ndarray,
+                    g_fallback: float) -> np.ndarray:
+    """The Best Matches estimate, before the smoothing: the lines UVR had up to v6.0.2, unchanged.
+    ``m`` and ``i`` are the frames of Track A and Track B, ``p`` is Track B's power."""
+    nbins, t = m.shape
+    h = np.full(nbins, complex(g_fallback), np.complex128)
+    gate = np.ones(t, bool)
+    for _ in range(2):
+        r = m - h[:, None] * i
+        activity = (np.abs(r[band]) ** 2).sum(axis=0) / ((np.abs(m[band]) ** 2).sum(axis=0) + EPS)
+        k = max(8, int(round(0.3 * t)))
+        if k < t:
+            gate = np.zeros(t, bool)
+            gate[np.argsort(activity)[:k]] = True
+        num = (m[:, gate] * np.conj(i[:, gate])).sum(axis=1)
+        den = p[:, gate].sum(axis=1)
+        ok = den > 1e-3 * mean_p
+        h = np.where(ok, num / (den + EPS), h)
+    r = m - h[:, None] * i
+    good = ((np.abs(r) ** 2) < (0.5 * np.abs(m) ** 2 + EPS)) & gate[None, :]
+    num = np.where(good, m * np.conj(i), 0).sum(axis=1)
+    den = np.where(good, p, 0).sum(axis=1)
+    ok = den > 1e-3 * mean_p
+    return np.where(ok, num / (den + EPS), h)
+
+
+def _eq_fit_whole(m: np.ndarray, i: np.ndarray, p: np.ndarray, mean_p: float, band: np.ndarray, fbins: np.ndarray,
+                  sr: int, g_fallback: float, side: float | None) -> np.ndarray:
+    """The Whole Track estimate, before the smoothing."""
+    t = m.shape[1]
+    # the frames where both tracks play (a silent stretch of either one says nothing about the EQ)
+    e_a = (np.abs(m[band]) ** 2).sum(axis=0)
+    e_b = (np.abs(i[band]) ** 2).sum(axis=0)
+    playing = (e_a > EQ_SILENT_SHARE * (float(e_a.mean()) + EPS)) & (e_b > EQ_SILENT_SHARE * (float(e_b.mean()) + EPS))
+    if int(playing.sum()) < 8:
+        playing = np.ones(t, bool)
+    num = (m[:, playing] * np.conj(i[:, playing])).sum(axis=1)
+    den = p[:, playing].sum(axis=1)
+    ok = den > 1e-3 * mean_p
+    h = np.where(ok, num / (den + EPS), complex(g_fallback))
+    turn = eq_side_turn(_eq_side_of(*_eq_side_sums(m, i, playing, fbins, sr)) if side is None else side)
+    if turn > 0.0:
+        # the sound only Track B has: the fit of B from A turned over is A's power over the cross
+        # spectrum, the fit above divided by the share of the bin that matches
+        own = (np.abs(m[:, playing]) ** 2).sum(axis=1)
+        match = np.clip((np.abs(num) ** 2) / (own * den + EPS), EQ_MATCH_FLOOR, 1.0)
+        h = np.where(ok, h * match ** (-turn), h)
+    return h
+
+
 def estimate_transfer(a_ch: np.ndarray, b_ch: np.ndarray, sr: int, g_fallback: float, nfft: int, hop: int,
-                      frame_range: tuple[int, int] | None = None, max_frames: int = EQ_MAX_FRAMES) -> np.ndarray:
-    """H(f) with B * H ~ A: the EQ or mastering difference, per bin, robust to content only one
-    track has: frames are gated to the third with the least foreign content, cells whose residual
-    still looks foreign are dropped, and a median across frequency removes the narrow islands that
-    are left. Bins with too little B energy fall back to the scalar gain."""
+                      frame_range: tuple[int, int] | None = None, max_frames: int = EQ_MAX_FRAMES,
+                      side: float | None = None, fit: str = EQ_FIT_MATCHES) -> np.ndarray:
+    """H(f) with B * H ~ A: the EQ or mastering difference, per bin. ``fit`` chooses the estimate.
+
+    Best Matches (the default, and the only estimate up to v6.0.2, kept to the last bit): robust to
+    content only one track has. Frames are gated to the third with the least foreign content,
+    cells whose residual still looks foreign are dropped, and a median across frequency removes
+    the narrow islands that are left. Bins with too little B energy fall back to the scalar gain.
+    ``side`` is not used.
+
+    Whole Track: the least squares fit of A
+    from B (the cross spectrum of A and B over B's power), which is also the H that leaves the
+    least in the difference. Content only Track A has (the vocal, when A is the song and B its
+    instrumental) does not move with B, so it averages out of the cross spectrum instead of
+    leaning the estimate.
+
+    Content only Track B has (A is the instrumental and B the song) stays in B's power, and that
+    fit then turns B down wherever the vocal is (3 to 11 dB with a vocal as loud as the music).
+    For such a pair the right fit is the other one, B from A, turned over: A's power over the
+    cross spectrum, which is the first fit divided by how much of the two matches in that bin.
+    ``side`` says which it is (``eq_extra_side``, worked out here from the same frames when it is
+    not given). Above EQ_SIDE_FROM nothing is turned and the answer is the first fit exactly.
+
+    Nothing is chosen by how well the two tracks already match. Keeping only the frames and the
+    cells that matched best lifted the range the vocal sits in: the vocal makes a match look
+    better wherever it happens to add to the instrumental, so those moments were kept more often
+    (about +2 dB from 400 to 630 Hz where the right answer is no change at all). Only the frames
+    where either track is silent are left out, as they say nothing about the EQ. A median across
+    frequency then removes narrow islands, and bins with too little B energy fall back to the
+    scalar gain."""
     n = min(len(a_ch), len(b_ch))
     total = max(1, (n - nfft) // hop + 1)
     lo, hi = frame_range if frame_range else (0, total)
@@ -1081,25 +1303,10 @@ def estimate_transfer(a_ch: np.ndarray, b_ch: np.ndarray, sr: int, g_fallback: f
     p = (np.abs(i) ** 2)
     sxx = p.sum(axis=1)
     mean_p = float(p.mean()) + EPS
-    h = np.full(nbins, complex(g_fallback), np.complex128)
-    gate = np.ones(t, bool)
-    for _ in range(2):
-        r = m - h[:, None] * i
-        activity = (np.abs(r[band]) ** 2).sum(axis=0) / ((np.abs(m[band]) ** 2).sum(axis=0) + EPS)
-        k = max(8, int(round(0.3 * t)))
-        if k < t:
-            gate = np.zeros(t, bool)
-            gate[np.argsort(activity)[:k]] = True
-        num = (m[:, gate] * np.conj(i[:, gate])).sum(axis=1)
-        den = p[:, gate].sum(axis=1)
-        ok = den > 1e-3 * mean_p
-        h = np.where(ok, num / (den + EPS), h)
-    r = m - h[:, None] * i
-    good = ((np.abs(r) ** 2) < (0.5 * np.abs(m) ** 2 + EPS)) & gate[None, :]
-    num = np.where(good, m * np.conj(i), 0).sum(axis=1)
-    den = np.where(good, p, 0).sum(axis=1)
-    ok = den > 1e-3 * mean_p
-    h = np.where(ok, num / (den + EPS), h)
+    if fit == EQ_FIT_WHOLE:
+        h = _eq_fit_whole(m, i, p, mean_p, band, fbins, sr, g_fallback, side)
+    else:
+        h = _eq_fit_matches(m, i, p, mean_p, band, g_fallback)
     if nbins >= 9:
         h = sps.medfilt(h.real, 9) + 1j * sps.medfilt(h.imag, 9)
     h = ndimage.uniform_filter1d(h.real, 3, mode="nearest") + 1j * ndimage.uniform_filter1d(h.imag, 3, mode="nearest")
@@ -1165,7 +1372,11 @@ class TransferFunction:
 
 
 def build_transfer(a_ch: np.ndarray, b_ch: np.ndarray, sr: int, g_scalar: float, mode: str, segment_s: float,
-                   cancel: Callable[[], None] | None = None) -> TransferFunction:
+                   cancel: Callable[[], None] | None = None, side: float | None = None,
+                   fit: str = EQ_FIT_MATCHES) -> TransferFunction:
+    """The EQ match of one channel. ``fit`` is how the EQ is measured (EQ_FITS). ``side`` is which
+    track holds sound the other lacks (``eq_extra_side``), the pair's one answer when the caller
+    has it, else worked out from this channel. Only the Whole Track fit uses it."""
     nfft = eq_fft_size(sr)
     hop = nfft // 4
     n = min(len(a_ch), len(b_ch))
@@ -1173,17 +1384,21 @@ def build_transfer(a_ch: np.ndarray, b_ch: np.ndarray, sr: int, g_scalar: float,
     if mode == EQ_SEGMENTED:
         seg_frames = max(8, int(segment_s * sr / hop))
         responses, centers = [], []
+        # which track holds the extra sound is one answer for the whole track, so no segment turns
+        # another way than its neighbours
+        if side is None and fit == EQ_FIT_WHOLE:
+            side = eq_extra_side(a_ch, b_ch, sr, nfft, hop)
         s = 0
         while s < total:
             if cancel:
                 cancel()
             e = min(total, s + seg_frames)
-            h = estimate_transfer(a_ch, b_ch, sr, g_scalar, nfft, hop, frame_range=(s, e))
+            h = estimate_transfer(a_ch, b_ch, sr, g_scalar, nfft, hop, frame_range=(s, e), side=side, fit=fit)
             responses.append(transfer_to_fir(h, nfft))
             centers.append(((s + e) / 2.0) * hop + nfft / 2.0)
             s += seg_frames // 2 if e < total else seg_frames
         return TransferFunction(nfft, responses, centers)
-    h = estimate_transfer(a_ch, b_ch, sr, g_scalar, nfft, hop)
+    h = estimate_transfer(a_ch, b_ch, sr, g_scalar, nfft, hop, side=side, fit=fit)
     return TransferFunction(nfft, [transfer_to_fir(h, nfft)], [n / 2.0])
 
 
@@ -1278,7 +1493,7 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
     ``sr_b`` B's when it differs. Returns the aligned B, the difference and the report."""
     settings = settings or AlignmentSettings()
     started = time.time()
-    report = AlignmentReport(level_mode=settings.level, eq_match=settings.eq_match)
+    report = AlignmentReport(level_mode=settings.level, eq_match=settings.eq_match, eq_fit=settings.eq_fit)
 
     def say(text: str) -> None:
         if log:
@@ -1471,6 +1686,12 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
 
     # 5. level and EQ matching, per channel (the aligned array becomes the matched one in place)
     check()
+    eq_side = None
+    if settings.eq_match in (EQ_GLOBAL, EQ_SEGMENTED) and settings.eq_fit == EQ_FIT_WHOLE:
+        # which track holds sound the other lacks: one answer for the pair, before any channel is matched
+        eq_nfft = eq_fft_size(sr)
+        eq_side = eq_extra_side(a, aligned, sr, eq_nfft, eq_nfft // 4)
+        check()
     matched = aligned
     for ch in range(a.shape[1]):
         check()
@@ -1485,7 +1706,8 @@ def align_arrays(a: np.ndarray, b: np.ndarray, sr: int, settings: AlignmentSetti
             g_used = g
         report.gain_db.append(float(20.0 * np.log10(abs(g_used) + EPS)))
         if settings.eq_match in (EQ_GLOBAL, EQ_SEGMENTED):
-            tf = build_transfer(a_ch, b_ch, sr, g_used, settings.eq_match, settings.eq_segment_s, cancel=cancel)
+            tf = build_transfer(a_ch, b_ch, sr, g_used, settings.eq_match, settings.eq_segment_s, cancel=cancel,
+                                side=eq_side, fit=settings.eq_fit)
             out = tf.apply(b_ch, cancel=cancel).astype(np.float32)
             if settings.level == LEVEL_ADAPTIVE:
                 out *= adaptive_gain_curve(a_ch, out, sr, 1.0).astype(np.float32)
@@ -1544,7 +1766,8 @@ __all__ = [
     "align_arrays", "cross_correlate", "estimate_global_offset", "GlobalOffset", "windowed_match", "WindowedMatch",
     "estimate_drift", "estimate_block_lags", "polarity_votes",
     "apply_time_curve", "apply_advance", "shift_integer", "robust_gain", "adaptive_gain_curve",
-    "estimate_transfer", "build_transfer", "block_correlation", "cancellation_depth", "detect_hard_echo",
+    "estimate_transfer", "eq_extra_side", "eq_side_turn", "build_transfer", "block_correlation", "cancellation_depth",
+    "detect_hard_echo",
     "resample_to", "reconcile_channels", "to_mono", "eq_fft_size",
     "ALIGN_MODES", "MODE_STANDARD", "MODE_PRECISE", "MODE_QUICK", "MODE_LEGACY", "MODE_CUSTOM", "MODE_VALUES",
     "GLOBAL_METHODS", "GLOBAL_AUTO", "GLOBAL_XCORR", "GLOBAL_PHAT", "GLOBAL_OFF",
@@ -1552,5 +1775,5 @@ __all__ = [
     "INTERPOLATIONS", "INTERP_STANDARD", "INTERP_HIGH", "INTERP_BEST", "INTERP_TAPS",
     "POLARITIES", "POLARITY_AUTO", "POLARITY_NORMAL", "POLARITY_INVERTED",
     "LEVEL_MODES", "LEVEL_AUTO", "LEVEL_ADAPTIVE", "LEVEL_MANUAL", "LEVEL_NONE",
-    "EQ_MODES", "EQ_OFF", "EQ_GLOBAL", "EQ_SEGMENTED",
+    "EQ_MODES", "EQ_OFF", "EQ_GLOBAL", "EQ_SEGMENTED", "EQ_FITS", "EQ_FIT_MATCHES", "EQ_FIT_WHOLE",
 ]

@@ -124,7 +124,10 @@ class FamilyDelegate(QStyledItemDelegate):
         if state is None:
             return False
         new_state = Qt.Unchecked if Qt.CheckState(state) == Qt.Checked else Qt.Checked
-        return model.setData(index, new_state, Qt.CheckStateRole)
+        # the plain number, as setCheckState keeps it: PySide6 6.9 (the Intel Mac build, the last one
+        # for macOS 12) keeps an enum handed to a QListWidget's model as a Python object Qt cannot read,
+        # so the row painted as chosen while item.checkState() stayed Unchecked
+        return model.setData(index, new_state.value, Qt.CheckStateRole)
 
     @staticmethod
     def is_separator(index: QModelIndex) -> bool:

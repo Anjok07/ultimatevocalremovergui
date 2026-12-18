@@ -21,6 +21,7 @@ import numpy as np
 import torch
 
 from uvr6 import constants as c
+from uvr6.archs import directml_pace
 from uvr6.archs.vr_network import nets, nets_new, nets_v6
 from uvr6.archs.vr_network.model_param_init import ModelParameters
 from uvr6.audio import spec_utils
@@ -121,6 +122,12 @@ def is_vr6_model(model) -> bool:
     return isinstance(model, nets_v6.CascadedNet)
 
 
+class ChannelStems(tuple):
+    """A run of a VR model on a file with Process Left and Right Separately, kept for a later run of
+    the same model in the job: its two stems as waves at 44.1 kHz (primary, secondary), each
+    (channels, samples). The model's own runs keep spectrograms instead (VRSeparator.separate)."""
+
+
 class VRSeparator(Separator):
     def separate(self):
         # the Pre-process Model, for an instrument model only (uvr6.inference.preproc): None otherwise
@@ -128,9 +135,15 @@ class VRSeparator(Separator):
         inst_mix, pre_proc_primary = None, None
 
         if self.primary_model_name == self.model_basename and isinstance(self.primary_sources, tuple) and not pre_proc_model:
-            # the result of this model's earlier run on this file, with what spec_to_wav needs to
-            # know about the model: the model itself is not loaded for a reused result
-            y_spec, v_spec, self.vr6_hop, self.is_vr_51_model = self.primary_sources
+            if isinstance(self.primary_sources, ChannelStems):
+                # an earlier run of this model on this file with Process Left and Right Separately:
+                # its stems as waves, ready to write
+                primary, secondary = self.primary_sources
+                self.primary_source, self.secondary_source = primary.T, secondary.T
+            else:
+                # the result of this model's earlier run on this file, with what spec_to_wav needs to
+                # know about the model: the model itself is not loaded for a reused result
+                y_spec, v_spec, self.vr6_hop, self.is_vr_51_model = self.primary_sources
             self.load_cached_sources()
         else:
             self.start_inference_console_write()
@@ -159,8 +172,14 @@ class VRSeparator(Separator):
             if inst_mix is not None:
                 # the model reads the instrumental the way it reads the Vocal Splitter's input: an array
                 self.audio_file = np.ascontiguousarray(inst_mix.T)
+            split = None
             try:
-                if is_vr6_model(self.model_run):
+                if self.is_split_channels:
+                    # Process Left and Right Separately: the two stems as waves, or None where it does not run
+                    split = self.channel_stems(device)
+                if split is not None:
+                    y_spec = v_spec = None
+                elif is_vr6_model(self.model_run):
                     y_spec, v_spec = self.inference_vr6(self.loading_mix_v6(), device)
                 else:
                     y_spec, v_spec = self.inference_vr(self.loading_mix(), device, self.aggressiveness)
@@ -171,11 +190,18 @@ class VRSeparator(Separator):
                 # the instrument from the instrumental, its complement from the song (so it keeps the
                 # vocals). Never cached: a later use of this model expects the run on the song.
                 self.process_iteration()
-                pre_proc_primary = self.spec_to_wav(y_spec)
-                if self.model_samplerate != 44100:
-                    pre_proc_primary = librosa.resample(pre_proc_primary, orig_sr=self.model_samplerate, target_sr=44100)
+                if split is not None:
+                    pre_proc_primary = split[0]
+                else:
+                    pre_proc_primary = self.spec_to_wav(y_spec)
+                    if self.model_samplerate != 44100:
+                        pre_proc_primary = librosa.resample(pre_proc_primary, orig_sr=self.model_samplerate, target_sr=44100)
                 self.primary_source = pre_proc_primary.T
                 self.secondary_source = self.pre_proc_complement(prepare_mix(audio_file), pre_proc_primary)
+            elif split is not None:
+                self.primary_source, self.secondary_source = split[0].T, split[1].T
+                if not self.is_vocal_split_model:
+                    self.cache_source(ChannelStems((split[0], split[1])))
             elif not self.is_vocal_split_model:
                 self.cache_source((y_spec, v_spec, self.vr6_hop, self.is_vr_51_model))
             self.write_to_console(tr(M.DONE), base_text="")
@@ -213,11 +239,92 @@ class VRSeparator(Separator):
         if self.is_secondary_model:
             return secondary_sources
 
-    def loading_mix(self):
+    # ------------------------------------------------------------------ Process Left and Right Separately
+    def channel_stems(self, device):
+        """The two stems of the mixture with Process Left and Right Separately, as waves at 44.1 kHz:
+        (2 stems, 2 channels, samples), the primary stem first. None where it does not run for this
+        mixture (Separator.channels_apart notes why in the Process Log).
+
+        The mixture is read once, the way the model's own first read takes it (read_mixture). Each
+        channel then goes through the model's whole pipeline as a dual mono copy of that read: the
+        band spectrograms, the network with its TTA, the post process and the high end, the inverse
+        back to a wave and the resampling to 44.1 kHz. That is everything a run of a dual mono file of
+        that channel does after its read, so each channel of the result is that run's stems folded to
+        one channel (augment.run_channels_apart). A mid and side model hears each channel the way it
+        hears a mono file."""
+        mix = self.read_mixture()
+        layout = "F" if np.isfortran(mix) else "C"
+
+        def run_one(dual):
+            # in the memory layout of the read (the decoder's channels first view), as a dual mono
+            # file's own read would hand it to the band resampling
+            dual = np.asarray(dual, order=layout)
+            self.progress_value = 0         # each channel counts its own batches (inference_bar)
+            if is_vr6_model(self.model_run):
+                y_spec, v_spec = self.inference_vr6(self.loading_mix_v6(wave=dual), device)
+            else:
+                y_spec, v_spec = self.inference_vr(self.loading_mix(wave=dual), device, self.aggressiveness)
+            self.check_cancelled()      # Stop in this channel ends it here, before the inverse
+            # each stem leaves its spectrogram behind before the next one is turned into a wave, and
+            # goes into the pair as soon as it is made (a long song never holds both stems twice)
+            primary = self.stem_wave(y_spec)
+            y_spec = None
+            pair = np.empty((2,) + primary.shape, dtype=primary.dtype)
+            pair[0] = primary
+            primary = None
+            secondary = self.stem_wave(v_spec)
+            v_spec = None
+            if secondary.shape != pair.shape[1:] or secondary.dtype != pair.dtype:
+                return np.stack((pair[0], secondary))
+            pair[1] = secondary
+            return pair
+
+        return self.channels_apart(mix, lambda: None, run_one)
+
+    def inference_bar(self, total_iterations):
+        """The progress bar during the network's batches, from VR's own count (UVR5's: its TTA pass
+        counts against a total of its own). With Process Left and Right Separately each channel that
+        runs has its own part of the bar, one after the other."""
+        share = 0.8 / total_iterations * self.progress_value
+        if self.channel_passes > 1:
+            share = (0.8 * self.channel_pass + share) / self.channel_passes
+        self.set_progress_bar(0.1, share)
+
+    def read_mixture(self):
+        """The mixture as the model's first read takes it (loading_mix, loading_mix_v6): at the rate of
+        its top band (a v6 model: its own rate), an mp3 read again when the first read came back
+        silent, a mono file as two equal channels. (2, samples), float32."""
+        audio_file = spec_utils.write_array_to_mem(self.audio_file, subtype=self.wav_type_set)
+        is_mp3 = audio_file.endswith(".mp3") if isinstance(audio_file, str) else False
+        if is_vr6_model(self.model_run):
+            sr = self.vr6_sample_rate()
+            wave, _ = load_audio(audio_file, sr=sr, mono=False, dtype=np.float32)
+        else:
+            bp = self.mp.param["band"][len(self.mp.param["band"])]
+            sr = bp["sr"]
+            wave, _ = load_audio(audio_file, sr=sr, mono=False, dtype=np.float32,
+                                 res_type="polyphase" if c.IS_APPLE_SILICON else bp["res_type"])
+        if not np.any(wave) and is_mp3:
+            wave = rerun_mp3(audio_file, sr)
+        if wave.ndim == 1:
+            wave = np.asarray([wave, wave])
+        del audio_file
+        return wave
+
+    def stem_wave(self, spec):
+        """A stem's spectrogram as a wave (channels, samples) at 44.1 kHz, the rate the stems are written at."""
+        wave = self.spec_to_wav(spec)
+        if self.model_samplerate != 44100:
+            wave = librosa.resample(wave, orig_sr=self.model_samplerate, target_sr=44100)
+        return wave
+
+    def loading_mix(self, wave=None):
+        """The band spectrograms of the mixture. ``wave``: the top band's wave, read already (a channel
+        of Process Left and Right Separately, as dual mono): the file is not read again."""
         X_wave, X_spec_s = {}, {}
         bands_n = len(self.mp.param["band"])
 
-        audio_file = spec_utils.write_array_to_mem(self.audio_file, subtype=self.wav_type_set)
+        audio_file = spec_utils.write_array_to_mem(self.audio_file, subtype=self.wav_type_set) if wave is None else None
         is_mp3 = audio_file.endswith(".mp3") if isinstance(audio_file, str) else False
 
         for d in range(bands_n, 0, -1):
@@ -225,7 +332,10 @@ class VRSeparator(Separator):
             wav_resolution = "polyphase" if c.IS_APPLE_SILICON else bp["res_type"]
 
             if d == bands_n:  # high end band
-                X_wave[d], _ = load_audio(audio_file, sr=bp["sr"], mono=False, dtype=np.float32, res_type=wav_resolution)  # timed as the decode by load_audio
+                if wave is None:
+                    X_wave[d], _ = load_audio(audio_file, sr=bp["sr"], mono=False, dtype=np.float32, res_type=wav_resolution)  # timed as the decode by load_audio
+                else:
+                    X_wave[d] = wave
                 with timing.stage(timing.SPECTRAL):
                     X_spec_s[d] = spec_utils.wave_to_spectrogram(X_wave[d], bp["hl"], bp["n_fft"], self.mp, band=d, is_v51_model=self.is_vr_51_model)
 
@@ -255,7 +365,7 @@ class VRSeparator(Separator):
             # Guard against batch sizes larger than the patch count (issue #1846).
             total_iterations = max(1, patches // self.batch_size) if not self.is_tta else max(1, (patches // self.batch_size) * 2)
             self.model_run.eval()
-            with torch.no_grad():
+            with torch.no_grad(), directml_pace.vr_steps():
                 mask = None
                 written = 0
                 for i in range(0, patches, self.batch_size):
@@ -263,7 +373,7 @@ class VRSeparator(Separator):
                     self.progress_value += 1
                     if self.progress_value >= total_iterations:
                         self.progress_value = total_iterations
-                    self.set_progress_bar(0.1, 0.8 / total_iterations * self.progress_value)
+                    self.inference_bar(total_iterations)
                     # the batch of patches is cut straight from the padded magnitude, without
                     # copying every patch of the file into one array first
                     X_batch = vr_patches(X_mag_pad, i, min(i + self.batch_size, patches), roi_size, self.window_size)
@@ -332,18 +442,28 @@ class VRSeparator(Separator):
         return y_spec, v_spec
 
     # ------------------------------------------------------------------ vocal-remover v6
-    def loading_mix_v6(self):
-        """The one full band complex spectrogram a v6 model works on (tsurumeso inference.py:
-        librosa.load at the model's rate, mono duplicated, librosa.stft at the model's n_fft and hop)."""
-        model = self.model_run
-        audio_file = spec_utils.write_array_to_mem(self.audio_file, subtype=self.wav_type_set)
-        is_mp3 = audio_file.endswith(".mp3") if isinstance(audio_file, str) else False
-        sr = int(getattr(model, "sample_rate", 0) or 0)
+    def vr6_sample_rate(self) -> int:
+        """The rate a v6 model listens at (build_vr_model sets it on the model)."""
+        sr = int(getattr(self.model_run, "sample_rate", 0) or 0)
         if not sr:
             sr = int(self.mp.param["sr"]) if self.mp is not None else VR6_DEFAULT_SAMPLE_RATE
-        X_wave, _ = load_audio(audio_file, sr=sr, mono=False, dtype=np.float32)      # timed as the decode by load_audio
-        if not np.any(X_wave) and is_mp3:
-            X_wave = rerun_mp3(audio_file, sr)
+        return sr
+
+    def loading_mix_v6(self, wave=None):
+        """The one full band complex spectrogram a v6 model works on (tsurumeso inference.py:
+        librosa.load at the model's rate, mono duplicated, librosa.stft at the model's n_fft and hop).
+        ``wave``: the mixture read already at that rate (a channel of Process Left and Right Separately,
+        as dual mono)."""
+        model = self.model_run
+        if wave is not None:
+            X_wave, audio_file = wave, None
+        else:
+            audio_file = spec_utils.write_array_to_mem(self.audio_file, subtype=self.wav_type_set)
+            is_mp3 = audio_file.endswith(".mp3") if isinstance(audio_file, str) else False
+            sr = self.vr6_sample_rate()
+            X_wave, _ = load_audio(audio_file, sr=sr, mono=False, dtype=np.float32)      # timed as the decode by load_audio
+            if not np.any(X_wave) and is_mp3:
+                X_wave = rerun_mp3(audio_file, sr)
         if X_wave.ndim == 1:
             X_wave = np.asarray([X_wave, X_wave])
         with timing.stage(timing.SPECTRAL):
@@ -363,7 +483,7 @@ class VRSeparator(Separator):
             patches = (X_pad.shape[2] - 2 * model.offset) // roi_size
             total_iterations = max(1, patches // self.batch_size) if not self.is_tta else max(1, (patches // self.batch_size) * 2)
             model.eval()
-            with torch.no_grad():
+            with torch.no_grad(), directml_pace.vr_steps():
                 mask = None
                 written = 0
                 for i in range(0, patches, self.batch_size):
@@ -371,7 +491,7 @@ class VRSeparator(Separator):
                     self.progress_value += 1
                     if self.progress_value >= total_iterations:
                         self.progress_value = total_iterations
-                    self.set_progress_bar(0.1, 0.8 / total_iterations * self.progress_value)
+                    self.inference_bar(total_iterations)
                     X_batch = vr_patches(X_pad, i, min(i + self.batch_size, patches), roi_size, self.window_size)
                     with timing.stage(timing.INFERENCE):
                         X_batch = torch.from_numpy(X_batch).to(device)
@@ -502,7 +622,7 @@ def vr_denoiser(X, device, hop_length=1024, n_fft=2048, cropsize=256, is_deverbe
     patches = (X_mag_pad.shape[2] - 2 * model.offset) // roi_size
 
     model.eval()
-    with torch.no_grad():
+    with torch.no_grad(), directml_pace.vr_steps():
         mask = None
         written = 0
         for i in range(0, patches, batchsize):

@@ -497,11 +497,9 @@ def run_audio_tool(job: AudioToolJob, paths: AppPaths, registry: ModelRegistry, 
             if show_timings and profile.values and profile.notes:     # Verbose Mode only
                 write(f"{performance.console_line(profile)}\n")
             apollo_model_data = ApolloModelData(s.apollo_model, s, paths, registry, metadata)
-            choice, is_compatible_gpu = apollo_device(s)
+            choice = apollo_device(s)
             device = choice.device
             result.backend = choice.backend
-            if not is_compatible_gpu:
-                write(f"{M.DIRECT_ML_INCOM(c.APOLLO_TYPE)}...\n")
             reporter.on_progress(0)
         elif tool == c.MEDLEYVOX_SEPARATE:
             medleyvox_model_data = MedleyVoxModelData(s.medleyvox_model, s, paths, registry, metadata)

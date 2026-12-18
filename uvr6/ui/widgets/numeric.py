@@ -34,6 +34,7 @@ from PySide6.QtGui import QColor, QPainter, QPen, QValidator
 from PySide6.QtWidgets import (QAbstractSlider, QComboBox, QDoubleSpinBox, QHBoxLayout, QSizePolicy, QSlider, QSpinBox, QToolTip,
                                QWidget)
 
+from uvr6.settings import frequency as FQ
 from uvr6.ui import theme
 from uvr6.ui import i18n
 from uvr6.ui.i18n import tr
@@ -236,6 +237,7 @@ def _number_presets() -> dict:
         "pitch_rate": tuple(float(n) for n in c.SEMITONE_SEL),
         "phase_low_cutoff": (100, 200, 300, 500, 700, 1000, 1500, 2000),
         "phase_high_cutoff": (2000, 3000, 5000, 7000, 10000, 15000),
+        "phase_scale_factor": (0.5, 0.8, 0.9, 1.0, 1.4, 1.85),
         "apollo_chunk_size": tuple(c.APOLLO_CHUNK),
         "apollo_overlap": tuple(c.APOLLO_OVERLAP),
         "universr_ode_steps": (1, 2, 4, 8, 16, 32, 64),
@@ -656,6 +658,53 @@ class NumberCombo(OptionCombo):
         super().showPopup()
 
 
+class FrequencyCombo(NumberCombo):
+    """A cutoff: a list of frequencies and a word for none (Auto, Off), still typeable.
+
+    The value is in Hz, 0 for the word. The box shows and stores kHz ("12.5 kHz"), and 12500, 12500 Hz,
+    12.5 and 12.5 kHz can all be typed (uvr6.settings.frequency reads them). A frequency outside the range
+    becomes the nearest one it takes, and 0 is the word."""
+
+    def __init__(self, choices, parent: QWidget | None = None):
+        word, *listed = [str(choice) for choice in choices]
+        super().__init__(0, FQ.HIGHEST_HZ, [FQ.parse_frequency(text) for text in listed], special=word, parent=parent)
+
+    def setting(self) -> str:
+        """The value as the setting keeps it: the English word, or the text in kHz."""
+        return self._special if self.is_special() else FQ.frequency_text(self._value)
+
+    def set_setting(self, value) -> None:
+        """Show a stored value (what names no frequency is the word)."""
+        self.setValue(self._held(FQ.parse_frequency(value) or 0))
+
+    @staticmethod
+    def _held(hz: int) -> int:
+        return FQ.held(hz) if hz else 0
+
+    def number_text(self, value) -> str:
+        return FQ.frequency_text(value)
+
+    def valueFromText(self, text: str):  # noqa: N802
+        if text.strip().casefold() in (self._special.casefold(), self._special_shown.casefold()):
+            return self._minimum
+        return FQ.parse_frequency(text)
+
+    def validate(self, text: str, pos: int):
+        typed = text.strip().casefold()
+        if any(word.casefold().startswith(typed) for word in (self._special, self._special_shown)):
+            whole = typed in (self._special.casefold(), self._special_shown.casefold())
+            return QValidator.Acceptable if whole else QValidator.Intermediate, text, pos
+        if FQ.parse_frequency(typed) is not None and len(typed) <= 16:
+            return QValidator.Acceptable, text, pos
+        # a point with no digit yet is on its way, a unit with no number in front is left for the fixup
+        part = re.fullmatch(r"[.,]?\s*(k|kh|khz|h|hz)?", typed)
+        return QValidator.Intermediate if part else QValidator.Invalid, text, pos
+
+    def _committed(self, text: str):
+        hz = self.valueFromText(text)
+        return self._value if hz is None else self._held(hz)
+
+
 def is_number(text: str, minimum: float | None = None, maximum: float | None = None) -> bool:
     """Whether ``text`` is a plain decimal number (no inf, no nan, no exponent tricks) in the range."""
     text = text.strip().replace(",", ".")
@@ -751,4 +800,4 @@ class SliderSpin(QWidget):
             self.slider.setValue(value)
 
 
-__all__ = ["SpinBox", "DoubleSpinBox", "NumberCombo", "SliderSpin", "is_number", "number_box", "number_presets", "spread"]
+__all__ = ["SpinBox", "DoubleSpinBox", "NumberCombo", "FrequencyCombo", "SliderSpin", "is_number", "number_box", "number_presets", "spread"]

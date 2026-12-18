@@ -129,9 +129,11 @@ class ConflictPrompt(QObject):
         # the run goes on: what the window must do first (Finished Results lets go of a file that
         # is about to be replaced)
         self.on_decision = None
+        self.is_asking = False      # the question is on the screen, the run waits
 
     @Slot(object)
     def _show(self, request: _Request) -> None:
+        self.is_asking = True
         try:
             request.decision = ask_conflict(request.conflict, self._parent_widget)
             if self.on_decision is not None:
@@ -140,6 +142,7 @@ class ConflictPrompt(QObject):
                 except Exception:  # noqa: BLE001 (the answer stands whatever the window could do about it)
                     log.exception("the window's answer to a file conflict decision failed")
         finally:
+            self.is_asking = False
             request.done.set()
 
     def ask(self, conflict: OutputConflict, cancel_token=None) -> Decision:
@@ -178,16 +181,19 @@ class QuestionPrompt(QObject):
         self._parent_widget = parent
         self.asked.connect(self._show)
         self.asked_count = 0
+        self.is_asking = False      # the question is on the screen, the run waits
 
     @Slot(object)
     def _show(self, request: _Question) -> None:
         from PySide6.QtWidgets import QMessageBox
 
+        self.is_asking = True
         try:
             answer = QMessageBox.question(self._parent_widget, tr("Out of Memory"), tr(request.text),
                                           QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
             request.answer = answer == QMessageBox.Yes
         finally:
+            self.is_asking = False
             request.done.set()
 
     def ask(self, text: str, cancel_token=None) -> bool:

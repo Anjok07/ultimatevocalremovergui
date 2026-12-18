@@ -58,7 +58,7 @@ COLUMN_COUNT = 6
 SORTABLE_COLUMNS = (COL_MODEL, COL_NETWORK, COL_TYPE, COL_MAINTAINER, COL_LICENSE, COL_STATUS)
 # how the width left of the License and Status columns is shared (those two are as wide as their tags)
 COLUMN_WEIGHTS = (0.40, 0.22, 0.17, 0.21)
-MODEL_LEAST = 0.34         # the least of the four text columns' room the Model column keeps when the others get all they need
+MODEL_LEAST = 0.29         # the least of the four text columns' room the Model column keeps when the others get all they need
 MODEL_SHARE = 0.42         # past this share the Model column passes part of its spare room to the maintainer
 STATUS_SHARE = 0.22        # the most of the table the Status column may take
 LICENSE_SHARE = 0.20       # the most of the table the License column may take

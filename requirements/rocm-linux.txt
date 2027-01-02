@@ -2,8 +2,9 @@
 #   pip install -r requirements/base.txt -r requirements/rocm-linux.txt
 # Pinned with the +rocm6.4 label for the reason given in requirements/cuda.txt: the
 # ROCm index stops at 2.9.1 and a plain "torch>=2.9" would pick the newer CUDA build
-# from PyPI. For a ROCm 7.1 driver stack use torch==2.13.0+rocm7.1 and
-# torchaudio==2.13.0+rocm7.1 from https://download.pytorch.org/whl/rocm7.1.
+# from PyPI. For a ROCm 7.1 driver stack use torch==2.13.0+rocm7.1 from
+# https://download.pytorch.org/whl/rocm7.1 and torchaudio==2.11.1 from PyPI (the ROCm 7.1
+# index stops at torchaudio 2.11.0+rocm7.1; 2.11.1 is the stable ABI release and needs torch>=2.11).
 --extra-index-url https://download.pytorch.org/whl/rocm6.4
 torch==2.9.1+rocm6.4
 torchaudio==2.9.1+rocm6.4
